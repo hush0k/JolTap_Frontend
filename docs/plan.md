@@ -16,7 +16,8 @@
 - [x] **Шаг 0.5. Зависимости** — установить MSW, TanStack Query, Playwright, lucide-react; проверить Vitest и Testing Library.
 - [ ] **Шаг 1. shared/ui** (одна задача = один компонент, `src/shared/ui/<Name>/`, index.ts + тест):
   - [x] Button
-  - [ ] IconButton (44), Fab
+  - [x] IconButton
+  - [ ] Fab (при добавлении вынести variants Button/IconButton в `src/shared/lib/buttonVariants.ts`; в компонентах нативный `disabled` соответствует `aria-disabled` из DESIGN.md)
   - [ ] Input, Textarea (счётчик 1000), SearchInput
   - [ ] Checkbox, Radio, Switch, Stepper
   - [ ] Select

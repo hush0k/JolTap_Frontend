@@ -1,0 +1,159 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import type { FormEvent } from 'react'
+import { Plus } from 'lucide-react'
+import { describe, expect, it, vi } from 'vitest'
+import { IconButton } from './IconButton'
+
+describe('IconButton', () => {
+  it('is a button named by aria-label with a hidden icon', () => {
+    render(<IconButton icon={Plus} aria-label="Add" />)
+    const btn = screen.getByRole('button', { name: 'Add' })
+    expect(btn.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
+  })
+
+  it('calls onClick on click, Enter and Space', async () => {
+    const onClick = vi.fn()
+    render(<IconButton icon={Plus} aria-label="Add" onClick={onClick} />)
+    const btn = screen.getByRole('button', { name: 'Add' })
+    await userEvent.click(btn)
+    btn.focus()
+    await userEvent.keyboard('{Enter}')
+    await userEvent.keyboard(' ')
+    expect(onClick).toHaveBeenCalledTimes(3)
+  })
+
+  it('does not submit a form by default but submits with type="submit"', async () => {
+    const onSubmit = vi.fn((event: FormEvent) => event.preventDefault())
+    const { rerender } = render(
+      <form onSubmit={onSubmit}>
+        <IconButton icon={Plus} aria-label="Add" />
+      </form>,
+    )
+    expect(screen.getByRole('button', { name: 'Add' })).toHaveAttribute('type', 'button')
+    await userEvent.click(screen.getByRole('button', { name: 'Add' }))
+    expect(onSubmit).not.toHaveBeenCalled()
+    rerender(
+      <form onSubmit={onSubmit}>
+        <IconButton icon={Plus} aria-label="Add" type="submit" />
+      </form>,
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'Add' }))
+    expect(onSubmit).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not fire onClick when disabled', async () => {
+    const onClick = vi.fn()
+    render(<IconButton icon={Plus} aria-label="Add" disabled onClick={onClick} />)
+    const btn = screen.getByRole('button', { name: 'Add' })
+    expect(btn).toBeDisabled()
+    await userEvent.click(btn)
+    expect(onClick).not.toHaveBeenCalled()
+  })
+
+  it('shows a spinner, is busy and disabled when loading', () => {
+    const { rerender } = render(<IconButton icon={Plus} aria-label="Add" />)
+    expect(screen.getByRole('button', { name: 'Add' })).not.toHaveAttribute('aria-busy')
+    rerender(<IconButton icon={Plus} aria-label="Add" loading />)
+    const btn = screen.getByRole('button', { name: 'Add' })
+    expect(btn).toHaveAttribute('aria-busy', 'true')
+    expect(btn).toBeDisabled()
+    expect(screen.getByTestId('icon-button-spinner')).toBeInTheDocument()
+  })
+
+  it('md is 44px with field radius, sm is 36px with expanded hit area', () => {
+    render(
+      <>
+        <IconButton icon={Plus} aria-label="Medium" />
+        <IconButton icon={Plus} aria-label="Small" size="sm" />
+      </>,
+    )
+    const md = screen.getByRole('button', { name: 'Medium' })
+    const sm = screen.getByRole('button', { name: 'Small' })
+    expect(md).toHaveClass('size-11', 'rounded-field')
+    expect(sm).toHaveClass('size-9', 'relative', 'before:-inset-1', 'rounded-field')
+    expect(md).not.toHaveClass('rounded-full')
+    expect(sm).not.toHaveClass('rounded-full')
+  })
+
+  it('applies variant classes, text by default', () => {
+    render(
+      <>
+        <IconButton icon={Plus} aria-label="Default" />
+        <IconButton icon={Plus} aria-label="Primary" variant="primary" />
+        <IconButton icon={Plus} aria-label="Outline" variant="outline" />
+      </>,
+    )
+    expect(screen.getByRole('button', { name: 'Default' })).toHaveClass('bg-transparent', 'text-ink')
+    expect(screen.getByRole('button', { name: 'Primary' })).toHaveClass('bg-primary', 'text-on-primary')
+    expect(screen.getByRole('button', { name: 'Outline' })).toHaveClass('border-border-strong')
+  })
+
+  it('respects reduced motion for the press effect', () => {
+    render(<IconButton icon={Plus} aria-label="Add" />)
+    expect(screen.getByRole('button', { name: 'Add' })).toHaveClass('motion-reduce:active:scale-100')
+  })
+
+  it('passes className through', () => {
+    render(<IconButton icon={Plus} aria-label="Add" className="custom-class" />)
+    expect(screen.getByRole('button', { name: 'Add' })).toHaveClass('custom-class')
+  })
+
+  it('is focusable with Tab', async () => {
+    render(<IconButton icon={Plus} aria-label="Add" />)
+    await userEvent.tab()
+    expect(screen.getByRole('button', { name: 'Add' })).toHaveFocus()
+  })
+
+  it('does not fire onClick by mouse or keyboard while loading', async () => {
+    const onClick = vi.fn()
+    render(<IconButton icon={Plus} aria-label="Add" loading onClick={onClick} />)
+    const btn = screen.getByRole('button', { name: 'Add' })
+    await userEvent.click(btn)
+    btn.focus()
+    await userEvent.keyboard('{Enter}')
+    await userEvent.keyboard(' ')
+    expect(onClick).not.toHaveBeenCalled()
+  })
+
+  it('keeps its accessible name while loading and replaces the icon with a spinner', () => {
+    render(<IconButton icon={Plus} aria-label="Add" loading />)
+    const btn = screen.getByRole('button', { name: 'Add' })
+    const svgs = btn.querySelectorAll('svg')
+    expect(svgs).toHaveLength(1)
+    expect(svgs[0]).toBe(screen.getByTestId('icon-button-spinner'))
+    expect(svgs[0]).toHaveAttribute('aria-hidden', 'true')
+  })
+
+  it('spins the spinner only when motion is allowed', () => {
+    render(<IconButton icon={Plus} aria-label="Add" loading />)
+    expect(screen.getByTestId('icon-button-spinner')).toHaveClass('motion-safe:animate-spin')
+    expect(screen.getByTestId('icon-button-spinner')).not.toHaveClass('animate-spin')
+  })
+
+  it('is skipped by Tab when disabled or loading', async () => {
+    render(
+      <>
+        <IconButton icon={Plus} aria-label="Before" />
+        <IconButton icon={Plus} aria-label="Disabled" disabled />
+        <IconButton icon={Plus} aria-label="Loading" loading />
+        <IconButton icon={Plus} aria-label="After" />
+      </>,
+    )
+    await userEvent.tab()
+    expect(screen.getByRole('button', { name: 'Before' })).toHaveFocus()
+    await userEvent.tab()
+    expect(screen.getByRole('button', { name: 'After' })).toHaveFocus()
+  })
+
+  it('renders a 16px icon in sm and a 20px icon in md', () => {
+    render(
+      <>
+        <IconButton icon={Plus} aria-label="Medium" />
+        <IconButton icon={Plus} aria-label="Small" size="sm" />
+      </>,
+    )
+    expect(screen.getByRole('button', { name: 'Medium' }).querySelector('svg')).toHaveClass('size-5')
+    expect(screen.getByRole('button', { name: 'Small' }).querySelector('svg')).toHaveClass('size-4')
+  })
+})
