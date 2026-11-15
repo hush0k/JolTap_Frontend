@@ -1,12 +1,13 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { Loader2 } from "lucide-react";
+import { buttonStateClasses, buttonVariants } from "@/shared/lib";
+import type { ButtonVariant } from "@/shared/lib";
 
-type Variant = "primary" | "outline" | "text";
 type Fit = "full" | "fit";
 type Size = "sm" | "md" | "lg";
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-    variant?: Variant;
+    variant?: ButtonVariant;
     fit?: Fit;
     size?: Size;
     loading?: boolean;
@@ -15,19 +16,6 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 }
 
 const base = "inline-flex items-center justify-center gap-2 rounded-field font-semibold transition"
-
-const variants: Record<Variant, { color: string; hover: string; disabled: string }> = {
-    primary: { color: "bg-primary text-on-primary", hover: "hover:bg-primary/90", disabled: "bg-disabled-bg text-disabled-ink" },
-    outline: { color: "border border-border-strong bg-transparent text-ink", hover: "hover:bg-surface-soft", disabled: "border border-border-strong bg-disabled-bg text-disabled-ink" },
-    text:    { color: "bg-transparent text-ink", hover: "hover:bg-surface-soft", disabled: "bg-transparent text-disabled-ink" },
-};
-
-function stateClasses(variant: Variant, disabled: boolean, loading: boolean) {
-    const v = variants[variant]
-    if (disabled) return `cursor-not-allowed ${v.disabled}`
-    if (loading) return `cursor-wait ${v.color}`
-    return `cursor-pointer active:scale-95 motion-reduce:active:scale-100 ${v.color} ${v.hover}`
-}
 
 const sizes: Record<Size, string> = {
     // Visually 36px, hit area expanded to 44px
@@ -60,7 +48,7 @@ export function Button({
             type={type}
             disabled={disabled || loading}
             aria-busy={loading || undefined}
-            className={`${base} ${sizes[size]} ${fits[fit]} ${stateClasses(variant, !!disabled, loading)} ${className}`}
+            className={`${base} ${sizes[size]} ${fits[fit]} ${buttonStateClasses(buttonVariants[variant], !!disabled, loading)} ${className}`}
         >
             {loading ? (
                 <Loader2 aria-hidden="true" className="size-4 shrink-0 motion-safe:animate-spin" />
