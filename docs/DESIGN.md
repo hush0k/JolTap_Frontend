@@ -659,6 +659,10 @@ Button, Chip (с тегами и ранг-чипом), Tabs (вкладки-по
 
 Подсказки городов и места — `listbox` с кнопками 44px. Группы-секции формы: карточки на `canvas`, внутри поля на `canvas`-подложке для заметной границы.
 
+### Остальные компоненты shared/ui
+
+Собраны по этому документу без сверки с макетом (артефакт был недоступен), сверить при ревью: Chip (34px + область 44), Tag/Badge/RankChip, CounterBadge (18px, accent), Avatar/AvatarGroup, Tabs, Toast, Tooltip, Modal (sheet/modal/drawer), Skeleton, EmptyState, SectionHeader, ProgressBar. Select приведён к полям: 52/8, lucide `ChevronDown`.
+
 ### Rating
 
 Звёзды оценки: пользовательская оценка — `primary` (светлая лес, тёмная светлый лес); пустые — контур `border-strong`; кнопки 36×44, `role=radiogroup` + `role=radio` с `aria-label` «N из 5». Фактический рейтинг других — звезда `mustard-ink` + число DM Mono. Прогресс: трек `surface-soft` 6px (10px в ранге), заливка `primary`, `role=progressbar` с aria-valuenow; рядом всегда число. Кольцевая шкала сводки — SVG, штрих 8px `primary` по треку `surface-soft`.

@@ -1,5 +1,5 @@
 import { type ReactNode, type SelectHTMLAttributes, useId } from "react";
-import { IoChevronDown } from "react-icons/io5";
+import { ChevronDown } from "lucide-react";
 import { FieldLabel } from "@/shared/ui/Field";
 
 export type SelectOption = {
@@ -28,7 +28,7 @@ export function Select({ label, badge, options, placeholder, id, value, ...props
                     {...props}
                     id={selectId}
                     value={value}
-                    className={`w-full input appearance-none pr-11 outline-none focus:border-primary disabled:cursor-not-allowed disabled:bg-surface-soft ${isEmpty ? "text-ink-muted" : ""}`}
+                    className={`w-full input h-13 rounded-sm appearance-none pr-11 outline-none focus:border-primary disabled:cursor-not-allowed disabled:bg-surface-soft ${isEmpty ? "text-ink-muted" : ""}`}
                 >
                     {placeholder !== undefined && <option value="" disabled>{placeholder}</option>}
                     {options.map((option) => (
@@ -37,8 +37,8 @@ export function Select({ label, badge, options, placeholder, id, value, ...props
                         </option>
                     ))}
                 </select>
-                <IoChevronDown
-                    size={18}
+                <ChevronDown
+                    size={20}
                     aria-hidden
                     className={"pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-ink-muted"}
                 />

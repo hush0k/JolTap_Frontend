@@ -10,5 +10,9 @@
     "clearSearch": "Clear search",
     "decrease": "Decrease",
     "increase": "Increase"
+  },
+  "ui": {
+    "close": "Close",
+    "more": "{{count}} more"
   }
 }

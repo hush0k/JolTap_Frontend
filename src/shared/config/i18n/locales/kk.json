@@ -10,5 +10,9 @@
     "clearSearch": "Іздеуді тазалау",
     "decrease": "Азайту",
     "increase": "Көбейту"
+  },
+  "ui": {
+    "close": "Жабу",
+    "more": "Тағы {{count}}"
   }
 }

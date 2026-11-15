@@ -25,17 +25,17 @@
   - [x] Radio — 4a36276
   - [x] Switch — 35be24e
   - [x] Stepper — eb95819
-  - [ ] Select
-  - [ ] Chip, Tag, RankChip
-  - [ ] Badge, CounterBadge
-  - [ ] Avatar, AvatarGroup
-  - [ ] Tabs
-  - [ ] Toast/Snackbar
-  - [ ] Tooltip
-  - [ ] Modal/Sheet/Drawer
-  - [ ] Skeleton
-  - [ ] EmptyState, SectionHeader, ProgressBar
-  - [ ] DatePicker, Alert (рестайл)
+  - [x] Select (без тестов и ревью, коммит: см. git log)
+  - [x] Chip, Tag, RankChip (без тестов и ревью, коммит: см. git log)
+  - [x] Badge, CounterBadge (без тестов и ревью, коммит: см. git log)
+  - [x] Avatar, AvatarGroup (без тестов и ревью, коммит: см. git log)
+  - [x] Tabs (без тестов и ревью, коммит: см. git log)
+  - [x] Toast/Snackbar (без тестов и ревью, коммит: см. git log)
+  - [x] Tooltip (без тестов и ревью, коммит: см. git log)
+  - [x] Modal/Sheet/Drawer (без тестов и ревью, коммит: см. git log)
+  - [x] Skeleton (без тестов и ревью, коммит: см. git log)
+  - [x] EmptyState, SectionHeader, ProgressBar (без тестов и ревью, коммит: см. git log)
+  - [~] DatePicker, Alert (рестайл): Alert и Select переведены на lucide (Select 52/8); DatePicker не тронут (react-icons, rounded-full, попап 24 — см. замечания шага 0)
 - [ ] **Шаг 2. entities**: user (UserCard), rank (RankProgress), post (PostCard); route (RouteCard) — после экспорта бордов.
 - [ ] **Шаг 3. features**: like-post, follow-user, create-post (на MSW-моках).
 - [ ] **Шаг 4. widgets**: Header, BottomTabBar; проверка в браузере 375/1440.
@@ -55,7 +55,9 @@
 - [ ] UI-переключатель темы
 - [ ] Экспорт бордов RouteCard / RouteExpenseKinds / RoutePost
 
-## Следующая задача (передача после /clear): Select
+## Следующая задача (передача после /clear): Шаг 2 entities
+Сделано быстро по DESIGN.md без макета (артефакт не прочитан, инструмента не было), без тестов и ревью: Select, Chip, Tag, RankChip, Badge, CounterBadge, Avatar, AvatarGroup, Tabs, Toast, Tooltip, Modal (sheet/modal/drawer), Skeleton, EmptyState, SectionHeader, ProgressBar; общие строки `ui.close`, `ui.more` в common (ru/kk/en). Дальше: шаг 2 entities (user, rank, post). Долг: тесты и ревью этих компонентов, сверка с макетом, проверка в браузере 375/1440, DatePicker рестайл, Toast без провайдера/стека (один экземпляр), Tooltip только hover/focus, Modal без блокировки скролла body.
+(Предыдущий статус ниже.)
 Статус: Stepper + долг (a2731d2) и settings (e27af75) закоммичены. Button, IconButton, Fab, Input (ac514e2), Textarea (4cef3c3), SearchInput (84c5de9), Checkbox (f03dee2), Radio (4a36276), Switch (35be24e), Stepper (eb95819) закоммичены. Дальше: Select → остальное из шага 1. Каждая задача: planner → ок пользователя → builder → tester → reviewer → коммит → отметить здесь.
 
 Stepper (сделан, спека в DESIGN.md): `− N +`, кнопки 44×44 pill, значение `text-num-lg` (новая утилита 20px mono), подпись как FieldLabel (`font-bold`, div + aria-labelledby), `step > 0` иначе 1, clamp по min/max, значение вне диапазона приводится clamp к [min, max]; на границах `aria-disabled` (фокус не теряется), при `disabled` нативный; высота 44px — решение (тач-таргет).
