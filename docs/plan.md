@@ -24,7 +24,7 @@
   - [x] Checkbox — f03dee2
   - [x] Radio — 4a36276
   - [x] Switch — 35be24e
-  - [x] Stepper — TBD
+  - [x] Stepper — eb95819
   - [ ] Select
   - [ ] Chip, Tag, RankChip
   - [ ] Badge, CounterBadge
@@ -56,7 +56,7 @@
 - [ ] Экспорт бордов RouteCard / RouteExpenseKinds / RoutePost
 
 ## Следующая задача (передача после /clear): Select
-Статус: Button, IconButton, Fab, Input (ac514e2), Textarea (4cef3c3), SearchInput (84c5de9), Checkbox (f03dee2), Radio (4a36276), Switch (35be24e), Stepper (TBD) закоммичены. Дальше: Select → остальное из шага 1. Каждая задача: planner → ок пользователя → builder → tester → reviewer → коммит → отметить здесь.
+Статус: Button, IconButton, Fab, Input (ac514e2), Textarea (4cef3c3), SearchInput (84c5de9), Checkbox (f03dee2), Radio (4a36276), Switch (35be24e), Stepper (eb95819) закоммичены. Дальше: Select → остальное из шага 1. Каждая задача: planner → ок пользователя → builder → tester → reviewer → коммит → отметить здесь.
 
 Stepper (сделан, спека в DESIGN.md): `− N +`, кнопки 44×44 pill, значение `text-num-lg` (новая утилита 20px mono), подпись как FieldLabel (`font-bold`, div + aria-labelledby), `step > 0` иначе 1, clamp по min/max, значение вне диапазона не нормализуется.
 
