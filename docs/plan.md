@@ -25,16 +25,16 @@
   - [x] Radio — 4a36276
   - [x] Switch — 35be24e
   - [x] Stepper — eb95819
-  - [x] Select (без тестов и ревью, коммит: см. git log)
-  - [x] Chip, Tag, RankChip (без тестов и ревью, коммит: см. git log)
-  - [x] Badge, CounterBadge (без тестов и ревью, коммит: см. git log)
-  - [x] Avatar, AvatarGroup (без тестов и ревью, коммит: см. git log)
-  - [x] Tabs (без тестов и ревью, коммит: см. git log)
-  - [x] Toast/Snackbar (без тестов и ревью, коммит: см. git log)
-  - [x] Tooltip (без тестов и ревью, коммит: см. git log)
-  - [x] Modal/Sheet/Drawer (без тестов и ревью, коммит: см. git log)
-  - [x] Skeleton (без тестов и ревью, коммит: см. git log)
-  - [x] EmptyState, SectionHeader, ProgressBar (без тестов и ревью, коммит: см. git log)
+  - [x] Select (без тестов и ревью, коммит: 189de28)
+  - [x] Chip, Tag, RankChip (без тестов и ревью, коммит: 189de28)
+  - [x] Badge, CounterBadge (без тестов и ревью, коммит: 189de28)
+  - [x] Avatar, AvatarGroup (без тестов и ревью, коммит: 189de28)
+  - [x] Tabs (без тестов и ревью, коммит: 189de28)
+  - [x] Toast/Snackbar (без тестов и ревью, коммит: 189de28)
+  - [x] Tooltip (без тестов и ревью, коммит: 189de28)
+  - [x] Modal/Sheet/Drawer (без тестов и ревью, коммит: 189de28)
+  - [x] Skeleton (без тестов и ревью, коммит: 189de28)
+  - [x] EmptyState, SectionHeader, ProgressBar (без тестов и ревью, коммит: 189de28)
   - [~] DatePicker, Alert (рестайл): Alert и Select переведены на lucide (Select 52/8); DatePicker не тронут (react-icons, rounded-full, попап 24 — см. замечания шага 0)
 - [ ] **Шаг 2. entities**: user (UserCard), rank (RankProgress), post (PostCard); route (RouteCard) — после экспорта бордов.
 - [ ] **Шаг 3. features**: like-post, follow-user, create-post (на MSW-моках).
