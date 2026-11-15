@@ -5,6 +5,8 @@
     "counter": "{{count}} / {{max}}",
     "clear": "Тазалау",
     "showPassword": "Құпиясөзді көрсету",
-    "hidePassword": "Құпиясөзді жасыру"
+    "hidePassword": "Құпиясөзді жасыру",
+    "search": "Іздеу",
+    "clearSearch": "Іздеуді тазалау"
   }
 }

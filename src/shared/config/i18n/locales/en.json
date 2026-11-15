@@ -5,6 +5,8 @@
     "counter": "{{count}} / {{max}}",
     "clear": "Clear",
     "showPassword": "Show password",
-    "hidePassword": "Hide password"
+    "hidePassword": "Hide password",
+    "search": "Search",
+    "clearSearch": "Clear search"
   }
 }

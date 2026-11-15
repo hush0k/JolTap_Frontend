@@ -5,6 +5,8 @@
     "counter": "{{count}} / {{max}}",
     "clear": "Очистить",
     "showPassword": "Показать пароль",
-    "hidePassword": "Скрыть пароль"
+    "hidePassword": "Скрыть пароль",
+    "search": "Поиск",
+    "clearSearch": "Очистить поиск"
   }
 }
