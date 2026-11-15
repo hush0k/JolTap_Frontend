@@ -17,7 +17,7 @@
 - [ ] **Шаг 1. shared/ui** (одна задача = один компонент, `src/shared/ui/<Name>/`, index.ts + тест):
   - [x] Button
   - [x] IconButton
-  - [ ] Fab (при добавлении вынести variants Button/IconButton в `src/shared/lib/buttonVariants.ts`; в компонентах нативный `disabled` соответствует `aria-disabled` из DESIGN.md)
+  - [x] Fab (buttonVariants не выносить, вынести при третьем потребителе тех же вариантов, например Chip/Select; в компонентах нативный `disabled` соответствует `aria-disabled` из DESIGN.md)
   - [ ] Input, Textarea (счётчик 1000), SearchInput
   - [ ] Checkbox, Radio, Switch, Stepper
   - [ ] Select
