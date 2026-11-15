@@ -17,7 +17,7 @@
 - [ ] **Шаг 1. shared/ui** (одна задача = один компонент, `src/shared/ui/<Name>/`, index.ts + тест):
   - [x] Button
   - [x] IconButton
-  - [x] Fab (buttonVariants не выносить, вынести при третьем потребителе тех же вариантов, например Chip/Select; в компонентах нативный `disabled` соответствует `aria-disabled` из DESIGN.md)
+  - [x] Fab (круг 56px по умолчанию, md 48; buttonVariants не выносить, вынести при третьем потребителе тех же вариантов, например Chip/Select; в компонентах нативный `disabled` соответствует `aria-disabled` из DESIGN.md)
   - [ ] Input, Textarea (счётчик 1000), SearchInput
   - [ ] Checkbox, Radio, Switch, Stepper
   - [ ] Select
@@ -50,15 +50,22 @@
 - [ ] UI-переключатель темы
 - [ ] Экспорт бордов RouteCard / RouteExpenseKinds / RoutePost
 
-## Следующая задача: Fab (передача после /clear)
-Статус: IconButton закоммичен (1f497f3). Дальше — Fab в `src/shared/ui/Fab/`. Запусти агента **planner** (код пока не писать), покажи план пользователю на русском и жди его ок. Дальше по CLAUDE.md: builder → tester → reviewer → коммит.
+## Следующая задача: Input, Textarea, SearchInput (передача после /clear)
+Статус: Button, IconButton, Fab закоммичены (Fab выровнен с макетом: 5ba0306; `shared/lib/buttonState` — 0576253). Дальше — Input, Textarea (счётчик 1000), SearchInput в `src/shared/ui/`. Больше одного файла: запусти агента **planner** (код не писать), покажи план на русском и жди ок. Затем builder → tester → reviewer → коммит → отметить здесь.
 
-Что должен сделать planner:
-1. Прочитать `docs/DESIGN.md` (раздел про Fab/FAB, позиционирование, тени, размеры) и `docs/tokens.json`; сверить с `src/app/styles/index.css` (есть ли `shadow-fab`, `mustard-*`, `text-ink`).
-2. Взять за образец `src/shared/ui/IconButton/` (IconButton.tsx, тест, index.ts) и `src/shared/ui/Button/`.
-3. Предложить: пропсы (`aria-label` обязателен, иконка lucide-react, `loading`, `disabled`), размеры и область нажатия (мин. 44), собственный акцент (bg-mustard-400 / text-ink), тень `shadow-fab`, позиционирование (fixed, отступы под BottomTabBar, safe-area), нужен ли extended-вариант с текстом (текст только через t()/пропс), `motion-reduce`.
-4. Решить вопрос дублирования variants: вынести `variants` Button/IconButton в `src/shared/lib/buttonVariants.ts` (ревью IconButton рекомендовал это при появлении Fab) или нет, если Fab своих primary/outline не использует. Если выносить — это правка Button и IconButton, учесть в плане и тестах.
-5. Учесть: нативный `disabled` соответствует `aria-disabled` из DESIGN.md; без новых библиотек (clsx/tailwind-merge только с согласия пользователя); радиусы/цвета только токены, без #hex; FSD: публичный API через index.ts, соседние слайсы не импортировать.
-6. Перечислить файлы, тесты (поведение: клик, Enter/Space, disabled, loading, accessible name), критерии готовности: build, lint, test; 375/1440 в браузере — отдельно (нужен `npx playwright install`).
+Спека из макета (`Inputs.dc.html`):
+- Input: высота 52px, радиус 8px, рамка 1px; focus/error — рамка визуально 2px через inset-тень. Резерв под подсказку/ошибку min-height 20px (13px; ошибка weight 600 + иконка круг-!, успех — галочка). Состояния: обычное (border muted), hover (border ink), focus (primary), заполнено, с подсказкой, ошибка (danger, `aria-invalid`), успех (success), disabled. Label 14px/600, текст 16px. Иконка слева (padding-left 44px, иконка 20px); пароль с кнопкой-глазом 44×44 справа (`aria-pressed`); префикс `@`; очистка (кнопка 28×28 круг).
+- Textarea: min-height 104px, padding 14/16, line-height 1.5, maxlength 1000, счётчик `N / 1000` справа, «Необязательно» слева.
+- SearchInput: пилюля 44px, `rounded-full`, фон soft, без рамки, иконка поиска 20px слева (left 16), очистка 28×28 справа, текст 15px, скрытый label.
+- Тёмная тема: через токены. Расхождения с токенами проекта (радиус 8 vs `rounded-field` 10, высота 52 vs 48) — показать пользователю в плане, не решать молча.
 
-Мелкие замечания ревью IconButton (по желанию учесть в рефакторинге): тесты частично проверяют Tailwind-классы и дублируют друг друга; `data-testid` спиннера в продакшн-разметке; тест-файл форматирован иначе, чем компонент.
+Макет Design: https://claude.ai/code/artifact/1dafc229-9097-44a8-951b-1b21e9bb6d00 (файлы `project/Buttons.dc.html`, `project/Inputs.dc.html`) — только читать, ничего не менять и не публиковать.
+
+## Мелкий долг (отдельным коммитом, по желанию)
+- `buttonState.test.ts`: кейсы для `outline` и `text` (`it.each`), проверки отсутствия конфликтующих классов (cursor-not-allowed в loading, cursor-wait в disabled).
+- Переименовать `StateStyle` → `ButtonStateStyle` (buttonState.ts, Button, IconButton, Fab).
+- Выровнять порядок импортов (`import type { LucideIcon }`) в IconButton.tsx и Fab.tsx.
+- Замечания ревью IconButton: тесты частично проверяют Tailwind-классы и дублируют друг друга; `data-testid` спиннера в продакшн-разметке; форматирование тест-файла.
+
+## Отложено
+- Проверка Fab (и экранов) в браузере на 375/1440 — когда Fab появится на экране; нужен `npx playwright install`.
