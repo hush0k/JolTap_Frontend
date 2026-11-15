@@ -20,7 +20,7 @@
   - [x] Fab (круг 56px по умолчанию, md 48; buttonVariants не выносить, вынести при третьем потребителе тех же вариантов, например Chip/Select; в компонентах нативный `disabled` соответствует `aria-disabled` из DESIGN.md)
   - [x] Input (+PasswordInput, FieldHint, fieldState, i18n `common`) — ac514e2
   - [x] Textarea (счётчик 1000) — 4cef3c3
-  - [ ] SearchInput
+  - [x] SearchInput — 84c5de9
   - [ ] Checkbox, Radio, Switch, Stepper
   - [ ] Select
   - [ ] Chip, Tag, RankChip
@@ -52,14 +52,12 @@
 - [ ] UI-переключатель темы
 - [ ] Экспорт бордов RouteCard / RouteExpenseKinds / RoutePost
 
-## Следующая задача (передача после /clear): SearchInput
-Статус: Button, IconButton, Fab, Input (+PasswordInput, FieldHint, `shared/lib/fieldState`, i18n `common`), Textarea закоммичены (Input: ac514e2, Textarea: 4cef3c3). Дальше по очереди: SearchInput → Checkbox/Radio/Switch/Stepper → остальное из шага 1. Каждая задача: planner → ок пользователя → builder → tester → reviewer → коммит → отметить здесь.
+## Следующая задача (передача после /clear): Checkbox, Radio, Switch, Stepper
+Статус: Button, IconButton, Fab, Input (ac514e2), Textarea (4cef3c3), SearchInput (84c5de9) закоммичены. Дальше: Checkbox/Radio/Switch/Stepper → остальное из шага 1. Каждая задача: planner → ок пользователя → builder → tester → reviewer → коммит → отметить здесь.
 
-Спека из макета (`Inputs.dc.html`):
-- Input: высота 52px, радиус 8px, рамка 1px; focus/error — рамка визуально 2px через inset-тень. Резерв под подсказку/ошибку min-height 20px (13px; ошибка weight 600 + иконка круг-!, успех — галочка). Состояния: обычное (border muted), hover (border ink), focus (primary), заполнено, с подсказкой, ошибка (danger, `aria-invalid`), успех (success), disabled. Label 14px/600, текст 16px. Иконка слева (padding-left 44px, иконка 20px); пароль с кнопкой-глазом 44×44 справа (`aria-pressed`); префикс `@`; очистка (кнопка 28×28 круг).
-- Textarea: min-height 104px, padding 14/16, line-height 1.5, maxlength 1000, счётчик `N / 1000` справа, «Необязательно» слева.
-- SearchInput: пилюля 44px, `rounded-full`, фон soft, без рамки, иконка поиска 20px слева (left 16), очистка 28×28 справа, текст 15px, скрытый label.
-- Тёмная тема: через токены. Расхождения с токенами проекта (радиус 8 vs `rounded-field` 10, высота 52 vs 48) — показать пользователю в плане, не решать молча.
+SearchInput (сделан): пилюля 44px `rounded-pill`, фон soft, без рамки, текст 16px, лупа 20px слева, очистка 28×28 визуально, область нажатия 44 через `before:`, фокус-кольцо у поля, без очистки по Esc, debounce в фиче.
+
+Спека из макета (`Inputs.dc.html`) для Input/Textarea — см. DESIGN.md. Расхождения с токенами проекта (радиус 8 vs `rounded-field` 10, высота 52 vs 48) — показывать пользователю, не решать молча.
 
 Макет Design: https://claude.ai/code/artifact/1dafc229-9097-44a8-951b-1b21e9bb6d00 (файлы `project/Buttons.dc.html`, `project/Inputs.dc.html`) — только читать, ничего не менять и не публиковать.
 
@@ -68,6 +66,12 @@
 - Переименовать `StateStyle` → `ButtonStateStyle` (buttonState.ts, Button, IconButton, Fab).
 - Выровнять порядок импортов (`import type { LucideIcon }`) в IconButton.tsx и Fab.tsx.
 - Замечания ревью IconButton: тесты частично проверяют Tailwind-классы и дублируют друг друга; `data-testid` спиннера в продакшн-разметке; форматирование тест-файла.
+
+## Долг после SearchInput
+- Нет визуального disabled-состояния (цвет текста и лупы).
+- Лишний `innerValue` state в controlled-режиме; в `handleClear` нативный setter + `dispatchEvent` — добавить комментарий о порядке, `setInnerValue("")` избыточен.
+- Тест на `type="button"` косвенный, теста на Esc нет; в DESIGN.md добавить `onClear` и `label`.
+- Vitest: предупреждение про создание jsdom 20 раз (`pool: 'vmThreads'` / `isolate: false`).
 
 ## Долг после Textarea
 - Токен для 104px/14px (вместе с `h-13`); блок `describedBy` дублируется в Input и Textarea — вынести в `shared/lib`.
