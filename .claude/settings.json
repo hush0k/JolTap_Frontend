@@ -1,5 +1,15 @@
 {
   "permissions": {
+    "allow": [
+      "Agent(tester)",
+      "Agent(reviewer)",
+      "Agent(builder)",
+      "Agent(planner)",
+      "Bash(npm run build)",
+      "Bash(npm run lint)",
+      "Bash(npm run test)",
+      "Bash(npm run test *)"
+    ],
     "deny": [
       "Read(./node_modules/**)",
       "Read(./dist/**)",
