@@ -26,7 +26,7 @@ const sizes: Record<Size, string> = {
     // Visually 36px, hit area expanded to 44px
     sm: "relative h-9 px-3 text-button before:absolute before:-inset-y-1 before:inset-x-0 before:content-['']",
     md: "h-12 px-4 text-button",
-    lg: "h-12 px-6 text-[15px] leading-[1.2]",
+    lg: "h-12 px-6 text-button-lg",
 };
 
 const fits: Record<Fit, string> = {

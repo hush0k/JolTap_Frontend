@@ -161,6 +161,10 @@
   --text-button--line-height: 1.2;
   --text-button--font-weight: 600;
   --text-button--letter-spacing: 0;
+  --text-button-lg: 15px;
+  --text-button-lg--line-height: 1.2;
+  --text-button-lg--font-weight: 600;
+  --text-button-lg--letter-spacing: 0;
   --text-tag: 12.5px;
   --text-tag--line-height: 1.2;
   --text-tag--font-weight: 600;
