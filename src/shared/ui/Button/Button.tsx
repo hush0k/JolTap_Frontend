@@ -1,28 +1,32 @@
-import type { ButtonHTMLAttributes } from "react";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { Loader2 } from "lucide-react";
 
 type Variant = "primary" | "outline" | "text";
 type Fit = "full" | "fit";
 type Size = "sm" | "md" | "lg";
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
     variant?: Variant;
     fit?: Fit;
     size?: Size;
+    loading?: boolean;
+    iconLeft?: ReactNode;
+    iconRight?: ReactNode;
 }
 
-const base = "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition active:scale-95 disabled:cursor-not-allowed disabled:active:scale-100"
+const base = "inline-flex cursor-pointer items-center justify-center gap-2 rounded-field font-semibold transition active:scale-95 motion-reduce:active:scale-100 disabled:cursor-not-allowed disabled:active:scale-100"
 
 const variants: Record<Variant, string> = {
-    // Неактивная главная кнопка — песочная, а не полупрозрачная зелёная
-    primary: "bg-primary text-on-primary hover:bg-primary/90 disabled:bg-sand-300 disabled:text-ink disabled:hover:bg-sand-300",
-    outline: "border border-border-strong bg-transparent text-ink hover:bg-surface-soft disabled:opacity-50",
-    text:    "bg-transparent text-ink hover:bg-surface-soft disabled:opacity-50",
+    primary: "bg-primary text-on-primary hover:bg-primary/90 disabled:bg-disabled-bg disabled:text-disabled-ink disabled:hover:bg-disabled-bg",
+    outline: "border border-border-strong bg-transparent text-ink hover:bg-surface-soft disabled:bg-disabled-bg disabled:text-disabled-ink disabled:hover:bg-disabled-bg",
+    text:    "bg-transparent text-ink hover:bg-surface-soft disabled:bg-transparent disabled:text-disabled-ink disabled:hover:bg-transparent",
 };
 
 const sizes: Record<Size, string> = {
-    sm: "h-8 px-3 text-sm",
-    md: "h-10 px-4 text-base",
-    lg: "h-13 px-6 text-button",
+    // Visually 36px, hit area expanded to 44px
+    sm: "relative h-9 px-3 text-button before:absolute before:-inset-y-1 before:inset-x-0 before:content-['']",
+    md: "h-12 px-4 text-button",
+    lg: "h-12 px-6 text-[15px] leading-[1.2]",
 };
 
 const fits: Record<Fit, string> = {
@@ -36,15 +40,28 @@ export function Button({
        fit = "fit",
        type = "button",
        size = "md",
+       loading = false,
+       disabled,
+       iconLeft,
+       iconRight,
+       children,
        ...props
 }: ButtonProps) {
-
-
     return (
         <button
             {...props}
             type={type}
+            disabled={disabled || loading}
+            aria-busy={loading || undefined}
             className={`${base} ${sizes[size]} ${fits[fit]} ${variants[variant]} ${className}`}
-        />
+        >
+            {loading ? (
+                <Loader2 aria-hidden="true" className="size-4 shrink-0 motion-safe:animate-spin" />
+            ) : (
+                iconLeft
+            )}
+            {children}
+            {iconRight}
+        </button>
     );
 }
