@@ -23,7 +23,8 @@
   - [x] SearchInput — 84c5de9
   - [x] Checkbox — f03dee2
   - [x] Radio — 4a36276
-  - [ ] Switch, Stepper
+  - [x] Switch — 35be24e
+  - [ ] Stepper
   - [ ] Select
   - [ ] Chip, Tag, RankChip
   - [ ] Badge, CounterBadge
@@ -54,10 +55,10 @@
 - [ ] UI-переключатель темы
 - [ ] Экспорт бордов RouteCard / RouteExpenseKinds / RoutePost
 
-## Следующая задача (передача после /clear): Switch, Stepper
-Статус: Button, IconButton, Fab, Input (ac514e2), Textarea (4cef3c3), SearchInput (84c5de9), Checkbox (f03dee2), Radio (4a36276) закоммичены. Дальше: Switch/Stepper → остальное из шага 1. Каждая задача: planner → ок пользователя → builder → tester → reviewer → коммит → отметить здесь.
+## Следующая задача (передача после /clear): Stepper
+Статус: Button, IconButton, Fab, Input (ac514e2), Textarea (4cef3c3), SearchInput (84c5de9), Checkbox (f03dee2), Radio (4a36276), Switch (35be24e) закоммичены. Дальше: Stepper → остальное из шага 1. Каждая задача: planner → ок пользователя → builder → tester → reviewer → коммит → отметить здесь.
 
-Спека Switch по макету Controls (в DESIGN.md, строка Fields): тумблер — трек 52×32 `rounded-pill`, бегунок 24×24, галочка 14px во включённом состоянии, `role=switch`. Строка ошибки чекбокса без левого отступа.
+Switch (сделан, спека в DESIGN.md): тумблер — трек 52×32 `rounded-pill`, бегунок 24×24, галочка 14px во включённом состоянии, `role=switch`. Строка ошибки чекбокса без левого отступа.
 
 SearchInput (сделан): пилюля 44px `rounded-pill`, фон soft, без рамки, текст 16px, лупа 20px слева, очистка 28×28 визуально, область нажатия 44 через `before:`, фокус-кольцо у поля, без очистки по Esc, debounce в фиче.
 
@@ -110,3 +111,10 @@ SearchInput (сделан): пилюля 44px `rounded-pill`, фон soft, бе�
 
 ## Отложено
 - Проверка Fab (и экранов) в браузере на 375/1440 — когда Fab появится на экране; нужен `npx playwright install`.
+
+## Долг после Switch
+- `transition-[box-shadow,transform,scale]` в `controlState.ts`: раньше `scale` не анимировался, исправлено для Checkbox, Radio и Switch.
+- В `Switch.tsx` цвет бегунка разнесён между `thumbColors` и `thumbCheckedColor`; можно свести в одну таблицу состояний.
+- Для «muted» использован токен `ink-muted`.
+- Макет `Controls.dc.html` (kind sw) reviewer напрямую не сверял (сверка по DESIGN.md); проверить в браузере тёмную тему (бегунок `on-primary` в on-состоянии).
+- Витрины компонентов нет: проверка в браузере велась временной страницей (удалена).
