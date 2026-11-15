@@ -1,0 +1,11 @@
+{
+  "step": "Step {{current}} of {{total}}",
+  "steps": {
+    "profile": "About you",
+    "photo": "Photo",
+    "password": "Password"
+  },
+  "back": "Back",
+  "haveAccount": "Already have an account?",
+  "login": "Log in"
+}

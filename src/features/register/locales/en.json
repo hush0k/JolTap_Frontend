@@ -1,0 +1,100 @@
+{
+  "required": "required",
+  "next": "Next",
+  "profile": {
+    "title": "Tell us about yourself",
+    "subtitle": "Only email is required — you can add the rest later in your profile.",
+    "nickname": "Nickname",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "birthDate": "Date of birth",
+    "country": "Country",
+    "city": "City",
+    "choose": "Choose",
+    "cityDisabled": "Country first",
+    "email": "Email",
+    "errors": {
+      "emailRequired": "Enter your email",
+      "emailInvalid": "Looks like there's a typo in your email",
+      "birthDateInvalid": "Check the date — it doesn't exist",
+      "emailTaken": "This email is already registered — log in or use another one",
+      "tooShort": "At least {{count}} characters",
+      "nicknameTaken": "This nickname is taken — try another one"
+    },
+    "loading": "Loading…",
+    "loadFailed": "Couldn't load",
+    "noCities": "No cities"
+  },
+  "photo": {
+    "title": "Add a photo",
+    "subtitle": "This is how friends will recognise you in the feed and on routes. You can skip this step.",
+    "choose": "Choose photo",
+    "change": "Change photo",
+    "hint": "JPG, PNG or HEIC · square photos look best",
+    "dropTitle": "Drop your photo here",
+    "dropActive": "Let go — we'll upload it",
+    "dropText": "or click the circle to choose a file. JPG, PNG or HEIC, square works best.",
+    "added": "Photo added",
+    "upload": "Upload photo",
+    "skip": "Skip",
+    "chooseAnother": "Choose another photo",
+    "errors": {
+      "type": "That's not a photo — choose JPG, PNG or HEIC",
+      "size": "The photo is over 10 MB — choose a smaller one"
+    }
+  },
+  "password": {
+    "title": "Create a password",
+    "subtitle": "Last step — and your account is ready.",
+    "password": "Password",
+    "passwordPlaceholder": "Create a password",
+    "confirm": "Repeat password",
+    "confirmPlaceholder": "The same password again",
+    "mismatch": "Passwords don't match",
+    "ruleMet": "met",
+    "ruleUnmet": "not met",
+    "rules": {
+      "length": {
+        "full": "8 to 72 characters",
+        "short": "8–72 characters"
+      },
+      "case": {
+        "full": "lowercase and uppercase Latin letters",
+        "short": "Latin letters: a and A"
+      },
+      "digit": {
+        "full": "at least one digit",
+        "short": "At least one digit"
+      },
+      "special": {
+        "full": "special character (! ? # @)",
+        "short": "Special character ! ? # @"
+      }
+    },
+    "submit": "Create account",
+    "submitting": "Creating account…",
+    "hint": "The button turns on once the password fits the rules and matches the repeat.",
+    "errors": {
+      "failed": {
+        "title": "Couldn't create the account",
+        "text": "Something went wrong. Try again a bit later."
+      },
+      "emailTaken": {
+        "title": "This email is already taken",
+        "text": "We took you back to the first step — use another email or log in."
+      },
+      "invalid": {
+        "title": "Check your details",
+        "text": "The server didn't accept some fields. Go back and check them."
+      },
+      "network": {
+        "title": "No connection to the server",
+        "text": "Check your internet and try again."
+      },
+      "nicknameTaken": {
+        "title": "This nickname is taken",
+        "text": "We took you back to the first step — pick another nickname."
+      }
+    }
+  }
+}

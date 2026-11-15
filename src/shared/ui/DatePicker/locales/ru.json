@@ -1,0 +1,13 @@
+{
+  "placeholder": "ДД.ММ.ГГГГ",
+  "openCalendar": "Открыть календарь",
+  "calendar": "Календарь",
+  "chooseYear": "Выбрать год",
+  "backToDays": "Вернуться к дням",
+  "prevMonth": "Предыдущий месяц",
+  "nextMonth": "Следующий месяц",
+  "prevYears": "Предыдущие годы",
+  "nextYears": "Следующие годы",
+  "clear": "Очистить",
+  "done": "Готово"
+}

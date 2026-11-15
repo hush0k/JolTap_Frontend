@@ -1,0 +1,11 @@
+{
+  "step": "Шаг {{current}} из {{total}}",
+  "steps": {
+    "profile": "О себе",
+    "photo": "Фото",
+    "password": "Пароль"
+  },
+  "back": "Назад",
+  "haveAccount": "Уже есть аккаунт?",
+  "login": "Войти"
+}

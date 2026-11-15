@@ -15,7 +15,7 @@
   --jt-ink: #1c1a26;
   --jt-ink-muted: #5f5d6b;
   --jt-ink-inverse: #ffffff;
-  --jt-primary: #2e4a3f;
+  --jt-primary: #466757;
   --jt-on-primary: #ffffff;
   --jt-accent: #f2b149;
   --jt-on-accent: #1c1a26;
@@ -187,6 +187,7 @@
 
   .input {
     @apply h-[52px] w-full rounded-sm border border-border-strong bg-surface px-4 text-body text-ink placeholder:text-ink-muted;
+    transition: border-color 0.3s ease-out, box-shadow 0.3s ease-out;
   }
 
   .input-error,
@@ -219,4 +220,16 @@
   .alert-error-text {
     @apply text-ink-muted;
   }
+}
+
+input::-ms-reveal,
+input::-ms-clear {
+    display: none;
+}
+
+input::-webkit-credentials-auto-fill-button {
+    visibility: hidden;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
 }

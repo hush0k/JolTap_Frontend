@@ -1,0 +1,11 @@
+{
+  "step": "{{total}} қадамның {{current}}-сі",
+  "steps": {
+    "profile": "Өзің туралы",
+    "photo": "Фото",
+    "password": "Құпиясөз"
+  },
+  "back": "Артқа",
+  "haveAccount": "Аккаунтың бар ма?",
+  "login": "Кіру"
+}
