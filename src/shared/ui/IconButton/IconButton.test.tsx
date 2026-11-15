@@ -156,4 +156,53 @@ describe('IconButton', () => {
     expect(screen.getByRole('button', { name: 'Medium' }).querySelector('svg')).toHaveClass('size-5')
     expect(screen.getByRole('button', { name: 'Small' }).querySelector('svg')).toHaveClass('size-4')
   })
+
+  it('loading keeps the variant colors and has no gray disabled or hover classes', () => {
+    render(<IconButton icon={Plus} aria-label="Add" variant="primary" loading />)
+    const btn = screen.getByRole('button', { name: 'Add' })
+    expect(btn).toHaveClass('bg-primary', 'text-on-primary', 'cursor-wait')
+    expect(btn.className).not.toMatch(/disabled-bg|disabled-ink|hover:|active:scale-95/)
+  })
+
+  it('disabled is gray and not busy', () => {
+    render(<IconButton icon={Plus} aria-label="Add" variant="primary" disabled />)
+    const btn = screen.getByRole('button', { name: 'Add' })
+    expect(btn).toHaveClass('bg-disabled-bg', 'text-disabled-ink', 'cursor-not-allowed')
+    expect(btn).not.toHaveClass('bg-primary')
+    expect(btn).not.toHaveAttribute('aria-busy')
+  })
+
+  it('idle has the pointer, hover and press effects that loading and disabled drop', () => {
+    render(<IconButton icon={Plus} aria-label="Add" variant="primary" />)
+    expect(screen.getByRole('button', { name: 'Add' })).toHaveClass(
+      'cursor-pointer',
+      'hover:bg-primary/90',
+      'active:scale-95',
+    )
+  })
+
+  it.each([
+    ['primary', ['bg-primary', 'text-on-primary']],
+    ['outline', ['border-border-strong', 'text-ink']],
+    ['text', ['text-ink']],
+  ] as const)('loading %s keeps its own colors, shows cursor-wait and no hover', (variant, colors) => {
+    render(<IconButton icon={Plus} aria-label="Add" variant={variant} loading />)
+    const btn = screen.getByRole('button', { name: 'Add' })
+    expect(btn).toHaveClass(...colors, 'cursor-wait')
+    expect(btn).not.toHaveClass('cursor-pointer', 'bg-disabled-bg', 'text-disabled-ink')
+    expect(btn.className).not.toMatch(/hover:|active:scale-95/)
+  })
+
+  it('disabled and loading together: gray look wins, spinner and aria-busy stay, click is blocked', async () => {
+    const onClick = vi.fn()
+    render(<IconButton icon={Plus} aria-label="Add" variant="primary" disabled loading onClick={onClick} />)
+    const btn = screen.getByRole('button', { name: 'Add' })
+    expect(btn).toBeDisabled()
+    expect(btn).toHaveClass('bg-disabled-bg', 'text-disabled-ink', 'cursor-not-allowed')
+    expect(btn).not.toHaveClass('bg-primary', 'cursor-wait')
+    expect(btn).toHaveAttribute('aria-busy', 'true')
+    expect(screen.getByTestId('icon-button-spinner')).toBeInTheDocument()
+    await userEvent.click(btn)
+    expect(onClick).not.toHaveBeenCalled()
+  })
 })

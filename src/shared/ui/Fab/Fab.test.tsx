@@ -125,4 +125,53 @@ describe('Fab', () => {
     const btn = screen.getByRole('button', { name: 'Create' })
     expect(btn).not.toHaveClass('fixed', 'absolute')
   })
+
+  it('loading keeps accent color and shadow with no gray disabled or hover classes', () => {
+    render(<Fab icon={Plus} aria-label="Create" loading />)
+    const btn = screen.getByRole('button', { name: 'Create' })
+    expect(btn).toHaveClass('bg-accent', 'text-on-accent', 'shadow-fab', 'cursor-wait')
+    expect(btn.className).not.toMatch(/disabled-bg|disabled-ink|hover:|active:scale-95/)
+  })
+
+  it('disabled is gray without shadow and not busy', () => {
+    render(<Fab icon={Plus} aria-label="Create" disabled />)
+    const btn = screen.getByRole('button', { name: 'Create' })
+    expect(btn).toHaveClass('bg-disabled-bg', 'text-disabled-ink', 'cursor-not-allowed')
+    expect(btn).not.toHaveClass('bg-accent')
+    expect(btn).not.toHaveClass('shadow-fab')
+    expect(btn).not.toHaveAttribute('aria-busy')
+  })
+
+  it('idle has the pointer, hover and press effects that loading and disabled drop', () => {
+    render(<Fab icon={Plus} aria-label="Create" />)
+    expect(screen.getByRole('button', { name: 'Create' })).toHaveClass(
+      'cursor-pointer',
+      'hover:bg-accent/90',
+      'active:scale-95',
+    )
+  })
+
+  it('loading ignores Enter and Space from keyboard', async () => {
+    const onClick = vi.fn()
+    render(<Fab icon={Plus} aria-label="Create" loading onClick={onClick} />)
+    const btn = screen.getByRole('button', { name: 'Create' })
+    btn.focus()
+    expect(btn).not.toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    await userEvent.keyboard(' ')
+    expect(onClick).not.toHaveBeenCalled()
+  })
+
+  it('disabled and loading together: gray look wins without shadow, spinner and aria-busy stay, click is blocked', async () => {
+    const onClick = vi.fn()
+    render(<Fab icon={Plus} aria-label="Create" disabled loading onClick={onClick} />)
+    const btn = screen.getByRole('button', { name: 'Create' })
+    expect(btn).toBeDisabled()
+    expect(btn).toHaveClass('bg-disabled-bg', 'text-disabled-ink', 'cursor-not-allowed')
+    expect(btn).not.toHaveClass('bg-accent', 'cursor-wait', 'shadow-fab')
+    expect(btn).toHaveAttribute('aria-busy', 'true')
+    expect(btn.querySelector('svg')).toHaveClass('motion-safe:animate-spin')
+    await userEvent.click(btn)
+    expect(onClick).not.toHaveBeenCalled()
+  })
 })

@@ -151,4 +151,81 @@ describe('Button', () => {
     expect(btn.lastElementChild).toBe(screen.getByTestId('right'))
     expect(btn).toHaveTextContent('Go')
   })
+
+  it('loading keeps the variant colors and has no gray disabled or hover classes', () => {
+    render(<Button loading>Save</Button>)
+    const btn = screen.getByRole('button', { name: 'Save' })
+    expect(btn).toBeDisabled()
+    expect(btn).toHaveClass('bg-primary', 'text-on-primary', 'cursor-wait')
+    expect(btn.className).not.toMatch(/disabled-bg|disabled-ink|hover:|active:scale-95/)
+  })
+
+  it('disabled is gray, not loading-colored, and blocks click', async () => {
+    const onClick = vi.fn()
+    render(<Button disabled onClick={onClick}>Save</Button>)
+    const btn = screen.getByRole('button', { name: 'Save' })
+    expect(btn).toHaveClass('bg-disabled-bg', 'text-disabled-ink', 'cursor-not-allowed')
+    expect(btn).not.toHaveClass('bg-primary')
+    expect(btn).not.toHaveAttribute('aria-busy')
+    await userEvent.click(btn)
+    expect(onClick).not.toHaveBeenCalled()
+  })
+
+  it('idle has the pointer, hover and press effects that loading and disabled drop', () => {
+    render(<Button>Save</Button>)
+    expect(screen.getByRole('button', { name: 'Save' })).toHaveClass(
+      'cursor-pointer',
+      'hover:bg-primary/90',
+      'active:scale-95',
+    )
+  })
+
+  it.each([
+    ['primary', ['bg-primary', 'text-on-primary']],
+    ['outline', ['border-border-strong', 'text-ink']],
+    ['text', ['text-ink']],
+  ] as const)('loading %s keeps its own colors, shows cursor-wait and no hover', (variant, colors) => {
+    render(<Button variant={variant} loading>Save</Button>)
+    const btn = screen.getByRole('button', { name: 'Save' })
+    expect(btn).toHaveClass(...colors, 'cursor-wait')
+    expect(btn).not.toHaveClass('cursor-pointer', 'bg-disabled-bg', 'text-disabled-ink')
+    expect(btn.className).not.toMatch(/hover:|active:scale-95/)
+  })
+
+  it('loading spinner is hidden from assistants and spins only when motion is allowed', () => {
+    render(<Button loading>Save</Button>)
+    const spinner = screen.getByRole('button', { name: 'Save' }).querySelector('svg')
+    expect(spinner).toHaveAttribute('aria-hidden', 'true')
+    expect(spinner).toHaveClass('motion-safe:animate-spin')
+    expect(spinner).not.toHaveClass('animate-spin')
+  })
+
+  it('loading ignores Enter from keyboard and does not submit the form', async () => {
+    const onClick = vi.fn()
+    const onSubmit = vi.fn((event: FormEvent) => event.preventDefault())
+    render(
+      <form onSubmit={onSubmit}>
+        <Button type="submit" loading onClick={onClick}>Send</Button>
+      </form>,
+    )
+    const btn = screen.getByRole('button', { name: 'Send' })
+    btn.focus()
+    expect(btn).not.toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    expect(onClick).not.toHaveBeenCalled()
+    expect(onSubmit).not.toHaveBeenCalled()
+  })
+
+  it('disabled and loading together: gray look wins, spinner and aria-busy stay, click is blocked', async () => {
+    const onClick = vi.fn()
+    render(<Button disabled loading onClick={onClick}>Save</Button>)
+    const btn = screen.getByRole('button', { name: 'Save' })
+    expect(btn).toBeDisabled()
+    expect(btn).toHaveClass('bg-disabled-bg', 'text-disabled-ink', 'cursor-not-allowed')
+    expect(btn).not.toHaveClass('bg-primary', 'cursor-wait', 'cursor-pointer')
+    expect(btn).toHaveAttribute('aria-busy', 'true')
+    expect(btn.querySelector('svg')).toBeInTheDocument()
+    await userEvent.click(btn)
+    expect(onClick).not.toHaveBeenCalled()
+  })
 })

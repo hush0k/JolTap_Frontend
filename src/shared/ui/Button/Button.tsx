@@ -14,13 +14,20 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
     iconRight?: ReactNode;
 }
 
-const base = "inline-flex cursor-pointer items-center justify-center gap-2 rounded-field font-semibold transition active:scale-95 motion-reduce:active:scale-100 disabled:cursor-not-allowed disabled:active:scale-100"
+const base = "inline-flex items-center justify-center gap-2 rounded-field font-semibold transition"
 
-const variants: Record<Variant, string> = {
-    primary: "bg-primary text-on-primary hover:bg-primary/90 disabled:bg-disabled-bg disabled:text-disabled-ink disabled:hover:bg-disabled-bg",
-    outline: "border border-border-strong bg-transparent text-ink hover:bg-surface-soft disabled:bg-disabled-bg disabled:text-disabled-ink disabled:hover:bg-disabled-bg",
-    text:    "bg-transparent text-ink hover:bg-surface-soft disabled:bg-transparent disabled:text-disabled-ink disabled:hover:bg-transparent",
+const variants: Record<Variant, { color: string; hover: string; disabled: string }> = {
+    primary: { color: "bg-primary text-on-primary", hover: "hover:bg-primary/90", disabled: "bg-disabled-bg text-disabled-ink" },
+    outline: { color: "border border-border-strong bg-transparent text-ink", hover: "hover:bg-surface-soft", disabled: "border border-border-strong bg-disabled-bg text-disabled-ink" },
+    text:    { color: "bg-transparent text-ink", hover: "hover:bg-surface-soft", disabled: "bg-transparent text-disabled-ink" },
 };
+
+function stateClasses(variant: Variant, disabled: boolean, loading: boolean) {
+    const v = variants[variant]
+    if (disabled) return `cursor-not-allowed ${v.disabled}`
+    if (loading) return `cursor-wait ${v.color}`
+    return `cursor-pointer active:scale-95 motion-reduce:active:scale-100 ${v.color} ${v.hover}`
+}
 
 const sizes: Record<Size, string> = {
     // Visually 36px, hit area expanded to 44px
@@ -53,7 +60,7 @@ export function Button({
             type={type}
             disabled={disabled || loading}
             aria-busy={loading || undefined}
-            className={`${base} ${sizes[size]} ${fits[fit]} ${variants[variant]} ${className}`}
+            className={`${base} ${sizes[size]} ${fits[fit]} ${stateClasses(variant, !!disabled, loading)} ${className}`}
         >
             {loading ? (
                 <Loader2 aria-hidden="true" className="size-4 shrink-0 motion-safe:animate-spin" />
