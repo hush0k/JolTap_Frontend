@@ -4,30 +4,39 @@
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 /* ===== Токены тем ===== */
-:root {
+/* Light is the default theme; dark is applied via data-theme="dark" on <html> */
+:root,
+:root[data-theme='light'] {
   color-scheme: light;
 
   --jt-canvas: #f3efe8;
   --jt-surface: #ffffff;
+  --jt-card: #ffffff;
   --jt-surface-soft: #ece6dd;
   --jt-hairline: #e4ddd2;
   --jt-border-strong: #7a7886;
   --jt-ink: #1c1a26;
   --jt-ink-muted: #5f5d6b;
   --jt-ink-inverse: #ffffff;
-  --jt-primary: #466757;
+  --jt-primary: #2e4a3f;
   --jt-on-primary: #ffffff;
   --jt-accent: #f2b149;
   --jt-on-accent: #1c1a26;
   --jt-like: #622a29;
+  --jt-like-bg: #f3e4e2;
+  --jt-active-bg: #e3ece7;
+  --jt-active-ink: #2e4a3f;
+  --jt-disabled-bg: #ece6dd;
+  --jt-disabled-ink: #5f5d6b;
+  --jt-glass: rgba(255, 255, 255, 0.86);
   --jt-focus-ring: #292244;
   --jt-success: #1f7a52;
   --jt-danger: #b3261e;
   --jt-danger-surface: #fbeceb;
-  --jt-scrim: rgba(21, 19, 28, 0.55);
+  --jt-scrim: rgba(27, 25, 23, 0.55);
 
-  --jt-shadow-card: 0 1px 2px rgba(43, 33, 24, 0.04), 0 6px 20px rgba(43, 33, 24, 0.06);
-  --jt-shadow-raised: 0 4px 12px rgba(43, 33, 24, 0.06), 0 16px 40px rgba(43, 33, 24, 0.1);
+  --jt-shadow-card: 0 4px 12px rgba(43, 33, 24, 0.06), 0 16px 40px rgba(43, 33, 24, 0.1);
+  --jt-shadow-raised: 0 8px 20px rgba(43, 33, 24, 0.1), 0 20px 50px rgba(43, 33, 24, 0.18);
   --jt-shadow-fab: 0 2px 6px rgba(138, 90, 0, 0.18), 0 10px 24px rgba(138, 90, 0, 0.16);
 }
 
@@ -36,7 +45,8 @@
 
   --jt-canvas: #1b1917;
   --jt-surface: #252220;
-  --jt-surface-soft: #2f2b28;
+  --jt-card: #2f2b28;
+  --jt-surface-soft: #3a3532;
   --jt-hairline: #3a3532;
   --jt-border-strong: #857c72;
   --jt-ink: #f3efe9;
@@ -47,14 +57,20 @@
   --jt-accent: #f2b149;
   --jt-on-accent: #1c1a26;
   --jt-like: #d98f87;
+  --jt-like-bg: #3a2826;
+  --jt-active-bg: #2c3a33;
+  --jt-active-ink: #8fb3a1;
+  --jt-disabled-bg: #252220;
+  --jt-disabled-ink: #8a8279;
+  --jt-glass: rgba(37, 34, 32, 0.86);
   --jt-focus-ring: #f2b149;
   --jt-success: #5fbf8f;
   --jt-danger: #f08a80;
   --jt-danger-surface: #3a2220;
-  --jt-scrim: rgba(21, 19, 28, 0.55);
+  --jt-scrim: rgba(0, 0, 0, 0.6);
 
-  --jt-shadow-card: 0 0 0 1px rgba(243, 239, 233, 0.06), 0 8px 24px rgba(0, 0, 0, 0.32);
-  --jt-shadow-raised: 0 0 0 1px rgba(243, 239, 233, 0.08), 0 16px 40px rgba(0, 0, 0, 0.45);
+  --jt-shadow-card: 0 0 0 1px rgba(243, 239, 233, 0.08), 0 16px 40px rgba(0, 0, 0, 0.45);
+  --jt-shadow-raised: 0 0 0 1px rgba(243, 239, 233, 0.1), 0 20px 50px rgba(0, 0, 0, 0.6);
   --jt-shadow-fab: 0 2px 6px rgba(0, 0, 0, 0.4), 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 
@@ -62,6 +78,7 @@
 @theme inline {
   --color-canvas: var(--jt-canvas);
   --color-surface: var(--jt-surface);
+  --color-card: var(--jt-card);
   --color-surface-soft: var(--jt-surface-soft);
   --color-hairline: var(--jt-hairline);
   --color-border-strong: var(--jt-border-strong);
@@ -73,6 +90,12 @@
   --color-accent: var(--jt-accent);
   --color-on-accent: var(--jt-on-accent);
   --color-like: var(--jt-like);
+  --color-like-bg: var(--jt-like-bg);
+  --color-active-bg: var(--jt-active-bg);
+  --color-active-ink: var(--jt-active-ink);
+  --color-disabled-bg: var(--jt-disabled-bg);
+  --color-disabled-ink: var(--jt-disabled-ink);
+  --color-glass: var(--jt-glass);
   --color-focus-ring: var(--jt-focus-ring);
   --color-success: var(--jt-success);
   --color-danger: var(--jt-danger);
@@ -114,10 +137,40 @@
   --text-display--line-height: 1.05;
   --text-display--font-weight: 400;
   --text-display--letter-spacing: -0.8px;
-  --text-headline: 26px;
-  --text-headline--line-height: 1.3;
-  --text-headline--font-weight: 600;
-  --text-headline--letter-spacing: -0.26px;
+  --text-page-title: 26px;
+  --text-page-title--line-height: 1.15;
+  --text-page-title--font-weight: 600;
+  --text-page-title--letter-spacing: -0.5px;
+  --text-section-title: 18px;
+  --text-section-title--line-height: 1.3;
+  --text-section-title--font-weight: 600;
+  --text-section-title--letter-spacing: -0.2px;
+  --text-card-title: 20px;
+  --text-card-title--line-height: 1.2;
+  --text-card-title--font-weight: 600;
+  --text-card-title--letter-spacing: -0.3px;
+  --text-body: 15px;
+  --text-body--line-height: 1.5;
+  --text-body--font-weight: 400;
+  --text-body--letter-spacing: 0;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 1.45;
+  --text-body-sm--font-weight: 400;
+  --text-body-sm--letter-spacing: 0;
+  --text-button: 14px;
+  --text-button--line-height: 1.2;
+  --text-button--font-weight: 600;
+  --text-button--letter-spacing: 0;
+  --text-tag: 12.5px;
+  --text-tag--line-height: 1.2;
+  --text-tag--font-weight: 600;
+  --text-tag--letter-spacing: 0;
+  --text-caption: 11px;
+  --text-caption--line-height: 1.2;
+  --text-caption--font-weight: 600;
+  --text-caption--letter-spacing: 0;
+
+  /* Legacy sizes still used by existing screens; migrate to the scale above */
   --text-title: 20px;
   --text-title--line-height: 1.35;
   --text-title--font-weight: 600;
@@ -126,26 +179,13 @@
   --text-body-lg--line-height: 1.5;
   --text-body-lg--font-weight: 400;
   --text-body-lg--letter-spacing: -0.16px;
-  --text-body: 16px;
-  --text-body--line-height: 1.5;
-  --text-body--font-weight: 400;
-  --text-body--letter-spacing: -0.16px;
-  --text-body-sm: 14px;
-  --text-body-sm--line-height: 1.45;
-  --text-body-sm--font-weight: 400;
-  --text-body-sm--letter-spacing: -0.1px;
-  --text-button: 15px;
-  --text-button--line-height: 1.2;
-  --text-button--font-weight: 600;
-  --text-button--letter-spacing: -0.1px;
-  --text-caption: 12px;
-  --text-caption--line-height: 1.3;
-  --text-caption--font-weight: 500;
-  --text-caption--letter-spacing: 0;
 
+  --radius-xs: 6px;
   --radius-sm: 8px;
+  --radius-field: 10px;
   --radius-md: 12px;
   --radius-lg: 24px;
+  --radius-pill: 9999px;
 }
 
 /* eyebrow: помимо размера включает моноширинный шрифт и uppercase */
@@ -156,6 +196,15 @@
   font-weight: 500;
   letter-spacing: 0.6px;
   text-transform: uppercase;
+}
+
+/* num: DM Mono for dates, prices, counters */
+@utility text-num {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
 /* ===== База ===== */
@@ -174,7 +223,7 @@
 @layer components {
   .btn-primary,
   .btn-outline {
-    @apply inline-flex h-[52px] cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-button transition-transform duration-200 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-field px-6 text-button transition-transform duration-200 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-primary {
@@ -186,7 +235,7 @@
   }
 
   .input {
-    @apply h-[52px] w-full rounded-sm border border-border-strong bg-surface px-4 text-body text-ink placeholder:text-ink-muted;
+    @apply h-12 w-full rounded-field border border-border-strong bg-card px-4 text-body text-ink placeholder:text-ink-muted;
     transition: border-color 0.3s ease-out, box-shadow 0.3s ease-out;
   }
 
@@ -197,16 +246,16 @@
   }
 
   .card {
-    @apply rounded-md bg-surface shadow-card;
+    @apply rounded-md bg-card shadow-card;
   }
 
   .chip {
-    @apply inline-flex h-9 cursor-pointer items-center rounded-full bg-surface-soft px-4 text-body-sm font-semibold text-ink transition-transform duration-200 active:scale-95;
+    @apply inline-flex h-9 cursor-pointer items-center rounded-field bg-surface-soft px-4 text-body-sm font-semibold text-ink transition-transform duration-200 active:scale-95;
   }
 
   .chip-active,
   .chip[aria-pressed='true'] {
-    @apply bg-primary text-on-primary;
+    @apply bg-active-bg text-active-ink;
   }
 
   .alert-error {
