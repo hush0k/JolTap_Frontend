@@ -1,57 +1,42 @@
-import { type InputHTMLAttributes, type ReactNode, useId, useState } from "react";
+import { type ReactNode, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
-import { IoEyeOffOutline, IoEyeOutline } from "react-icons/io5";
-import { FieldError, FieldLabel } from "@/shared/ui/Field";
+import { Eye, EyeOff } from "lucide-react";
+import { Input, type InputProps } from "./Input";
 
-type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & {
-    label?: string,
-    badge?: ReactNode,
-    error?: string,
-    forgottenPasswordText?: string,
-    forgottenPasswordLink?: string,
+type PasswordInputProps = Omit<InputProps, "type" | "endAdornment" | "labelAside" | "clearable" | "onClear" | "dropdown"> & {
+    forgottenPasswordText?: string
+    forgottenPasswordLink?: string
 }
 
-export function PasswordInput({ label, badge, error, id, forgottenPasswordLink, forgottenPasswordText, ...props }: InputProps) {
-    const [show, setShow] = useState(false);
-    const autoId = useId()
-    const inputId = id ?? autoId
-    const errorId = `${inputId}-error`
+export function PasswordInput({ forgottenPasswordLink, forgottenPasswordText, ...props }: PasswordInputProps) {
+    const { t } = useTranslation("common")
+    const [show, setShow] = useState(false)
+    const Icon = show ? EyeOff : Eye
+
+    const aside: ReactNode = forgottenPasswordLink && (
+        <Link to={forgottenPasswordLink} className={"text-primary font-bold"}>
+            {forgottenPasswordText}
+        </Link>
+    )
 
     return (
-        <div className={"flex flex-col gap-1 w-full"}>
-            <FieldLabel
-                htmlFor={inputId}
-                label={label}
-                badge={badge}
-                aside={forgottenPasswordLink && (
-                    <Link
-                        to={forgottenPasswordLink}
-                        className={"text-primary font-bold"}
-                    >
-                        {forgottenPasswordText}
-                    </Link>
-                )}
-            />
-            <div className={"relative"}>
-                <input
-                    {...props}
-                    id={inputId}
-                    aria-invalid={error ? true : props["aria-invalid"]}
-                    aria-describedby={error ? errorId : props["aria-describedby"]}
-                    type={show ? "text" : "password"}
-                    className={"w-full input outline-none focus:border-primary pr-12"}
-                />
+        <Input
+            {...props}
+            type={show ? "text" : "password"}
+            labelAside={aside}
+            endAdornment={
                 <button
                     type={"button"}
-                    onClick={() => {setShow(s => !s)}}
+                    onClick={() => setShow((s) => !s)}
+                    disabled={props.disabled}
                     aria-pressed={show}
-                    aria-label={label}
-                    className={"absolute text-ink-muted right-4 top-1/2 -translate-y-1/2 opacity-60 hover:opacity-100"}
+                    aria-label={show ? t("field.hidePassword") : t("field.showPassword")}
+                    className={"flex size-11 cursor-pointer items-center justify-center text-ink-muted hover:text-ink disabled:cursor-not-allowed"}
                 >
-                    {show ? <IoEyeOffOutline size={22}/> : <IoEyeOutline size={22}/>}
+                    <Icon size={20} aria-hidden />
                 </button>
-            </div>
-            <FieldError id={errorId} message={error} />
-        </div>
+            }
+        />
     )
 }

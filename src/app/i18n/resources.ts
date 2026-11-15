@@ -1,5 +1,5 @@
 import type { Language, Locales } from '@/shared/config'
-import { supportedLanguages } from '@/shared/config'
+import { supportedLanguages, commonLocales } from '@/shared/config'
 import { loginLocales } from '@/pages/login'
 import { authLocales } from '@/features/auth'
 import { registerPageLocales } from '@/pages/register'
@@ -14,6 +14,7 @@ export const namespaces = {
   registerPage: registerPageLocales,
   register: registerLocales,
   datePicker: datePickerLocales,
+  common: commonLocales,
 }
 
 type Namespaces = typeof namespaces

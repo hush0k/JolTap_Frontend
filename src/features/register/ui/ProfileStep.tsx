@@ -28,7 +28,11 @@ type ProfileErrors = Partial<Record<"nickname" | "firstName" | "lastName" | "ema
 const nameFields = ["nickname", "firstName", "lastName"] as const
 
 function todayIso() {
-    return new Date().toISOString().slice(0, 10)
+    // Local date, not UTC: otherwise today is unavailable for part of the day in UTC+N
+    const now = new Date()
+    const month = String(now.getMonth() + 1).padStart(2, "0")
+    const day = String(now.getDate()).padStart(2, "0")
+    return `${now.getFullYear()}-${month}-${day}`
 }
 
 export function ProfileStep({ value, onChange, onNext, takenField = null }: ProfileStepProps) {
@@ -60,15 +64,15 @@ export function ProfileStep({ value, onChange, onNext, takenField = null }: Prof
     }
 
     return (
-        <div className={"flex flex-col gap-5 md:gap-6"}>
+        <div className={"flex flex-col gap-4 md:gap-6"}>
             <StepHeading title={t("profile.title")} subtitle={t("profile.subtitle")} />
 
             <form className={"flex w-full flex-col gap-3 md:gap-4"} onSubmit={handleSubmit} noValidate>
-                {/* Поля идут парами, чтобы вся форма помещалась в высоту экрана */}
+                {/* Поля идут парами, чтобы форма была компактной */}
                 <div className={"grid grid-cols-2 gap-3"}>
                     <Input
                         label={t("profile.nickname")}
-                        startAdornment={"@"}
+                        prefix="@"
                         placeholder={"aknur.travels"}
                         value={value.nickname}
                         onChange={(e) => update("nickname", normalizeNickname(e.target.value))}
@@ -127,9 +131,12 @@ export function ProfileStep({ value, onChange, onNext, takenField = null }: Prof
                     error={errors.email}
                 />
 
-                <Button type={"submit"} fit={"full"} size={"lg"} className={"mt-2"}>
-                    {t("next")}
-                </Button>
+                {/* On mobile the button sticks to the screen bottom so it stays visible without scrolling */}
+                <div className={"sticky bottom-0 -mx-5 bg-canvas px-5 pt-2 pb-4 md:static md:mx-0 md:px-0 md:pb-0"}>
+                    <Button type={"submit"} fit={"full"} size={"lg"}>
+                        {t("next")}
+                    </Button>
+                </div>
             </form>
         </div>
     )

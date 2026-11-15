@@ -1,3 +1,3 @@
 export { env } from './env'
-export { supportedLanguages, defaultLanguage } from './i18n'
+export { supportedLanguages, defaultLanguage, commonLocales } from './i18n'
 export type { Language, Locales } from './i18n'

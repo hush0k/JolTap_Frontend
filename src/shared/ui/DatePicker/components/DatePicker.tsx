@@ -57,7 +57,7 @@ export function DatePicker({ value, onValueChange, pickerLabel, placeholder, min
                         aria-label={pickerLabel ?? t("openCalendar")}
                         aria-haspopup={"dialog"}
                         aria-expanded={open}
-                        className={`transition-colors hover:text-ink disabled:cursor-not-allowed ${open ? "text-primary" : "text-ink-muted"}`}
+                        className={`flex size-11 items-center justify-center transition-colors hover:text-ink disabled:cursor-not-allowed ${open ? "text-primary" : "text-ink-muted"}`}
                     >
                         <IoCalendarClearOutline size={20} />
                     </button>

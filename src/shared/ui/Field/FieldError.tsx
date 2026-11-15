@@ -1,18 +1,11 @@
-import { IoAlertCircleOutline } from "react-icons/io5";
+import { FieldHint } from "./FieldHint";
 
 type FieldErrorProps = {
     id?: string
     message?: string
 }
 
-// Ошибка под полем: всегда иконка + слово, не только цвет
+// Ошибка под полем без резерва высоты (для не-полей, например загрузчика фото)
 export function FieldError({ id, message }: FieldErrorProps) {
-    if (!message) return null
-
-    return (
-        <p id={id} role="alert" className={"flex items-center gap-1.5 text-body-sm text-danger"}>
-            <IoAlertCircleOutline size={16} className={"shrink-0"} />
-            {message}
-        </p>
-    )
+    return <FieldHint id={id} message={message} variant={"error"} reserve={false} />
 }

@@ -1,0 +1,8 @@
+{
+  "field": {
+    "optional": "optional",
+    "clear": "Clear",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
+  }
+}
