@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { Checkbox } from './Checkbox'
 
-// Управляемая обёртка: родитель хранит состояние и обновляет checked в ответ на onChange
+// Controlled wrapper: the parent owns the state and updates checked in response to onChange
 function Controlled({ initial = false, onChange }: { initial?: boolean; onChange?: (checked: boolean) => void }) {
   const [checked, setChecked] = useState(initial)
   return (
@@ -243,6 +243,15 @@ describe('Checkbox', () => {
       await userEvent.keyboard(' ')
       expect(screen.getByRole('checkbox')).not.toBeChecked()
       expect(onChange.mock.calls).toEqual([[true], [false]])
+    })
+  })
+
+  describe('className', () => {
+    it('is applied to the root wrapper, not to the input', () => {
+      render(<Checkbox label="Agree" className="custom-checkbox" />)
+      const input = screen.getByRole('checkbox')
+      expect(input.closest('.custom-checkbox')).toBeInTheDocument()
+      expect(input).not.toHaveClass('custom-checkbox')
     })
   })
 })

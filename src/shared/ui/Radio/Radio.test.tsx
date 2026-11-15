@@ -313,3 +313,41 @@ describe('Radio without a group', () => {
     expect(onChange).not.toHaveBeenCalled()
   })
 })
+
+describe('Radio dot', () => {
+  const dotOf = (name: string) => screen.getByRole('radio', { name }).closest('label')!.querySelector('span > span')!
+
+  it('is shown only through the checked label state', () => {
+    render(<RadioGroup aria-label="Plan" defaultValue="a">{options}</RadioGroup>)
+    const dot = dotOf('Alpha')
+    expect(dot).toHaveClass('hidden', 'group-has-checked:block')
+    expect(dot.className).not.toContain('peer-checked')
+  })
+})
+
+describe('className', () => {
+  it('is applied to the root label of Radio', () => {
+    render(<Radio value="x" label="Only X" className="custom-radio" />)
+    const label = screen.getByRole('radio', { name: 'Only X' }).closest('label')!
+    expect(label).toHaveClass('custom-radio')
+  })
+
+  it('is applied to the root of RadioGroup', () => {
+    render(<RadioGroup aria-label="Plan" className="custom-group">{options}</RadioGroup>)
+    expect(screen.getByRole('radiogroup').parentElement).toHaveClass('custom-group')
+  })
+})
+
+describe('name inside a group', () => {
+  it('shares an explicit name across all radios', () => {
+    render(<RadioGroup aria-label="Plan" name="plan">{options}</RadioGroup>)
+    screen.getAllByRole('radio').forEach((radio) => expect(radio).toHaveAttribute('name', 'plan'))
+  })
+
+  it('shares one auto-generated name across all radios', () => {
+    render(<RadioGroup aria-label="Plan">{options}</RadioGroup>)
+    const names = screen.getAllByRole('radio').map((radio) => radio.getAttribute('name'))
+    expect(names[0]).toBeTruthy()
+    expect(new Set(names).size).toBe(1)
+  })
+})

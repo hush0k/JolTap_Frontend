@@ -1,5 +1,6 @@
 import { type InputHTMLAttributes, type ReactNode, useEffect, useId, useRef } from "react";
 import { Check, CircleAlert, Minus } from "lucide-react";
+import { controlStateClasses } from "../../lib";
 
 export type CheckboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "children"> & {
     // Visible label; without it pass aria-label so the checkbox keeps an accessible name
@@ -11,16 +12,15 @@ export type CheckboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, "type" |
     indeterminate?: boolean
 }
 
-const boxBase = "relative flex size-6 shrink-0 items-center justify-center rounded-sm border-2 transition-[box-shadow,transform] duration-150 motion-reduce:transition-none " +
-    "[&>svg]:hidden peer-checked:[&>svg]:block peer-indeterminate:[&>svg]:block peer-focus-visible:outline-2 peer-focus-visible:outline-offset-[3px] peer-focus-visible:outline-focus-ring"
+const boxBase = "relative flex size-6 shrink-0 items-center justify-center rounded-sm border-2 " +
+    "[&>svg]:hidden peer-checked:[&>svg]:block peer-indeterminate:[&>svg]:block"
+
+const checkedFill = "peer-checked:border-primary peer-checked:bg-primary peer-indeterminate:border-primary peer-indeterminate:bg-primary text-on-primary"
 
 const boxColors = {
-    default: "border-border-strong bg-card peer-checked:border-primary peer-checked:bg-primary peer-indeterminate:border-primary peer-indeterminate:bg-primary " +
-        "text-on-primary group-hover:border-ink group-hover:peer-checked:border-primary group-hover:peer-indeterminate:border-primary " +
-        "group-hover:shadow-[0_0_0_8px_var(--color-surface-soft)] group-active:shadow-[0_0_0_10px_var(--color-active-bg)] group-active:scale-[.92]",
-    error: "border-danger bg-card peer-checked:border-primary peer-checked:bg-primary peer-indeterminate:border-primary peer-indeterminate:bg-primary " +
-        "text-on-primary group-hover:shadow-[0_0_0_8px_var(--color-surface-soft)] group-active:shadow-[0_0_0_10px_var(--color-active-bg)] group-active:scale-[.92]",
-    disabled: "border-hairline bg-disabled-bg text-disabled-ink peer-checked:bg-hairline peer-indeterminate:bg-hairline",
+    default: `${checkedFill} group-hover:border-ink group-hover:peer-checked:border-primary group-hover:peer-indeterminate:border-primary`,
+    error: checkedFill,
+    disabled: "text-disabled-ink peer-checked:bg-hairline peer-indeterminate:bg-hairline",
 }
 
 export function Checkbox({
@@ -57,7 +57,7 @@ export function Checkbox({
                     aria-describedby={describedBy}
                     className={"peer sr-only"}
                 />
-                <span aria-hidden className={`${boxBase} ${boxColors[state]}`}>
+                <span aria-hidden className={`${boxBase} ${controlStateClasses(state)} ${boxColors[state]}`}>
                     <Icon size={16} strokeWidth={3} />
                 </span>
                 {label}

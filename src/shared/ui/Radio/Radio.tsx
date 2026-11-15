@@ -1,5 +1,6 @@
 import { createContext, type HTMLAttributes, type InputHTMLAttributes, type ReactNode, useContext, useId, useState } from "react";
 import { CircleAlert } from "lucide-react";
+import { controlStateClasses } from "../../lib";
 
 type RadioGroupContextValue = {
     name: string
@@ -17,15 +18,13 @@ export type RadioProps = Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "c
     label?: ReactNode
 }
 
-const circleBase = "relative flex size-6 shrink-0 items-center justify-center rounded-full border-2 transition-[box-shadow,transform] duration-150 motion-reduce:transition-none " +
-    "[&>span]:hidden peer-checked:[&>span]:block peer-focus-visible:outline-2 peer-focus-visible:outline-offset-[3px] peer-focus-visible:outline-focus-ring"
+const circleBase = "relative flex size-6 shrink-0 items-center justify-center rounded-full border-2"
 
 const circleColors = {
-    default: "border-border-strong bg-card peer-checked:border-primary group-hover:border-ink group-hover:peer-checked:border-primary " +
-        "group-hover:shadow-[0_0_0_8px_var(--color-surface-soft)] group-active:shadow-[0_0_0_10px_var(--color-active-bg)] group-active:scale-[.92]",
-    error: "border-danger bg-card peer-checked:border-primary " +
-        "group-hover:shadow-[0_0_0_8px_var(--color-surface-soft)] group-active:shadow-[0_0_0_10px_var(--color-active-bg)] group-active:scale-[.92]",
-    disabled: "border-hairline bg-disabled-bg",
+    default: "peer-checked:border-primary group-hover:border-ink group-hover:peer-checked:border-primary",
+    error: "peer-checked:border-primary",
+    // Disabled styling comes entirely from controlStateClasses; no extra colors here
+    disabled: "",
 }
 
 const dotColors = {
@@ -64,8 +63,8 @@ export function Radio({ label, id, value, className = "", disabled, checked, onC
                 }}
                 className={"peer sr-only"}
             />
-            <span aria-hidden className={`${circleBase} ${circleColors[state]}`}>
-                <span className={`size-3 rounded-full ${dotColors[dotState]}`} />
+            <span aria-hidden className={`${circleBase} ${controlStateClasses(state)} ${circleColors[state]}`}>
+                <span className={`hidden size-3 rounded-full group-has-checked:block ${dotColors[dotState]}`} />
             </span>
             {label}
         </label>
