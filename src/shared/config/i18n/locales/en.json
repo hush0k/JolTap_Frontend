@@ -1,6 +1,8 @@
 {
   "field": {
     "optional": "optional",
+    "optionalCapital": "Optional",
+    "counter": "{{count}} / {{max}}",
     "clear": "Clear",
     "showPassword": "Show password",
     "hidePassword": "Hide password"

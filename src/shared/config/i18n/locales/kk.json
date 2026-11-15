@@ -1,6 +1,8 @@
 {
   "field": {
     "optional": "міндетті емес",
+    "optionalCapital": "Міндетті емес",
+    "counter": "{{count}} / {{max}}",
     "clear": "Тазалау",
     "showPassword": "Құпиясөзді көрсету",
     "hidePassword": "Құпиясөзді жасыру"
