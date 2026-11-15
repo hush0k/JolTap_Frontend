@@ -6,7 +6,8 @@ export type CheckboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, "type" |
     label?: ReactNode
     // Already translated error text; shown under the row
     error?: string
-    // Mixed state (e.g. "select all" with a partial selection)
+    // Mixed state (e.g. "select all" with a partial selection). Controlled by the parent:
+    // the component never clears it itself, so reset the prop in onChange after a click
     indeterminate?: boolean
 }
 
