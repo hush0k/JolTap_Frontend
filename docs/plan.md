@@ -22,7 +22,8 @@
   - [x] Textarea (счётчик 1000) — 4cef3c3
   - [x] SearchInput — 84c5de9
   - [x] Checkbox — f03dee2
-  - [ ] Radio, Switch, Stepper
+  - [x] Radio — 4a36276
+  - [ ] Switch, Stepper
   - [ ] Select
   - [ ] Chip, Tag, RankChip
   - [ ] Badge, CounterBadge
@@ -53,10 +54,10 @@
 - [ ] UI-переключатель темы
 - [ ] Экспорт бордов RouteCard / RouteExpenseKinds / RoutePost
 
-## Следующая задача (передача после /clear): Radio, Switch, Stepper
-Статус: Button, IconButton, Fab, Input (ac514e2), Textarea (4cef3c3), SearchInput (84c5de9), Checkbox (f03dee2) закоммичены. Дальше: Radio/Switch/Stepper → остальное из шага 1. Каждая задача: planner → ок пользователя → builder → tester → reviewer → коммит → отметить здесь.
+## Следующая задача (передача после /clear): Switch, Stepper
+Статус: Button, IconButton, Fab, Input (ac514e2), Textarea (4cef3c3), SearchInput (84c5de9), Checkbox (f03dee2), Radio (4a36276) закоммичены. Дальше: Switch/Stepper → остальное из шага 1. Каждая задача: planner → ок пользователя → builder → tester → reviewer → коммит → отметить здесь.
 
-Спека Radio/Switch по макету Controls (в DESIGN.md, строка Fields): радио — круг 24, рамка 2, точка 12, `role=radiogroup` с `aria-label`; тумблер — трек 52×32 `rounded-pill`, бегунок 24×24, галочка 14px во включённом состоянии, `role=switch`. Строка ошибки чекбокса без левого отступа.
+Спека Switch по макету Controls (в DESIGN.md, строка Fields): тумблер — трек 52×32 `rounded-pill`, бегунок 24×24, галочка 14px во включённом состоянии, `role=switch`. Строка ошибки чекбокса без левого отступа.
 
 SearchInput (сделан): пилюля 44px `rounded-pill`, фон soft, без рамки, текст 16px, лупа 20px слева, очистка 28×28 визуально, область нажатия 44 через `before:`, фокус-кольцо у поля, без очистки по Esc, debounce в фиче.
 
@@ -73,6 +74,13 @@ SearchInput (сделан): пилюля 44px `rounded-pill`, фон soft, бе�
 ## Долг после Checkbox
 - Закрыто: токены `border-strong`/`hairline` и `rounded-sm` уже в коде; `FieldHint` в Checkbox не используется (строка ошибки inline, долг неактуален); контракт `indeterminate` описан комментарием у пропа.
 - Осталось: проверка в браузере на 375 и 1440 — Checkbox пока нет ни на одном экране, сделать при первом использовании (регистрация/фильтры).
+
+## Долг после Radio
+- Браузерная проверка на 375/1440 и стрелок в реальном браузере — при первом использовании на экране.
+- Сверить с макетом Controls.dc.html: рамка выбранной радио при ошибке группы (сейчас не красная, только у невыбранных).
+- Хрупкий селектор `[&>span]:hidden peer-checked:[&>span]:block` для точки — заменить на прямые классы.
+- Общие классы ореола/фокуса и цвета error/disabled Checkbox/Radio вынести в shared/lib.
+- Тесты: className и общий `name` группы; стиль тест-файла (2 пробела/одинарные) vs Radio.tsx; `aria-invalid` на radiogroup проверить скринридером.
 
 ## Долг после SearchInput
 - Нет визуального disabled-состояния (цвет текста и лупы).
