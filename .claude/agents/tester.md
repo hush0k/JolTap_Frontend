@@ -1,6 +1,6 @@
 ---
 name: tester
-description: Пишет и запускает тесты, проверяет экран в браузере на мобильной и десктопной ширине.
+description: Пишет и запускает тесты, проверяет экран в браузере на мобильной и десктопной ширине. Use proactively
 tools: Read, Edit, Write, Grep, Glob, Bash
 model: haiku
 ---

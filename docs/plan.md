@@ -49,3 +49,16 @@
 - [ ] Миграция react-icons → lucide-react, затем удалить react-icons
 - [ ] UI-переключатель темы
 - [ ] Экспорт бордов RouteCard / RouteExpenseKinds / RoutePost
+
+## Следующая задача: Fab (передача после /clear)
+Статус: IconButton закоммичен (1f497f3). Дальше — Fab в `src/shared/ui/Fab/`. Запусти агента **planner** (код пока не писать), покажи план пользователю на русском и жди его ок. Дальше по CLAUDE.md: builder → tester → reviewer → коммит.
+
+Что должен сделать planner:
+1. Прочитать `docs/DESIGN.md` (раздел про Fab/FAB, позиционирование, тени, размеры) и `docs/tokens.json`; сверить с `src/app/styles/index.css` (есть ли `shadow-fab`, `mustard-*`, `text-ink`).
+2. Взять за образец `src/shared/ui/IconButton/` (IconButton.tsx, тест, index.ts) и `src/shared/ui/Button/`.
+3. Предложить: пропсы (`aria-label` обязателен, иконка lucide-react, `loading`, `disabled`), размеры и область нажатия (мин. 44), собственный акцент (bg-mustard-400 / text-ink), тень `shadow-fab`, позиционирование (fixed, отступы под BottomTabBar, safe-area), нужен ли extended-вариант с текстом (текст только через t()/пропс), `motion-reduce`.
+4. Решить вопрос дублирования variants: вынести `variants` Button/IconButton в `src/shared/lib/buttonVariants.ts` (ревью IconButton рекомендовал это при появлении Fab) или нет, если Fab своих primary/outline не использует. Если выносить — это правка Button и IconButton, учесть в плане и тестах.
+5. Учесть: нативный `disabled` соответствует `aria-disabled` из DESIGN.md; без новых библиотек (clsx/tailwind-merge только с согласия пользователя); радиусы/цвета только токены, без #hex; FSD: публичный API через index.ts, соседние слайсы не импортировать.
+6. Перечислить файлы, тесты (поведение: клик, Enter/Space, disabled, loading, accessible name), критерии готовности: build, lint, test; 375/1440 в браузере — отдельно (нужен `npx playwright install`).
+
+Мелкие замечания ревью IconButton (по желанию учесть в рефакторинге): тесты частично проверяют Tailwind-классы и дублируют друг друга; `data-testid` спиннера в продакшн-разметке; тест-файл форматирован иначе, чем компонент.

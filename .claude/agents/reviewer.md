@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Ревьюит изменения: FSD, дизайн-токены, мультиязычность, адаптивность. Используй после builder и tester.
+description: Ревьюит изменения: FSD, дизайн-токены, мультиязычность, адаптивность. Используй после builder и tester. Use proactively
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
