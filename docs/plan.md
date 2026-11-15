@@ -6,7 +6,7 @@
 ## Решения
 - Иконки: lucide-react в новых компонентах; замена react-icons в 11 файлах — отдельная задача после компонентов, потом удалить react-icons.
 - axios остаётся (добавлен в разрешённые в CLAUDE.md).
-- i18n: общие строки в `src/shared/i18n`, строки фичи — в `locales` слайса.
+- i18n: общие строки в `src/shared/config/i18n`, строки фичи — в `locales` слайса.
 - Линтер FSD: только Steiger; eslint-plugin-boundaries — если нарушения проскользнут.
 - Темы: токены строятся под `data-theme`; переключатель темы в UI — отдельная маленькая задача позже.
 - CollectionCard исключён (устарел в DESIGN.md). RouteCard отложен до экспорта бордов RouteCard/RouteExpenseKinds/RoutePost.
@@ -21,7 +21,8 @@
   - [x] Input (+PasswordInput, FieldHint, fieldState, i18n `common`) — ac514e2
   - [x] Textarea (счётчик 1000) — 4cef3c3
   - [x] SearchInput — 84c5de9
-  - [ ] Checkbox, Radio, Switch, Stepper
+  - [x] Checkbox — f03dee2
+  - [ ] Radio, Switch, Stepper
   - [ ] Select
   - [ ] Chip, Tag, RankChip
   - [ ] Badge, CounterBadge
@@ -52,8 +53,10 @@
 - [ ] UI-переключатель темы
 - [ ] Экспорт бордов RouteCard / RouteExpenseKinds / RoutePost
 
-## Следующая задача (передача после /clear): Checkbox, Radio, Switch, Stepper
-Статус: Button, IconButton, Fab, Input (ac514e2), Textarea (4cef3c3), SearchInput (84c5de9) закоммичены. Дальше: Checkbox/Radio/Switch/Stepper → остальное из шага 1. Каждая задача: planner → ок пользователя → builder → tester → reviewer → коммит → отметить здесь.
+## Следующая задача (передача после /clear): Radio, Switch, Stepper
+Статус: Button, IconButton, Fab, Input (ac514e2), Textarea (4cef3c3), SearchInput (84c5de9), Checkbox (f03dee2) закоммичены. Дальше: Radio/Switch/Stepper → остальное из шага 1. Каждая задача: planner → ок пользователя → builder → tester → reviewer → коммит → отметить здесь.
+
+Спека Radio/Switch по макету Controls (в DESIGN.md, строка Fields): радио — круг 24, рамка 2, точка 12, `role=radiogroup` с `aria-label`; тумблер — трек 52×32 `rounded-pill`, бегунок 24×24, галочка 14px во включённом состоянии, `role=switch`. Строка ошибки чекбокса без левого отступа.
 
 SearchInput (сделан): пилюля 44px `rounded-pill`, фон soft, без рамки, текст 16px, лупа 20px слева, очистка 28×28 визуально, область нажатия 44 через `before:`, фокус-кольцо у поля, без очистки по Esc, debounce в фиче.
 
@@ -66,6 +69,13 @@ SearchInput (сделан): пилюля 44px `rounded-pill`, фон soft, бе�
 - Переименовать `StateStyle` → `ButtonStateStyle` (buttonState.ts, Button, IconButton, Fab).
 - Выровнять порядок импортов (`import type { LucideIcon }`) в IconButton.tsx и Fab.tsx.
 - Замечания ревью IconButton: тесты частично проверяют Tailwind-классы и дублируют друг друга; `data-testid` спиннера в продакшн-разметке; форматирование тест-файла.
+
+## Долг после Checkbox
+- Токены: рамка `border` → `border-strong`, `disabled-line` → `hairline` (по макету/DESIGN.md).
+- Радиус рамки 8 → `rounded-sm`.
+- FieldHint без `className` (сейчас обход через className).
+- Контракт `indeterminate`: родитель сам сбрасывает prop после клика (компонент состояние не держит) — задокументировать.
+- Не проведена проверка в браузере на 375 и 1440.
 
 ## Долг после SearchInput
 - Нет визуального disabled-состояния (цвет текста и лупы).
