@@ -14,7 +14,7 @@ export type FabProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" 
 }
 
 // No positioning here: the consumer places the Fab via className.
-const base = "inline-flex shrink-0 items-center justify-center rounded-field transition motion-reduce:transition-none"
+const base = "inline-flex shrink-0 items-center justify-center rounded-full transition motion-reduce:transition-none"
 
 const fabStyle: StateStyle = {
     color: "bg-accent text-on-accent shadow-fab",
@@ -30,7 +30,7 @@ const sizes: Record<Size, string> = {
 export function Fab({
     icon: Icon,
     className = "",
-    size = "md",
+    size = "lg",
     type = "button",
     loading = false,
     disabled,

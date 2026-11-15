@@ -106,18 +106,18 @@ describe('Fab', () => {
   it('merges className with base classes instead of replacing them', () => {
     render(<Fab icon={Plus} aria-label="Create" className="ml-auto" />)
     const btn = screen.getByRole('button', { name: 'Create' })
-    expect(btn).toHaveClass('ml-auto', 'size-12', 'rounded-field', 'bg-accent', 'shadow-fab')
+    expect(btn).toHaveClass('ml-auto', 'size-14', 'rounded-full', 'bg-accent', 'shadow-fab')
   })
 
-  it('uses md size by default and lg size when requested', () => {
+  it('uses lg (56px) size by default and md size when requested', () => {
     const { rerender } = render(<Fab icon={Plus} aria-label="Create" />)
     const btn = screen.getByRole('button', { name: 'Create' })
-    expect(btn).toHaveClass('size-12')
-    expect(btn).not.toHaveClass('size-14')
-    rerender(<Fab icon={Plus} aria-label="Create" size="lg" />)
-    const large = screen.getByRole('button', { name: 'Create' })
-    expect(large).toHaveClass('size-14')
-    expect(large).not.toHaveClass('size-12')
+    expect(btn).toHaveClass('size-14')
+    expect(btn).not.toHaveClass('size-12')
+    rerender(<Fab icon={Plus} aria-label="Create" size="md" />)
+    const small = screen.getByRole('button', { name: 'Create' })
+    expect(small).toHaveClass('size-12')
+    expect(small).not.toHaveClass('size-14')
   })
 
   it('is not positioned by itself, the consumer places it via className', () => {
