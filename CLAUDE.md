@@ -14,6 +14,7 @@ OpenAPI: http://localhost:8084/v3/api-docs
 - Playwright (проверка в браузере)
 - eslint-plugin-boundaries или Steiger (проверка FSD)
 - Lucide (иконки)
+- axios (HTTP-клиент внутри api/)
 
 ## Архитектура: FSD
 Слои сверху вниз: app → pages → widgets → features → entities → shared.
@@ -31,7 +32,7 @@ OpenAPI: http://localhost:8084/v3/api-docs
 
 ## Мультиязычность
 - Любой текст в интерфейсе только через t('ключ'), никаких строк в JSX.
-- Файлы переводов: src/shared/i18n/locales/{ru,kk,en}.json
+- Общие строки (кнопки, ошибки) лежат в src/shared/i18n, строки конкретной фичи — в папке locales самого слайса ({ru,kk,en}.json).
 - Ключи в формате feature.element, например feed.emptyTitle.
 
 ## Адаптивность
@@ -62,3 +63,10 @@ OpenAPI: http://localhost:8084/v3/api-docs
 ## Язык
 - Общение со мной на русском.
 - Код, названия переменных, коммиты и комментарии на английском.
+
+
+## Работа через агентов
+- Задача больше одного файла: сначала planner, потом жди моего ок.
+- Код пишет только builder, не основная сессия.
+- После builder всегда запускай tester, затем reviewer.
+- Мелкие правки (цвет, текст, одна строка) делай сам, без агентов.
