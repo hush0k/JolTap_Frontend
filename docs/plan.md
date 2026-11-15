@@ -24,7 +24,7 @@
   - [x] Checkbox — f03dee2
   - [x] Radio — 4a36276
   - [x] Switch — 35be24e
-  - [ ] Stepper
+  - [x] Stepper — TBD
   - [ ] Select
   - [ ] Chip, Tag, RankChip
   - [ ] Badge, CounterBadge
@@ -55,8 +55,10 @@
 - [ ] UI-переключатель темы
 - [ ] Экспорт бордов RouteCard / RouteExpenseKinds / RoutePost
 
-## Следующая задача (передача после /clear): Stepper
-Статус: Button, IconButton, Fab, Input (ac514e2), Textarea (4cef3c3), SearchInput (84c5de9), Checkbox (f03dee2), Radio (4a36276), Switch (35be24e) закоммичены. Дальше: Stepper → остальное из шага 1. Каждая задача: planner → ок пользователя → builder → tester → reviewer → коммит → отметить здесь.
+## Следующая задача (передача после /clear): Select
+Статус: Button, IconButton, Fab, Input (ac514e2), Textarea (4cef3c3), SearchInput (84c5de9), Checkbox (f03dee2), Radio (4a36276), Switch (35be24e), Stepper (TBD) закоммичены. Дальше: Select → остальное из шага 1. Каждая задача: planner → ок пользователя → builder → tester → reviewer → коммит → отметить здесь.
+
+Stepper (сделан, спека в DESIGN.md): `− N +`, кнопки 44×44 pill, значение `text-num-lg` (новая утилита 20px mono), подпись как FieldLabel (`font-bold`, div + aria-labelledby), `step > 0` иначе 1, clamp по min/max, значение вне диапазона не нормализуется.
 
 Switch (сделан, спека в DESIGN.md): тумблер — трек 52×32 `rounded-pill`, бегунок 24×24, галочка 14px во включённом состоянии, `role=switch`. Строка ошибки чекбокса без левого отступа.
 
@@ -118,3 +120,10 @@ SearchInput (сделан): пилюля 44px `rounded-pill`, фон soft, бе�
 - Для «muted» использован токен `ink-muted`.
 - Макет `Controls.dc.html` (kind sw) reviewer напрямую не сверял (сверка по DESIGN.md); проверить в браузере тёмную тему (бегунок `on-primary` в on-состоянии).
 - Витрины компонентов нет: проверка в браузере велась временной страницей (удалена).
+
+## Долг после Stepper
+- Потеря фокуса, когда кнопка становится disabled на min/max: рассмотреть общий паттерн иконок-кнопок или `aria-disabled`.
+- Значение вне диапазона не нормализуется (тест документирует поведение).
+- Высота Stepper 44px vs поля 52px: выровнять при первом использовании рядом с полями.
+- Проверка в браузере на 375 и 1440 не сделана: Stepper пока ни на одной странице.
+- DESIGN.md, раздел Fields: один длинный абзац, разбить на подразделы.

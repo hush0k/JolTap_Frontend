@@ -7,6 +7,8 @@
     "showPassword": "Құпиясөзді көрсету",
     "hidePassword": "Құпиясөзді жасыру",
     "search": "Іздеу",
-    "clearSearch": "Іздеуді тазалау"
+    "clearSearch": "Іздеуді тазалау",
+    "decrease": "Азайту",
+    "increase": "Көбейту"
   }
 }

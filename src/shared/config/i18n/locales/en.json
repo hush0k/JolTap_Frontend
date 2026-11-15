@@ -7,6 +7,8 @@
     "showPassword": "Show password",
     "hidePassword": "Hide password",
     "search": "Search",
-    "clearSearch": "Clear search"
+    "clearSearch": "Clear search",
+    "decrease": "Decrease",
+    "increase": "Increase"
   }
 }

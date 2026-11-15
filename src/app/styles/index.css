@@ -211,6 +211,15 @@
   letter-spacing: 0;
 }
 
+/* num-lg: large DM Mono value, e.g. stepper counter */
+@utility text-num-lg {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
 /* ===== База ===== */
 @layer base {
   body {

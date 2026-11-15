@@ -7,6 +7,8 @@
     "showPassword": "Показать пароль",
     "hidePassword": "Скрыть пароль",
     "search": "Поиск",
-    "clearSearch": "Очистить поиск"
+    "clearSearch": "Очистить поиск",
+    "decrease": "Уменьшить",
+    "increase": "Увеличить"
   }
 }
