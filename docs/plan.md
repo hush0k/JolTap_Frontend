@@ -18,7 +18,9 @@
   - [x] Button
   - [x] IconButton
   - [x] Fab (круг 56px по умолчанию, md 48; buttonVariants не выносить, вынести при третьем потребителе тех же вариантов, например Chip/Select; в компонентах нативный `disabled` соответствует `aria-disabled` из DESIGN.md)
-  - [ ] Input, Textarea (счётчик 1000), SearchInput
+  - [x] Input (+PasswordInput, FieldHint, fieldState, i18n `common`) — ac514e2
+  - [ ] Textarea (счётчик 1000)
+  - [ ] SearchInput
   - [ ] Checkbox, Radio, Switch, Stepper
   - [ ] Select
   - [ ] Chip, Tag, RankChip
@@ -50,8 +52,8 @@
 - [ ] UI-переключатель темы
 - [ ] Экспорт бордов RouteCard / RouteExpenseKinds / RoutePost
 
-## Следующая задача: Input, Textarea, SearchInput (передача после /clear)
-Статус: Button, IconButton, Fab закоммичены (Fab выровнен с макетом: 5ba0306; `shared/lib/buttonState` — 0576253). Дальше — Input, Textarea (счётчик 1000), SearchInput в `src/shared/ui/`. Больше одного файла: запусти агента **planner** (код не писать), покажи план на русском и жди ок. Затем builder → tester → reviewer → коммит → отметить здесь.
+## Следующая задача (передача после /clear): Textarea, затем SearchInput
+Статус: Button, IconButton, Fab, Input (+PasswordInput, FieldHint, `shared/lib/fieldState`, i18n `common`) закоммичены (Input: ac514e2). Дальше по очереди: Textarea → SearchInput → Checkbox/Radio/Switch/Stepper → остальное из шага 1. Каждая задача: planner → ок пользователя → builder → tester → reviewer → коммит → отметить здесь.
 
 Спека из макета (`Inputs.dc.html`):
 - Input: высота 52px, радиус 8px, рамка 1px; focus/error — рамка визуально 2px через inset-тень. Резерв под подсказку/ошибку min-height 20px (13px; ошибка weight 600 + иконка круг-!, успех — галочка). Состояния: обычное (border muted), hover (border ink), focus (primary), заполнено, с подсказкой, ошибка (danger, `aria-invalid`), успех (success), disabled. Label 14px/600, текст 16px. Иконка слева (padding-left 44px, иконка 20px); пароль с кнопкой-глазом 44×44 справа (`aria-pressed`); префикс `@`; очистка (кнопка 28×28 круг).
@@ -66,6 +68,18 @@
 - Переименовать `StateStyle` → `ButtonStateStyle` (buttonState.ts, Button, IconButton, Fab).
 - Выровнять порядок импортов (`import type { LucideIcon }`) в IconButton.tsx и Fab.tsx.
 - Замечания ревью IconButton: тесты частично проверяют Tailwind-классы и дублируют друг друга; `data-testid` спиннера в продакшн-разметке; форматирование тест-файла.
+
+## Долг после Input
+- Select (`.input` в index.css ~241) остался 48/10, Input — 52/8; пометить в DESIGN.md, что Select не обновлён. В DESIGN.md нет резерва высоты подстроки (+20px) и gap-1.
+- Login на 375×667 переполняется на ~17px.
+- Тёмная тема не сверена; сверка с макетом не выполнена; имя `docs/DESIGN.md` vs `design.md`.
+- Токен высоты поля вместо `h-13`, `pl-11`, `pr-12`, `pr-24`, `pl-9`.
+- react-icons → Lucide в DatePicker.
+- Цикл импорта типа `Locales` (`shared/config/i18n/index.ts` ↔ `locales`) — вынести тип.
+- `Link` из react-router в PasswordInput (shared/ui).
+- ProfileStep: лишний нижний отступ на мобильном (`pb-4` + `pb-5` у main в RegisterPage.tsx:71).
+- Тесты Input: success (рамка + aria-describedby); заменить `shows a start icon` на поведенческий. FieldLabel: лишний span и два способа отступов.
+- Браузерная проверка 375×667 / 1440×900: ProfileStep (sticky-кнопка), PasswordStep, PhotoStep, Login.
 
 ## Отложено
 - Проверка Fab (и экранов) в браузере на 375/1440 — когда Fab появится на экране; нужен `npx playwright install`.
