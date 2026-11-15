@@ -56,7 +56,7 @@
 - [ ] Экспорт бордов RouteCard / RouteExpenseKinds / RoutePost
 
 ## Следующая задача (передача после /clear): Select
-Статус: Button, IconButton, Fab, Input (ac514e2), Textarea (4cef3c3), SearchInput (84c5de9), Checkbox (f03dee2), Radio (4a36276), Switch (35be24e), Stepper (eb95819) закоммичены. Дальше: Select → остальное из шага 1. Каждая задача: planner → ок пользователя → builder → tester → reviewer → коммит → отметить здесь.
+Статус: Stepper + долг (a2731d2) и settings (e27af75) закоммичены. Button, IconButton, Fab, Input (ac514e2), Textarea (4cef3c3), SearchInput (84c5de9), Checkbox (f03dee2), Radio (4a36276), Switch (35be24e), Stepper (eb95819) закоммичены. Дальше: Select → остальное из шага 1. Каждая задача: planner → ок пользователя → builder → tester → reviewer → коммит → отметить здесь.
 
 Stepper (сделан, спека в DESIGN.md): `− N +`, кнопки 44×44 pill, значение `text-num-lg` (новая утилита 20px mono), подпись как FieldLabel (`font-bold`, div + aria-labelledby), `step > 0` иначе 1, clamp по min/max, значение вне диапазона приводится clamp к [min, max]; на границах `aria-disabled` (фокус не теряется), при `disabled` нативный; высота 44px — решение (тач-таргет).
 
@@ -122,8 +122,15 @@ SearchInput (сделан): пилюля 44px `rounded-pill`, фон soft, бе�
 - Витрины компонентов нет: проверка в браузере велась временной страницей (удалена).
 
 ## Долг после Stepper
-- [x] Потеря фокуса на min/max: `aria-disabled` на границах, нативный `disabled` только для всего компонента.
-- [x] Значение вне диапазона: clamp к [min, max] для отображения и базы шага.
-- [x] Высота Stepper 44px vs поля 52px: оставлено 44px (тач-таргет, как иконки-кнопки макета), решение записано в DESIGN.md.
+- [x] Потеря фокуса на min/max (a2731d2): `aria-disabled` на границах, нативный `disabled` только для всего компонента.
+- [x] Значение вне диапазона (a2731d2): clamp к [min, max] для отображения и базы шага.
+- [x] Высота Stepper 44px vs поля 52px (a2731d2): оставлено 44px (тач-таргет, как иконки-кнопки макета), решение записано в DESIGN.md.
 - [ ] Проверка в браузере на 375 и 1440 не сделана: Stepper пока ни на одной странице.
-- [x] DESIGN.md, раздел Fields: длинный абзац разбит по компонентам.
+- [x] DESIGN.md, раздел Fields (a2731d2): длинный абзац разбит по компонентам.
+
+## Замечания ревью после фикса Stepper (не исправлены)
+- aria-disabled кнопка на границе остаётся фокусируемой без пояснения для screen reader (принято).
+- Цепочка `enabled:not-aria-disabled:hover:` многословна, можно `not-aria-disabled:enabled:`.
+- Нет теста на `min > max`; `onChange` не вызывается при clamp значения вне диапазона (описано в DESIGN.md).
+- Часть тестов дублируется; DESIGN.md Stepper списком, Checkbox/Radio/Switch — абзацами.
+- Не проверено: классы `aria-disabled:` в собранном CSS, мутационные проверки, браузер 375/1440.
