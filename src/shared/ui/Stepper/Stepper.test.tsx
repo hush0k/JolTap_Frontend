@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createInstance } from 'i18next'
-import type { ReactElement } from 'react'
+import { type ReactElement, useState } from 'react'
 import { I18nextProvider, initReactI18next } from 'react-i18next'
 import { describe, expect, it, vi } from 'vitest'
 import { commonLocales } from '@/shared/config'
@@ -30,17 +30,31 @@ describe('Stepper', () => {
     expect(onChange).toHaveBeenLastCalledWith(2)
   })
 
-  it('disables decrease at min and increase at max', () => {
+  it('marks decrease aria-disabled at min and increase at max', () => {
     const { rerender } = renderUi(<Stepper value={1} onChange={() => {}} aria-label="Passengers" />)
-    expect(dec()).toBeDisabled()
-    expect(inc()).toBeEnabled()
+    expect(dec()).toHaveAttribute('aria-disabled', 'true')
+    expect(inc()).not.toHaveAttribute('aria-disabled')
     rerender(
       <I18nextProvider i18n={i18n}>
         <Stepper value={10} onChange={() => {}} aria-label="Passengers" />
       </I18nextProvider>,
     )
-    expect(inc()).toBeDisabled()
-    expect(dec()).toBeEnabled()
+    expect(inc()).toHaveAttribute('aria-disabled', 'true')
+    expect(dec()).not.toHaveAttribute('aria-disabled')
+  })
+
+  it('keeps focus on a button that reaches the boundary', async () => {
+    const user = userEvent.setup()
+    const Harness = () => {
+      const [v, setV] = useState(9)
+      return <Stepper value={v} onChange={setV} aria-label="P" />
+    }
+    renderUi(<Harness />)
+    inc().focus()
+    await user.keyboard('{Enter}')
+    expect(screen.getByText('10')).toBeInTheDocument()
+    expect(inc()).toHaveAttribute('aria-disabled', 'true')
+    expect(inc()).toHaveFocus()
   })
 
   it('disables both buttons when disabled', () => {
@@ -105,20 +119,27 @@ describe('Stepper', () => {
     it('uses min 1 and max 10 by default', async () => {
       const onChange = vi.fn()
       const { rerender } = renderUi(<Stepper value={10} onChange={onChange} aria-label="P" />)
-      expect(inc()).toBeDisabled()
+      expect(inc()).toHaveAttribute('aria-disabled', 'true')
       rerender(
         <I18nextProvider i18n={i18n}>
           <Stepper value={1} onChange={onChange} aria-label="P" />
         </I18nextProvider>,
       )
-      expect(dec()).toBeDisabled()
+      expect(dec()).toHaveAttribute('aria-disabled', 'true')
     })
 
-    it('steps in from an out-of-range value without normalising it', async () => {
+    it('normalises an out-of-range value for display and stepping', async () => {
       const onChange = vi.fn()
       renderUi(<Stepper value={0} min={1} max={10} onChange={onChange} aria-label="P" />)
+      expect(screen.getByText('1')).toBeInTheDocument()
       await userEvent.click(inc())
-      expect(onChange).toHaveBeenLastCalledWith(1)
+      expect(onChange).toHaveBeenLastCalledWith(2)
+    })
+
+    it('normalises a value above max to max', () => {
+      renderUi(<Stepper value={15} min={1} max={10} onChange={() => {}} name="n" aria-label="P" />)
+      expect(screen.getByText('10')).toBeInTheDocument()
+      expect(inc()).toHaveAttribute('aria-disabled', 'true')
     })
 
     it('falls back to step 1 when step is not positive', async () => {
@@ -135,6 +156,127 @@ describe('Stepper', () => {
       inc().focus()
       await user.keyboard('{Enter}')
       expect(onChange).toHaveBeenLastCalledWith(5)
+    })
+  })
+
+  describe('boundaries', () => {
+    it('keeps the boundary button focusable instead of natively disabling it', () => {
+      renderUi(<Stepper value={1} onChange={() => {}} aria-label="P" />)
+      expect(dec()).not.toBeDisabled()
+      expect(dec()).toHaveAttribute('aria-disabled', 'true')
+      dec().focus()
+      expect(dec()).toHaveFocus()
+    })
+
+    it('ignores clicks on the decrease button at min and keeps focus on it', async () => {
+      const onChange = vi.fn()
+      renderUi(<Stepper value={1} onChange={onChange} aria-label="P" />)
+      await userEvent.click(dec())
+      await userEvent.click(dec())
+      expect(onChange).not.toHaveBeenCalled()
+      expect(dec()).toHaveFocus()
+    })
+
+    it('ignores clicks on the increase button at max and keeps focus on it', async () => {
+      const onChange = vi.fn()
+      renderUi(<Stepper value={10} onChange={onChange} aria-label="P" />)
+      await userEvent.click(inc())
+      await userEvent.click(inc())
+      expect(onChange).not.toHaveBeenCalled()
+      expect(inc()).toHaveFocus()
+    })
+
+    it('ignores Enter on a boundary button', async () => {
+      const user = userEvent.setup()
+      const onChange = vi.fn()
+      renderUi(<Stepper value={10} onChange={onChange} aria-label="P" />)
+      inc().focus()
+      await user.keyboard('{Enter}')
+      expect(onChange).not.toHaveBeenCalled()
+      expect(inc()).toHaveFocus()
+    })
+
+    it('treats min equal to max as both boundaries at once', async () => {
+      const onChange = vi.fn()
+      renderUi(<Stepper value={5} min={5} max={5} onChange={onChange} aria-label="P" />)
+      expect(dec()).toHaveAttribute('aria-disabled', 'true')
+      expect(inc()).toHaveAttribute('aria-disabled', 'true')
+      await userEvent.click(dec())
+      await userEvent.click(inc())
+      expect(onChange).not.toHaveBeenCalled()
+    })
+
+    it('honours a custom min of 0', async () => {
+      const onChange = vi.fn()
+      const { rerender } = renderUi(<Stepper value={0} min={0} onChange={onChange} aria-label="P" />)
+      expect(dec()).toHaveAttribute('aria-disabled', 'true')
+      rerender(
+        <I18nextProvider i18n={i18n}>
+          <Stepper value={1} min={0} onChange={onChange} aria-label="P" />
+        </I18nextProvider>,
+      )
+      await userEvent.click(dec())
+      expect(onChange).toHaveBeenLastCalledWith(0)
+    })
+  })
+
+  describe('clamping out-of-range values', () => {
+    it('clamps a value below min to min and does not step down from it', async () => {
+      const onChange = vi.fn()
+      renderUi(<Stepper value={-5} min={1} max={10} onChange={onChange} aria-label="P" />)
+      expect(screen.getByText('1')).toBeInTheDocument()
+      expect(dec()).toHaveAttribute('aria-disabled', 'true')
+      await userEvent.click(dec())
+      expect(onChange).not.toHaveBeenCalled()
+    })
+
+    it('steps down from a value above max starting at max', async () => {
+      const onChange = vi.fn()
+      renderUi(<Stepper value={15} min={1} max={10} onChange={onChange} aria-label="P" />)
+      await userEvent.click(dec())
+      expect(onChange).toHaveBeenLastCalledWith(9)
+    })
+
+    it('does not step up from a value above max', async () => {
+      const onChange = vi.fn()
+      renderUi(<Stepper value={15} min={1} max={10} onChange={onChange} aria-label="P" />)
+      await userEvent.click(inc())
+      expect(onChange).not.toHaveBeenCalled()
+    })
+
+    it('clamps a large step from below min up to max', async () => {
+      const onChange = vi.fn()
+      renderUi(<Stepper value={0} step={20} min={1} max={10} onChange={onChange} aria-label="P" />)
+      await userEvent.click(inc())
+      expect(onChange).toHaveBeenLastCalledWith(10)
+    })
+
+    it('clamps a large step down to min', async () => {
+      const onChange = vi.fn()
+      renderUi(<Stepper value={8} step={20} min={1} max={10} onChange={onChange} aria-label="P" />)
+      await userEvent.click(dec())
+      expect(onChange).toHaveBeenLastCalledWith(1)
+    })
+
+    it('falls back to step 1 for a negative step', async () => {
+      const onChange = vi.fn()
+      renderUi(<Stepper value={4} step={-3} onChange={onChange} aria-label="P" />)
+      await userEvent.click(dec())
+      expect(onChange).toHaveBeenLastCalledWith(3)
+    })
+
+    it('submits the clamped value in the hidden input when above max', () => {
+      const { container } = renderUi(
+        <Stepper value={15} min={1} max={10} onChange={() => {}} aria-label="P" name="adults" />,
+      )
+      expect(container.querySelector('input[name="adults"]')).toHaveValue('10')
+    })
+
+    it('submits the clamped value in the hidden input when below min', () => {
+      const { container } = renderUi(
+        <Stepper value={-2} min={1} max={10} onChange={() => {}} aria-label="P" name="adults" />,
+      )
+      expect(container.querySelector('input[name="adults"]')).toHaveValue('1')
     })
   })
 

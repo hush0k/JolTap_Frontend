@@ -24,9 +24,10 @@ export type StepperProps = {
 const buttonClasses =
     "flex size-11 shrink-0 items-center justify-center rounded-pill border border-border-strong bg-card text-ink-muted " +
     "transition-colors motion-reduce:transition-none " +
-    "enabled:hover:bg-surface-soft enabled:active:bg-active-bg " +
+    "enabled:not-aria-disabled:hover:bg-surface-soft enabled:not-aria-disabled:active:bg-active-bg " +
     "focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-focus-ring " +
-    "disabled:cursor-not-allowed disabled:border-hairline disabled:bg-disabled-bg disabled:text-disabled-ink"
+    "disabled:cursor-not-allowed disabled:border-hairline disabled:bg-disabled-bg disabled:text-disabled-ink " +
+    "aria-disabled:cursor-not-allowed aria-disabled:border-hairline aria-disabled:bg-disabled-bg aria-disabled:text-disabled-ink"
 
 export function Stepper({
     value, onChange, min = 1, max = 10, step = 1, label, disabled = false, error, hint, id, name, className = "",
@@ -36,6 +37,9 @@ export function Stepper({
     const autoId = useId()
     const groupId = id ?? autoId
     const s = step > 0 ? step : 1
+    const current = Math.min(max, Math.max(min, value))
+    const atMin = current <= min
+    const atMax = current >= max
     const labelId = `${groupId}-label`
     const messageId = `${groupId}-message`
 
@@ -58,8 +62,9 @@ export function Stepper({
                 <button
                     type={"button"}
                     aria-label={t("field.decrease")}
-                    disabled={disabled || value <= min}
-                    onClick={() => onChange(Math.max(min, value - s))}
+                    disabled={disabled}
+                    aria-disabled={atMin || undefined}
+                    onClick={() => { if (!atMin) onChange(Math.max(min, current - s)) }}
                     className={buttonClasses}
                 >
                     <Minus aria-hidden size={20} />
@@ -68,18 +73,19 @@ export function Stepper({
                     aria-live={"polite"}
                     className={`min-w-8 text-center text-num-lg ${disabled ? "text-disabled-ink" : "text-ink"}`}
                 >
-                    {value}
+                    {current}
                 </output>
                 <button
                     type={"button"}
                     aria-label={t("field.increase")}
-                    disabled={disabled || value >= max}
-                    onClick={() => onChange(Math.min(max, value + s))}
+                    disabled={disabled}
+                    aria-disabled={atMax || undefined}
+                    onClick={() => { if (!atMax) onChange(Math.min(max, current + s)) }}
                     className={buttonClasses}
                 >
                     <Plus aria-hidden size={20} />
                 </button>
-                {name && <input type={"hidden"} name={name} value={value} disabled={disabled} />}
+                {name && <input type={"hidden"} name={name} value={current} disabled={disabled} />}
             </div>
             <FieldHint id={messageId} message={message} variant={hasError ? "error" : "hint"} reserve={false} />
         </div>
