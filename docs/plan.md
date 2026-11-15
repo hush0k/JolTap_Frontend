@@ -19,7 +19,7 @@
   - [x] IconButton
   - [x] Fab (круг 56px по умолчанию, md 48; buttonVariants не выносить, вынести при третьем потребителе тех же вариантов, например Chip/Select; в компонентах нативный `disabled` соответствует `aria-disabled` из DESIGN.md)
   - [x] Input (+PasswordInput, FieldHint, fieldState, i18n `common`) — ac514e2
-  - [ ] Textarea (счётчик 1000)
+  - [x] Textarea (счётчик 1000) — 4cef3c3
   - [ ] SearchInput
   - [ ] Checkbox, Radio, Switch, Stepper
   - [ ] Select
@@ -52,8 +52,8 @@
 - [ ] UI-переключатель темы
 - [ ] Экспорт бордов RouteCard / RouteExpenseKinds / RoutePost
 
-## Следующая задача (передача после /clear): Textarea, затем SearchInput
-Статус: Button, IconButton, Fab, Input (+PasswordInput, FieldHint, `shared/lib/fieldState`, i18n `common`) закоммичены (Input: ac514e2). Дальше по очереди: Textarea → SearchInput → Checkbox/Radio/Switch/Stepper → остальное из шага 1. Каждая задача: planner → ок пользователя → builder → tester → reviewer → коммит → отметить здесь.
+## Следующая задача (передача после /clear): SearchInput
+Статус: Button, IconButton, Fab, Input (+PasswordInput, FieldHint, `shared/lib/fieldState`, i18n `common`), Textarea закоммичены (Input: ac514e2, Textarea: 4cef3c3). Дальше по очереди: SearchInput → Checkbox/Radio/Switch/Stepper → остальное из шага 1. Каждая задача: planner → ок пользователя → builder → tester → reviewer → коммит → отметить здесь.
 
 Спека из макета (`Inputs.dc.html`):
 - Input: высота 52px, радиус 8px, рамка 1px; focus/error — рамка визуально 2px через inset-тень. Резерв под подсказку/ошибку min-height 20px (13px; ошибка weight 600 + иконка круг-!, успех — галочка). Состояния: обычное (border muted), hover (border ink), focus (primary), заполнено, с подсказкой, ошибка (danger, `aria-invalid`), успех (success), disabled. Label 14px/600, текст 16px. Иконка слева (padding-left 44px, иконка 20px); пароль с кнопкой-глазом 44×44 справа (`aria-pressed`); префикс `@`; очистка (кнопка 28×28 круг).
@@ -68,6 +68,14 @@
 - Переименовать `StateStyle` → `ButtonStateStyle` (buttonState.ts, Button, IconButton, Fab).
 - Выровнять порядок импортов (`import type { LucideIcon }`) в IconButton.tsx и Fab.tsx.
 - Замечания ревью IconButton: тесты частично проверяют Tailwind-классы и дублируют друг друга; `data-testid` спиннера в продакшн-разметке; форматирование тест-файла.
+
+## Долг после Textarea
+- Токен для 104px/14px (вместе с `h-13`); блок `describedBy` дублируется в Input и Textarea — вынести в `shared/lib`.
+- Неуправляемый Textarea: счётчик не обновляется при `form.reset()`.
+- Общий тест паритета ключей локалей ru/kk/en.
+- У счётчика нет состояния «превышение» (в макете нет); счётчик `aria-hidden`, можно добавить aria-live.
+- gap между label/полем/подстрокой: макет 6px, у Input/Textarea `gap-1` (4px) — сверить и записать в DESIGN.md.
+- Стиль файлов: двойные кавычки/4 пробела (как Input.tsx) vs остальной проект.
 
 ## Долг после Input
 - Select (`.input` в index.css ~241) остался 48/10, Input — 52/8; пометить в DESIGN.md, что Select не обновлён. В DESIGN.md нет резерва высоты подстроки (+20px) и gap-1.
