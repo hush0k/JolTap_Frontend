@@ -36,7 +36,7 @@
 
 ## Отступы, глубина, размеры
 
-- Боковые поля телефона 16, между карточками 12–14, между разделами 24; внутри карточки 16 (десктоп 20). Десктоп: контейнер 1296–1348, колонки 280/720/300.
+- Боковые поля телефона 16, между карточками 12–14, между разделами 24; внутри карточки 16 (десктоп 20). Десктоп: контейнер 1280 (токен `container-app`, `max-w-app`; по макету), колонки 280/720/300.
 - Кнопки: основная 48, компактная визуально 36 внутри области нажатия 44. Иконочные кнопки 44×44. **Любая интерактивная область ≥44px**; у мелких элементов (теги-удаления, звёзды, чипы) область расширяется псевдоэлементом.
 - Карточки на `canvas` — `shadow-card`; модалки, drawer и меню — `shadow-raised`; FAB — `shadow-fab`. Карточка: либо тень, либо `hairline`.
 
@@ -743,7 +743,8 @@ Chip, Tag, Badge, CounterBadge, RankChip, Avatar, AvatarGroup, Toast, Tooltip, S
 
 ### Header
 
-Десктопная шапка (макет `Header.dc.html`), виджет `widgets/header`, видна с `lg` (`hidden lg:block`); на мобильной ширине навигация — BottomTabBar. Высота 72, фон `surface`, нижняя граница `hairline`, контейнер `max-w 1280`, `px-8`, `gap-6`. Слева лого «JolTap» 22/600, letter-spacing −0.2. Поиск 260×40 (`SearchInput size="sm"`, лупа 18, крестик 28); submit → `/search?q=`. Навигация: пилюли h40 `px-3.5`, активная `active-bg`/`active-ink` (`aria-current=page`), hover `surface-soft`. Справа: переключатель языка (кнопка h40, рамка `hairline`, `rounded-full`, Globe + RU + ChevronDown; listbox w200, p6, радиус 12, опция h40 радиус 8, выбранная `active-bg`/`active-ink` + галочка; ~98×40), переключатель темы (40 круг с рамкой, Moon/Sun), «+» (40 круг, `mustard-400`/`ink`, hover в макете не задан) → `/routes/new`, разделитель 1×28, профиль (h52, Avatar 40, имя 14/600, `@username` + RankChip `xs` h18 с названием ранга либо «· без ранга» + HelpCircle 14 «Как получить ранг?», ChevronDown 16 `ink-muted`; ~278×52, без ранга ~219×52) → `/profile`.
+Десктопная шапка (макет `Header.dc.html`), виджет `widgets/header`, видна с `lg` (`hidden lg:block`); на мобильной ширине навигация — BottomTabBar. Высота 72, фон `surface`, нижняя граница `hairline`, контейнер `max-w-app` (`--container-app` 1280), `px-8`, `gap-6`. Слева лого «JolTap»: токен `text-logo` (22px, line-height 1.2, 600, letter-spacing −0.2px). Поиск 260×40 (`SearchInput size="sm"`, лупа 18, крестик 28); submit → `/search?q=`. Навигация: пилюли h40 `px-3.5`, активная `active-bg`/`active-ink` (`aria-current=page`), hover `surface-soft`. Справа: переключатель языка (кнопка h40, рамка `hairline`, `rounded-full`, Globe + RU + ChevronDown; listbox w200, p6, радиус 12, опция h40 радиус 8, выбранная `active-bg`/`active-ink` + галочка; ~98×40), переключатель темы (40 круг с рамкой, Moon/Sun), «+» (40 круг, `mustard-400`/`ink`, hover в макете не задан) → `/routes/new`, разделитель 1×28, профиль (h52, Avatar 40, имя 14/600, `@username` + RankChip `xs` h18 с названием ранга либо «· без ранга» + HelpCircle 14 «Как получить ранг?», ChevronDown 16 `ink-muted`; ~278×52, без ранга ~219×52) → `/profile`.
+Вместо произвольных значений используются штатные шкалы Tailwind: `h-18` (72px), `h-4.5` (18px), `top-2.75` (11px).
 Новые пропсы shared: `IconButton size="lg"`, `shape="round"`, `variant="bordered" | "accent"`; `RankChip size="xs"`; `SearchInput size="sm"`. `UserDto.rank` может быть `null` (пользователь без ранга); текущий пользователь — `GET /users/me`.
 
 ### Raw component dimensions

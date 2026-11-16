@@ -192,6 +192,12 @@
   --text-heading-lg--line-height: 1.2;
   --text-heading-lg--font-weight: 400;
   --text-heading-lg--letter-spacing: -0.3px;
+  --text-logo: 22px;
+  --text-logo--line-height: 1.2;
+  --text-logo--font-weight: 600;
+  --text-logo--letter-spacing: -0.2px;
+
+  --container-app: 1280px;
 
   --animate-shimmer: shimmer 1.5s infinite;
   --animate-toast-progress: toast-progress linear forwards;
