@@ -53,9 +53,7 @@ describe('PostCarousel', () => {
   // Known bug, reproduced first: PostCarousel only realigns on mount and when
   // the count changes. After a viewport resize the scroller keeps the old
   // pixel offset, so the visible slide no longer matches the counter.
-  // Expected to fail until a resize handler re-aligns to the current index.
-  // When it is fixed, this test will start failing: switch it.fails to it.
-  it.fails('re-aligns to the current slide when the viewport width changes', async () => {
+  it('re-aligns to the current slide when the viewport width changes', async () => {
     renderWithI18n(<PostCarousel images={images} />)
     for (let i = 0; i < 4; i++) await userEvent.keyboard('{ArrowRight}')
     expect(screen.getByText('5 / 7')).toBeInTheDocument()

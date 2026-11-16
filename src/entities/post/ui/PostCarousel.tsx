@@ -44,6 +44,13 @@ export function PostCarousel({ images, startIndex = 0 }: PostCarouselProps) {
     scrollToIndex(indexRef.current, false)
   }, [scrollToIndex])
 
+  // Keep the current slide aligned when the viewport width changes
+  useEffect(() => {
+    const onResize = () => scrollToIndex(indexRef.current, false)
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [scrollToIndex])
+
   const go = useCallback(
     (next: number) => {
       const clamped = clampIndex(next, count)
