@@ -3,6 +3,7 @@ import { getPost } from './getPost'
 
 export const postKeys = {
   all: ['post'] as const,
+  feed: (tab: string, filters: readonly string[]) => [...postKeys.all, 'feed', tab, [...filters].sort()] as const,
   detail: (id: string) => [...postKeys.all, 'detail', id] as const,
 }
 

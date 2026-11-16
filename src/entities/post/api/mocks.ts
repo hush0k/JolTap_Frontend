@@ -1,7 +1,8 @@
 import { http, HttpResponse } from 'msw'
 import type { PageResponse } from '@/shared/api'
 import { env } from '@/shared/config'
-import type { PostAuthor, PostDto, PostImage } from '../model/types'
+import { FEED_CATEGORIES } from '../model/types'
+import type { FeedCategory, FeedTab, PostAuthor, PostDto, PostImage } from '../model/types'
 
 const authors: PostAuthor[] = [
   {
@@ -96,6 +97,28 @@ export const postFixtures: PostDto[] = [
   },
 ]
 
+// Feed fixtures: category and tab membership are derived from the index so that
+// different tabs/filters return visibly different sets.
+const FEED_SIZE = 24
+
+const feedMeta = Array.from({ length: FEED_SIZE }, (_, i) => ({
+  category: FEED_CATEGORIES[i % FEED_CATEGORIES.length],
+  tabs: ['for-you', ...(i % 2 === 0 ? ['nearby'] : []), ...(i % 3 === 0 ? ['friends'] : [])] as FeedTab[],
+}))
+
+export const feedFixtures: PostDto[] = feedMeta.map((meta, i) => ({
+  id: `feed-${i}`,
+  author: authors[i % authors.length],
+  text: `Feed post ${i} (${meta.category})`,
+  images: i % 2 === 0 ? [photo((i % 7) + 1)] : [],
+  location: null,
+  createdAt: hoursAgo(i + 1),
+  likesCount: i,
+  commentsCount: 0,
+  likedByMe: false,
+  savedByMe: false,
+}))
+
 const base = env.apiUrl
 
 export const postHandlers = [
@@ -103,12 +126,21 @@ export const postHandlers = [
     const url = new URL(request.url)
     const page = Number(url.searchParams.get('page') ?? 0)
     const size = Number(url.searchParams.get('size') ?? 10)
+    const tab = url.searchParams.get('tab') as FeedTab | null
+    const categories = (url.searchParams.get('category') ?? '').split(',').filter(Boolean) as FeedCategory[]
+    const isFeed = tab !== null || categories.length > 0
+    const source = isFeed
+      ? feedFixtures.filter((_, i) => {
+          const meta = feedMeta[i]
+          return meta.tabs.includes(tab ?? 'for-you') && (categories.length === 0 || categories.includes(meta.category))
+        })
+      : postFixtures
     const body: PageResponse<PostDto> = {
-      content: postFixtures.slice(page * size, page * size + size),
+      content: source.slice(page * size, page * size + size),
       page,
       size,
-      totalElements: postFixtures.length,
-      totalPages: Math.ceil(postFixtures.length / size),
+      totalElements: source.length,
+      totalPages: Math.ceil(source.length / size),
     }
     return HttpResponse.json(body)
   }),

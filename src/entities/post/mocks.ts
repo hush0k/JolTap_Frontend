@@ -1,2 +1,2 @@
 // Separate entry point so msw stays out of the production bundle.
-export { postHandlers, postFixtures } from './api/mocks'
+export { postHandlers, postFixtures, feedFixtures } from './api/mocks'

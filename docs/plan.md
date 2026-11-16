@@ -42,6 +42,14 @@
   - [x] user (UserCard; коммит: ec33070)
   - [x] post (PostCard, PostCardSkeleton, PostLightbox; коммиты: e7a898c Modal fullscreen, 774e515 слайс, 9eb5d3e docs, cd702ba тесты, 929cc14 фикс resize карусели и SVG-моков, 631ffab комментарий; ревью: d3ca55d shared IconButton/RankChip/Modal, 5e0d7d0 rework post)
 - [ ] **Шаг 3. features**: like-post, follow-user, create-post (на MSW-моках).
+- [ ] **Главная страница** (макеты `Home-mobile-v2`, `Home-desktop-v2`; одна задача = один слайс):
+  - [x] 1. entities/post: `usePostsFeed` (useInfiniteQuery, tab/filters), `FeedTab`/`FeedCategory`, 24 feed-фикстуры (см. коммит ниже)
+  - [ ] 2. features/like-post, features/save-post (optimistic + rollback)
+  - [ ] 3. widgets/feed (табы `?tab=`, фильтры: sheet на мобиле / popover 340 на десктопе, бесконечный скролл, skeleton/empty/error)
+  - [ ] 4. RouteCard в ленте (entities/route)
+  - [ ] 5. widgets/home-sidebar-left, widgets/home-sidebar-right
+  - [ ] 6. features/compose-post (десктопный composer → /routes/new)
+  - [ ] 7. pages/home (только сборка; Fab до lg → /routes/new; `max-w-app`)
 - [ ] **Шаг 4. widgets**:
   - [x] Header (десктоп, с `lg`; коммиты: 952e65e; долг закрыт: b461311 IconButton `to`, 47613d0 rankless-фикстура, 4a4a8c3 NavItem/useMatch и «+» как ссылка, 56ee9be lazy-страницы и vendor-чанки)
   - [x] BottomTabBar (мобильная навигация, `project/BottomTabBar.dc.html`); проверка в браузере 375/1440. (259666e)

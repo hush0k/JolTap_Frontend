@@ -1,13 +1,24 @@
 import { apiClient } from '@/shared/api'
 import type { PageResponse } from '@/shared/api'
-import type { PostDto } from '../model/types'
+import type { FeedCategory, FeedTab, PostDto } from '../model/types'
 
 export async function getPost(id: string): Promise<PostDto> {
   const { data } = await apiClient.get<PostDto>(`/posts/${encodeURIComponent(id)}`)
   return data
 }
 
-export async function getPosts(page = 0, size = 10): Promise<PageResponse<PostDto>> {
-  const { data } = await apiClient.get<PageResponse<PostDto>>('/posts', { params: { page, size } })
+export type GetPostsParams = {
+  page?: number
+  size?: number
+  tab?: FeedTab
+  filters?: readonly FeedCategory[]
+}
+
+// ASSUMPTION: verify against OpenAPI (backend docs unavailable): `tab` and a comma-separated `category` query params
+export async function getPosts({ page = 0, size = 10, tab, filters }: GetPostsParams = {}): Promise<PageResponse<PostDto>> {
+  const params: Record<string, string | number> = { page, size }
+  if (tab) params.tab = tab
+  if (filters && filters.length > 0) params.category = filters.join(',')
+  const { data } = await apiClient.get<PageResponse<PostDto>>('/posts', { params })
   return data
 }
