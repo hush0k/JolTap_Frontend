@@ -39,7 +39,7 @@
 - [x] **Шаг 2, пункт 0. Инфраструктура моков/Query** (MSW, QueryProvider, VITE_USE_MOCKS; коммит: d09ad60)
 - [ ] **Шаг 2. entities**: route (RouteCard) — после экспорта бордов.
   - [x] rank (RankProgress; коммит: 01a5b36)
-  - [ ] user (UserCard)
+  - [x] user (UserCard; коммит: ec33070)
   - [ ] post (PostCard)
 - [ ] **Шаг 3. features**: like-post, follow-user, create-post (на MSW-моках).
 - [ ] **Шаг 4. widgets**: Header, BottomTabBar; проверка в браузере 375/1440.
@@ -62,7 +62,9 @@
 ## Следующая задача (передача после /clear): Шаг 2 entities
 Сделано (cde938e): 11 компонентов выровнены по макету, покрыты тестами и ревью: Chip, Tag, Badge, CounterBadge, RankChip, Avatar, AvatarGroup, Toast, Tooltip, Skeleton(+SkeletonGroup), SectionHeader. Новые токены: `text-badge`, `text-counter`, `text-heading-lg`, `animate-shimmer`, `animate-toast-progress`; новые ключи `ui.*` (ru/kk/en). Изменения API: Tag без `small`, + `icon`/тона; Badge тона ok/idle/line/bad; CounterBadge `dot`/`tone`; RankChip `level`+`label`; Avatar размеры 24–112 + `status`; AvatarGroup `dense`, aria-label «+N» через `ui.more`; Toast `kind`/`onAction`/`actionLabel`, onClose в ref; Tooltip: aria-describedby на триггере (cloneElement); SectionHeader `subtitle`/`onAll`/`href`/`action`. Разовые сырые размеры описаны в DESIGN.md («Raw component dimensions»).
 Сделано: entities/rank (RankProgress, rankProgress.ts, locales ru/kk/en, namespace `rank` в app/i18n/resources.ts). Допущения: RankDto выдуман (OpenAPI недоступен), поле `code` не подтверждено; названия 5 уровней — заглушки «Уровень N»; kk-перевод проверить носителем.
-Дальше: entities/user → entities/post, каждый builder → tester → reviewer → коммит.
+Сделано: entities/user (UserCard compact/full, UserAvatar, UserCardSkeleton, useUser, мок `*/users/:id`, namespace `user` в app/i18n/resources.ts; ec33070).
+Дальше: entities/post (макет `project/PostCard.dc.html`): planner → ок → builder → tester → reviewer → коммит. Follow-кнопка (`project/Follow.dc.html`, «Подписаться»/«Вы подписаны» с галочкой, aria-pressed) собирается в features/follow-user через слот `actions`. RouteCard отложен до экспорта бордов.
+Долг user: нет браузерной проверки 375/1440; тесты focus-класса, href+onClick, a11y скелетона; UserAvatar дублирует shared Avatar (размеры 44/72); RankChip compact ужат через `h-5! gap-1.5! px-2!` (лучше проп `size="sm"`); `rankSlot` в compact игнорируется; мок `*/users/:id` слишком широкий (привязать к base URL apiClient); override steiger `fsd/no-public-api-sidestep` для `src/app/mocks/**` и тестов шире нужного; `routesCount` опционален (`?? 0`), DTO выдуманные.
 Долг rank: `RankLevel` объявлен дважды (entities/rank/model/types.ts и shared/ui/RankChip); нет теста у shared/ui/ProgressBar; дубли тестов (it.each); округление в UI, а не в lib.
 Мок-инфраструктура готова: `src/shared/api/mocks/{browser,server,startWorker}.ts`, `src/app/mocks/{handlers,index}.ts` (`enableMocking()`), `src/app/query/QueryProvider.tsx` (фабрика `createQueryClient()`, staleTime 60с, retry 1). Хендлеры слайсов добавлять spread-ом в `src/app/mocks/handlers.ts`. `env.useMocks` выключен в PROD. В msw 3.x вместо `onUnhandledRequest` — `onUnhandledFrame` (setup.ts). `public` добавлен в globalIgnores eslint.
 Долг: на /register при 375px не видны шапка «JolTap» и ссылка «Already have an account? Log in» (есть на 1440) — сверить с макетом. Незакоммиченные `src/app/dev/` и `router.tsx` — не мои, судьба неизвестна. Открытые вопросы: бэкенд/OpenAPI для сверки DTO (пока допущения), названия 5 уровней ранга, карусель фото или одно изображение в PostCard.
