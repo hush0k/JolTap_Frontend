@@ -15,6 +15,7 @@ import { newRoutePageLocales } from '@/pages/new-route/locales'
 import { searchPageLocales } from '@/pages/search/locales'
 import { profilePageLocales } from '@/pages/profile/locales'
 import { headerLocales } from '@/widgets/header/locales'
+import { bottomTabBarLocales } from '@/widgets/bottom-tab-bar/locales'
 import { datePickerLocales } from '@/shared/ui/DatePicker/locales'
 
 // Реестр неймспейсов: каждый слайс держит переводы у себя в locales/,
@@ -36,6 +37,7 @@ export const namespaces = {
   searchPage: searchPageLocales,
   profilePage: profilePageLocales,
   header: headerLocales,
+  bottomTabBar: bottomTabBarLocales,
   common: commonLocales,
 }
 

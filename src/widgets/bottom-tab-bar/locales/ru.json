@@ -1,0 +1,16 @@
+{
+  "tabBar": {
+    "nav": "Основная навигация",
+    "home": "Главная",
+    "search": "Поиск",
+    "create": "Создать",
+    "closeMenu": "Закрыть меню",
+    "createMenu": "Создать",
+    "friends": "Попутчики",
+    "friendsWithBadge": "Попутчики, новых: {{count}}",
+    "profile": "Профиль",
+    "createRoute": "Маршрут",
+    "createPost": "Пост",
+    "findCompanions": "Найти попутчиков"
+  }
+}

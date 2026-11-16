@@ -1,0 +1,16 @@
+{
+  "tabBar": {
+    "nav": "Main navigation",
+    "home": "Home",
+    "search": "Search",
+    "create": "Create",
+    "closeMenu": "Close menu",
+    "createMenu": "Create",
+    "friends": "Companions",
+    "friendsWithBadge": "Companions, {{count}} new",
+    "profile": "Profile",
+    "createRoute": "Route",
+    "createPost": "Post",
+    "findCompanions": "Find companions"
+  }
+}

@@ -7,6 +7,7 @@ import { renderWithI18n } from '@/shared/lib/testing'
 import { userHandlers } from '@/entities/user/mocks'
 import { HomePage } from '@/pages/home'
 import { homePageLocales } from '@/pages/home/locales'
+import { bottomTabBarLocales } from '@/widgets/bottom-tab-bar/locales'
 import { headerLocales } from '@/widgets/header/locales'
 import { AppLayout } from './AppLayout'
 
@@ -21,7 +22,7 @@ describe('AppLayout', () => {
       <QueryClientProvider client={queryClient}>
         <RouterProvider router={router} />
       </QueryClientProvider>,
-      { header: headerLocales.en, homePage: homePageLocales.en },
+      { header: headerLocales.en, bottomTabBar: bottomTabBarLocales.en, homePage: homePageLocales.en },
     )
     expect(await screen.findByRole('link', { name: /Aigerim Sadykova/ })).toBeInTheDocument()
     expect(screen.getByRole('banner')).toBeInTheDocument()

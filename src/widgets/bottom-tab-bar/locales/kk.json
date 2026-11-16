@@ -1,0 +1,16 @@
+{
+  "tabBar": {
+    "nav": "Негізгі навигация",
+    "home": "Басты бет",
+    "search": "Іздеу",
+    "create": "Жасау",
+    "closeMenu": "Мәзірді жабу",
+    "createMenu": "Жасау",
+    "friends": "Серіктестер",
+    "friendsWithBadge": "Серіктестер, жаңасы: {{count}}",
+    "profile": "Профиль",
+    "createRoute": "Маршрут",
+    "createPost": "Пост",
+    "findCompanions": "Серік табу"
+  }
+}
