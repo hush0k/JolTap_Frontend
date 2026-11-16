@@ -37,7 +37,10 @@
   - [x] SectionHeader (сверено с макетом, тесты и ревью, коммит: cde938e); EmptyState, ProgressBar (без тестов, ревью и сверки с макетом, коммит: 189de28)
   - [~] DatePicker, Alert (рестайл): Alert и Select переведены на lucide (Select 52/8); DatePicker не тронут (react-icons, rounded-full, попап 24 — см. замечания шага 0)
 - [x] **Шаг 2, пункт 0. Инфраструктура моков/Query** (MSW, QueryProvider, VITE_USE_MOCKS; коммит: d09ad60)
-- [ ] **Шаг 2. entities**: user (UserCard), rank (RankProgress), post (PostCard); route (RouteCard) — после экспорта бордов.
+- [ ] **Шаг 2. entities**: route (RouteCard) — после экспорта бордов.
+  - [x] rank (RankProgress; коммит: см. git log «Add entities/rank slice»)
+  - [ ] user (UserCard)
+  - [ ] post (PostCard)
 - [ ] **Шаг 3. features**: like-post, follow-user, create-post (на MSW-моках).
 - [ ] **Шаг 4. widgets**: Header, BottomTabBar; проверка в браузере 375/1440.
 - [ ] **Шаг 5. тесты поведения** по всем слайсам.
@@ -58,7 +61,9 @@
 
 ## Следующая задача (передача после /clear): Шаг 2 entities
 Сделано (cde938e): 11 компонентов выровнены по макету, покрыты тестами и ревью: Chip, Tag, Badge, CounterBadge, RankChip, Avatar, AvatarGroup, Toast, Tooltip, Skeleton(+SkeletonGroup), SectionHeader. Новые токены: `text-badge`, `text-counter`, `text-heading-lg`, `animate-shimmer`, `animate-toast-progress`; новые ключи `ui.*` (ru/kk/en). Изменения API: Tag без `small`, + `icon`/тона; Badge тона ok/idle/line/bad; CounterBadge `dot`/`tone`; RankChip `level`+`label`; Avatar размеры 24–112 + `status`; AvatarGroup `dense`, aria-label «+N» через `ui.more`; Toast `kind`/`onAction`/`actionLabel`, onClose в ref; Tooltip: aria-describedby на триггере (cloneElement); SectionHeader `subtitle`/`onAll`/`href`/`action`. Разовые сырые размеры описаны в DESIGN.md («Raw component dimensions»).
-Дальше: шаг 2 entities (user, rank, post) — по порядку rank → user → post, каждый builder → tester → reviewer → коммит.
+Сделано: entities/rank (RankProgress, rankProgress.ts, locales ru/kk/en, namespace `rank` в app/i18n/resources.ts). Допущения: RankDto выдуман (OpenAPI недоступен), поле `code` не подтверждено; названия 5 уровней — заглушки «Уровень N»; kk-перевод проверить носителем.
+Дальше: entities/user → entities/post, каждый builder → tester → reviewer → коммит.
+Долг rank: `RankLevel` объявлен дважды (entities/rank/model/types.ts и shared/ui/RankChip); нет теста у shared/ui/ProgressBar; дубли тестов (it.each); округление в UI, а не в lib.
 Мок-инфраструктура готова: `src/shared/api/mocks/{browser,server,startWorker}.ts`, `src/app/mocks/{handlers,index}.ts` (`enableMocking()`), `src/app/query/QueryProvider.tsx` (фабрика `createQueryClient()`, staleTime 60с, retry 1). Хендлеры слайсов добавлять spread-ом в `src/app/mocks/handlers.ts`. `env.useMocks` выключен в PROD. В msw 3.x вместо `onUnhandledRequest` — `onUnhandledFrame` (setup.ts). `public` добавлен в globalIgnores eslint.
 Долг: на /register при 375px не видны шапка «JolTap» и ссылка «Already have an account? Log in» (есть на 1440) — сверить с макетом. Незакоммиченные `src/app/dev/` и `router.tsx` — не мои, судьба неизвестна. Открытые вопросы: бэкенд/OpenAPI для сверки DTO (пока допущения), названия 5 уровней ранга, карусель фото или одно изображение в PostCard.
 Долг: сверка с макетом для Modal; тесты и сверка для EmptyState, ProgressBar; тест Tabs, Chip disabled, AvatarGroup keyboard; проверка в браузере 375/1440 (в т.ч. клиппинг focus outline у Tabs); Toast: пауза таймера/прогресса при hover/focus, провайдер/стек (макс 3), 4с коротко для WCAG 2.2.1; Tooltip без touch-пути и не hoverable (WCAG 1.4.13); Modal: риск Esc при Tooltip в фокусе (закрывает оба), focusin-ловушка без inert, возможный портал; DatePicker рестайл (убрать rounded-full, попап радиус 12, react-icons → lucide).
