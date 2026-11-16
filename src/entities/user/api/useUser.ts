@@ -3,6 +3,7 @@ import { getUser } from './getUser'
 
 export const userKeys = {
   all: ['user'] as const,
+  me: ['user', 'me'] as const,
   detail: (id: string) => [...userKeys.all, 'detail', id] as const,
 }
 

@@ -32,9 +32,24 @@ export const userFixtures: UserDto[] = [
     followingCount: 58,
     routesCount: 214,
   },
+  {
+    id: 'u4',
+    username: 'new_traveler',
+    displayName: 'New Traveler',
+    avatarUrl: null,
+    rank: null,
+    followersCount: 0,
+    followingCount: 0,
+    routesCount: 0,
+  },
 ]
 
+// The signed-in user served by GET /users/me
+export const currentUserFixture: UserDto = userFixtures[0]
+
 export const userHandlers = [
+  // Must come before '/users/:id', otherwise "me" is treated as an id
+  http.get('*/users/me', () => HttpResponse.json(currentUserFixture)),
   http.get('*/users/:id', ({ params }) => {
     const user = userFixtures.find((u) => u.id === params.id)
     if (!user) return HttpResponse.json({ message: 'User not found' }, { status: 404 })

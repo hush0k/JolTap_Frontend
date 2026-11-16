@@ -7,7 +7,8 @@ export type UserDto = {
   username: string
   displayName: string | null
   avatarUrl: string | null
-  rank: { level: RankLevel; title: string }
+  // null until the user earns their first rank
+  rank: { level: RankLevel; title: string } | null
   followersCount: number
   followingCount: number
   routesCount?: number

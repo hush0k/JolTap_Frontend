@@ -44,6 +44,14 @@ const renderCard = (props: Partial<UserCardProps> = {}, instance = i18n) =>
 const statOf = (label: string) => screen.getByText(label).parentElement as HTMLElement
 
 describe('UserCard', () => {
+  describe('without a rank', () => {
+    it.each(['compact', 'full'] as const)('%s variant shows no rank chip', (variant) => {
+      renderCard({ variant, user: withUser({ rank: null }) })
+      expect(screen.getByText('Aigerim Sadykova')).toBeInTheDocument()
+      expect(screen.queryByText(/LVL/)).not.toBeInTheDocument()
+    })
+  })
+
   describe('compact variant', () => {
     it('shows the display name and the rank level', () => {
       renderCard({ variant: 'compact' })
