@@ -26,15 +26,15 @@
   - [x] Switch — 35be24e
   - [x] Stepper — eb95819
   - [x] Select (без тестов и ревью, коммит: 189de28)
-  - [x] Chip, Tag, RankChip (без тестов и ревью, коммит: 189de28)
-  - [x] Badge, CounterBadge (без тестов и ревью, коммит: 189de28)
-  - [x] Avatar, AvatarGroup (без тестов и ревью, коммит: 189de28)
-  - [x] Tabs (без тестов и ревью, коммит: 189de28)
-  - [x] Toast/Snackbar (без тестов и ревью, коммит: 189de28)
-  - [x] Tooltip (без тестов и ревью, коммит: 189de28)
-  - [x] Modal/Sheet/Drawer (без тестов и ревью, коммит: 189de28)
-  - [x] Skeleton (без тестов и ревью, коммит: 189de28)
-  - [x] EmptyState, SectionHeader, ProgressBar (без тестов и ревью, коммит: 189de28)
+  - [x] Chip, Tag, RankChip (сверено с макетом, тесты и ревью, коммит: cde938e)
+  - [x] Badge, CounterBadge (сверено с макетом, тесты и ревью, коммит: cde938e)
+  - [x] Avatar, AvatarGroup (сверено с макетом, тесты и ревью, коммит: cde938e)
+  - [x] Tabs (без нового теста и сверки; только focus offset 2px в cde938e; базово 189de28)
+  - [x] Toast/Snackbar (сверено с макетом, тесты и ревью, коммит: cde938e)
+  - [x] Tooltip (сверено с макетом, тесты и ревью, коммит: cde938e)
+  - [x] Modal/Sheet/Drawer (без тестов, ревью и сверки с макетом, коммит: 189de28)
+  - [x] Skeleton (сверено с макетом, тесты и ревью, коммит: cde938e)
+  - [x] SectionHeader (сверено с макетом, тесты и ревью, коммит: cde938e); EmptyState, ProgressBar (без тестов, ревью и сверки с макетом, коммит: 189de28)
   - [~] DatePicker, Alert (рестайл): Alert и Select переведены на lucide (Select 52/8); DatePicker не тронут (react-icons, rounded-full, попап 24 — см. замечания шага 0)
 - [ ] **Шаг 2. entities**: user (UserCard), rank (RankProgress), post (PostCard); route (RouteCard) — после экспорта бордов.
 - [ ] **Шаг 3. features**: like-post, follow-user, create-post (на MSW-моках).
@@ -56,7 +56,9 @@
 - [ ] Экспорт бордов RouteCard / RouteExpenseKinds / RoutePost
 
 ## Следующая задача (передача после /clear): Шаг 2 entities
-Сделано быстро по DESIGN.md без макета (артефакт не прочитан, инструмента не было), без тестов и ревью: Select, Chip, Tag, RankChip, Badge, CounterBadge, Avatar, AvatarGroup, Tabs, Toast, Tooltip, Modal (sheet/modal/drawer), Skeleton, EmptyState, SectionHeader, ProgressBar; общие строки `ui.close`, `ui.more` в common (ru/kk/en). Дальше: шаг 2 entities (user, rank, post). Долг: тесты и ревью этих компонентов, сверка с макетом, проверка в браузере 375/1440, DatePicker рестайл, Toast без провайдера/стека (один экземпляр), Tooltip только hover/focus, Modal без блокировки скролла body.
+Сделано (cde938e): 11 компонентов выровнены по макету, покрыты тестами и ревью: Chip, Tag, Badge, CounterBadge, RankChip, Avatar, AvatarGroup, Toast, Tooltip, Skeleton(+SkeletonGroup), SectionHeader. Новые токены: `text-badge`, `text-counter`, `text-heading-lg`, `animate-shimmer`, `animate-toast-progress`; новые ключи `ui.*` (ru/kk/en). Изменения API: Tag без `small`, + `icon`/тона; Badge тона ok/idle/line/bad; CounterBadge `dot`/`tone`; RankChip `level`+`label`; Avatar размеры 24–112 + `status`; AvatarGroup `dense`, aria-label «+N» через `ui.more`; Toast `kind`/`onAction`/`actionLabel`, onClose в ref; Tooltip: aria-describedby на триггере (cloneElement); SectionHeader `subtitle`/`onAll`/`href`/`action`. Разовые сырые размеры описаны в DESIGN.md («Raw component dimensions»).
+Дальше: шаг 2 entities (user, rank, post).
+Долг: тесты и сверка с макетом для Modal, EmptyState, ProgressBar, Select; тест Tabs, Chip disabled, AvatarGroup keyboard; проверка в браузере 375/1440 (в т.ч. клиппинг focus outline у Tabs); Toast: пауза таймера/прогресса при hover/focus, провайдер/стек (макс 3), 4с коротко для WCAG 2.2.1; Tooltip без touch-пути и не hoverable (WCAG 1.4.13); Modal не блокирует скролл body; DatePicker рестайл (убрать rounded-full, попап радиус 12, react-icons → lucide).
 (Предыдущий статус ниже.)
 Статус: Stepper + долг (a2731d2) и settings (e27af75) закоммичены. Button, IconButton, Fab, Input (ac514e2), Textarea (4cef3c3), SearchInput (84c5de9), Checkbox (f03dee2), Radio (4a36276), Switch (35be24e), Stepper (eb95819) закоммичены. Дальше: Select → остальное из шага 1. Каждая задача: planner → ок пользователя → builder → tester → reviewer → коммит → отметить здесь.
 
