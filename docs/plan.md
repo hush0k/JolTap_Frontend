@@ -38,7 +38,7 @@
   - [~] DatePicker, Alert (рестайл): Alert и Select переведены на lucide (Select 52/8); DatePicker не тронут (react-icons, rounded-full, попап 24 — см. замечания шага 0)
 - [x] **Шаг 2, пункт 0. Инфраструктура моков/Query** (MSW, QueryProvider, VITE_USE_MOCKS; коммит: d09ad60)
 - [ ] **Шаг 2. entities**: route (RouteCard) — после экспорта бордов.
-  - [x] rank (RankProgress; коммит: см. git log «Add entities/rank slice»)
+  - [x] rank (RankProgress; коммит: 01a5b36)
   - [ ] user (UserCard)
   - [ ] post (PostCard)
 - [ ] **Шаг 3. features**: like-post, follow-user, create-post (на MSW-моках).
