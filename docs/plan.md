@@ -25,7 +25,7 @@
   - [x] Radio — 4a36276
   - [x] Switch — 35be24e
   - [x] Stepper — eb95819
-  - [x] Select (без тестов и ревью, коммит: 189de28)
+  - [x] Select (тесты, ревью, 52/8, fieldStateClasses, error/hint; коммит: 68b3bb1; сверка с макетом — позже)
   - [x] Chip, Tag, RankChip (сверено с макетом, тесты и ревью, коммит: cde938e)
   - [x] Badge, CounterBadge (сверено с макетом, тесты и ревью, коммит: cde938e)
   - [x] Avatar, AvatarGroup (сверено с макетом, тесты и ревью, коммит: cde938e)
@@ -58,9 +58,9 @@
 ## Следующая задача (передача после /clear): Шаг 2 entities
 Сделано (cde938e): 11 компонентов выровнены по макету, покрыты тестами и ревью: Chip, Tag, Badge, CounterBadge, RankChip, Avatar, AvatarGroup, Toast, Tooltip, Skeleton(+SkeletonGroup), SectionHeader. Новые токены: `text-badge`, `text-counter`, `text-heading-lg`, `animate-shimmer`, `animate-toast-progress`; новые ключи `ui.*` (ru/kk/en). Изменения API: Tag без `small`, + `icon`/тона; Badge тона ok/idle/line/bad; CounterBadge `dot`/`tone`; RankChip `level`+`label`; Avatar размеры 24–112 + `status`; AvatarGroup `dense`, aria-label «+N» через `ui.more`; Toast `kind`/`onAction`/`actionLabel`, onClose в ref; Tooltip: aria-describedby на триггере (cloneElement); SectionHeader `subtitle`/`onAll`/`href`/`action`. Разовые сырые размеры описаны в DESIGN.md («Raw component dimensions»).
 Дальше: шаг 2 entities (user, rank, post).
-Долг: тесты и сверка с макетом для Modal, EmptyState, ProgressBar, Select; тест Tabs, Chip disabled, AvatarGroup keyboard; проверка в браузере 375/1440 (в т.ч. клиппинг focus outline у Tabs); Toast: пауза таймера/прогресса при hover/focus, провайдер/стек (макс 3), 4с коротко для WCAG 2.2.1; Tooltip без touch-пути и не hoverable (WCAG 1.4.13); Modal не блокирует скролл body; DatePicker рестайл (убрать rounded-full, попап радиус 12, react-icons → lucide).
+Долг: тесты и сверка с макетом для Modal, EmptyState, ProgressBar; тест Tabs, Chip disabled, AvatarGroup keyboard; проверка в браузере 375/1440 (в т.ч. клиппинг focus outline у Tabs); Toast: пауза таймера/прогресса при hover/focus, провайдер/стек (макс 3), 4с коротко для WCAG 2.2.1; Tooltip без touch-пути и не hoverable (WCAG 1.4.13); Modal не блокирует скролл body; DatePicker рестайл (убрать rounded-full, попап радиус 12, react-icons → lucide).
 (Предыдущий статус ниже.)
-Статус: Stepper + долг (a2731d2) и settings (e27af75) закоммичены. Button, IconButton, Fab, Input (ac514e2), Textarea (4cef3c3), SearchInput (84c5de9), Checkbox (f03dee2), Radio (4a36276), Switch (35be24e), Stepper (eb95819) закоммичены. Дальше: Select → остальное из шага 1. Каждая задача: planner → ок пользователя → builder → tester → reviewer → коммит → отметить здесь.
+Статус: Stepper + долг (a2731d2) и settings (e27af75) закоммичены. Button, IconButton, Fab, Input (ac514e2), Textarea (4cef3c3), SearchInput (84c5de9), Checkbox (f03dee2), Radio (4a36276), Switch (35be24e), Stepper (eb95819) закоммичены. Select готов (68b3bb1). Дальше: Modal → ProgressBar → EmptyState → Tabs. Каждая задача: planner → ок пользователя → builder → tester → reviewer → коммит → отметить здесь.
 
 Stepper (сделан, спека в DESIGN.md): `− N +`, кнопки 44×44 pill, значение `text-num-lg` (новая утилита 20px mono), подпись как FieldLabel (`font-bold`, div + aria-labelledby), `step > 0` иначе 1, clamp по min/max, значение вне диапазона приводится clamp к [min, max]; на границах `aria-disabled` (фокус не теряется), при `disabled` нативный; высота 44px — решение (тач-таргет).
 
@@ -104,7 +104,6 @@ SearchInput (сделан): пилюля 44px `rounded-pill`, фон soft, бе�
 - Стиль файлов: двойные кавычки/4 пробела (как Input.tsx) vs остальной проект.
 
 ## Долг после Input
-- Select (`.input` в index.css ~241) остался 48/10, Input — 52/8; пометить в DESIGN.md, что Select не обновлён. В DESIGN.md нет резерва высоты подстроки (+20px) и gap-1.
 - Login на 375×667 переполняется на ~17px.
 - Тёмная тема не сверена; сверка с макетом не выполнена; имя `docs/DESIGN.md` vs `design.md`.
 - Токен высоты поля вместо `h-13`, `pl-11`, `pr-12`, `pr-24`, `pl-9`.
