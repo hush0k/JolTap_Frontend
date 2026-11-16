@@ -222,4 +222,38 @@ describe('IconButton', () => {
     expect(btn).not.toHaveClass('text-disabled-ink')
     expect(btn).not.toHaveClass('hover:bg-on-scrim/15')
   })
+
+  it('shape="round" is a circle instead of a field-radius square', () => {
+    render(<IconButton icon={Plus} aria-label="Add" shape="round" />)
+    const btn = screen.getByRole('button', { name: 'Add' })
+    expect(btn).toHaveClass('rounded-full')
+    expect(btn).not.toHaveClass('rounded-field')
+  })
+
+  it('lg is 40px visually with a 44px hit area', () => {
+    render(<IconButton icon={Plus} aria-label="Add" size="lg" />)
+    expect(screen.getByRole('button', { name: 'Add' })).toHaveClass('size-10', 'relative', 'before:-inset-0.5')
+  })
+
+  it('bordered has a hairline border and a transparent background', () => {
+    render(<IconButton icon={Plus} aria-label="Add" variant="bordered" />)
+    expect(screen.getByRole('button', { name: 'Add' })).toHaveClass('border', 'border-hairline', 'bg-transparent')
+  })
+
+  it('accent uses the mustard background with ink text', () => {
+    render(<IconButton icon={Plus} aria-label="Add" variant="accent" />)
+    expect(screen.getByRole('button', { name: 'Add' })).toHaveClass('bg-mustard-400', 'text-ink')
+  })
+
+  it('accent has no hover style', () => {
+    render(<IconButton icon={Plus} aria-label="Add" variant="accent" />)
+    expect(screen.getByRole('button', { name: 'Add' }).className).not.toMatch(/hover:/)
+  })
+
+  it('accent turns gray when disabled', () => {
+    render(<IconButton icon={Plus} aria-label="Add" variant="accent" disabled />)
+    const btn = screen.getByRole('button', { name: 'Add' })
+    expect(btn).toHaveClass('bg-disabled-bg', 'text-disabled-ink')
+    expect(btn).not.toHaveClass('bg-mustard-400')
+  })
 })

@@ -44,4 +44,10 @@ describe('RankChip', () => {
     expect(screen.getByTestId('chip')).toHaveClass('h-5')
     expect(screen.getByTestId('chip')).not.toHaveClass('h-8')
   })
+
+  it('is h-[18px] with size="xs"', () => {
+    renderUi(<RankChip level={2} size="xs" data-testid="chip" />)
+    expect(screen.getByTestId('chip')).toHaveClass('h-[18px]')
+    expect(screen.getByTestId('chip')).not.toHaveClass('h-8')
+  })
 })

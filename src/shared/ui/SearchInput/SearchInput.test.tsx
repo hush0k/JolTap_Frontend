@@ -161,4 +161,12 @@ describe('SearchInput', () => {
     expect(input).toHaveAttribute('placeholder', 'Where to?')
     expect(input).toHaveAttribute('name', 'q')
   })
+
+  it('is 40px high with size="sm" and 44px by default', () => {
+    const { rerender } = renderUi(<SearchInput />)
+    expect(screen.getByRole('searchbox')).toHaveClass('h-11')
+    rerender(<I18nextProvider i18n={i18n}><SearchInput size="sm" /></I18nextProvider>)
+    expect(screen.getByRole('searchbox')).toHaveClass('h-10')
+    expect(screen.getByRole('searchbox')).not.toHaveClass('h-11')
+  })
 })
