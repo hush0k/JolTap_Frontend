@@ -1,6 +1,7 @@
-import { type ReactNode, type SelectHTMLAttributes, useId } from "react";
+import { type ChangeEvent, type ReactNode, type SelectHTMLAttributes, useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { FieldLabel } from "@/shared/ui/Field";
+import { fieldStateClasses } from "@/shared/lib";
+import { FieldHint, FieldLabel } from "@/shared/ui/Field";
 
 export type SelectOption = {
     value: string
@@ -10,15 +11,32 @@ export type SelectOption = {
 type SelectProps = Omit<SelectHTMLAttributes<HTMLSelectElement>, "children"> & {
     label?: string
     badge?: ReactNode
+    hint?: string
+    error?: string
     options: SelectOption[]
     // Пустой пункт-подсказка, показывается, пока ничего не выбрано
     placeholder?: string
 }
 
-export function Select({ label, badge, options, placeholder, id, value, ...props }: SelectProps) {
+export function Select({
+    label, badge, hint, error, options, placeholder, id, value, defaultValue, onChange, className, disabled, ...props
+}: SelectProps) {
     const autoId = useId()
     const selectId = id ?? autoId
-    const isEmpty = value === "" || value === undefined
+    const hintId = `${selectId}-hint`
+    // With a placeholder, nothing is chosen by default, so the browser must show the placeholder option
+    const initialValue = defaultValue ?? (placeholder !== undefined ? "" : undefined)
+    const [uncontrolledValue, setUncontrolledValue] = useState(String(initialValue ?? ""))
+    const current = value !== undefined ? String(value) : uncontrolledValue
+    const isEmpty = current === "" && placeholder !== undefined
+    const message = error ?? hint
+    const state = disabled ? "disabled" : error ? "error" : "default"
+    const describedBy = [message ? hintId : undefined, props["aria-describedby"]].filter(Boolean).join(" ") || undefined
+
+    const handleChange = (event: ChangeEvent<HTMLSelectElement>) => {
+        setUncontrolledValue(event.target.value)
+        onChange?.(event)
+    }
 
     return (
         <div className={"flex flex-col gap-1 w-full"}>
@@ -28,7 +46,12 @@ export function Select({ label, badge, options, placeholder, id, value, ...props
                     {...props}
                     id={selectId}
                     value={value}
-                    className={`w-full input h-13 rounded-sm appearance-none pr-11 outline-none focus:border-primary disabled:cursor-not-allowed disabled:bg-surface-soft ${isEmpty ? "text-ink-muted" : ""}`}
+                    defaultValue={value === undefined ? initialValue : undefined}
+                    onChange={handleChange}
+                    disabled={disabled}
+                    aria-invalid={error ? true : props["aria-invalid"]}
+                    aria-describedby={describedBy}
+                    className={`h-13 w-full appearance-none rounded-sm border pl-4 pr-11 text-body ${!disabled && isEmpty ? "text-ink-muted!" : ""} ${fieldStateClasses(state)} ${className ?? ""}`}
                 >
                     {placeholder !== undefined && <option value="" disabled>{placeholder}</option>}
                     {options.map((option) => (
@@ -43,6 +66,7 @@ export function Select({ label, badge, options, placeholder, id, value, ...props
                     className={"pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-ink-muted"}
                 />
             </div>
+            <FieldHint id={hintId} message={message} variant={error ? "error" : "hint"} />
         </div>
     )
 }

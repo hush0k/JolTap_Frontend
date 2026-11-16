@@ -693,7 +693,7 @@ AvatarGroup: размер 40, перекрытие -12px; `dense` — 32 и -8px
 
 ### Остальные компоненты shared/ui
 
-Chip, Tag, Badge, CounterBadge, RankChip, Avatar, AvatarGroup, Toast, Tooltip, Skeleton, SectionHeader сверены с макетом (см. разделы выше). Tabs, Modal, EmptyState, ProgressBar проверены по общим правилам (тач 44, focus 2px со смещением 2px, reduced-motion). Select приведён к полям: 52/8, lucide `ChevronDown`.
+Chip, Tag, Badge, CounterBadge, RankChip, Avatar, AvatarGroup, Toast, Tooltip, Skeleton, SectionHeader сверены с макетом (см. разделы выше). Tabs, Modal, EmptyState, ProgressBar проверены по общим правилам (тач 44, focus 2px со смещением 2px, reduced-motion). Select приведён к полям: высота 52, радиус 8 (`rounded-sm`), не 48/10; состояния через `fieldStateClasses` (focus 2px, error, disabled), пропсы `error`/`hint` с `aria-invalid`/`aria-describedby`, lucide `ChevronDown`.
 
 ### Rating
 

@@ -272,17 +272,6 @@
     @apply border border-border-strong bg-transparent text-ink;
   }
 
-  .input {
-    @apply h-12 w-full rounded-field border border-border-strong bg-card px-4 text-body text-ink placeholder:text-ink-muted;
-    transition: border-color 0.3s ease-out, box-shadow 0.3s ease-out;
-  }
-
-  .input-error,
-  .input[aria-invalid='true'] {
-    @apply border-danger;
-    box-shadow: inset 0 0 0 1px var(--jt-danger);
-  }
-
   .card {
     @apply rounded-md bg-card shadow-card;
   }
