@@ -741,6 +741,11 @@ Chip, Tag, Badge, CounterBadge, RankChip, Avatar, AvatarGroup, Toast, Tooltip, S
 
 Поле поиска (макет приоритетнее): пилюля (`rounded-pill`), высота 44, фон `surface-soft`, без рамки, лупа слева (lucide `Search` 20px, `ink-muted`), отступы `pl-[46px] pr-12`. Шрифт 16px (`text-base`), а не 15px макета: иначе iOS Safari зумит страницу при фокусе. Кнопка очистки (`X` 14px) видна только при непустом значении и не disabled: визуально 28px, пилюля на `card`, область нажатия 44×44 через `::before`. Подпись `sr-only` (по умолчанию `field.search`), `type=search`, нативный крестик скрыт. Focus — кольцо `focus-ring` 2px. Esc и debounce не реализованы.
 
+### Header
+
+Десктопная шапка (макет `Header.dc.html`), виджет `widgets/header`, видна с `lg` (`hidden lg:block`); на мобильной ширине навигация — BottomTabBar. Высота 72, фон `surface`, нижняя граница `hairline`, контейнер `max-w 1280`, `px-8`, `gap-6`. Слева лого «JolTap» 22/600, letter-spacing −0.2. Поиск 260×40 (`SearchInput size="sm"`, лупа 18, крестик 28); submit → `/search?q=`. Навигация: пилюли h40 `px-3.5`, активная `active-bg`/`active-ink` (`aria-current=page`), hover `surface-soft`. Справа: переключатель языка (кнопка h40, рамка `hairline`, `rounded-full`, Globe + RU + ChevronDown; listbox w200, p6, радиус 12, опция h40 радиус 8, выбранная `active-bg`/`active-ink` + галочка; ~98×40), переключатель темы (40 круг с рамкой, Moon/Sun), «+» (40 круг, `mustard-400`/`ink`, hover в макете не задан) → `/routes/new`, разделитель 1×28, профиль (h52, Avatar 40, имя 14/600, `@username` + RankChip `xs` h18 с названием ранга либо «· без ранга» + HelpCircle 14 «Как получить ранг?», ChevronDown 16 `ink-muted`; ~278×52, без ранга ~219×52) → `/profile`.
+Новые пропсы shared: `IconButton size="lg"`, `shape="round"`, `variant="bordered" | "accent"`; `RankChip size="xs"`; `SearchInput size="sm"`. `UserDto.rank` может быть `null` (пользователь без ранга); текущий пользователь — `GET /users/me`.
+
 ### Raw component dimensions
 
 Разовые размеры в компонентах shared/ui, не вынесенные в токены: Toast `bottom-[92px]` (над нижней навигацией), `max-w-[440px]`, прогресс `h-[3px]`; Tooltip `max-w-[220px]`, `duration-[120ms]`; Chip `active:scale-[.97]`; Tabs `border-b-[3px]`.

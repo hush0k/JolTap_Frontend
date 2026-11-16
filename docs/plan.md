@@ -42,7 +42,9 @@
   - [x] user (UserCard; коммит: ec33070)
   - [x] post (PostCard, PostCardSkeleton, PostLightbox; коммиты: e7a898c Modal fullscreen, 774e515 слайс, 9eb5d3e docs, cd702ba тесты, 929cc14 фикс resize карусели и SVG-моков, 631ffab комментарий; ревью: d3ca55d shared IconButton/RankChip/Modal, 5e0d7d0 rework post)
 - [ ] **Шаг 3. features**: like-post, follow-user, create-post (на MSW-моках).
-- [ ] **Шаг 4. widgets**: Header, BottomTabBar; проверка в браузере 375/1440.
+- [ ] **Шаг 4. widgets**:
+  - [x] Header (десктоп, с `lg`; коммит: 952e65e)
+  - [ ] BottomTabBar (мобильная навигация, `project/BottomTabBar.dc.html`); проверка в браузере 375/1440.
 - [ ] **Шаг 5. тесты поведения** по всем слайсам.
 
 ## Замечания ревью шага 0 (учесть в шаге 1)
@@ -59,7 +61,12 @@
 - [ ] UI-переключатель темы
 - [ ] Экспорт бордов RouteCard / RouteExpenseKinds / RoutePost
 
-## Следующая задача (передача после /clear): Шаг 3 features
+## Следующая задача (передача после /clear): BottomTabBar
+Сделано: widgets/header (Header, LanguageSwitcher, ThemeToggle, ProfileLink, locales ru/kk/en), `app/layouts/AppLayout`, `shared/lib/theme` (useTheme), `useCurrentUser` + мок `GET /users/me`, `UserDto.rank` nullable, shared: IconButton size/shape/variant, RankChip `xs`, SearchInput `sm`; страницы-заглушки `/`, `/routes`, `/friends`, `/rating`, `/routes/new`, `/search`, `/profile` (TEMPORARY). Проверено tester'ом на 1440; на 375 шапка скрыта. Спека в DESIGN.md («Header»). build/lint/test (750) зелёные.
+Дальше: BottomTabBar и мобильная навигация по `project/BottomTabBar.dc.html` — на 375px сейчас нет навигации (блокер мобильной версии). Затем features (like-post, follow-user, create-post).
+Долг Header: сверка `/users/me` и nullable rank с OpenAPI (бэкенд :8084 не отвечал); страницы-заглушки (по 3 json) заменить реальными; судьба `src/app/dev/` и dev/ui в router.tsx (не включены в коммиты, решение за пользователем); чанк ~887 kB (code-splitting); пилюля /routes активна на /routes/new; «+» как button; arbitrary-значения (`h-[72px]`, `text-[22px] tracking-[-0.2px]`, `max-w-[1280px]`, `h-[18px]`, `top-[11px]`) → токены; aria-label профиля не добавлен намеренно (перекрыл бы видимое имя); фикстура u4 без ранга влияет на тесты списков; kk-переводы проверить носителем.
+
+## Предыдущая передача: Шаг 3 features (post)
 Сделано: entities/post (774e515, тесты cd702ba, фиксы 929cc14/631ffab; ревью пройдено, критичного нет): PostCard (+PostHeader, PostActions, PostMosaic, PostCarousel, PostLightbox, PostCardSkeleton), usePost/postKeys, моки `/posts` и `/posts/:id` (привязаны к base URL), `public/mocks/post-1..7.svg`, namespace `post`. Modal получил `variant="fullscreen"`, токены `scrim-strong`/`on-scrim` (e7a898c). Спека в DESIGN.md («Пост»).
 Дальше: features like-post, save-post, share-post, follow-user (слот `actions`), меню «Ещё» (через `onMoreClick`/`moreSlot`), затем виджет ленты (нужен `useInfiniteQuery` поверх `getPosts`). RouteCard отложен.
 Закрыто по ревью post (d3ca55d, 5e0d7d0): порядок блоков, aria-label лайка/комментариев/сохранения, портал лайтбокса/Modal, `tone="onScrim"`/`size="sm"` вместо `!`-оверрайдов (в post/shared), чип места по макету, DESIGN.md дополнен, `lib/testing` → `shared/lib/testing`.
