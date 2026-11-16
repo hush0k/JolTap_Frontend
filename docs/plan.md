@@ -32,7 +32,7 @@
   - [x] Tabs (без нового теста и сверки; только focus offset 2px в cde938e; базово 189de28)
   - [x] Toast/Snackbar (сверено с макетом, тесты и ревью, коммит: cde938e)
   - [x] Tooltip (сверено с макетом, тесты и ревью, коммит: cde938e)
-  - [x] Modal/Sheet/Drawer (без тестов, ревью и сверки с макетом, коммит: 189de28)
+  - [x] Modal/Sheet/Drawer (тесты, ревью, скролл-лок; без сверки с макетом; доработка закоммичена после 189de28)
   - [x] Skeleton (сверено с макетом, тесты и ревью, коммит: cde938e)
   - [x] SectionHeader (сверено с макетом, тесты и ревью, коммит: cde938e); EmptyState, ProgressBar (без тестов, ревью и сверки с макетом, коммит: 189de28)
   - [~] DatePicker, Alert (рестайл): Alert и Select переведены на lucide (Select 52/8); DatePicker не тронут (react-icons, rounded-full, попап 24 — см. замечания шага 0)
@@ -58,9 +58,9 @@
 ## Следующая задача (передача после /clear): Шаг 2 entities
 Сделано (cde938e): 11 компонентов выровнены по макету, покрыты тестами и ревью: Chip, Tag, Badge, CounterBadge, RankChip, Avatar, AvatarGroup, Toast, Tooltip, Skeleton(+SkeletonGroup), SectionHeader. Новые токены: `text-badge`, `text-counter`, `text-heading-lg`, `animate-shimmer`, `animate-toast-progress`; новые ключи `ui.*` (ru/kk/en). Изменения API: Tag без `small`, + `icon`/тона; Badge тона ok/idle/line/bad; CounterBadge `dot`/`tone`; RankChip `level`+`label`; Avatar размеры 24–112 + `status`; AvatarGroup `dense`, aria-label «+N» через `ui.more`; Toast `kind`/`onAction`/`actionLabel`, onClose в ref; Tooltip: aria-describedby на триггере (cloneElement); SectionHeader `subtitle`/`onAll`/`href`/`action`. Разовые сырые размеры описаны в DESIGN.md («Raw component dimensions»).
 Дальше: шаг 2 entities (user, rank, post).
-Долг: тесты и сверка с макетом для Modal, EmptyState, ProgressBar; тест Tabs, Chip disabled, AvatarGroup keyboard; проверка в браузере 375/1440 (в т.ч. клиппинг focus outline у Tabs); Toast: пауза таймера/прогресса при hover/focus, провайдер/стек (макс 3), 4с коротко для WCAG 2.2.1; Tooltip без touch-пути и не hoverable (WCAG 1.4.13); Modal не блокирует скролл body; DatePicker рестайл (убрать rounded-full, попап радиус 12, react-icons → lucide).
+Долг: сверка с макетом для Modal; тесты и сверка для EmptyState, ProgressBar; тест Tabs, Chip disabled, AvatarGroup keyboard; проверка в браузере 375/1440 (в т.ч. клиппинг focus outline у Tabs); Toast: пауза таймера/прогресса при hover/focus, провайдер/стек (макс 3), 4с коротко для WCAG 2.2.1; Tooltip без touch-пути и не hoverable (WCAG 1.4.13); Modal: риск Esc при Tooltip в фокусе (закрывает оба), focusin-ловушка без inert, возможный портал; DatePicker рестайл (убрать rounded-full, попап радиус 12, react-icons → lucide).
 (Предыдущий статус ниже.)
-Статус: Stepper + долг (a2731d2) и settings (e27af75) закоммичены. Button, IconButton, Fab, Input (ac514e2), Textarea (4cef3c3), SearchInput (84c5de9), Checkbox (f03dee2), Radio (4a36276), Switch (35be24e), Stepper (eb95819) закоммичены. Select готов (68b3bb1). Дальше: Modal → ProgressBar → EmptyState → Tabs. Каждая задача: planner → ок пользователя → builder → tester → reviewer → коммит → отметить здесь.
+Статус: Stepper + долг (a2731d2) и settings (e27af75) закоммичены. Button, IconButton, Fab, Input (ac514e2), Textarea (4cef3c3), SearchInput (84c5de9), Checkbox (f03dee2), Radio (4a36276), Switch (35be24e), Stepper (eb95819) закоммичены. Select готов (68b3bb1). Дальше: ProgressBar → EmptyState → Tabs. Каждая задача: planner → ок пользователя → builder → tester → reviewer → коммит → отметить здесь.
 
 Stepper (сделан, спека в DESIGN.md): `− N +`, кнопки 44×44 pill, значение `text-num-lg` (новая утилита 20px mono), подпись как FieldLabel (`font-bold`, div + aria-labelledby), `step > 0` иначе 1, clamp по min/max, значение вне диапазона приводится clamp к [min, max]; на границах `aria-disabled` (фокус не теряется), при `disabled` нативный; высота 44px — решение (тач-таргет).
 

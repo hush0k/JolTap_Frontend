@@ -189,6 +189,12 @@
 
   --animate-shimmer: shimmer 1.5s infinite;
   --animate-toast-progress: toast-progress linear forwards;
+  --animate-drawer-in: drawer-in 0.22s ease-out;
+
+  @keyframes drawer-in {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+  }
 
   @keyframes shimmer {
     from { transform: translateX(-100%); }
