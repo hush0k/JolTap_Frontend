@@ -40,7 +40,7 @@
 - [ ] **Шаг 2. entities**: route (RouteCard) — после экспорта бордов.
   - [x] rank (RankProgress; коммит: 01a5b36)
   - [x] user (UserCard; коммит: ec33070)
-  - [ ] post (PostCard)
+  - [x] post (PostCard, PostCardSkeleton, PostLightbox; коммиты: e7a898c Modal fullscreen, 774e515)
 - [ ] **Шаг 3. features**: like-post, follow-user, create-post (на MSW-моках).
 - [ ] **Шаг 4. widgets**: Header, BottomTabBar; проверка в браузере 375/1440.
 - [ ] **Шаг 5. тесты поведения** по всем слайсам.
@@ -59,7 +59,12 @@
 - [ ] UI-переключатель темы
 - [ ] Экспорт бордов RouteCard / RouteExpenseKinds / RoutePost
 
-## Следующая задача (передача после /clear): Шаг 2 entities
+## Следующая задача (передача после /clear): Шаг 3 features
+Сделано: entities/post (774e515): PostCard (+PostHeader, PostActions, PostMosaic, PostCarousel, PostLightbox, PostCardSkeleton), usePost/postKeys, моки `/posts` и `/posts/:id` (привязаны к base URL), `public/mocks/post-1..7.svg`, namespace `post`. Modal получил `variant="fullscreen"`, токены `scrim-strong`/`on-scrim` (e7a898c). Спека в DESIGN.md («Пост»).
+Дальше: features like-post, save-post, share-post, follow-user (слот `actions`), меню «Ещё» (через `onMoreClick`/`moreSlot`), затем виджет ленты (нужен `useInfiniteQuery` поверх `getPosts`). RouteCard отложен.
+Долг post: DTO выдуманные (ASSUMPTION, нет OpenAPI); нет проверки в браузере 375/1440; нет тестов свайпа/прокрутки карусели (jsdom); keydown лайтбокса на document; ключи `post.unlike/saved/morePhotos/likesCount/location/close` не используются; `lib/testing.tsx` лежит в lib слайса; тест PostCard «omits the location chip and text when absent» рендерит дважды; kk-перевод проверить носителем; мок-картинки — SVG-градиенты; сообщение aria-live «Ссылка скопирована» из макета не реализовано; долг `*/users/:id` в user остаётся.
+
+## Предыдущая передача: Шаг 2 entities
 Сделано (cde938e): 11 компонентов выровнены по макету, покрыты тестами и ревью: Chip, Tag, Badge, CounterBadge, RankChip, Avatar, AvatarGroup, Toast, Tooltip, Skeleton(+SkeletonGroup), SectionHeader. Новые токены: `text-badge`, `text-counter`, `text-heading-lg`, `animate-shimmer`, `animate-toast-progress`; новые ключи `ui.*` (ru/kk/en). Изменения API: Tag без `small`, + `icon`/тона; Badge тона ok/idle/line/bad; CounterBadge `dot`/`tone`; RankChip `level`+`label`; Avatar размеры 24–112 + `status`; AvatarGroup `dense`, aria-label «+N» через `ui.more`; Toast `kind`/`onAction`/`actionLabel`, onClose в ref; Tooltip: aria-describedby на триггере (cloneElement); SectionHeader `subtitle`/`onAll`/`href`/`action`. Разовые сырые размеры описаны в DESIGN.md («Raw component dimensions»).
 Сделано: entities/rank (RankProgress, rankProgress.ts, locales ru/kk/en, namespace `rank` в app/i18n/resources.ts). Допущения: RankDto выдуман (OpenAPI недоступен), поле `code` не подтверждено; названия 5 уровней — заглушки «Уровень N»; kk-перевод проверить носителем.
 Сделано: entities/user (UserCard compact/full, UserAvatar, UserCardSkeleton, useUser, мок `*/users/:id`, namespace `user` в app/i18n/resources.ts; ec33070).

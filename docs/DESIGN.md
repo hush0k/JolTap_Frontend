@@ -350,6 +350,22 @@ Button, Chip (с тегами и ранг-чипом), Tabs (вкладки-по
         "usage": "Затемнение под текстом поверх фото и под модалками."
       },
       {
+        "name": "scrim-strong",
+        "value": {
+          "light": "rgba(0, 0, 0, 0.92)",
+          "dark": "rgba(0, 0, 0, 0.92)"
+        },
+        "usage": "Фон полноэкранного просмотра фото (Modal variant=fullscreen)."
+      },
+      {
+        "name": "on-scrim",
+        "value": {
+          "light": "#ffffff",
+          "dark": "#ffffff"
+        },
+        "usage": "Текст и иконки поверх scrim и scrim-strong (счётчик +N, управление лайтбоксом)."
+      },
+      {
         "name": "success",
         "value": {
           "light": "#1f7a52",
@@ -696,6 +712,12 @@ AvatarGroup: размер 40, перекрытие -12px; `dense` — 32 и -8px
 ### Остальные компоненты shared/ui
 
 Chip, Tag, Badge, CounterBadge, RankChip, Avatar, AvatarGroup, Toast, Tooltip, Skeleton, SectionHeader сверены с макетом (см. разделы выше). Tabs, Modal, EmptyState, ProgressBar проверены по общим правилам (тач 44, focus 2px со смещением 2px, reduced-motion). Select приведён к полям: высота 52, радиус 8 (`rounded-sm`), не 48/10; состояния через `fieldStateClasses` (focus 2px, error, disabled), пропсы `error`/`hint` с `aria-invalid`/`aria-describedby`, lucide `ChevronDown`.
+
+### Пост (PostCard)
+
+Карточка `card`, радиус `lg` 24, `shadow-raised` (по макету, вместо `shadow-card` и радиуса 12 из правила Cards). «Поле» в макете = `card`. Шапка: Avatar 40, имя 15/600, под ним RankChip высотой 20 и относительное время 13px `ink-muted` (`Intl.RelativeTimeFormat`); справа кнопка «Ещё» 44×44 (`onMoreClick` или `moreSlot`). Текст длиннее 110 символов обрезается, кнопка «ещё/свернуть» высотой 44 (`aria-expanded`, `aria-controls`). Ряд действий: кнопки h44, счётчики DM Mono.
+
+Мозаика фото: блок h-60 `rounded-md`, сетка 2fr/1fr; одно фото занимает весь блок; при 2 фото второе занимает всю правую колонку (`row-span-2`); «+N» 18/600 `on-scrim` на `scrim`. Просмотр фото: Modal `variant="fullscreen"` на `scrim-strong`, текст и иконки `on-scrim`, карусель на scroll-snap, стрелки с `md`, счётчик «2 / 7» DM Mono с `aria-live=polite`, стрелки влево/вправо на клавиатуре.
 
 ### Rating
 
