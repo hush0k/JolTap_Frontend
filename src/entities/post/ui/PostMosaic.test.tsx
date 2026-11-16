@@ -42,6 +42,33 @@ describe('PostMosaic', () => {
     expect(screen.getByText('3 / 7')).toBeInTheDocument()
   })
 
+  it.each([4, 5, 7])('shows +%i on the third cell for %i photos', (n) => {
+    renderWithI18n(<PostMosaic images={make(n)} />)
+    expect(screen.getByText(`+${n - 3}`)).toBeInTheDocument()
+  })
+
+  it.each([1, 2, 3])('shows no counter for %i photos', (n) => {
+    renderWithI18n(<PostMosaic images={make(n)} />)
+    expect(screen.queryByText(/^\+\d+$/)).toBeNull()
+  })
+
+  it('returns focus to the photo that opened the lightbox', async () => {
+    renderWithI18n(<PostMosaic images={make(7)} />)
+    const cell = screen.getByRole('button', { name: 'Open photo 2 of 7' })
+    await userEvent.click(cell)
+    await userEvent.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(cell).toHaveFocus()
+  })
+
+  it('opens at the newly clicked photo after a previous close', async () => {
+    renderWithI18n(<PostMosaic images={make(7)} />)
+    await userEvent.click(screen.getByRole('button', { name: 'Open photo 2 of 7' }))
+    await userEvent.keyboard('{Escape}')
+    await userEvent.click(screen.getByRole('button', { name: 'Open photo 1 of 7' }))
+    expect(screen.getByText('1 / 7')).toBeInTheDocument()
+  })
+
   it('falls back to a placeholder when an image fails to load', () => {
     renderWithI18n(<PostMosaic images={make(1)} />)
     fireEvent.error(document.querySelector('img') as HTMLImageElement)

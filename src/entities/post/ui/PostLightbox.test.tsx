@@ -78,6 +78,34 @@ describe('PostLightbox', () => {
     expect(next).toBeDisabled()
   })
 
+  it('clamps an out-of-range start index into the slides', async () => {
+    renderWithI18n(<Harness startIndex={9} />)
+    await userEvent.click(screen.getByText('Trigger'))
+    expect(screen.getByText('3 / 3')).toBeInTheDocument()
+  })
+
+  it('moves focus to the close button on open', async () => {
+    renderWithI18n(<Harness />)
+    await userEvent.click(screen.getByText('Trigger'))
+    expect(screen.getByRole('button', { name: 'Close' })).toHaveFocus()
+  })
+
+  it('goes back with the previous button and keeps the counter in sync', async () => {
+    renderWithI18n(<Harness />)
+    await userEvent.click(screen.getByText('Trigger'))
+    await userEvent.click(screen.getByRole('button', { name: 'Next photo' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Previous photo' }))
+    expect(screen.getByText('1 / 3')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Previous photo' })).toBeDisabled()
+  })
+
+  it('does not move past the last slide with ArrowRight', async () => {
+    renderWithI18n(<Harness startIndex={2} />)
+    await userEvent.click(screen.getByText('Trigger'))
+    await userEvent.keyboard('{ArrowRight}')
+    expect(screen.getByText('3 / 3')).toBeInTheDocument()
+  })
+
   it('navigates with the keyboard arrows', async () => {
     renderWithI18n(<Harness />)
     await userEvent.click(screen.getByText('Trigger'))

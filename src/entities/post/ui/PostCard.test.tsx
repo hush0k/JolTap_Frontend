@@ -21,11 +21,31 @@ describe('PostCard', () => {
     expect(screen.getByText('Aigerim Sadykova')).toBeInTheDocument()
   })
 
-  it('omits the location chip and text when absent', () => {
+  it('shows the location chip when the post has a location', () => {
     renderWithI18n(<PostCard post={byId('p-two')} />)
     expect(screen.getByText('Charyn Canyon')).toBeInTheDocument()
-    renderWithI18n(<PostCard post={{ ...byId('p-two'), location: null, text: null }} />)
-    expect(screen.getAllByText('Charyn Canyon')).toHaveLength(1)
+  })
+
+  it('omits the location chip and text when absent', () => {
+    const post = { ...byId('p-two'), location: null, text: null }
+    const { container } = renderWithI18n(<PostCard post={post} />)
+    expect(screen.getByText('Aigerim Sadykova')).toBeInTheDocument()
+    expect(screen.queryByText('Charyn Canyon')).toBeNull()
+    expect(container.querySelector('p')).toBeNull()
+    expect(screen.queryByRole('button', { name: 'more' })).toBeNull()
+  })
+
+  it('collapses the text back and keeps the toggle linked to it', async () => {
+    const post = byId('p-three')
+    renderWithI18n(<PostCard post={post} />)
+    const toggle = screen.getByRole('button', { name: 'more' })
+    await userEvent.click(toggle)
+    const text = screen.getByText(post.text!)
+    expect(toggle).toHaveAttribute('aria-controls', text.id)
+
+    await userEvent.click(screen.getByRole('button', { name: 'less' }))
+    expect(screen.queryByText(post.text!)).toBeNull()
+    expect(screen.getByRole('button', { name: 'more' })).toHaveAttribute('aria-expanded', 'false')
   })
 
   it('truncates long text and expands it on demand', async () => {
@@ -94,6 +114,28 @@ describe('PostCard', () => {
     expect(screen.queryByRole('button', { name: 'Like' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Save' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Share' })).toBeNull()
+  })
+
+  it('renders only the actions that have handlers', () => {
+    renderWithI18n(<PostCard post={byId('p-one')} onLike={() => {}} />)
+    expect(screen.getByRole('button', { name: 'Like' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Save' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Share' })).toBeNull()
+  })
+
+  it('shows the comment count as plain text without a comments handler', () => {
+    renderWithI18n(<PostCard post={byId('p-one')} />)
+    expect(screen.queryByRole('button', { name: 'Open comments' })).toBeNull()
+    expect(screen.getByRole('img', { name: '14 comments' })).toBeInTheDocument()
+  })
+
+  it('does not flip aria-pressed by itself when the parent keeps liked controlled', async () => {
+    const onLike = vi.fn()
+    renderWithI18n(<PostCard post={byId('p-one')} liked={false} onLike={onLike} />)
+    const like = screen.getByRole('button', { name: 'Like' })
+    await userEvent.click(like)
+    expect(onLike).toHaveBeenCalledOnce()
+    expect(like).toHaveAttribute('aria-pressed', 'false')
   })
 
   it('calls share and comments handlers', async () => {
