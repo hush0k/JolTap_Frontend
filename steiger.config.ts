@@ -18,6 +18,13 @@ export default defineConfig([
     },
   },
   {
+    // Locales are imported directly so pages stay lazy
+    files: ['./src/app/i18n/**'],
+    rules: {
+      'fsd/no-public-api-sidestep': 'off',
+    },
+  },
+  {
     // Tests reach the shared MSW server (shared/api/mocks/server); it must not be exported from the barrel
     files: ['./src/**/*.test.{ts,tsx}'],
     rules: {

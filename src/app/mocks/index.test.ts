@@ -55,7 +55,7 @@ describe("enableMocking", () => {
       finished = true
     })
 
-    await Promise.resolve()
+    await vi.waitFor(() => expect(startMock).toHaveBeenCalled())
     expect(finished).toBe(false)
     release()
     await promise
