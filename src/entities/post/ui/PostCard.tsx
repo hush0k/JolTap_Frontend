@@ -9,12 +9,9 @@ import { PostMosaic } from './PostMosaic'
 
 export type PostCardProps = {
   post: PostDto
-  // Controlled values; default to the post data
-  liked?: boolean
-  likesCount?: number
-  onLike?: () => void
-  saved?: boolean
-  onSave?: () => void
+  // Like and save controls supplied by features
+  likeSlot?: ReactNode
+  saveSlot?: ReactNode
   onShare?: () => void
   onCommentsClick?: () => void
   onMoreClick?: () => void
@@ -28,11 +25,8 @@ export type PostCardProps = {
 
 export function PostCard({
   post,
-  liked,
-  likesCount,
-  onLike,
-  saved,
-  onSave,
+  likeSlot,
+  saveSlot,
   onShare,
   onCommentsClick,
   onMoreClick,
@@ -85,12 +79,9 @@ export function PostCard({
       )}
 
       <PostActions
-        liked={liked ?? post.likedByMe}
-        likesCount={likesCount ?? post.likesCount}
         commentsCount={post.commentsCount}
-        saved={saved ?? post.savedByMe}
-        onLike={onLike}
-        onSave={onSave}
+        likeSlot={likeSlot}
+        saveSlot={saveSlot}
         onShare={onShare}
         onCommentsClick={onCommentsClick}
         actions={actions}

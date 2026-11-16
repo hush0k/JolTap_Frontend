@@ -17,6 +17,7 @@ import { newRoutePageLocales } from '@/pages/new-route/locales'
 import { searchPageLocales } from '@/pages/search/locales'
 import { profilePageLocales } from '@/pages/profile/locales'
 import { headerLocales } from '@/widgets/header/locales'
+import { feedLocales } from '@/widgets/feed/locales'
 import { bottomTabBarLocales } from '@/widgets/bottom-tab-bar/locales'
 import { datePickerLocales } from '@/shared/ui/DatePicker/locales'
 
@@ -41,6 +42,7 @@ export const namespaces = {
   searchPage: searchPageLocales,
   profilePage: profilePageLocales,
   header: headerLocales,
+  feed: feedLocales,
   bottomTabBar: bottomTabBarLocales,
   common: commonLocales,
 }

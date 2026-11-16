@@ -1,0 +1,29 @@
+{
+  "feed": {
+    "tabsLabel": "Feed",
+    "tabForYou": "For you",
+    "tabNearby": "Nearby",
+    "tabFriends": "Friends",
+    "filters": "Filters",
+    "filtersActive": "Filters, {{count}} active",
+    "filtersTitle": "Categories",
+    "filtersDone": "Done",
+    "activeFilters": "Filters:",
+    "reset": "Reset",
+    "category": {
+      "mountains": "Mountains",
+      "cities": "Cities",
+      "lakes": "Lakes",
+      "hikes": "Hikes",
+      "auto": "Road trips"
+    },
+    "emptyTitle": "Nothing here yet",
+    "emptyText": "Try another tab or reset the filters.",
+    "end": "You have seen it all. New posts will appear here.",
+    "error": "Could not load the feed",
+    "errorText": "Check your connection and try again.",
+    "retry": "Retry",
+    "loadMore": "Load more",
+    "resultsLive": "Posts shown: {{count}}"
+  }
+}

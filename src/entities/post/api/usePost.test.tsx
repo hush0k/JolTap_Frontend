@@ -5,7 +5,7 @@ import type { ReactNode } from 'react'
 import { describe, expect, it } from 'vitest'
 import { server } from '@/shared/api/mocks/server'
 import { postFixtures, postHandlers } from '../mocks'
-import { usePost } from './usePost'
+import { postKeys, usePost } from './usePost'
 
 const createWrapper = () => {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
@@ -34,5 +34,13 @@ describe('usePost', () => {
   it('does not fetch without an id', () => {
     const { result } = renderHook(() => usePost(undefined), { wrapper: createWrapper() })
     expect(result.current.fetchStatus).toBe('idle')
+  })
+})
+
+describe('postKeys', () => {
+  it('keeps the tab at a known position in the feed key', () => {
+    const key = postKeys.feed('nearby', ['lakes', 'auto'])
+    expect(key).toEqual(['post', 'feed', 'nearby', ['auto', 'lakes']])
+    expect(postKeys.feedTab(key)).toBe('nearby')
   })
 })

@@ -45,7 +45,7 @@
 - [ ] **Главная страница** (макеты `Home-mobile-v2`, `Home-desktop-v2`; одна задача = один слайс):
   - [x] 1. entities/post: `usePostsFeed` (useInfiniteQuery, tab/filters), `FeedTab`/`FeedCategory`, 24 feed-фикстуры (eccfd9e)
   - [x] 2. features/like-post, features/save-post (optimistic + rollback) — df3e5fb
-  - [ ] 3. widgets/feed (табы `?tab=`, фильтры: sheet на мобиле / popover 340 на десктопе, бесконечный скролл, skeleton/empty/error)
+  - [x] 3. widgets/feed (HASH_PLACEHOLDER) (табы `?tab=`, фильтры: sheet на мобиле / popover 340 на десктопе, бесконечный скролл, skeleton/empty/error)
   - [ ] 4. RouteCard в ленте (entities/route)
   - [ ] 5. widgets/home-sidebar-left, widgets/home-sidebar-right
   - [ ] 6. features/compose-post (десктопный composer → /routes/new)
@@ -69,10 +69,11 @@
 - [ ] UI-переключатель темы
 - [ ] Экспорт бордов RouteCard / RouteExpenseKinds / RoutePost
 
-## Следующая задача (передача после /clear): Главная, задача 3 — widgets/feed
-Сделано (задача 2, df3e5fb): `features/like-post` (`LikeButton({postId, liked, likesCount})`, POST/DELETE `/posts/{id}/like`), `features/save-post` (`SaveButton({postId, saved})`, `/posts/{id}/save`) — оптимистично, откат только по затронутому посту; общий хелпер `entities/post/lib/patchPostCache` (экспорт `patchPostCache`, `findPostInCache`); namespaces `likePost`/`savePost`; 823 теста зелёные.
-Дальше: 3 widgets/feed — табы с `?tab=` в URL, sticky `bg-glass`, кнопка фильтров с бейджем, bottom sheet (мобайл) / popover 340 (десктоп, Esc), «Фильтры: … Сбросить», aria-live, список PostCard с LikeButton/SaveButton (убрать дубль UI из `entities/post/ui/PostActions.tsx`), скелетоны, empty, error с retry, бесконечный скролл, текст конца «Ты всё посмотрел. Новые посты появятся здесь.», решить `placeholderData: keepPreviousData`. Затем 4 RouteCard → 5 sidebars → 6 compose-post → 7 pages/home.
-Долг задачи 2 (не блокирует): aria-live счётчика vs design.md; сверить эндпоинты со Swagger; гонка при быстром двойном клике по одному посту (disable на isPending или delta-откат); у `patchPostCache` есть `as` и нет отдельных тестов; разбить длинную строку `handlers` в `app/mocks/handlers.ts` и обновить комментарий; kk-переводы проверить носителем; `invalidateQueries`/onSettled добавить с реальным бэкендом.
+## Следующая задача (передача после /clear): Главная, задача 4 — RouteCard в ленте
+Сделано (задача 3, widgets/feed): табы `?tab=` (sticky `bg-glass`), фильтры (sheet на мобиле / popover на десктопе, бейдж, «Фильтры: … Сбросить»), `FeedList` (скелетоны, `EmptyState`, `Alert` с retry, бесконечный скролл через `useInfiniteSentinel`, текст конца ленты), слоты `likeSlot`/`saveSlot` в `PostCard`; namespace `feed` (ru/kk/en); тексты ru по макету в форме «ты».
+Дальше: 4 RouteCard в ленте (`entities/route`; макеты `RouteCard.dc.html`, `Home-*-v2-route*`) → 5 widgets/home-sidebar-left/right → 6 features/compose-post (заглушка → /routes/new; `Composer.dc.html`) → 7 pages/home (только сборка; Fab ниже lg → /routes/new; `max-w-app`; BottomTabBar не перекрывает ленту; sticky-отступ FeedTabs под Header; Playwright 375/1440).
+Долг задачи 3: сверка с `Home-*-v2` (Chips/Select/PostCard) не завершена; в Feed.test.tsx глубокие импорты; `useMinWidth(768)` в JS vs CSS `md:`; `FeedTabs` `top-0` vs шапка 72px; открытый popover не закрывается при сужении ниже md; EmptyState по макету (mono-тег, иллюстрация 240x160, заголовок 24, кнопки 44) и размеры Tabs (48, 2px подчёркивание, 15/600) не сверены; kk-переводы проверить носителем; в design.md описание aria-live лайка/сохранения устарело; полный прогон vitest нестабилен (таймауты 5с на холодном старте, по одному файлу проходят).
+Долг задачи 2 (не блокирует): aria-live счётчика vs design.md; сверить эндпоинты со Swagger; гонка при быстром двойном клике по одному посту; у `patchPostCache` есть `as` и нет отдельных тестов; разбить длинную строку `handlers` в `app/mocks/handlers.ts`; kk-переводы проверить носителем; `invalidateQueries`/onSettled добавить с реальным бэкендом.
 
 ## Предыдущая передача: Главная, задача 2
 Сделано (Главная, задача 1, eccfd9e): `entities/post` — `getPosts({page,size,tab,filters})`, `postKeys.feed(tab, filters)`, `usePostsFeed` (useInfiniteQuery, `FEED_PAGE_SIZE=10`), `FeedTab`/`FeedCategory` + `FEED_TABS`/`FEED_CATEGORIES`, 24 `feedFixtures` (категория `i%5`, nearby — чётные, friends — каждый третий), тесты; build/lint/test (805) зелёные.

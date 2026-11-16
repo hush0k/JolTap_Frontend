@@ -1,0 +1,34 @@
+import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
+import { FEED_TABS } from '@/entities/post'
+import type { FeedTab } from '@/entities/post'
+import { Tabs } from '@/shared/ui/Tabs'
+
+type FeedTabsProps = {
+  tab: FeedTab
+  onTabChange: (tab: FeedTab) => void
+  // Trailing control, e.g. the filters button
+  trailing?: ReactNode
+}
+
+const labelKeys = {
+  'for-you': 'feed.tabForYou',
+  nearby: 'feed.tabNearby',
+  friends: 'feed.tabFriends',
+} as const
+
+export function FeedTabs({ tab, onTabChange, trailing }: FeedTabsProps) {
+  const { t } = useTranslation('feed')
+  return (
+    <div className="sticky top-0 z-10 flex items-center bg-glass pr-2 backdrop-blur-lg">
+      <Tabs
+        aria-label={t('feed.tabsLabel')}
+        className="min-w-0 flex-1"
+        items={FEED_TABS.map((value) => ({ value, label: t(labelKeys[value]) }))}
+        value={tab}
+        onChange={(value) => onTabChange(value as FeedTab)}
+      />
+      {trailing}
+    </div>
+  )
+}

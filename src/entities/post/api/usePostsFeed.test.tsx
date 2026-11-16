@@ -106,4 +106,24 @@ describe('usePostsFeed', () => {
     expect(result.current.data).toBeUndefined()
     expect(result.current.hasNextPage).toBe(false)
   })
+
+  it('keeps the previous filter result as placeholder only when asked and within the same tab', async () => {
+    server.use(...postHandlers)
+    const { result, rerender } = renderHook(
+      ({ tab, filters }: { tab: FeedTab; filters: FeedCategory[] }) =>
+        usePostsFeed({ tab, filters, keepPreviousOnFilterChange: true }),
+      { wrapper: createWrapper(), initialProps: { tab: 'for-you' as FeedTab, filters: [] as FeedCategory[] } },
+    )
+    await waitFor(() => expect(result.current.isSuccess).toBe(true))
+    const all = ids(result.current.data)
+
+    rerender({ tab: 'for-you', filters: ['lakes'] })
+    expect(result.current.isPlaceholderData).toBe(true)
+    expect(ids(result.current.data)).toEqual(all)
+    await waitFor(() => expect(result.current.isPlaceholderData).toBe(false))
+
+    rerender({ tab: 'friends', filters: ['lakes'] })
+    expect(result.current.isPlaceholderData).toBe(false)
+    expect(result.current.data).toBeUndefined()
+  })
 })

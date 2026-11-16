@@ -44,7 +44,7 @@ describe('post locales', () => {
   })
 
   it('finds the keys used by the slice source (sanity check for the scan)', () => {
-    expect(usedKeys.has('likesCount')).toBe(true)
+    expect(usedKeys.has('commentsCount')).toBe(true)
     expect(usedKeys.has('lightboxLabel')).toBe(true)
     expect(usedKeys.size).toBeGreaterThan(15)
   })

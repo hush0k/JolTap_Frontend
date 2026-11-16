@@ -88,59 +88,27 @@ describe('PostCard', () => {
     expect(screen.getByText('slot')).toBeInTheDocument()
   })
 
-  it('reflects liked and saved state with aria-pressed and calls handlers', async () => {
-    const onLike = vi.fn()
-    const onSave = vi.fn()
-    renderWithI18n(<PostCard post={byId('p-three')} onLike={onLike} onSave={onSave} />)
-    const like = screen.getByRole('button', { name: /^Remove like/ })
-    const save = screen.getByRole('button', { name: 'Remove from saved' })
-    expect(like).toHaveAttribute('aria-pressed', 'true')
-    expect(save).toHaveAttribute('aria-pressed', 'true')
-    expect(like).toHaveTextContent('1024')
-
-    await userEvent.click(like)
-    await userEvent.click(save)
-    expect(onLike).toHaveBeenCalledOnce()
-    expect(onSave).toHaveBeenCalledOnce()
-  })
-
-  it('lets controlled props override the post data', () => {
-    renderWithI18n(
-      <PostCard post={byId('p-three')} liked={false} likesCount={5} saved={false} onLike={() => {}} onSave={() => {}} />,
-    )
-    const like = screen.getByRole('button', { name: 'Like, 5 likes' })
-    expect(like).toHaveAttribute('aria-pressed', 'false')
-    expect(like).toHaveTextContent('5')
-    expect(screen.getByRole('button', { name: 'Save' })).toHaveAttribute('aria-pressed', 'false')
-  })
-
-  it('hides like, save and share without handlers', () => {
-    renderWithI18n(<PostCard post={byId('p-one')} />)
+  it('renders like and save slots and no built-in like or save buttons without them', () => {
+    const { unmount } = renderWithI18n(<PostCard post={byId('p-one')} />)
     expect(screen.queryByRole('button', { name: /like/i })).toBeNull()
-    expect(screen.queryByRole('button', { name: /save|saved/i })).toBeNull()
+    expect(screen.queryByRole('button', { name: /save/i })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Share' })).toBeNull()
-  })
-
-  it('renders only the actions that have handlers', () => {
-    renderWithI18n(<PostCard post={byId('p-one')} onLike={() => {}} />)
-    expect(screen.getByRole('button', { name: /^Remove like/ })).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: /^Save/ })).toBeNull()
-    expect(screen.queryByRole('button', { name: 'Share' })).toBeNull()
+    unmount()
+    renderWithI18n(
+      <PostCard
+        post={byId('p-one')}
+        likeSlot={<button type="button">Like slot</button>}
+        saveSlot={<button type="button">Save slot</button>}
+      />,
+    )
+    expect(screen.getByRole('button', { name: 'Like slot' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Save slot' })).toBeInTheDocument()
   })
 
   it('shows the comment count as plain text without a comments handler', () => {
     renderWithI18n(<PostCard post={byId('p-one')} />)
     expect(screen.queryByRole('button', { name: 'Open comments' })).toBeNull()
     expect(screen.getByRole('img', { name: '14 comments' })).toBeInTheDocument()
-  })
-
-  it('does not flip aria-pressed by itself when the parent keeps liked controlled', async () => {
-    const onLike = vi.fn()
-    renderWithI18n(<PostCard post={byId('p-one')} liked={false} onLike={onLike} />)
-    const like = screen.getByRole('button', { name: /^Like/ })
-    await userEvent.click(like)
-    expect(onLike).toHaveBeenCalledOnce()
-    expect(like).toHaveAttribute('aria-pressed', 'false')
   })
 
   it('calls share and comments handlers', async () => {
@@ -164,13 +132,13 @@ describe('PostCard', () => {
   })
 
   it('lays out header, photo, text, location chip and actions in that order', () => {
-    renderWithI18n(<PostCard post={byId('p-one')} onLike={() => {}} />)
+    renderWithI18n(<PostCard post={byId('p-one')} likeSlot={<button type="button">Like slot</button>} />)
     const blocks = [
       screen.getByText('nomad_dan'),
       screen.getByRole('button', { name: 'Open photo 1 of 1' }),
       screen.getByText('Sunrise above the clouds.'),
       screen.getByText('Altyn-Emel'),
-      screen.getByRole('button', { name: /^Remove like/ }),
+      screen.getByRole('button', { name: 'Like slot' }),
     ]
     for (let i = 0; i < blocks.length - 1; i++) {
       expect(blocks[i].compareDocumentPosition(blocks[i + 1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
