@@ -44,7 +44,7 @@
 - [ ] **Шаг 3. features**: like-post, follow-user, create-post (на MSW-моках).
 - [ ] **Главная страница** (макеты `Home-mobile-v2`, `Home-desktop-v2`; одна задача = один слайс):
   - [x] 1. entities/post: `usePostsFeed` (useInfiniteQuery, tab/filters), `FeedTab`/`FeedCategory`, 24 feed-фикстуры (eccfd9e)
-  - [ ] 2. features/like-post, features/save-post (optimistic + rollback)
+  - [x] 2. features/like-post, features/save-post (optimistic + rollback) — df3e5fb
   - [ ] 3. widgets/feed (табы `?tab=`, фильтры: sheet на мобиле / popover 340 на десктопе, бесконечный скролл, skeleton/empty/error)
   - [ ] 4. RouteCard в ленте (entities/route)
   - [ ] 5. widgets/home-sidebar-left, widgets/home-sidebar-right
@@ -69,7 +69,12 @@
 - [ ] UI-переключатель темы
 - [ ] Экспорт бордов RouteCard / RouteExpenseKinds / RoutePost
 
-## Следующая задача (передача после /clear): Главная, задача 2 — like-post / save-post
+## Следующая задача (передача после /clear): Главная, задача 3 — widgets/feed
+Сделано (задача 2, df3e5fb): `features/like-post` (`LikeButton({postId, liked, likesCount})`, POST/DELETE `/posts/{id}/like`), `features/save-post` (`SaveButton({postId, saved})`, `/posts/{id}/save`) — оптимистично, откат только по затронутому посту; общий хелпер `entities/post/lib/patchPostCache` (экспорт `patchPostCache`, `findPostInCache`); namespaces `likePost`/`savePost`; 823 теста зелёные.
+Дальше: 3 widgets/feed — табы с `?tab=` в URL, sticky `bg-glass`, кнопка фильтров с бейджем, bottom sheet (мобайл) / popover 340 (десктоп, Esc), «Фильтры: … Сбросить», aria-live, список PostCard с LikeButton/SaveButton (убрать дубль UI из `entities/post/ui/PostActions.tsx`), скелетоны, empty, error с retry, бесконечный скролл, текст конца «Ты всё посмотрел. Новые посты появятся здесь.», решить `placeholderData: keepPreviousData`. Затем 4 RouteCard → 5 sidebars → 6 compose-post → 7 pages/home.
+Долг задачи 2 (не блокирует): aria-live счётчика vs design.md; сверить эндпоинты со Swagger; гонка при быстром двойном клике по одному посту (disable на isPending или delta-откат); у `patchPostCache` есть `as` и нет отдельных тестов; разбить длинную строку `handlers` в `app/mocks/handlers.ts` и обновить комментарий; kk-переводы проверить носителем; `invalidateQueries`/onSettled добавить с реальным бэкендом.
+
+## Предыдущая передача: Главная, задача 2
 Сделано (Главная, задача 1, eccfd9e): `entities/post` — `getPosts({page,size,tab,filters})`, `postKeys.feed(tab, filters)`, `usePostsFeed` (useInfiniteQuery, `FEED_PAGE_SIZE=10`), `FeedTab`/`FeedCategory` + `FEED_TABS`/`FEED_CATEGORIES`, 24 `feedFixtures` (категория `i%5`, nearby — чётные, friends — каждый третий), тесты; build/lint/test (805) зелёные.
 Дальше (порядок): 2 like-post/save-post → 3 widgets/feed → 4 RouteCard в ленте → 5 sidebars → 6 compose-post → 7 pages/home (список в блоке «Главная страница» выше). Пайплайн: builder → tester → reviewer → коммит; план и design.md обновлять после каждой задачи.
 Спека: макеты `Home-mobile-v2.dc.html`, `Home-desktop-v2.dc.html` (артефакт 1dafc229…). Мобайл: шапка 56, sticky-табы (glass, blur 16, 48) «Для тебя/Рядом/Друзья», кнопка фильтров с бейджем, bottom sheet с чипами (Горы, Города, Озёра, Походы, Авто; aria-pressed), строка «Фильтры: … / Сбросить». Десктоп: колонки 296/664/336 (grid 1296); слева профиль с рангом и «Мои разделы», в центре composer, табы, popover 340, посты и «Ты всё посмотрел. Новые посты появятся здесь.», справа «Топ путешественников», «Попутчики для тебя», «Популярные маршруты».
