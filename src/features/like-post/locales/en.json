@@ -1,0 +1,8 @@
+{
+  "likePost": {
+    "like": "Like",
+    "unlike": "Unlike",
+    "count_one": "{{count}} like",
+    "count_other": "{{count}} likes"
+  }
+}
