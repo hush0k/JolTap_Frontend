@@ -10,4 +10,18 @@ export default defineConfig([
       'fsd/public-api': 'off',
     },
   },
+  {
+    // Slice mocks live in a separate entry (<slice>/mocks.ts) to keep msw out of the prod bundle
+    files: ['./src/app/mocks/**'],
+    rules: {
+      'fsd/no-public-api-sidestep': 'off',
+    },
+  },
+  {
+    // Tests reach the shared MSW server (shared/api/mocks/server); it must not be exported from the barrel
+    files: ['./src/**/*.test.{ts,tsx}'],
+    rules: {
+      'fsd/no-public-api-sidestep': 'off',
+    },
+  },
 ])

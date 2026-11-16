@@ -5,6 +5,7 @@ import { authLocales } from '@/features/auth'
 import { registerPageLocales } from '@/pages/register'
 import { registerLocales } from '@/features/register'
 import { rankLocales } from '@/entities/rank'
+import { userLocales } from '@/entities/user'
 import { datePickerLocales } from '@/shared/ui/DatePicker'
 
 // Реестр неймспейсов: каждый слайс держит переводы у себя в locales/,
@@ -15,6 +16,7 @@ export const namespaces = {
   registerPage: registerPageLocales,
   register: registerLocales,
   rank: rankLocales,
+  user: userLocales,
   datePicker: datePickerLocales,
   common: commonLocales,
 }

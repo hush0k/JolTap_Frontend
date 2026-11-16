@@ -1,0 +1,17 @@
+{
+  "user": {
+    "followers_one": "follower",
+    "followers_few": "followers",
+    "followers_many": "followers",
+    "followers_other": "followers",
+    "following_one": "following",
+    "following_few": "following",
+    "following_many": "following",
+    "following_other": "following",
+    "routes_one": "route",
+    "routes_few": "routes",
+    "routes_many": "routes",
+    "routes_other": "routes",
+    "cardLabel": "{{name}} profile"
+  }
+}

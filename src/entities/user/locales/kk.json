@@ -1,0 +1,17 @@
+{
+  "user": {
+    "followers_one": "жазылушы",
+    "followers_few": "жазылушы",
+    "followers_many": "жазылушы",
+    "followers_other": "жазылушы",
+    "following_one": "жазылым",
+    "following_few": "жазылым",
+    "following_many": "жазылым",
+    "following_other": "жазылым",
+    "routes_one": "маршрут",
+    "routes_few": "маршрут",
+    "routes_many": "маршрут",
+    "routes_other": "маршрут",
+    "cardLabel": "{{name}} профилі"
+  }
+}

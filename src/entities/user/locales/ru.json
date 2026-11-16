@@ -1,0 +1,17 @@
+{
+  "user": {
+    "followers_one": "подписчик",
+    "followers_few": "подписчика",
+    "followers_many": "подписчиков",
+    "followers_other": "подписчиков",
+    "following_one": "подписка",
+    "following_few": "подписки",
+    "following_many": "подписок",
+    "following_other": "подписок",
+    "routes_one": "маршрут",
+    "routes_few": "маршрута",
+    "routes_many": "маршрутов",
+    "routes_other": "маршрутов",
+    "cardLabel": "Профиль {{name}}"
+  }
+}
