@@ -1,0 +1,31 @@
+{
+  "post": {
+    "more": "Ещё",
+    "expand": "ещё",
+    "collapse": "свернуть",
+    "like": "Нравится",
+    "unlike": "Убрать отметку «Нравится»",
+    "likesCount_one": "{{count}} отметка «Нравится»",
+    "likesCount_few": "{{count}} отметки «Нравится»",
+    "likesCount_many": "{{count}} отметок «Нравится»",
+    "likesCount_other": "{{count}} отметки «Нравится»",
+    "commentsCount_one": "{{count}} комментарий",
+    "commentsCount_few": "{{count}} комментария",
+    "commentsCount_many": "{{count}} комментариев",
+    "commentsCount_other": "{{count}} комментария",
+    "openComments": "Открыть комментарии",
+    "save": "Сохранить",
+    "saved": "Убрать из сохранённого",
+    "share": "Поделиться",
+    "morePhotos": "Ещё {{count}} фото",
+    "openPhoto": "Открыть фото {{index}} из {{total}}",
+    "photoAlt": "Фото {{index}} из {{total}}",
+    "lightboxLabel": "Просмотр фотографий",
+    "close": "Закрыть",
+    "prevPhoto": "Предыдущее фото",
+    "nextPhoto": "Следующее фото",
+    "counter": "{{current}} / {{total}}",
+    "location": "Место: {{name}}",
+    "authorProfile": "Профиль {{name}}"
+  }
+}

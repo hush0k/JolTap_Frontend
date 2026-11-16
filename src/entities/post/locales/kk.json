@@ -1,0 +1,31 @@
+{
+  "post": {
+    "more": "Тағы",
+    "expand": "толығырақ",
+    "collapse": "жасыру",
+    "like": "Ұнайды",
+    "unlike": "«Ұнайды» белгісін алып тастау",
+    "likesCount_one": "{{count}} ұнату",
+    "likesCount_few": "{{count}} ұнату",
+    "likesCount_many": "{{count}} ұнату",
+    "likesCount_other": "{{count}} ұнату",
+    "commentsCount_one": "{{count}} пікір",
+    "commentsCount_few": "{{count}} пікір",
+    "commentsCount_many": "{{count}} пікір",
+    "commentsCount_other": "{{count}} пікір",
+    "openComments": "Пікірлерді ашу",
+    "save": "Сақтау",
+    "saved": "Сақталғандардан алып тастау",
+    "share": "Бөлісу",
+    "morePhotos": "Тағы {{count}} фото",
+    "openPhoto": "{{total}} фотоның {{index}}-ші фотосын ашу",
+    "photoAlt": "{{total}} фотоның {{index}}-ші фотосы",
+    "lightboxLabel": "Фотосуреттерді қарау",
+    "close": "Жабу",
+    "prevPhoto": "Алдыңғы фото",
+    "nextPhoto": "Келесі фото",
+    "counter": "{{current}} / {{total}}",
+    "location": "Орын: {{name}}",
+    "authorProfile": "{{name}} профилі"
+  }
+}
