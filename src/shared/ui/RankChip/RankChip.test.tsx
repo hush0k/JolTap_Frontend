@@ -36,4 +36,12 @@ describe('RankChip', () => {
     expect(container.querySelector('[aria-hidden="true"]')).toBeInTheDocument()
     expect(screen.getByText('LVL 2 / 5')).toBeVisible()
   })
+
+  it('is h-8 by default and h-5 with size="sm"', () => {
+    const { rerender } = renderUi(<RankChip level={2} data-testid="chip" />)
+    expect(screen.getByTestId('chip')).toHaveClass('h-8')
+    rerender(<I18nextProvider i18n={i18n}><RankChip level={2} size="sm" data-testid="chip" /></I18nextProvider>)
+    expect(screen.getByTestId('chip')).toHaveClass('h-5')
+    expect(screen.getByTestId('chip')).not.toHaveClass('h-8')
+  })
 })

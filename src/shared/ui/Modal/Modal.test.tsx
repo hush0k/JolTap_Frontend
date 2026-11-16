@@ -1,5 +1,5 @@
 import { StrictMode, useState } from 'react'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createInstance } from 'i18next'
 import { I18nextProvider, initReactI18next } from 'react-i18next'
@@ -47,6 +47,8 @@ function StackedHarness({ onA = () => {}, onB = () => {} }: { onA?: () => void; 
     </>
   )
 }
+
+const scrim = () => document.querySelector('[aria-hidden="true"].bg-scrim') as HTMLElement
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -100,14 +102,40 @@ describe('Modal', () => {
     expect(close).toHaveFocus()
   })
 
+  it('uses the on-scrim tone for the close button only in fullscreen', () => {
+    const { rerender } = renderUi(<Modal open onClose={() => {}} title="F" variant="fullscreen"><p>Body</p></Modal>)
+    expect(screen.getByRole('button', { name: 'Close' })).toHaveClass('text-on-scrim')
+    rerender(<I18nextProvider i18n={i18n}><Modal open onClose={() => {}} title="F" variant="modal"><p>Body</p></Modal></I18nextProvider>)
+    expect(screen.getByRole('button', { name: 'Close' })).not.toHaveClass('text-on-scrim')
+  })
+
   it('closes on scrim click and on the close button', async () => {
     const user = userEvent.setup()
     const onClose = vi.fn()
-    const { container } = renderUi(<Modal open onClose={onClose} title="Filters"><p>Body</p></Modal>)
-    await user.click(container.querySelector('[aria-hidden="true"].bg-scrim') as HTMLElement)
+    renderUi(<Modal open onClose={onClose} title="Filters"><p>Body</p></Modal>)
+    await user.click(scrim())
     expect(onClose).toHaveBeenCalledTimes(1)
     await user.click(screen.getByRole('button', { name: 'Close' }))
     expect(onClose).toHaveBeenCalledTimes(2)
+  })
+
+  it('renders into document.body, outside the render container', () => {
+    const { container } = renderUi(<Modal open onClose={() => {}} title="Filters"><p>Body</p></Modal>)
+    expect(container).toBeEmptyDOMElement()
+    expect(document.body).toContainElement(screen.getByRole('dialog'))
+  })
+
+  it('does not bubble clicks through the React tree to an ancestor', async () => {
+    const user = userEvent.setup()
+    const onParentClick = vi.fn()
+    renderUi(
+      <div onClick={onParentClick}>
+        <Modal open onClose={() => {}} title="Filters"><button>Apply</button></Modal>
+      </div>,
+    )
+    await user.click(screen.getByRole('button', { name: 'Apply' }))
+    await user.click(scrim())
+    expect(onParentClick).not.toHaveBeenCalled()
   })
 
   it('locks body scroll and restores the previous value', () => {
@@ -213,13 +241,13 @@ describe('Modal variants', () => {
   it.each(variants)('%s is a named dialog that closes on Esc, scrim click and the close button', async (variant) => {
     const user = userEvent.setup()
     const onClose = vi.fn()
-    const { container } = renderUi(
+    renderUi(
       <Modal open onClose={onClose} title="Filters" variant={variant}><p>Body</p></Modal>,
     )
     expect(screen.getByRole('dialog', { name: 'Filters' })).toBeInTheDocument()
     await user.keyboard('{Escape}')
     expect(onClose).toHaveBeenCalledTimes(1)
-    await user.click(container.querySelector('[aria-hidden="true"].bg-scrim') as HTMLElement)
+    await user.click(scrim())
     expect(onClose).toHaveBeenCalledTimes(2)
     await user.click(screen.getByRole('button', { name: 'Close' }))
     expect(onClose).toHaveBeenCalledTimes(3)
@@ -275,10 +303,10 @@ describe('Modal focus return', () => {
 
   it('returns focus to the trigger when closed by the scrim', async () => {
     const user = userEvent.setup()
-    const { container } = renderUi(<Harness />)
+    renderUi(<Harness />)
     const trigger = screen.getByRole('button', { name: 'Open' })
     await user.click(trigger)
-    await user.click(container.querySelector('[aria-hidden="true"].bg-scrim') as HTMLElement)
+    await user.click(scrim())
     expect(trigger).toHaveFocus()
   })
 
@@ -383,7 +411,7 @@ describe('Modal stacking', () => {
     expect(screen.getByRole('dialog', { name: 'A' })).toBeInTheDocument()
   })
 
-  it('Esc closes the visually topmost modal when open order differs from DOM order', async () => {
+  it('Esc closes the most recently opened modal regardless of render order (portaled in open order)', async () => {
     const user = userEvent.setup()
     const onCloseA = vi.fn()
     const onCloseB = vi.fn()
@@ -396,8 +424,8 @@ describe('Modal stacking', () => {
     const { rerender } = render(ui(false, true))
     rerender(ui(true, true))
     await user.keyboard('{Escape}')
-    expect(onCloseB).toHaveBeenCalledTimes(1)
-    expect(onCloseA).not.toHaveBeenCalled()
+    expect(onCloseA).toHaveBeenCalledTimes(1)
+    expect(onCloseB).not.toHaveBeenCalled()
   })
 })
 
@@ -487,5 +515,61 @@ describe('Modal scroll lock', () => {
       </StrictMode>,
     )
     expect(document.body.style.overflow).toBe('auto')
+  })
+})
+
+describe('Modal interaction gaps', () => {
+  it('does not close when the user clicks inside the panel', async () => {
+    const user = userEvent.setup()
+    const onClose = vi.fn()
+    renderUi(<Modal open onClose={onClose} title="Filters"><p>Body text</p></Modal>)
+    await user.click(screen.getByText('Body text'))
+    await user.click(screen.getByRole('dialog'))
+    expect(onClose).not.toHaveBeenCalled()
+  })
+
+  it('exposes itself as a modal dialog', () => {
+    renderUi(<Modal open onClose={() => {}} title="Filters"><p>Body</p></Modal>)
+    expect(screen.getByRole('dialog', { name: 'Filters' })).toHaveAttribute('aria-modal', 'true')
+  })
+
+  it('closes on Esc while an input inside the modal has focus', async () => {
+    const user = userEvent.setup()
+    const onClose = vi.fn()
+    renderUi(
+      <Modal open onClose={onClose} title="Filters">
+        <input aria-label="Name" />
+      </Modal>,
+    )
+    await user.click(screen.getByRole('textbox', { name: 'Name' }))
+    await user.keyboard('{Escape}')
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not react to Esc when closed', () => {
+    const onClose = vi.fn()
+    renderUi(<Modal open={false} onClose={onClose} title="Filters"><p>Body</p></Modal>)
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }))
+    expect(onClose).not.toHaveBeenCalled()
+  })
+
+  it('keeps Tab inside the topmost modal and never reaches the modal below', async () => {
+    const user = userEvent.setup()
+    renderUi(
+      <>
+        <Modal open onClose={() => {}} title="A"><button>A1</button></Modal>
+        <Modal open onClose={() => {}} title="B"><button>B1</button></Modal>
+      </>,
+    )
+    const dialogB = screen.getByRole('dialog', { name: 'B' })
+    expect(within(dialogB).getByRole('button', { name: 'Close' })).toHaveFocus()
+    for (let i = 0; i < 4; i++) {
+      await user.tab()
+      expect(dialogB).toContainElement(document.activeElement as HTMLElement)
+    }
+    for (let i = 0; i < 4; i++) {
+      await user.tab({ shift: true })
+      expect(dialogB).toContainElement(document.activeElement as HTMLElement)
+    }
   })
 })

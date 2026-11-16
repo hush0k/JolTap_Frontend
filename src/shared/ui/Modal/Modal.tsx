@@ -1,4 +1,5 @@
 import { type ReactNode, useEffect, useId, useRef } from "react";
+import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { X } from "lucide-react";
 import { IconButton } from "@/shared/ui/IconButton";
@@ -50,8 +51,8 @@ export function Modal({ open, onClose, title, "aria-label": ariaLabel, variant =
         const id = Symbol("modal")
         acquireScrollLock(id)
         const panel = () => panelRef.current
-        // "topmost = last in DOM order" assumes all modals share one stacking context
-        // (same z-50, not portaled). Revisit if modals are ever portaled or get different z-indexes.
+        // "topmost = last in DOM order": every modal is portaled to document.body with the same z-50,
+        // so DOM order equals stacking order. Revisit if modals get different z-indexes.
         const isTop = () => {
             const roots = document.querySelectorAll("[data-modal-root]")
             return roots[roots.length - 1] === rootRef.current
@@ -101,8 +102,9 @@ export function Modal({ open, onClose, title, "aria-label": ariaLabel, variant =
 
     if (!open) return null
 
-    return (
-        <div ref={rootRef} data-modal-root className={`fixed inset-0 z-50 flex ${variant === "drawer" ? "justify-start" : "flex-col"}`}>
+    // Portal to body; stopPropagation keeps React synthetic events from bubbling into ancestors (e.g. a clickable card)
+    return createPortal(
+        <div ref={rootRef} data-modal-root onClick={(e) => e.stopPropagation()} className={`fixed inset-0 z-50 flex ${variant === "drawer" ? "justify-start" : "flex-col"}`}>
             <div aria-hidden className={"absolute inset-0 bg-scrim"} onClick={onClose} />
             <div
                 ref={panelRef}
@@ -119,11 +121,13 @@ export function Modal({ open, onClose, title, "aria-label": ariaLabel, variant =
                         icon={X}
                         aria-label={t("ui.close")}
                         onClick={onClose}
-                        className={variant === "fullscreen" ? "text-on-scrim! hover:bg-on-scrim/15!" : "ml-auto"}
+                        tone={variant === "fullscreen" ? "onScrim" : "default"}
+                        className={variant === "fullscreen" ? "" : "ml-auto"}
                     />
                 </div>
                 {children}
             </div>
-        </div>
+        </div>,
+        document.body,
     )
 }

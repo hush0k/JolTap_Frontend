@@ -2,10 +2,17 @@ import type { HTMLAttributes } from "react";
 import { useTranslation } from "react-i18next";
 
 export type RankLevel = 1 | 2 | 3 | 4 | 5
+export type RankChipSize = "sm" | "md"
 export type RankChipProps = Omit<HTMLAttributes<HTMLSpanElement>, "children"> & {
     level: RankLevel
     // Already translated rank name, optional
     label?: string
+    size?: RankChipSize
+}
+
+const sizes: Record<RankChipSize, string> = {
+    sm: "h-5 gap-1.5 pl-2 pr-2.5",
+    md: "h-8 gap-2 pl-3 pr-3.5",
 }
 
 const levels: Record<RankLevel, string> = {
@@ -16,12 +23,12 @@ const levels: Record<RankLevel, string> = {
     5: "bg-ink text-canvas",
 }
 
-export function RankChip({ level, label, className = "", ...props }: RankChipProps) {
+export function RankChip({ level, label, size = "md", className = "", ...props }: RankChipProps) {
     const { t } = useTranslation("common")
     return (
         <span
             {...props}
-            className={`inline-flex h-8 items-center gap-2 rounded-pill pl-3 pr-3.5 text-badge ${levels[level]} ${className}`}
+            className={`inline-flex items-center rounded-pill text-badge ${sizes[size]} ${levels[level]} ${className}`}
         >
             <span aria-hidden className={"flex gap-[3px]"}>
                 {[1, 2, 3, 4, 5].map((i) => (

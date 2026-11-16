@@ -205,4 +205,21 @@ describe('IconButton', () => {
     await userEvent.click(btn)
     expect(onClick).not.toHaveBeenCalled()
   })
+
+  it('uses on-scrim colors with tone="onScrim" and keeps the default tone otherwise', () => {
+    const { rerender } = render(<IconButton icon={Plus} aria-label="Add" tone="onScrim" />)
+    const btn = screen.getByRole('button', { name: 'Add' })
+    expect(btn).toHaveClass('text-on-scrim', 'hover:bg-on-scrim/15')
+    expect(btn).not.toHaveClass('text-ink')
+    rerender(<IconButton icon={Plus} aria-label="Add" />)
+    expect(screen.getByRole('button', { name: 'Add' })).toHaveClass('text-ink')
+  })
+
+  it('has its own disabled look on dark background with tone="onScrim"', () => {
+    render(<IconButton icon={Plus} aria-label="Add" tone="onScrim" disabled />)
+    const btn = screen.getByRole('button', { name: 'Add' })
+    expect(btn).toBeDisabled()
+    expect(btn).not.toHaveClass('text-disabled-ink')
+    expect(btn).not.toHaveClass('hover:bg-on-scrim/15')
+  })
 })
