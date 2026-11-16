@@ -636,7 +636,39 @@ Button, Chip (с тегами и ранг-чипом), Tabs (вкладки-по
 
 ### Chip
 
-Чипы-фильтры и теги. Чип: радиус 10, визуально 34px внутри области нажатия 44px; выбранный — `active-bg` + `active-ink` + рамка `active-ink`, `aria-pressed`. Теги (не кликабельные): радиус 8 (`radius-sm`) или 6 для мелких бейджей 22px; подложка `surface-soft`. Ранг-чип — пилюля. Цвет не единственный признак выбора: рамка и цвет текста меняются вместе.
+Макет приоритетнее. Чип-фильтр: пилюля (`rounded-pill`), высота 44 целиком (без области нажатия через `::before`), padding 16, рамка 1px, gap 8, текст 15px. Hover — `surface-soft`; нажатие — `scale .97`, `active-bg`, рамка `primary`; focus-visible — контур 2px `focus-ring`, смещение 2px. Выбранный: `active-bg`, рамка `primary`, `active-ink`, вес 600, слева иконка `Check` 16px (штрих 2.4); `aria-pressed`. Disabled: `disabled-bg`, рамка `hairline`, `disabled-ink`.
+
+### Tag, Badge, CounterBadge, RankChip
+
+Теги (не кликабельные): высота 28, padding 10, радиус 8, gap 6, 13px/600, иконка 14. Тона: neutral/soft, nature, mint, food, beach, mountains, city, active, line (рамка `hairline`), danger, ok, mono (DM Mono). Вариант `small` удалён.
+
+Бейдж статуса (Badge): пилюля, высота 28, padding `0 12 0 8`, 13px/600, иконка 16, gap 6. Тона: ok (`success` на `active-bg`), idle (`ink-muted` на `surface-soft`), line (рамка), bad (`danger` на `danger-surface`).
+
+CounterBadge: min-width 20, высота 20, padding 6, пилюля, 12px/600, кольцо 2px цвета `card`; больше 99 — «99+»; вариант `dot` 12×12; тон default — `primary`/`on-primary`, error — `danger`/`on-primary`.
+
+RankChip: высота 32, padding `0 14 0 12`, пилюля; пропсы `level` (1–5) и `label`; 5 точек 6px (gap 3, заполненные opacity 1, остальные .3) и подпись «УР. i / 5» DM Mono 12px (`ui.rankLevel`). Цвета уровней: 1 `surface-soft`/`ink`, 2 `card`/`ink` + рамка, 3 `active-bg`/`active-ink` + рамка `primary`, 4 `primary`/`on-primary`, 5 `ink`/`canvas`.
+
+### Avatar, AvatarGroup
+
+Avatar: размеры 24/32/40/56/80/112 (по умолчанию 40, числовой union). Инициалы из `alt` (без фото или при ошибке загрузки): размер шрифта size*0.38, вес 600; иконка `User` size*0.58 — только если `alt` пуст. Палитра из 3 пар (`primary`/`on-primary`, `active-bg`/`active-ink`, `surface-soft`/`ink`) по хэшу `alt`. Статус `online|offline`: точка max(8, size*0.26), справа-снизу -1px, кольцо 2px `card`; online — `success`, offline — `card` + рамка 2px `ink-muted`; `aria-label` «Имя, в сети/не в сети».
+
+AvatarGroup: размер 40, перекрытие -12px; `dense` — 32 и -8px. Чип «+N» — кнопка 44×44 (min-width), `surface-soft`, 14px/600, кольцо 2px, `aria-expanded`; по нажатию показывает всех, подпись «Свернуть» (`ui.collapse`).
+
+### Toast
+
+Макет приоритетнее прежнего «снэкбара». max-width 440, радиус 12, фон `card`, `shadow-raised`, padding `12 4 12 14`, gap 12. Слева круглая иконка-плашка 32px (иконка 18) по виду: ok (`success` на `active-bg`, `role=status`), bad (`danger` на `surface-soft`, `role=alert`), info (`active-ink` на `active-bg`), undo (`ink` на `surface-soft`, действие «Отменить»). Текст 14px/1.4, жирное слово вида с точкой («Готово.», «Ошибка.», «Совет.», «Удалено.») цвета вида. Кнопка действия: высота 44, подчёркнутая 14/600, пилюля, hover `surface-soft`. Закрыть: 44×44 круглая, `X` 18, `ui.closeNotification`. Автоскрытие 4000мс (6000 для bad/undo), полоса 3px снизу сжимается (отключена при reduced-motion). Провайдера/стека нет, API через `onClose`.
+
+### Tooltip
+
+Пузырь `ink`, текст `canvas`, радиус 8, padding `8 12`, 13px/600, line-height 1.35, max-width 220, необязательная иконка 16. Стрелка 8×8 под 45°, отступ 10px, `placement` top|bottom|left|right (по умолчанию top). Показ через 300мс при hover, сразу при focus; скрытие на mouseleave, blur, Esc. `role=tooltip`, `aria-describedby` на обёртке, opacity .12s (без анимации при reduced-motion). Реализовано через state.
+
+### Skeleton
+
+Фон `surface-soft` + волна-shimmer (градиент transparent → `card` → transparent, opacity .75, 1.5s infinite; keyframes в теме, отключена при reduced-motion). Радиус 8 для строк, 12 для картинок (`variant` line|image|circle). Блоки `aria-hidden`; контейнер `SkeletonGroup` — `role=status`, `aria-busy`, `sr-only` «Загрузка» (`ui.loading`).
+
+### SectionHeader
+
+Заголовок: мобильный 20px/600, с `md:` 28px/400, tracking -0.3. Подзаголовок 13px `ink-muted`, отступ 2. Справа готовая кнопка «Все →» (`onAll` или `href`): высота 44, padding `0 8 0 12`, 14/600, `active-ink`, `ArrowRight` 18, hover `surface-soft`, `aria-label` `ui.seeAllOf`; слот `action` — альтернатива.
 
 ### Fields
 
@@ -661,7 +693,7 @@ Button, Chip (с тегами и ранг-чипом), Tabs (вкладки-по
 
 ### Остальные компоненты shared/ui
 
-Собраны по этому документу без сверки с макетом (артефакт был недоступен), сверить при ревью: Chip (34px + область 44), Tag/Badge/RankChip, CounterBadge (18px, accent), Avatar/AvatarGroup, Tabs, Toast, Tooltip, Modal (sheet/modal/drawer), Skeleton, EmptyState, SectionHeader, ProgressBar. Select приведён к полям: 52/8, lucide `ChevronDown`.
+Chip, Tag, Badge, CounterBadge, RankChip, Avatar, AvatarGroup, Toast, Tooltip, Skeleton, SectionHeader сверены с макетом (см. разделы выше). Tabs, Modal, EmptyState, ProgressBar проверены по общим правилам (тач 44, focus 2px со смещением 2px, reduced-motion). Select приведён к полям: 52/8, lucide `ChevronDown`.
 
 ### Rating
 
@@ -670,10 +702,6 @@ Button, Chip (с тегами и ранг-чипом), Tabs (вкладки-по
 ### Sheet
 
 Нижняя шторка (телефон) и модалка (десктоп): `card`, радиус 12 сверху (модалка со всех сторон), `shadow-raised`, под ними `scrim`; шторка с «ручкой» 40×4. Боковой drawer 300px: правые углы `radius-lg` 24, пункты высотой ≥52 с иконкой, метой справа (DM Mono). Поведение: `role=dialog aria-modal`, фокус внутрь при открытии, focus-trap, Esc закрывает, фокус возвращается на открывавшую кнопку (логотип JolTap для drawer). Анимация drawer .22s, при `prefers-reduced-motion` отключена.
-
-### Snackbar
-
-Снэкбар: фон `ink`, текст `card` (контраст 15:1), пилюля; длинное сообщение — радиус 12, до 340px. `role=status`, исчезает через 2.5–2.8с, лежит над нижней панелью (bottom 84–100px на телефоне, 24 на десктопе). Не используется для ошибок формы: они остаются у поля.
 
 ### Tabs
 
@@ -686,3 +714,7 @@ Button, Chip (с тегами и ранг-чипом), Tabs (вкладки-по
 ### SearchInput
 
 Поле поиска (макет приоритетнее): пилюля (`rounded-pill`), высота 44, фон `surface-soft`, без рамки, лупа слева (lucide `Search` 20px, `ink-muted`), отступы `pl-[46px] pr-12`. Шрифт 16px (`text-base`), а не 15px макета: иначе iOS Safari зумит страницу при фокусе. Кнопка очистки (`X` 14px) видна только при непустом значении и не disabled: визуально 28px, пилюля на `card`, область нажатия 44×44 через `::before`. Подпись `sr-only` (по умолчанию `field.search`), `type=search`, нативный крестик скрыт. Focus — кольцо `focus-ring` 2px. Esc и debounce не реализованы.
+
+### Raw component dimensions
+
+Разовые размеры в компонентах shared/ui, не вынесенные в токены: Toast `bottom-[92px]` (над нижней навигацией), `max-w-[440px]`, прогресс `h-[3px]`; Tooltip `max-w-[220px]`, `duration-[120ms]`; Chip `active:scale-[.97]`; Tabs `border-b-[3px]`.

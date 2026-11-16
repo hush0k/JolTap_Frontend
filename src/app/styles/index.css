@@ -174,6 +174,31 @@
   --text-caption--font-weight: 600;
   --text-caption--letter-spacing: 0;
 
+  --text-badge: 13px;
+  --text-badge--line-height: 1.2;
+  --text-badge--font-weight: 600;
+  --text-badge--letter-spacing: 0;
+  --text-counter: 12px;
+  --text-counter--line-height: 1.2;
+  --text-counter--font-weight: 600;
+  --text-counter--letter-spacing: 0;
+  --text-heading-lg: 28px;
+  --text-heading-lg--line-height: 1.2;
+  --text-heading-lg--font-weight: 400;
+  --text-heading-lg--letter-spacing: -0.3px;
+
+  --animate-shimmer: shimmer 1.5s infinite;
+  --animate-toast-progress: toast-progress linear forwards;
+
+  @keyframes shimmer {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+  }
+  @keyframes toast-progress {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
+
   /* Legacy sizes still used by existing screens; migrate to the scale above */
   --text-title: 20px;
   --text-title--line-height: 1.35;

@@ -13,6 +13,20 @@
   },
   "ui": {
     "close": "Close",
-    "more": "{{count}} more"
+    "more": "{{count}} more",
+    "rankLevel": "LVL {{level}} / 5",
+    "collapse": "Collapse",
+    "moreCount": "+{{count}}",
+    "closeNotification": "Close notification",
+    "loading": "Loading",
+    "seeAll": "See all",
+    "seeAllOf": "See all: {{title}}",
+    "online": "online",
+    "offline": "offline",
+    "toastOk": "Done.",
+    "toastBad": "Error.",
+    "toastInfo": "Tip.",
+    "toastUndo": "Deleted.",
+    "undo": "Undo"
   }
 }

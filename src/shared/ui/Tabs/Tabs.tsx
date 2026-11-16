@@ -46,7 +46,7 @@ export function Tabs({ items, value, onChange, variant = "underline", className 
                         onClick={() => onChange(item.value)}
                         onKeyDown={(e) => onKeyDown(e, i)}
                         className={`flex-1 cursor-pointer text-button transition-colors motion-reduce:transition-none ` +
-                            `focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus-ring ` +
+                            `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ` +
                             (segment
                                 ? `min-h-11 rounded-sm px-3 ${active ? "bg-card text-ink shadow-card" : "text-ink-muted hover:text-ink"}`
                                 : `h-12 border-b-[3px] px-4 ${active ? "border-primary text-ink" : "border-transparent text-ink-muted hover:text-ink"}`)}

@@ -13,6 +13,20 @@
   },
   "ui": {
     "close": "Закрыть",
-    "more": "Ещё {{count}}"
+    "more": "Ещё {{count}}",
+    "rankLevel": "УР. {{level}} / 5",
+    "collapse": "Свернуть",
+    "moreCount": "+{{count}}",
+    "closeNotification": "Закрыть уведомление",
+    "loading": "Загрузка",
+    "seeAll": "Все",
+    "seeAllOf": "Смотреть все: {{title}}",
+    "online": "в сети",
+    "offline": "не в сети",
+    "toastOk": "Готово.",
+    "toastBad": "Ошибка.",
+    "toastInfo": "Совет.",
+    "toastUndo": "Удалено.",
+    "undo": "Отменить"
   }
 }

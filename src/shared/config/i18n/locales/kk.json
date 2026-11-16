@@ -13,6 +13,20 @@
   },
   "ui": {
     "close": "Жабу",
-    "more": "Тағы {{count}}"
+    "more": "Тағы {{count}}",
+    "rankLevel": "ДЕҢГ. {{level}} / 5",
+    "collapse": "Жасыру",
+    "moreCount": "+{{count}}",
+    "closeNotification": "Хабарландыруды жабу",
+    "loading": "Жүктелуде",
+    "seeAll": "Барлығы",
+    "seeAllOf": "Барлығын көру: {{title}}",
+    "online": "желіде",
+    "offline": "желіде емес",
+    "toastOk": "Дайын.",
+    "toastBad": "Қате.",
+    "toastInfo": "Кеңес.",
+    "toastUndo": "Жойылды.",
+    "undo": "Болдырмау"
   }
 }
