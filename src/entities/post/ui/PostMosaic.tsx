@@ -23,7 +23,11 @@ function MosaicCell({ image, index, total, className = '', overlay, onOpen }: Ce
   return (
     <button
       type="button"
-      aria-label={t('post.openPhoto', { index: index + 1, total })}
+      aria-label={
+        overlay
+          ? `${t('post.openPhoto', { index: index + 1, total })}. ${t('post.morePhotos', { count: overlay })}`
+          : t('post.openPhoto', { index: index + 1, total })
+      }
       onClick={() => onOpen(index)}
       className={`relative block size-full overflow-hidden ${className}`}
     >
@@ -37,18 +41,15 @@ function MosaicCell({ image, index, total, className = '', overlay, onOpen }: Ce
       ) : (
         <img
           src={image.url}
-          alt=""
+          alt={image.alt ?? t('post.photoAlt', { index: index + 1, total })}
           loading="lazy"
           onError={() => setFailed(true)}
           className="size-full object-cover"
         />
       )}
       {overlay ? (
-        <span
-          aria-hidden
-          className="absolute inset-0 flex items-center justify-center bg-scrim text-section-title text-on-scrim"
-        >
-          +{overlay}
+        <span className="absolute inset-0 flex items-center justify-center bg-scrim text-section-title text-on-scrim">
+          {t('post.morePhotosBadge', { count: overlay })}
         </span>
       ) : null}
     </button>

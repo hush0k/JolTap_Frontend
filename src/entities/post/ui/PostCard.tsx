@@ -56,6 +56,8 @@ export function PostCard({
         moreSlot={moreSlot}
       />
 
+      <PostMosaic images={post.images} />
+
       {text && (
         <div>
           <p id={textId} className="whitespace-pre-line text-body">
@@ -75,10 +77,8 @@ export function PostCard({
         </div>
       )}
 
-      <PostMosaic images={post.images} />
-
       {post.location && (
-        <span className="inline-flex h-7 w-fit max-w-full items-center gap-1 rounded-sm bg-surface-soft px-2 text-badge text-ink">
+        <span className="inline-flex h-7 w-fit max-w-full items-center gap-1.5 rounded-sm bg-surface-soft pl-2 pr-2.5 text-badge text-ink">
           <MapPin aria-hidden className="size-3.5 shrink-0" />
           <span className="truncate">{post.location}</span>
         </span>

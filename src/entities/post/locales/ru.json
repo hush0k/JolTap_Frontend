@@ -21,11 +21,11 @@
     "openPhoto": "Открыть фото {{index}} из {{total}}",
     "photoAlt": "Фото {{index}} из {{total}}",
     "lightboxLabel": "Просмотр фотографий",
-    "close": "Закрыть",
     "prevPhoto": "Предыдущее фото",
     "nextPhoto": "Следующее фото",
     "counter": "{{current}} / {{total}}",
-    "location": "Место: {{name}}",
-    "authorProfile": "Профиль {{name}}"
+    "authorProfile": "Профиль {{name}}",
+    "carouselLabel": "Карусель фотографий",
+    "morePhotosBadge": "+{{count}}"
   }
 }

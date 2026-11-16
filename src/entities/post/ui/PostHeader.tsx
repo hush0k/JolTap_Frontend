@@ -22,10 +22,10 @@ export function PostHeader({ post, onAuthorClick, onMoreClick, moreSlot }: PostH
   const identity = (
     <>
       <Avatar src={author.avatarUrl ?? undefined} alt={name} size={40} />
-      <span className="flex min-w-0 flex-col items-start gap-1">
+      <span className="flex min-w-0 flex-col items-start gap-[3px]">
         <span className="max-w-full truncate text-body font-semibold text-ink">{name}</span>
         <span className="flex items-center gap-2">
-          <RankChip level={author.rank.level} label={author.rank.title} className="h-5!" />
+          <RankChip level={author.rank.level} label={author.rank.title} size="sm" />
           <time dateTime={post.createdAt} className="text-badge font-normal text-ink-muted">
             {formatPostDate(post.createdAt, i18n.language)}
           </time>
@@ -34,10 +34,10 @@ export function PostHeader({ post, onAuthorClick, onMoreClick, moreSlot }: PostH
     </>
   )
 
-  const identityClass = 'flex min-w-0 flex-1 items-center gap-3 text-left'
+  const identityClass = 'flex min-w-0 flex-1 items-center gap-2.5 text-left'
 
   return (
-    <header className="flex items-center gap-3">
+    <header className="flex items-center gap-2.5">
       {onAuthorClick ? (
         <button
           type="button"
@@ -52,12 +52,14 @@ export function PostHeader({ post, onAuthorClick, onMoreClick, moreSlot }: PostH
       )}
       {(onMoreClick || moreSlot) && (
         <div className="relative -mr-2 shrink-0">
-          <IconButton
-            icon={MoreHorizontal}
-            aria-label={t('post.more')}
-            onClick={onMoreClick}
-            className="text-ink-muted"
-          />
+          {onMoreClick && (
+            <IconButton
+              icon={MoreHorizontal}
+              aria-label={t('post.more')}
+              onClick={onMoreClick}
+              className="text-ink-muted"
+            />
+          )}
           {moreSlot}
         </div>
       )}

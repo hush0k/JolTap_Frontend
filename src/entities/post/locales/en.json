@@ -21,11 +21,11 @@
     "openPhoto": "Open photo {{index}} of {{total}}",
     "photoAlt": "Photo {{index}} of {{total}}",
     "lightboxLabel": "Photo viewer",
-    "close": "Close",
     "prevPhoto": "Previous photo",
     "nextPhoto": "Next photo",
     "counter": "{{current}} / {{total}}",
-    "location": "Location: {{name}}",
-    "authorProfile": "{{name}} profile"
+    "authorProfile": "{{name}} profile",
+    "carouselLabel": "Photo carousel",
+    "morePhotosBadge": "+{{count}}"
   }
 }

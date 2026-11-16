@@ -30,7 +30,11 @@ export function PostActions({
   actions,
 }: PostActionsProps) {
   const { t } = useTranslation('post')
-  const counter = <span className="font-mono text-num">{likesCount}</span>
+  const counter = (
+    <span aria-live="polite" className="font-mono text-num">
+      {likesCount}
+    </span>
+  )
   const comments = (
     <>
       <MessageCircle aria-hidden className="size-5" />
@@ -44,7 +48,7 @@ export function PostActions({
         <button
           type="button"
           aria-pressed={liked}
-          aria-label={t('post.like')}
+          aria-label={`${t(liked ? 'post.unlike' : 'post.like')}, ${t('post.likesCount', { count: likesCount })}`}
           onClick={onLike}
           className={`${pill} ${liked ? 'bg-like-bg text-like' : 'text-ink-muted hover:bg-surface-soft'}`}
         >
@@ -76,7 +80,7 @@ export function PostActions({
         <button
           type="button"
           aria-pressed={saved}
-          aria-label={t('post.save')}
+          aria-label={t(saved ? 'post.saved' : 'post.save')}
           onClick={onSave}
           className={`${pill} ${saved ? 'bg-active-bg text-active-ink' : 'text-ink-muted hover:bg-surface-soft'}`}
         >

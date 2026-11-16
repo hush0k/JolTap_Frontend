@@ -1,9 +1,13 @@
 import { fireEvent, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { renderWithI18n } from '../lib/testing'
+import type { ReactElement } from 'react'
+import { renderWithI18n as renderI18n } from '@/shared/lib/testing'
+import { postLocales } from '../locales'
 import type { PostImage } from '../model/types'
 import { PostMosaic } from './PostMosaic'
+
+const renderWithI18n = (ui: ReactElement) => renderI18n(ui, { post: postLocales.en })
 
 const make = (n: number): PostImage[] =>
   Array.from({ length: n }, (_, i) => ({ id: `i${i}`, url: `/mocks/post-${i + 1}.svg`, alt: null }))
@@ -38,7 +42,7 @@ describe('PostMosaic', () => {
 
   it('opens at the third photo from the +N cell', async () => {
     renderWithI18n(<PostMosaic images={make(7)} />)
-    await userEvent.click(screen.getByRole('button', { name: 'Open photo 3 of 7' }))
+    await userEvent.click(screen.getByRole('button', { name: /^Open photo 3 of 7/ }))
     expect(screen.getByText('3 / 7')).toBeInTheDocument()
   })
 
@@ -74,5 +78,21 @@ describe('PostMosaic', () => {
     fireEvent.error(document.querySelector('img') as HTMLImageElement)
     const button = screen.getByRole('button', { name: 'Open photo 1 of 1' })
     expect(button.querySelector('img')).toBeNull()
+  })
+
+  it('uses the image alt text when given, otherwise a numbered fallback', () => {
+    const images = [
+      { id: 'a', url: '/mocks/post-1.svg', alt: 'Lake at dawn' },
+      { id: 'b', url: '/mocks/post-2.svg', alt: null },
+    ]
+    renderWithI18n(<PostMosaic images={images} />)
+    expect(screen.getByAltText('Lake at dawn')).toBeInTheDocument()
+    expect(screen.getByAltText('Photo 2 of 2')).toBeInTheDocument()
+  })
+
+  it('shows a translated +N and names the extra photos for assistive tech', () => {
+    renderWithI18n(<PostMosaic images={make(7)} />)
+    expect(screen.getByText('+4')).toBeVisible()
+    expect(screen.getByRole('button', { name: /4 more photos/ })).toBeInTheDocument()
   })
 })

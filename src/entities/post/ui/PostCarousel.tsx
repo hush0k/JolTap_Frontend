@@ -84,7 +84,7 @@ export function PostCarousel({ images, startIndex = 0 }: PostCarouselProps) {
         ref={scrollerRef}
         role="group"
         aria-roledescription="carousel"
-        aria-label={t('post.lightboxLabel')}
+        aria-label={t('post.carouselLabel')}
         onScroll={handleScroll}
         className="flex size-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
@@ -94,6 +94,8 @@ export function PostCarousel({ images, startIndex = 0 }: PostCarouselProps) {
             role="group"
             aria-roledescription="slide"
             aria-label={t('post.photoAlt', { index: i + 1, total: count })}
+            aria-hidden={i !== index || undefined}
+            inert={i !== index}
             className="flex size-full shrink-0 snap-center items-center justify-center"
           >
             <img
@@ -111,7 +113,7 @@ export function PostCarousel({ images, startIndex = 0 }: PostCarouselProps) {
           aria-label={t('post.prevPhoto')}
           disabled={!canGoPrev(index)}
           onClick={() => go(index - 1)}
-          className="text-on-scrim! hover:bg-on-scrim/15!"
+          tone="onScrim"
         />
       </div>
       <div className="absolute right-4 top-1/2 hidden -translate-y-1/2 md:block">
@@ -120,7 +122,7 @@ export function PostCarousel({ images, startIndex = 0 }: PostCarouselProps) {
           aria-label={t('post.nextPhoto')}
           disabled={!canGoNext(index, count)}
           onClick={() => go(index + 1)}
-          className="text-on-scrim! hover:bg-on-scrim/15!"
+          tone="onScrim"
         />
       </div>
 

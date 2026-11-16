@@ -1,9 +1,13 @@
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { renderWithI18n } from '../lib/testing'
+import type { ReactElement } from 'react'
+import { renderWithI18n as renderI18n } from '@/shared/lib/testing'
+import { postLocales } from '../locales'
 import { postFixtures } from '../api/mocks'
 import { PostCard } from './PostCard'
+
+const renderWithI18n = (ui: ReactElement) => renderI18n(ui, { post: postLocales.en })
 
 const byId = (id: string) => postFixtures.find((p) => p.id === id)!
 
@@ -71,12 +75,13 @@ describe('PostCard', () => {
     expect(screen.getByText(post.text!)).toBeInTheDocument()
   })
 
-  it('shows the More button only with a handler and calls it', async () => {
-    const onMoreClick = vi.fn()
-    const { unmount } = renderWithI18n(<PostCard post={byId('p-one')} />)
+  it('has no More button without a handler', () => {
+    renderWithI18n(<PostCard post={byId('p-one')} />)
     expect(screen.queryByRole('button', { name: 'More' })).toBeNull()
-    unmount()
+  })
 
+  it('shows the More button with a handler, calls it and renders moreSlot', async () => {
+    const onMoreClick = vi.fn()
     renderWithI18n(<PostCard post={byId('p-one')} onMoreClick={onMoreClick} moreSlot={<i>slot</i>} />)
     await userEvent.click(screen.getByRole('button', { name: 'More' }))
     expect(onMoreClick).toHaveBeenCalledOnce()
@@ -87,8 +92,8 @@ describe('PostCard', () => {
     const onLike = vi.fn()
     const onSave = vi.fn()
     renderWithI18n(<PostCard post={byId('p-three')} onLike={onLike} onSave={onSave} />)
-    const like = screen.getByRole('button', { name: 'Like' })
-    const save = screen.getByRole('button', { name: 'Save' })
+    const like = screen.getByRole('button', { name: /^Remove like/ })
+    const save = screen.getByRole('button', { name: 'Remove from saved' })
     expect(like).toHaveAttribute('aria-pressed', 'true')
     expect(save).toHaveAttribute('aria-pressed', 'true')
     expect(like).toHaveTextContent('1024')
@@ -103,7 +108,7 @@ describe('PostCard', () => {
     renderWithI18n(
       <PostCard post={byId('p-three')} liked={false} likesCount={5} saved={false} onLike={() => {}} onSave={() => {}} />,
     )
-    const like = screen.getByRole('button', { name: 'Like' })
+    const like = screen.getByRole('button', { name: 'Like, 5 likes' })
     expect(like).toHaveAttribute('aria-pressed', 'false')
     expect(like).toHaveTextContent('5')
     expect(screen.getByRole('button', { name: 'Save' })).toHaveAttribute('aria-pressed', 'false')
@@ -111,15 +116,15 @@ describe('PostCard', () => {
 
   it('hides like, save and share without handlers', () => {
     renderWithI18n(<PostCard post={byId('p-one')} />)
-    expect(screen.queryByRole('button', { name: 'Like' })).toBeNull()
-    expect(screen.queryByRole('button', { name: 'Save' })).toBeNull()
+    expect(screen.queryByRole('button', { name: /like/i })).toBeNull()
+    expect(screen.queryByRole('button', { name: /save|saved/i })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Share' })).toBeNull()
   })
 
   it('renders only the actions that have handlers', () => {
     renderWithI18n(<PostCard post={byId('p-one')} onLike={() => {}} />)
-    expect(screen.getByRole('button', { name: 'Like' })).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Save' })).toBeNull()
+    expect(screen.getByRole('button', { name: /^Remove like/ })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /^Save/ })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Share' })).toBeNull()
   })
 
@@ -132,7 +137,7 @@ describe('PostCard', () => {
   it('does not flip aria-pressed by itself when the parent keeps liked controlled', async () => {
     const onLike = vi.fn()
     renderWithI18n(<PostCard post={byId('p-one')} liked={false} onLike={onLike} />)
-    const like = screen.getByRole('button', { name: 'Like' })
+    const like = screen.getByRole('button', { name: /^Like/ })
     await userEvent.click(like)
     expect(onLike).toHaveBeenCalledOnce()
     expect(like).toHaveAttribute('aria-pressed', 'false')
@@ -156,6 +161,20 @@ describe('PostCard', () => {
     expect(screen.getByRole('button', { name: 'Extra' })).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'nomad_dan profile' }))
     expect(onAuthorClick).toHaveBeenCalledOnce()
+  })
+
+  it('lays out header, photo, text, location chip and actions in that order', () => {
+    renderWithI18n(<PostCard post={byId('p-one')} onLike={() => {}} />)
+    const blocks = [
+      screen.getByText('nomad_dan'),
+      screen.getByRole('button', { name: 'Open photo 1 of 1' }),
+      screen.getByText('Sunrise above the clouds.'),
+      screen.getByText('Altyn-Emel'),
+      screen.getByRole('button', { name: /^Remove like/ }),
+    ]
+    for (let i = 0; i < blocks.length - 1; i++) {
+      expect(blocks[i].compareDocumentPosition(blocks[i + 1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    }
   })
 
   it('opens the lightbox from a photo', async () => {

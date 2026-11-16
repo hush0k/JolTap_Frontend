@@ -2,9 +2,13 @@ import { useState } from 'react'
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { renderWithI18n } from '../lib/testing'
+import type { ReactElement } from 'react'
+import { renderWithI18n as renderI18n } from '@/shared/lib/testing'
+import { postLocales } from '../locales'
 import type { PostImage } from '../model/types'
 import { PostLightbox } from './PostLightbox'
+
+const renderWithI18n = (ui: ReactElement) => renderI18n(ui, { post: postLocales.en })
 
 const images: PostImage[] = [1, 2, 3].map((n) => ({
   id: `i${n}`,
@@ -35,7 +39,7 @@ describe('PostLightbox', () => {
     const dialog = screen.getByRole('dialog', { name: 'Photo viewer' })
     expect(dialog).toHaveAttribute('aria-modal', 'true')
     expect(screen.getByText('1 / 3')).toHaveAttribute('aria-live', 'polite')
-    expect(screen.getAllByRole('group', { name: /Photo \d of 3/ })).toHaveLength(3)
+    expect(dialog.querySelectorAll('[aria-roledescription="slide"]')).toHaveLength(3)
   })
 
   it('starts at the requested index', async () => {
