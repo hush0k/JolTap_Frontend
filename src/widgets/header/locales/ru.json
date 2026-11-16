@@ -1,0 +1,24 @@
+{
+  "header": {
+    "logo": "JolTap",
+    "search": "Поиск",
+    "searchPlaceholder": "Маршруты, места, люди",
+    "nav": "Основная навигация",
+    "feed": "Лента",
+    "routes": "Маршруты",
+    "friends": "Друзья",
+    "rating": "Рейтинг",
+    "language": "Язык",
+    "lang": {
+      "ru": "Русский",
+      "kk": "Қазақша",
+      "en": "English"
+    },
+    "themeToDark": "Включить тёмную тему",
+    "themeToLight": "Включить светлую тему",
+    "newRoute": "Новый маршрут",
+    "profile": "Профиль",
+    "noRank": "без ранга",
+    "howToGetRank": "Как получить ранг?"
+  }
+}

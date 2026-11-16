@@ -1,0 +1,24 @@
+{
+  "header": {
+    "logo": "JolTap",
+    "search": "Search",
+    "searchPlaceholder": "Routes, places, people",
+    "nav": "Main navigation",
+    "feed": "Feed",
+    "routes": "Routes",
+    "friends": "Friends",
+    "rating": "Rating",
+    "language": "Language",
+    "lang": {
+      "ru": "Русский",
+      "kk": "Қазақша",
+      "en": "English"
+    },
+    "themeToDark": "Switch to dark theme",
+    "themeToLight": "Switch to light theme",
+    "newRoute": "New route",
+    "profile": "Profile",
+    "noRank": "no rank",
+    "howToGetRank": "How to get a rank?"
+  }
+}

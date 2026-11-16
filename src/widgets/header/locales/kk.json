@@ -1,0 +1,24 @@
+{
+  "header": {
+    "logo": "JolTap",
+    "search": "Іздеу",
+    "searchPlaceholder": "Маршруттар, орындар, адамдар",
+    "nav": "Негізгі навигация",
+    "feed": "Лента",
+    "routes": "Маршруттар",
+    "friends": "Достар",
+    "rating": "Рейтинг",
+    "language": "Тіл",
+    "lang": {
+      "ru": "Русский",
+      "kk": "Қазақша",
+      "en": "English"
+    },
+    "themeToDark": "Қараңғы тақырыпты қосу",
+    "themeToLight": "Жарық тақырыпты қосу",
+    "newRoute": "Жаңа маршрут",
+    "profile": "Профиль",
+    "noRank": "дәрежесіз",
+    "howToGetRank": "Дәрежені қалай алуға болады?"
+  }
+}

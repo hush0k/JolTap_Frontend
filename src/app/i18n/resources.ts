@@ -7,6 +7,14 @@ import { registerLocales } from '@/features/register'
 import { rankLocales } from '@/entities/rank'
 import { userLocales } from '@/entities/user'
 import { postLocales } from '@/entities/post'
+import { homePageLocales } from '@/pages/home'
+import { routesPageLocales } from '@/pages/routes'
+import { friendsPageLocales } from '@/pages/friends'
+import { ratingPageLocales } from '@/pages/rating'
+import { newRoutePageLocales } from '@/pages/new-route'
+import { searchPageLocales } from '@/pages/search'
+import { profilePageLocales } from '@/pages/profile'
+import { headerLocales } from '@/widgets/header'
 import { datePickerLocales } from '@/shared/ui/DatePicker'
 
 // Реестр неймспейсов: каждый слайс держит переводы у себя в locales/,
@@ -20,6 +28,14 @@ export const namespaces = {
   user: userLocales,
   post: postLocales,
   datePicker: datePickerLocales,
+  homePage: homePageLocales,
+  routesPage: routesPageLocales,
+  friendsPage: friendsPageLocales,
+  ratingPage: ratingPageLocales,
+  newRoutePage: newRoutePageLocales,
+  searchPage: searchPageLocales,
+  profilePage: profilePageLocales,
+  header: headerLocales,
   common: commonLocales,
 }
 
