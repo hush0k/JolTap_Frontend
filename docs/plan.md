@@ -43,7 +43,7 @@
   - [x] post (PostCard, PostCardSkeleton, PostLightbox; коммиты: e7a898c Modal fullscreen, 774e515 слайс, 9eb5d3e docs, cd702ba тесты, 929cc14 фикс resize карусели и SVG-моков, 631ffab комментарий; ревью: d3ca55d shared IconButton/RankChip/Modal, 5e0d7d0 rework post)
 - [ ] **Шаг 3. features**: like-post, follow-user, create-post (на MSW-моках).
 - [ ] **Шаг 4. widgets**:
-  - [x] Header (десктоп, с `lg`; коммит: 952e65e)
+  - [x] Header (десктоп, с `lg`; коммиты: 952e65e; долг закрыт: b461311 IconButton `to`, 47613d0 rankless-фикстура, 4a4a8c3 NavItem/useMatch и «+» как ссылка, 56ee9be lazy-страницы и vendor-чанки)
   - [ ] BottomTabBar (мобильная навигация, `project/BottomTabBar.dc.html`); проверка в браузере 375/1440.
 - [ ] **Шаг 5. тесты поведения** по всем слайсам.
 
@@ -64,7 +64,8 @@
 ## Следующая задача (передача после /clear): BottomTabBar
 Сделано: widgets/header (Header, LanguageSwitcher, ThemeToggle, ProfileLink, locales ru/kk/en), `app/layouts/AppLayout`, `shared/lib/theme` (useTheme), `useCurrentUser` + мок `GET /users/me`, `UserDto.rank` nullable, shared: IconButton size/shape/variant, RankChip `xs`, SearchInput `sm`; страницы-заглушки `/`, `/routes`, `/friends`, `/rating`, `/routes/new`, `/search`, `/profile` (TEMPORARY). Проверено tester'ом на 1440; на 375 шапка скрыта. Спека в DESIGN.md («Header»). build/lint/test (750) зелёные.
 Дальше: BottomTabBar и мобильная навигация по `project/BottomTabBar.dc.html` — на 375px сейчас нет навигации (блокер мобильной версии). Затем features (like-post, follow-user, create-post).
-Долг Header: сверка `/users/me` и nullable rank с OpenAPI (бэкенд :8084 не отвечал); страницы-заглушки (по 3 json) заменить реальными; судьба `src/app/dev/` и dev/ui в router.tsx (не включены в коммиты, решение за пользователем); чанк ~887 kB (code-splitting); пилюля /routes активна на /routes/new; «+» как button; arbitrary-значения (`h-[72px]`, `text-[22px] tracking-[-0.2px]`, `max-w-[1280px]`, `h-[18px]`, `top-[11px]`) → токены; aria-label профиля не добавлен намеренно (перекрыл бы видимое имя); kk-переводы проверить носителем.
+Закрыто по Header: пилюля /routes на /routes/new, «+» как ссылка, code-splitting (lazy-страницы + manualChunks), arbitrary-значения в Header (токены `--text-logo`, `--container-app`), sr-only «Open profile». `src/app/dev/` и маршрут `dev/ui` закоммичены как TEMPORARY (удалить после ревью).
+Долг (отложено): сверка `/users/me` и nullable rank с OpenAPI (по решению пользователя, бэкенд не отвечал); заглушки страниц → реальные, `max-w-[1280px]` → `max-w-app`; kk-переводы проверить носителем; `react-icons` вне списка разрешённых (нужно решение: согласие или миграция на lucide); нет `errorElement`/маршрута `*` и индикатора навигации; хелпер `lazyPage` вместо девяти `lazy:` в router.tsx; regex `codeSplitting` в vite.config.ts завязаны на структуру node_modules; `/api/countries/translations` не замокан; стиль IconButton/SearchInput расходится с проектным, `pl-[46px]` в SearchInput, `to === '/routes'` зашито в NavItem; нет UI-теста Header/UserCard с `rank: null`; в production моки выключены при любом VITE_USE_MOCKS; на 375px нет навигации до BottomTabBar.
 
 ## Предыдущая передача: Шаг 3 features (post)
 Сделано: entities/post (774e515, тесты cd702ba, фиксы 929cc14/631ffab; ревью пройдено, критичного нет): PostCard (+PostHeader, PostActions, PostMosaic, PostCarousel, PostLightbox, PostCardSkeleton), usePost/postKeys, моки `/posts` и `/posts/:id` (привязаны к base URL), `public/mocks/post-1..7.svg`, namespace `post`. Modal получил `variant="fullscreen"`, токены `scrim-strong`/`on-scrim` (e7a898c). Спека в DESIGN.md («Пост»).
