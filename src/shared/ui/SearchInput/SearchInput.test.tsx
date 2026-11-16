@@ -162,6 +162,15 @@ describe('SearchInput', () => {
     expect(input).toHaveAttribute('name', 'q')
   })
 
+  it('places the search icon at top-3 in md and top-2.75 in sm', () => {
+    const { container, rerender } = renderUi(<SearchInput />)
+    expect(container.querySelector('svg')).toHaveClass('left-4', 'top-3')
+    rerender(<I18nextProvider i18n={i18n}><SearchInput size="sm" /></I18nextProvider>)
+    const icon = container.querySelector('svg')
+    expect(icon).toHaveClass('left-3.5', 'top-2.75')
+    expect(icon).not.toHaveClass('top-3')
+  })
+
   it('is 40px high with size="sm" and 44px by default', () => {
     const { rerender } = renderUi(<SearchInput />)
     expect(screen.getByRole('searchbox')).toHaveClass('h-11')

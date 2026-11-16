@@ -11,7 +11,7 @@ export type RankChipProps = Omit<HTMLAttributes<HTMLSpanElement>, "children"> & 
 }
 
 const sizes: Record<RankChipSize, string> = {
-    xs: "h-[18px] gap-1 pl-1.5 pr-2",
+    xs: "h-4.5 gap-1 pl-1.5 pr-2",
     sm: "h-5 gap-1.5 pl-2 pr-2.5",
     md: "h-8 gap-2 pl-3 pr-3.5",
 }

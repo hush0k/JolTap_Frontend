@@ -16,8 +16,8 @@ const fieldSizes = {
     sm: "h-10 pl-10 pr-10",
 }
 const iconSizes = { md: 20, sm: 18 }
-const iconPositions = { md: "left-4 top-3", sm: "left-3.5 top-[11px]" }
-const clearPositions = { md: "right-2 top-2", sm: "right-1.5 top-[6px]" }
+const iconPositions = { md: "left-4 top-3", sm: "left-3.5 top-2.75" }
+const clearPositions = { md: "right-2 top-2", sm: "right-1.5 top-1.5" }
 
 export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(function SearchInput(
     { label, onClear, size = "md", id, className, disabled, value, defaultValue, onChange, ...props },

@@ -1,4 +1,6 @@
 import type { ButtonHTMLAttributes } from "react";
+import { Link } from "react-router";
+import type { LinkProps } from "react-router";
 import { Loader2 } from "lucide-react";
 import { buttonStateClasses, buttonVariants } from "@/shared/lib";
 import type { ButtonVariant, StateStyle } from "@/shared/lib";
@@ -24,7 +26,7 @@ const onScrimStyle: StateStyle = {
     disabled: "bg-transparent text-on-scrim/40",
 };
 
-export type IconButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "aria-label"> & {
+type CommonProps = {
     icon: LucideIcon;
     "aria-label": string;
     variant?: ButtonVariant | ExtraVariant;
@@ -33,8 +35,16 @@ export type IconButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "chi
     shape?: Shape;
     // "onScrim" overrides variant colors for use on dark backgrounds
     tone?: Tone;
-    loading?: boolean;
 }
+
+type ButtonOnlyProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "aria-label"> & {
+    to?: undefined;
+    loading?: boolean;
+};
+// With `to` the component renders a router Link with the same look; links have no loading state
+type LinkOnlyProps = Omit<LinkProps, "children" | "aria-label"> & { to: LinkProps["to"]; loading?: never };
+
+export type IconButtonProps = CommonProps & (ButtonOnlyProps | LinkOnlyProps);
 
 const base = "relative inline-flex shrink-0 items-center justify-center transition motion-reduce:transition-none"
 
@@ -59,24 +69,35 @@ export function IconButton({
     size = "md",
     shape = "square",
     tone = "default",
-    type = "button",
     loading = false,
-    disabled,
-    ...props
+    ...rest
 }: IconButtonProps) {
+    const disabled = "disabled" in rest ? rest.disabled : undefined;
+    const classes = `${base} ${shape === "round" ? "rounded-full" : "rounded-field"} ${sizes[size]} ${buttonStateClasses(tone === "onScrim" ? onScrimStyle : variantStyles[variant], !!disabled, loading)} ${className}`;
+    const content = loading ? (
+        <Loader2 aria-hidden="true" data-testid="icon-button-spinner" className={`${iconSizes[size]} shrink-0 motion-safe:animate-spin`} />
+    ) : (
+        <Icon aria-hidden="true" className={`${iconSizes[size]} shrink-0`} />
+    );
+
+    if (rest.to !== undefined) {
+        return (
+            <Link {...rest} className={classes}>
+                {content}
+            </Link>
+        );
+    }
+
+    const { type = "button", ...buttonProps } = rest;
     return (
         <button
-            {...props}
+            {...buttonProps}
             type={type}
             disabled={disabled || loading}
             aria-busy={loading || undefined}
-            className={`${base} ${shape === "round" ? "rounded-full" : "rounded-field"} ${sizes[size]} ${buttonStateClasses(tone === "onScrim" ? onScrimStyle : variantStyles[variant], !!disabled, loading)} ${className}`}
+            className={classes}
         >
-            {loading ? (
-                <Loader2 aria-hidden="true" data-testid="icon-button-spinner" className={`${iconSizes[size]} shrink-0 motion-safe:animate-spin`} />
-            ) : (
-                <Icon aria-hidden="true" className={`${iconSizes[size]} shrink-0`} />
-            )}
+            {content}
         </button>
     );
 }

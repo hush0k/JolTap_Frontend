@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { FormEvent } from 'react'
 import { Plus } from 'lucide-react'
+import { MemoryRouter, Route, Routes } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 import { IconButton } from './IconButton'
 
@@ -255,5 +256,83 @@ describe('IconButton', () => {
     const btn = screen.getByRole('button', { name: 'Add' })
     expect(btn).toHaveClass('bg-disabled-bg', 'text-disabled-ink')
     expect(btn).not.toHaveClass('bg-mustard-400')
+  })
+
+  it('renders a link with href, aria-label, hidden icon and the same styling when `to` is set', () => {
+    render(
+      <MemoryRouter>
+        <IconButton icon={Plus} aria-label="Go" to="/somewhere" variant="primary" size="sm" shape="round" />
+      </MemoryRouter>,
+    )
+    const link = screen.getByRole('link', { name: 'Go' })
+    expect(link).toHaveAttribute('href', '/somewhere')
+    expect(link.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
+    expect(link).toHaveClass('size-9', 'rounded-full', 'bg-primary', 'text-on-primary')
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+  })
+
+  it('navigates to the `to` route on click in link mode', async () => {
+    render(
+      <MemoryRouter initialEntries={['/start']}>
+        <Routes>
+          <Route
+            path="/start"
+            element={<IconButton icon={Plus} aria-label="Go next" to="/next" />}
+          />
+          <Route path="/next" element={<p>Next page</p>} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    await userEvent.click(screen.getByRole('link', { name: 'Go next' }))
+    expect(screen.getByText('Next page')).toBeInTheDocument()
+  })
+
+  it('calls onClick in link mode and still navigates', async () => {
+    const onClick = vi.fn()
+    render(
+      <MemoryRouter initialEntries={['/start']}>
+        <Routes>
+          <Route
+            path="/start"
+            element={<IconButton icon={Plus} aria-label="Go next" to="/next" onClick={onClick} />}
+          />
+          <Route path="/next" element={<p>Next page</p>} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    await userEvent.click(screen.getByRole('link', { name: 'Go next' }))
+    expect(onClick).toHaveBeenCalledTimes(1)
+    expect(screen.getByText('Next page')).toBeInTheDocument()
+  })
+
+  it('link mode is focusable with Tab and does not get button-only attributes', async () => {
+    render(
+      <MemoryRouter>
+        <IconButton icon={Plus} aria-label="Go" to="/somewhere" />
+      </MemoryRouter>,
+    )
+    await userEvent.tab()
+    const link = screen.getByRole('link', { name: 'Go' })
+    expect(link).toHaveFocus()
+    expect(link).not.toHaveAttribute('type')
+    expect(link).not.toHaveAttribute('disabled')
+    expect(link).not.toHaveAttribute('aria-busy')
+  })
+
+  it('link mode applies the custom className and the on-scrim tone', () => {
+    render(
+      <MemoryRouter>
+        <IconButton icon={Plus} aria-label="Go" to="/somewhere" className="custom-class" tone="onScrim" />
+      </MemoryRouter>,
+    )
+    const link = screen.getByRole('link', { name: 'Go' })
+    expect(link).toHaveClass('custom-class', 'text-on-scrim', 'rounded-field')
+    expect(link).not.toHaveClass('text-ink')
+  })
+
+  it('link mode without `to` falls back to a button', () => {
+    render(<IconButton icon={Plus} aria-label="Add" />)
+    expect(screen.getByRole('button', { name: 'Add' })).toBeInTheDocument()
+    expect(screen.queryByRole('link')).not.toBeInTheDocument()
   })
 })
