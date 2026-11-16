@@ -10,6 +10,7 @@ import { RatingPage } from '@/pages/rating'
 import { NewRoutePage } from '@/pages/new-route'
 import { SearchPage } from '@/pages/search'
 import { ProfilePage } from '@/pages/profile'
+import { UiShowcasePage } from '@/app/dev/UiShowcasePage.tsx'
 
 // Страницы кладутся в src/pages/<name> (наружу — через index.ts) и регистрируются здесь как дочерние маршруты.
 // Пример:
@@ -36,6 +37,8 @@ export const router = createBrowserRouter([
                 { path: 'profile', element: <ProfilePage /> },
             ],
         },
+        // TEMPORARY — delete after review
+        ...(import.meta.env.DEV ? [{ path: 'dev/ui', element: <UiShowcasePage /> }] : []),
     ],
   },
 ])
