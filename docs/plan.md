@@ -45,7 +45,7 @@
 - [ ] **Главная страница** (макеты `Home-mobile-v2`, `Home-desktop-v2`; одна задача = один слайс):
   - [x] 1. entities/post: `usePostsFeed` (useInfiniteQuery, tab/filters), `FeedTab`/`FeedCategory`, 24 feed-фикстуры (eccfd9e)
   - [x] 2. features/like-post, features/save-post (optimistic + rollback) — df3e5fb
-  - [x] 3. widgets/feed (HASH_PLACEHOLDER) (табы `?tab=`, фильтры: sheet на мобиле / popover 340 на десктопе, бесконечный скролл, skeleton/empty/error)
+  - [x] 3. widgets/feed (90fa12c) (табы `?tab=`, фильтры: sheet на мобиле / popover 340 на десктопе, бесконечный скролл, skeleton/empty/error)
   - [ ] 4. RouteCard в ленте (entities/route)
   - [ ] 5. widgets/home-sidebar-left, widgets/home-sidebar-right
   - [ ] 6. features/compose-post (десктопный composer → /routes/new)
