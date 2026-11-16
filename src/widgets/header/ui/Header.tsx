@@ -1,7 +1,7 @@
 import { Plus } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, NavLink, useNavigate } from 'react-router'
+import { Link, useMatch, useNavigate } from 'react-router'
 import { IconButton } from '@/shared/ui/IconButton'
 import { SearchInput } from '@/shared/ui/SearchInput'
 import { LanguageSwitcher } from './LanguageSwitcher'
@@ -18,6 +18,22 @@ const navItems = [
 const linkBase =
   'inline-flex h-10 items-center rounded-full px-3.5 text-button transition motion-reduce:transition-none'
 
+// Nav pill; /routes stays inactive on /routes/new (the "+" button owns that page) but active on /routes/123
+function NavItem({ to, end, label }: { to: string; end: boolean; label: string }) {
+  const matches = useMatch({ path: to, end })
+  const onNewRoute = useMatch('/routes/new')
+  const isActive = matches !== null && !(to === '/routes' && onNewRoute !== null)
+  return (
+    <Link
+      to={to}
+      aria-current={isActive ? 'page' : undefined}
+      className={`${linkBase} ${isActive ? 'bg-active-bg text-active-ink' : 'text-ink hover:bg-surface-soft'}`}
+    >
+      {label}
+    </Link>
+  )
+}
+
 // Desktop header; below lg it is hidden (the bottom tab bar takes over)
 export function Header() {
   const { t } = useTranslation('header')
@@ -31,12 +47,12 @@ export function Header() {
   }
 
   return (
-    <header className="hidden h-[72px] border-b border-hairline bg-surface lg:block">
-      <div className="mx-auto flex h-full max-w-[1280px] items-center gap-6 px-8">
-        <Link to="/" className="text-[22px] font-semibold tracking-[-0.2px] text-ink">
+    <header className="hidden h-18 border-b border-hairline bg-surface lg:block">
+      <div className="mx-auto flex h-full max-w-app items-center gap-6 px-8">
+        <Link to="/" className="text-logo text-ink">
           {t('header.logo')}
         </Link>
-        <form role="search" onSubmit={onSearch} className="w-[260px]">
+        <form role="search" onSubmit={onSearch} className="w-65">
           <SearchInput
             size="sm"
             name="q"
@@ -50,15 +66,7 @@ export function Header() {
           <ul className="flex items-center gap-1">
             {navItems.map((item) => (
               <li key={item.to}>
-                <NavLink
-                  to={item.to}
-                  end={item.end}
-                  className={({ isActive }) =>
-                    `${linkBase} ${isActive ? 'bg-active-bg text-active-ink' : 'text-ink hover:bg-surface-soft'}`
-                  }
-                >
-                  {t(item.labelKey)}
-                </NavLink>
+                <NavItem to={item.to} end={item.end} label={t(item.labelKey)} />
               </li>
             ))}
           </ul>
@@ -72,7 +80,7 @@ export function Header() {
             shape="round"
             size="lg"
             aria-label={t('header.newRoute')}
-            onClick={() => void navigate('/routes/new')}
+            to="/routes/new"
           />
           <span aria-hidden className="mx-1 h-7 w-px bg-hairline" />
           <ProfileLink />

@@ -8,7 +8,7 @@ import { Skeleton, SkeletonGroup } from '@/shared/ui/Skeleton'
 import { Tooltip } from '@/shared/ui/Tooltip'
 
 const wrapperClass =
-  'relative flex h-[52px] items-center gap-3 rounded-full py-1.5 pl-1.5 pr-3 transition hover:bg-surface-soft motion-reduce:transition-none'
+  'relative flex h-13 items-center gap-3 rounded-full py-1.5 pl-1.5 pr-3 transition hover:bg-surface-soft motion-reduce:transition-none'
 // Stretched link: the whole pill is clickable while the help button stays a separate control
 const linkClass = 'truncate text-button text-ink after:absolute after:inset-0 after:rounded-full after:content-[""]'
 
@@ -33,7 +33,8 @@ export function ProfileLink() {
       <div className={wrapperClass}>
         <Avatar alt={t('header.profile')} size={40} />
         <Link to="/profile" className={linkClass}>
-          {t('header.profile')}
+          {t('header.profile')}{' '}
+          <span className="sr-only">{t('header.openProfile')}</span>
         </Link>
         <ChevronDown aria-hidden size={16} className="text-ink-muted" />
       </div>
@@ -47,7 +48,8 @@ export function ProfileLink() {
       <Avatar src={user.avatarUrl ?? undefined} alt={name} size={40} />
       <div className="flex min-w-0 flex-col items-start">
         <Link to="/profile" className={linkClass}>
-          {name}
+          {name}{' '}
+          <span className="sr-only">{t('header.openProfile')}</span>
         </Link>
         <div className="flex items-center gap-1.5 text-caption text-ink-muted">
           <span className="truncate">@{user.username}</span>

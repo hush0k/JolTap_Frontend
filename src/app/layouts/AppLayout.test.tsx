@@ -23,7 +23,7 @@ describe('AppLayout', () => {
       </QueryClientProvider>,
       { header: headerLocales.en, homePage: homePageLocales.en },
     )
-    expect(await screen.findByRole('link', { name: 'Aigerim Sadykova' })).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: /Aigerim Sadykova/ })).toBeInTheDocument()
     expect(screen.getByRole('banner')).toBeInTheDocument()
     expect(screen.getAllByRole('main')).toHaveLength(1)
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)

@@ -72,17 +72,37 @@ describe('Header', () => {
     expect(screen.getByTestId('where')).toHaveTextContent(/^\/$/)
   })
 
-  it('the plus button opens the new route page', async () => {
+  it('keeps Routes current on a route detail page', () => {
+    renderHeader('/routes/123')
+    expect(screen.getByRole('link', { name: 'Routes' })).toHaveAttribute('aria-current', 'page')
+    expect(nav().querySelectorAll('[aria-current="page"]')).toHaveLength(1)
+  })
+
+  it('does not mark Routes as current on /routes/new', () => {
+    renderHeader('/routes/new')
+    expect(screen.getByRole('link', { name: 'Routes' })).not.toHaveAttribute('aria-current')
+    expect(nav().querySelector('[aria-current]')).toBeNull()
+  })
+
+  it('the plus button is a link to the new route page', async () => {
     renderHeader()
-    await userEvent.click(screen.getByRole('button', { name: 'New route' }))
+    const plus = screen.getByRole('link', { name: 'New route' })
+    expect(plus).toHaveAttribute('href', '/routes/new')
+    await userEvent.click(plus)
     expect(screen.getByTestId('where')).toHaveTextContent('/routes/new')
+  })
+
+  it('the profile link has an accessible name with the open-profile text', async () => {
+    renderHeader()
+    const link = await screen.findByRole('link', { name: /Open profile/ })
+    expect(link).toHaveAccessibleName(/Aigerim Sadykova/)
   })
 
   it('has the language and theme controls and the profile link', async () => {
     renderHeader()
     expect(screen.getByRole('button', { name: 'Language' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /dark theme|light theme/ })).toBeInTheDocument()
-    expect(await screen.findByRole('link', { name: 'Aigerim Sadykova' })).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: /Aigerim Sadykova/ })).toBeInTheDocument()
   })
 
   it('trims the search query before navigating', async () => {
@@ -101,17 +121,17 @@ describe('Header', () => {
     server.use(http.get('*/users/me', () => new Promise<never>(() => {})))
     renderHeader()
     expect(screen.getByRole('status')).toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: 'Profile' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /Profile/ })).not.toBeInTheDocument()
     expect(screen.queryByText('@aigerim')).not.toBeInTheDocument()
   })
 
   it('keeps the navigation and controls usable when /users/me fails', async () => {
     renderHeader('/routes')
     server.use(http.get('*/users/me', () => HttpResponse.json({ message: 'Server error' }, { status: 500 })))
-    await waitFor(() => expect(screen.getByRole('link', { name: 'Profile' })).toBeInTheDocument())
+    await waitFor(() => expect(screen.getByRole('link', { name: /Profile/ })).toBeInTheDocument())
     expect(screen.getByRole('link', { name: 'Routes' })).toHaveAttribute('aria-current', 'page')
     expect(screen.getByRole('button', { name: 'Language' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'New route' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'New route' })).toBeInTheDocument()
     expect(screen.queryByText('@aigerim')).not.toBeInTheDocument()
   })
 

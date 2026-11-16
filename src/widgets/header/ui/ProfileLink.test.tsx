@@ -25,11 +25,31 @@ describe('ProfileLink', () => {
   it('links to the profile and shows the name, username and rank', async () => {
     server.use(...userHandlers)
     renderLink()
-    const link = await screen.findByRole('link', { name: 'Aigerim Sadykova' })
+    const link = await screen.findByRole('link', { name: /Aigerim Sadykova/ })
     expect(link).toHaveAttribute('href', '/profile')
     expect(screen.getByText('@aigerim')).toBeInTheDocument()
     expect(screen.getByText('LVL 4 / 5')).toBeInTheDocument()
     expect(screen.queryByText(/no rank/)).not.toBeInTheDocument()
+  })
+
+  it('exposes the display name plus "Open profile" as the accessible name', async () => {
+    server.use(...userHandlers)
+    renderLink()
+    const link = await screen.findByRole('link', { name: /Aigerim Sadykova/ })
+    expect(link).toHaveAccessibleName('Aigerim Sadykova Open profile')
+  })
+
+  it('exposes the username plus "Open profile" when there is no display name', async () => {
+    server.use(http.get('*/users/me', () => HttpResponse.json({ ...currentUserFixture, displayName: null })))
+    renderLink()
+    expect(await screen.findByRole('link', { name: /aigerim/ })).toHaveAccessibleName('aigerim Open profile')
+  })
+
+  it('exposes "Profile" plus "Open profile" as the accessible name when there is no user', async () => {
+    server.use(http.get('*/users/me', () => HttpResponse.json({ message: 'Server error' }, { status: 500 })))
+    renderLink()
+    const link = await screen.findByRole('link', { name: /Profile/ })
+    expect(link).toHaveAccessibleName('Profile Open profile')
   })
 
   it('shows "no rank" with a hint button when the user has no rank', async () => {
@@ -43,7 +63,7 @@ describe('ProfileLink', () => {
   it('falls back to the username when there is no display name', async () => {
     server.use(http.get('*/users/me', () => HttpResponse.json({ ...currentUserFixture, displayName: null })))
     renderLink()
-    expect(await screen.findByRole('link', { name: 'aigerim' })).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: /aigerim/ })).toBeInTheDocument()
   })
 
   it('shows a loading skeleton instead of the generic profile link while loading', async () => {
@@ -51,14 +71,14 @@ describe('ProfileLink', () => {
     renderLink()
     expect(screen.getByRole('status')).toHaveTextContent('Loading')
     expect(screen.queryByRole('link')).not.toBeInTheDocument()
-    expect(await screen.findByRole('link', { name: 'Aigerim Sadykova' })).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: /Aigerim Sadykova/ })).toBeInTheDocument()
     expect(screen.queryByRole('status')).not.toBeInTheDocument()
   })
 
   it('keeps the generic profile link when /users/me fails', async () => {
     server.use(http.get('*/users/me', () => HttpResponse.json({ message: 'Server error' }, { status: 500 })))
     renderLink()
-    await waitFor(() => expect(screen.getByRole('link', { name: 'Profile' })).toBeInTheDocument())
+    await waitFor(() => expect(screen.getByRole('link', { name: /Profile/ })).toBeInTheDocument())
     expect(screen.queryByText(/LVL/)).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'How to get a rank?' })).not.toBeInTheDocument()
   })
@@ -77,7 +97,7 @@ describe('ProfileLink', () => {
     server.use(http.get('*/users/me', () => HttpResponse.json({ ...currentUserFixture, rank: null })))
     renderLink()
     const help = await screen.findByRole('button', { name: 'How to get a rank?' })
-    expect(screen.getByRole('link', { name: 'Aigerim Sadykova' })).not.toContainElement(help)
+    expect(screen.getByRole('link', { name: /Aigerim Sadykova/ })).not.toContainElement(help)
   })
 
   it('the help button has an enlarged touch area', async () => {
