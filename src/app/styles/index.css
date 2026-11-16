@@ -34,6 +34,8 @@
   --jt-danger: #b3261e;
   --jt-danger-surface: #fbeceb;
   --jt-scrim: rgba(27, 25, 23, 0.55);
+  --jt-scrim-strong: rgba(0, 0, 0, 0.92);
+  --jt-on-scrim: #ffffff;
 
   --jt-shadow-card: 0 4px 12px rgba(43, 33, 24, 0.06), 0 16px 40px rgba(43, 33, 24, 0.1);
   --jt-shadow-raised: 0 8px 20px rgba(43, 33, 24, 0.1), 0 20px 50px rgba(43, 33, 24, 0.18);
@@ -68,6 +70,8 @@
   --jt-danger: #f08a80;
   --jt-danger-surface: #3a2220;
   --jt-scrim: rgba(0, 0, 0, 0.6);
+  --jt-scrim-strong: rgba(0, 0, 0, 0.92);
+  --jt-on-scrim: #ffffff;
 
   --jt-shadow-card: 0 0 0 1px rgba(243, 239, 233, 0.08), 0 16px 40px rgba(0, 0, 0, 0.45);
   --jt-shadow-raised: 0 0 0 1px rgba(243, 239, 233, 0.1), 0 20px 50px rgba(0, 0, 0, 0.6);
@@ -101,6 +105,8 @@
   --color-danger: var(--jt-danger);
   --color-danger-surface: var(--jt-danger-surface);
   --color-scrim: var(--jt-scrim);
+  --color-scrim-strong: var(--jt-scrim-strong);
+  --color-on-scrim: var(--jt-on-scrim);
 
   --shadow-card: var(--jt-shadow-card);
   --shadow-raised: var(--jt-shadow-raised);

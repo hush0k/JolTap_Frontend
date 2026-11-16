@@ -208,7 +208,7 @@ describe('Modal keyboard edge cases', () => {
 })
 
 describe('Modal variants', () => {
-  const variants: ModalVariant[] = ['sheet', 'modal', 'drawer']
+  const variants: ModalVariant[] = ['sheet', 'modal', 'drawer', 'fullscreen']
 
   it.each(variants)('%s is a named dialog that closes on Esc, scrim click and the close button', async (variant) => {
     const user = userEvent.setup()
@@ -239,6 +239,17 @@ describe('Modal variants', () => {
     expect(apply).toHaveFocus()
     await user.tab()
     expect(close).toHaveFocus()
+  })
+
+  it('fullscreen without a title fills the screen on the strong scrim and closes', async () => {
+    const user = userEvent.setup()
+    const onClose = vi.fn()
+    renderUi(<Modal open onClose={onClose} aria-label="Photos" variant="fullscreen"><p>Body</p></Modal>)
+    const dialog = screen.getByRole('dialog', { name: 'Photos' })
+    expect(dialog).toHaveClass('h-full', 'w-full', 'bg-scrim-strong')
+    expect(screen.queryByRole('heading')).toBeNull()
+    await user.click(screen.getByRole('button', { name: 'Close' }))
+    expect(onClose).toHaveBeenCalledTimes(1)
   })
 
   it('drawer without a title is named by aria-label and closes', async () => {

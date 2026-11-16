@@ -4,11 +4,12 @@ import { X } from "lucide-react";
 import { IconButton } from "@/shared/ui/IconButton";
 import { acquireScrollLock, releaseScrollLock } from "./helpers/scrollLock";
 
-export type ModalVariant = "sheet" | "modal" | "drawer"
+export type ModalVariant = "sheet" | "modal" | "drawer" | "fullscreen"
 type ModalBaseProps = {
     open: boolean
     onClose: () => void
-    // sheet: bottom sheet on mobile and centered modal from md; drawer: left panel 300px
+    // sheet: bottom sheet on mobile and centered modal from md; drawer: left panel 300px;
+    // fullscreen: edge-to-edge dark layer (media viewer), content fills the panel
     variant?: ModalVariant
     children: ReactNode
 }
@@ -22,6 +23,15 @@ const panels: Record<ModalVariant, string> = {
     sheet: "mt-auto w-full rounded-t-md md:m-auto md:max-w-[480px] md:rounded-md",
     modal: "m-auto w-full max-w-[480px] rounded-md",
     drawer: "h-full w-[300px] max-w-full rounded-r-lg animate-drawer-in motion-reduce:animate-none",
+    fullscreen: "h-full w-full",
+}
+
+// Panel surface per variant: fullscreen is a dark media layer, the rest are cards
+const surfaces: Record<ModalVariant, string> = {
+    sheet: "gap-4 bg-card p-4 text-ink shadow-raised md:p-5",
+    modal: "gap-4 bg-card p-4 text-ink shadow-raised md:p-5",
+    drawer: "gap-4 bg-card p-4 text-ink shadow-raised md:p-5",
+    fullscreen: "bg-scrim-strong text-on-scrim",
 }
 
 const focusable = "a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex='-1'])"
@@ -100,12 +110,17 @@ export function Modal({ open, onClose, title, "aria-label": ariaLabel, variant =
                 aria-modal
                 aria-labelledby={hasTitle ? titleId : undefined}
                 aria-label={hasTitle ? undefined : ariaLabel}
-                className={`relative flex max-h-full flex-col gap-4 overflow-y-auto bg-card p-4 text-ink shadow-raised md:p-5 ${panels[variant]}`}
+                className={`relative flex max-h-full flex-col ${variant === "fullscreen" ? "overflow-hidden" : "overflow-y-auto"} ${surfaces[variant]} ${panels[variant]}`}
             >
                 {variant === "sheet" && <div aria-hidden className={"mx-auto h-1 w-10 rounded-pill bg-border-strong md:hidden"} />}
-                <div className={"flex items-center justify-between gap-3"}>
+                <div className={variant === "fullscreen" ? "absolute right-2 top-2 z-10" : "flex items-center justify-between gap-3"}>
                     {hasTitle && <h2 id={titleId} className={"text-section-title"}>{title}</h2>}
-                    <IconButton icon={X} aria-label={t("ui.close")} onClick={onClose} className={"ml-auto"} />
+                    <IconButton
+                        icon={X}
+                        aria-label={t("ui.close")}
+                        onClick={onClose}
+                        className={variant === "fullscreen" ? "text-on-scrim! hover:bg-on-scrim/15!" : "ml-auto"}
+                    />
                 </div>
                 {children}
             </div>
