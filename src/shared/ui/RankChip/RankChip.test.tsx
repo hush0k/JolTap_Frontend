@@ -15,26 +15,15 @@ void i18n.use(initReactI18next).init({
 const renderUi = (ui: React.ReactElement) => render(<I18nextProvider i18n={i18n}>{ui}</I18nextProvider>)
 
 describe('RankChip', () => {
-  it('shows the translated level out of 5', () => {
-    renderUi(<RankChip level={3} />)
-    expect(screen.getByText('LVL 3 / 5')).toBeInTheDocument()
+  it('shows only the rank label', () => {
+    const { container } = renderUi(<RankChip level={4} label="Explorer" />)
+    expect(container).toHaveTextContent(/^Explorer$/)
+    expect(container).not.toHaveTextContent(/LVL/)
   })
 
-  it('shows the rank label before the level when given', () => {
-    renderUi(<RankChip level={4} label="Explorer" />)
-    expect(screen.getByText('Explorer')).toBeInTheDocument()
-    expect(screen.getByText('LVL 4 / 5')).toBeInTheDocument()
-  })
-
-  it('shows no label when none is given', () => {
-    const { container } = renderUi(<RankChip level={1} />)
-    expect(container).toHaveTextContent(/^LVL 1 \/ 5$/)
-  })
-
-  it('hides the decorative level dots from assistive tech', () => {
-    const { container } = renderUi(<RankChip level={2} />)
-    expect(container.querySelector('[aria-hidden="true"]')).toBeInTheDocument()
-    expect(screen.getByText('LVL 2 / 5')).toBeVisible()
+  it('renders no level dots', () => {
+    const { container } = renderUi(<RankChip level={2} label="Explorer" />)
+    expect(container.querySelector('[aria-hidden="true"]')).not.toBeInTheDocument()
   })
 
   it('is h-8 by default and h-5 with size="sm"', () => {

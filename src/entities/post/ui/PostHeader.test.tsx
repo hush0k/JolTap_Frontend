@@ -27,7 +27,7 @@ describe('PostHeader', () => {
   it('shows the rank title and level', () => {
     renderWithI18n(<PostHeader post={namedPost} />)
     expect(screen.getByText('Explorer')).toBeInTheDocument()
-    expect(screen.getByText('LVL 4 / 5')).toBeInTheDocument()
+    expect(screen.getByText('Explorer')).toBeInTheDocument()
   })
 
   it('marks the publication time with a machine-readable datetime', () => {
