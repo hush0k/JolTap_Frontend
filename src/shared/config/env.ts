@@ -11,4 +11,7 @@ if (import.meta.env.PROD && [apiUrl, apiRootUrl].some((url) => url.startsWith("h
 export const env = {
     apiUrl,
     apiRootUrl,
+    // true: requests are served by MSW mocks instead of the real backend.
+    // Always false in production builds, even if VITE_USE_MOCKS leaks in.
+    useMocks: !import.meta.env.PROD && import.meta.env.VITE_USE_MOCKS === "true",
 } as const
