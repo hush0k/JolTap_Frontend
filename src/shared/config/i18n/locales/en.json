@@ -27,6 +27,11 @@
     "toastBad": "Error.",
     "toastInfo": "Tip.",
     "toastUndo": "Deleted.",
-    "undo": "Undo"
+    "undo": "Undo",
+    "mapOpenBig": "Open route on the big map",
+    "mapZoomIn": "Zoom in",
+    "mapZoomOut": "Zoom out",
+    "start": "Start",
+    "finish": "Finish"
   }
 }
