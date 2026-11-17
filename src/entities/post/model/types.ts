@@ -32,10 +32,10 @@ export type PostDto = {
   savedByMe: boolean
 }
 
-export type FeedTab = 'for-you' | 'nearby' | 'friends'
+export const FEED_TABS = ['for-you', 'nearby', 'friends'] as const
 
-export type FeedCategory = 'mountains' | 'cities' | 'lakes' | 'hikes' | 'auto'
+export const FEED_CATEGORIES = ['mountains', 'cities', 'lakes', 'hikes', 'auto'] as const
 
-export const FEED_TABS: readonly FeedTab[] = ['for-you', 'nearby', 'friends']
+export type FeedTab = (typeof FEED_TABS)[number]
 
-export const FEED_CATEGORIES: readonly FeedCategory[] = ['mountains', 'cities', 'lakes', 'hikes', 'auto']
+export type FeedCategory = (typeof FEED_CATEGORIES)[number]

@@ -1,7 +1,7 @@
 import { http, HttpResponse } from 'msw'
 import type { PageResponse } from '@/shared/api'
 import { env } from '@/shared/config'
-import { FEED_CATEGORIES } from '../model/types'
+import { FEED_CATEGORIES, FEED_TABS } from '../model/types'
 import type { FeedCategory, FeedTab, PostAuthor, PostDto, PostImage } from '../model/types'
 
 const authors: PostAuthor[] = [
@@ -97,27 +97,43 @@ export const postFixtures: PostDto[] = [
   },
 ]
 
-// Feed fixtures: category and tab membership are derived from the index so that
+// Feed fixtures: category and tab membership are stored with each post so that
 // different tabs/filters return visibly different sets.
 const FEED_SIZE = 24
 
-const feedMeta = Array.from({ length: FEED_SIZE }, (_, i) => ({
-  category: FEED_CATEGORIES[i % FEED_CATEGORIES.length],
-  tabs: ['for-you', ...(i % 2 === 0 ? ['nearby'] : []), ...(i % 3 === 0 ? ['friends'] : [])] as FeedTab[],
-}))
+type FeedFixture = { post: PostDto; category: FeedCategory; tabs: readonly FeedTab[] }
 
-export const feedFixtures: PostDto[] = feedMeta.map((meta, i) => ({
-  id: `feed-${i}`,
-  author: authors[i % authors.length],
-  text: `Feed post ${i} (${meta.category})`,
-  images: i % 2 === 0 ? [photo((i % 7) + 1)] : [],
-  location: null,
-  createdAt: hoursAgo(i + 1),
-  likesCount: i,
-  commentsCount: 0,
-  likedByMe: false,
-  savedByMe: false,
-}))
+const feedItems: FeedFixture[] = Array.from({ length: FEED_SIZE }, (_, i) => {
+  const category = FEED_CATEGORIES[i % FEED_CATEGORIES.length]
+  const tabs: FeedTab[] = ['for-you']
+  if (i % 2 === 0) tabs.push('nearby')
+  if (i % 3 === 0) tabs.push('friends')
+  return {
+    category,
+    tabs,
+    post: {
+      id: `feed-${i}`,
+      author: authors[i % authors.length],
+      text: `Feed post ${i} (${category})`,
+      images: i % 2 === 0 ? [photo((i % 7) + 1)] : [],
+      location: null,
+      createdAt: hoursAgo(i + 1),
+      likesCount: i,
+      commentsCount: 0,
+      likedByMe: false,
+      savedByMe: false,
+    },
+  }
+})
+
+export const feedFixtures: PostDto[] = feedItems.map((item) => item.post)
+
+// Posts of a tab, optionally narrowed to any of the given categories
+export function feedFor(tab: FeedTab, filters: readonly FeedCategory[]): PostDto[] {
+  return feedItems
+    .filter((item) => item.tabs.includes(tab) && (filters.length === 0 || filters.includes(item.category)))
+    .map((item) => item.post)
+}
 
 const base = env.apiUrl
 
@@ -126,15 +142,15 @@ export const postHandlers = [
     const url = new URL(request.url)
     const page = Number(url.searchParams.get('page') ?? 0)
     const size = Number(url.searchParams.get('size') ?? 10)
-    const tab = url.searchParams.get('tab') as FeedTab | null
-    const categories = (url.searchParams.get('category') ?? '').split(',').filter(Boolean) as FeedCategory[]
-    const isFeed = tab !== null || categories.length > 0
-    const source = isFeed
-      ? feedFixtures.filter((_, i) => {
-          const meta = feedMeta[i]
-          return meta.tabs.includes(tab ?? 'for-you') && (categories.length === 0 || categories.includes(meta.category))
-        })
-      : postFixtures
+    const tabParam = url.searchParams.get('tab')
+    const tab = FEED_TABS.find((t) => t === tabParam)
+    const requested = (url.searchParams.get('category') ?? '').split(',').filter(Boolean)
+    const categories = FEED_CATEGORIES.filter((c) => requested.includes(c))
+    let source: PostDto[]
+    if (tabParam === null && requested.length === 0) source = postFixtures
+    // Only unknown categories were requested: nothing can match
+    else if (requested.length > 0 && categories.length === 0) source = []
+    else source = feedFor(tab ?? 'for-you', categories)
     const body: PageResponse<PostDto> = {
       content: source.slice(page * size, page * size + size),
       page,

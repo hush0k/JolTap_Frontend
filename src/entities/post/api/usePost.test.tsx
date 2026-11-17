@@ -38,9 +38,13 @@ describe('usePost', () => {
 })
 
 describe('postKeys', () => {
-  it('keeps the tab at a known position in the feed key', () => {
+  it('sorts filters in the feed key and exposes the tab', () => {
     const key = postKeys.feed('nearby', ['lakes', 'auto'])
     expect(key).toEqual(['post', 'feed', 'nearby', ['auto', 'lakes']])
     expect(postKeys.feedTab(key)).toBe('nearby')
+  })
+
+  it('returns undefined as the tab of a non-feed key', () => {
+    expect(postKeys.feedTab(postKeys.detail('p-one'))).toBeUndefined()
   })
 })

@@ -8,6 +8,7 @@ import { env } from '@/shared/config'
 import { server } from '@/shared/api/mocks/server'
 import { feedFixtures, postHandlers } from './mocks'
 import type { FeedCategory, FeedTab } from '../model/types'
+import { postKeys } from './usePost'
 import { FEED_PAGE_SIZE, usePostsFeed } from './usePostsFeed'
 
 const createWrapper = () => {
@@ -84,10 +85,35 @@ describe('usePostsFeed', () => {
     expect(ids(result.current.data)).toEqual(filtered)
   })
 
+  it('sends one request and uses one key for the same filters in another order', async () => {
+    server.use(...postHandlers)
+    let requests = 0
+    const listener = ({ request }: { request: Request }) => {
+      if (new URL(request.url).pathname === new URL(`${env.apiUrl}/posts`, location.origin).pathname) requests++
+    }
+    server.events.on('request:start', listener)
+    try {
+      const { result, rerender } = renderHook(
+        ({ filters }: { filters: FeedCategory[] }) => usePostsFeed({ tab: 'for-you', filters }),
+        { wrapper: createWrapper(), initialProps: { filters: ['lakes', 'mountains'] as FeedCategory[] } },
+      )
+      await waitFor(() => expect(result.current.isSuccess).toBe(true))
+
+      rerender({ filters: ['mountains', 'lakes'] })
+      await waitFor(() => expect(result.current.isSuccess).toBe(true))
+
+      expect(requests).toBe(1)
+      expect(postKeys.feed('for-you', ['lakes', 'mountains'])).toEqual(postKeys.feed('for-you', ['mountains', 'lakes']))
+    } finally {
+      server.events.removeListener('request:start', listener)
+    }
+  })
+
   it('shows an empty feed when the filter matches nothing', async () => {
     server.use(...postHandlers)
     const { result } = renderHook(
-      () => usePostsFeed({ tab: 'for-you', filters: ['unknown' as FeedCategory] }),
+      // Deliberately outside the FeedCategory union: simulates a category the server does not know
+      () => usePostsFeed({ tab: 'for-you', filters: ['no-such-category' as FeedCategory] }),
       { wrapper: createWrapper() },
     )
 

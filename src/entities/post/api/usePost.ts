@@ -1,11 +1,14 @@
 import { useQuery } from '@tanstack/react-query'
+import { FEED_TABS } from '../model/types'
+import type { FeedCategory, FeedTab } from '../model/types'
 import { getPost } from './getPost'
 
 export const postKeys = {
   all: ['post'] as const,
-  feed: (tab: string, filters: readonly string[]) => [...postKeys.all, 'feed', tab, [...filters].sort()] as const,
+  // Filters are sorted here (and only here) so that their order never changes the key
+  feed: (tab: FeedTab, filters: readonly FeedCategory[]) => [...postKeys.all, 'feed', tab, [...filters].sort()] as const,
   // Tab segment of a feed key built by `feed`
-  feedTab: (queryKey: readonly unknown[]) => queryKey[2],
+  feedTab: (queryKey: readonly unknown[]): FeedTab | undefined => FEED_TABS.find((tab) => tab === queryKey[2]),
   detail: (id: string) => [...postKeys.all, 'detail', id] as const,
 }
 

@@ -13,10 +13,11 @@ export type UsePostsFeedParams = {
 }
 
 export function usePostsFeed({ tab, filters, keepPreviousOnFilterChange = false }: UsePostsFeedParams) {
-  const sortedFilters = [...filters].sort()
   return useInfiniteQuery({
-    queryKey: postKeys.feed(tab, sortedFilters),
-    queryFn: ({ pageParam }) => getPosts({ page: pageParam, size: FEED_PAGE_SIZE, tab, filters: sortedFilters }),
+    queryKey: postKeys.feed(tab, filters),
+    // Tab and (already sorted) filters are read from the key so the request always matches it
+    queryFn: ({ pageParam, queryKey: [, , keyTab, keyFilters] }) =>
+      getPosts({ page: pageParam, size: FEED_PAGE_SIZE, tab: keyTab, filters: keyFilters }),
     placeholderData: keepPreviousOnFilterChange
       ? (previous, previousQuery) => (previousQuery && postKeys.feedTab(previousQuery.queryKey) === tab ? previous : undefined)
       : undefined,
