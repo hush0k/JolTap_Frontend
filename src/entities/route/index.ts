@@ -21,3 +21,7 @@ export type {
   RouteDates,
   RouteRatingSummary,
 } from './model/types'
+export { RouteCard } from './ui/RouteCard'
+export type { RouteCardProps } from './ui/RouteCard'
+export { RouteCardSkeleton } from './ui/RouteCardSkeleton'
+export { routeLocales } from './locales'
