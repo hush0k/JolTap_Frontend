@@ -5,10 +5,16 @@ import { MapPreview } from '@/shared/ui/MapPreview'
 import { formatKm } from '../lib/formatRoute'
 import type { RouteSummaryDto } from '../model/types'
 import { RouteActions } from './RouteActions'
+import { RouteBreakdown } from './RouteBreakdown'
 import { RouteBudget } from './RouteBudget'
+import { RouteComments } from './RouteComments'
+import { RouteExpandToggle } from './RouteExpandToggle'
 import { RouteGallery } from './RouteGallery'
 import { RouteHeader } from './RouteHeader'
+import { RouteLightbox } from './RouteLightbox'
 import { RouteMetrics } from './RouteMetrics'
+import { RoutePoints } from './RoutePoints'
+import { RouteRating } from './RouteRating'
 import { RouteStory } from './RouteStory'
 
 export type RouteCardProps = {
@@ -16,18 +22,23 @@ export type RouteCardProps = {
   defaultOpen?: boolean
   // Replaces the built-in map placeholder
   mapSlot?: ReactNode
-  // Content of the expanded block (filled in a later step)
+  // Extra content appended to the expanded block
   moreSlot?: ReactNode
   className?: string
 }
 
-// Fixed id from the design; one expanded card per page is assumed
-const MORE_ID = 'rp-more'
-
 export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, className = '' }: RouteCardProps) {
   const { t, i18n } = useTranslation('route')
   const [open, setOpen] = useState(defaultOpen)
+  const [commentsOpen, setCommentsOpen] = useState(false)
+  const [rating, setRating] = useState<number | null>(route.myRating)
+  const [zoom, setZoom] = useState(1)
+  const [photoIndex, setPhotoIndex] = useState<number | null>(null)
   const headingId = useId()
+  const moreId = useId()
+
+  const hasMore = route.budget !== null || route.stops.length > 0 || route.commentsCount > 0 || route.comments.length > 0
+  const toggle = () => setOpen((v) => !v)
 
   const points = route.stops.map((s) => ({ id: s.id, label: s.name, lat: s.lat, lng: s.lng, kind: s.type }))
   const segments = route.stops.slice(1).map((s, i) => ({
@@ -47,19 +58,65 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, class
         <MapPreview
           points={points}
           segments={segments}
+          zoom={open ? zoom : 1}
+          onZoomChange={open ? setZoom : undefined}
           ariaLabel={t('route.mapLabel', { title: route.title })}
           onOpen={() => {}}
         />
       )}
-      <RouteGallery photos={route.photos} />
+      <RouteGallery photos={route.photos} onOpen={setPhotoIndex} />
       {route.story && <RouteStory story={route.story} />}
-      {route.budget && (
-        <RouteBudget budget={route.budget} open={open} onToggle={() => setOpen((v) => !v)} controlsId={MORE_ID} />
+      {route.budget ? (
+        <RouteBudget budget={route.budget} open={open} onToggle={toggle} controlsId={moreId} />
+      ) : (
+        hasMore && (
+          <div className="flex justify-center">
+            <RouteExpandToggle open={open} onToggle={toggle} controlsId={moreId} />
+          </div>
+        )
       )}
-      <div id={MORE_ID} hidden={!open}>
-        {open && moreSlot}
+      <div id={moreId} hidden={!open} className="flex flex-col gap-4">
+        {open && (
+          <>
+            {route.budget && <RouteBreakdown budget={route.budget} />}
+            <RoutePoints stops={route.stops} distanceKm={route.distanceKm} />
+            <RouteRating value={rating} onChange={setRating} />
+            <button
+              type="button"
+              onClick={toggle}
+              className="h-11 w-fit rounded-field text-button font-semibold text-ink"
+            >
+              {t('route.collapse')}
+            </button>
+            <RouteComments
+              comments={route.comments}
+              count={route.commentsCount}
+              open={commentsOpen}
+              onToggle={() => setCommentsOpen((v) => !v)}
+            />
+            {moreSlot}
+          </>
+        )}
       </div>
-      <RouteActions route={route} />
+      <RouteActions
+        route={route}
+        onViewComments={
+          open
+            ? undefined
+            : () => {
+                setOpen(true)
+                setCommentsOpen(true)
+              }
+        }
+      />
+      {photoIndex !== null && (
+        <RouteLightbox
+          photos={route.photos}
+          index={photoIndex}
+          onIndexChange={setPhotoIndex}
+          onClose={() => setPhotoIndex(null)}
+        />
+      )}
     </article>
   )
 }

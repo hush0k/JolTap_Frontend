@@ -9,7 +9,13 @@ const pill =
   'inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-pill px-3 text-body-sm font-semibold transition motion-reduce:transition-none hover:bg-surface-soft'
 
 // Stubs: local state only, no network. Replaced by feature slots later.
-export function RouteActions({ route }: { route: RouteSummaryDto }) {
+type RouteActionsProps = {
+  route: RouteSummaryDto
+  // Shown only while the card is collapsed; expands the card with comments open
+  onViewComments?: () => void
+}
+
+export function RouteActions({ route, onViewComments }: RouteActionsProps) {
   const { t } = useTranslation('route')
   const [followed, setFollowed] = useState(route.followedByMe)
   const [liked, setLiked] = useState(route.likedByMe)
@@ -59,8 +65,8 @@ export function RouteActions({ route }: { route: RouteSummaryDto }) {
         <span>{t('route.likesLabel', { count: likes })}</span>
         <span>{t('route.commentsLabel', { count: route.commentsCount })}</span>
       </p>
-      {route.commentsCount > 0 && (
-        <button type="button" className="w-fit rounded-sm text-body-sm text-ink-muted">
+      {route.commentsCount > 0 && onViewComments && (
+        <button type="button" onClick={onViewComments} className="w-fit rounded-sm text-body-sm text-ink-muted">
           {t('route.viewComments', { count: route.commentsCount })}
         </button>
       )}

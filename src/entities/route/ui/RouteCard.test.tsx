@@ -66,7 +66,7 @@ describe('RouteCard', () => {
     expect(budget.getByText('per person')).toBeInTheDocument()
     const toggle = budget.getByRole('button', { name: 'Show all' })
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
-    expect(toggle).toHaveAttribute('aria-controls', 'rp-more')
+    expect(document.getElementById(toggle.getAttribute('aria-controls')!)).toBeInTheDocument()
     expect(screen.queryByText('Details')).not.toBeInTheDocument()
     await user.click(toggle)
     expect(budget.getByRole('button', { name: 'Collapse' })).toHaveAttribute('aria-expanded', 'true')
@@ -77,7 +77,7 @@ describe('RouteCard', () => {
 
   it('starts expanded with defaultOpen', () => {
     renderWithI18n(<RouteCard route={byId('r-full')} defaultOpen />)
-    expect(screen.getByRole('button', { name: 'Collapse' })).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getAllByRole('button', { name: 'Collapse' })[0]).toHaveAttribute('aria-expanded', 'true')
   })
 
   it('renders a custom map slot instead of the placeholder', () => {
@@ -111,16 +111,24 @@ describe('RouteCard', () => {
 })
 
 describe('RouteCard edge cases', () => {
-  it('shows no budget block and no toggle when budget is null', () => {
+  it('shows no budget block but still a toggle when budget is null and there are stops', async () => {
+    const user = userEvent.setup()
     renderWithI18n(<RouteCard route={byId('r-no-budget')} moreSlot={<p>Details</p>} />)
     expect(screen.queryByText('Trip budget')).not.toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Show all' })).not.toBeInTheDocument()
     expect(screen.queryByText('Details')).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Show all' }))
+    expect(screen.getByText('Details')).toBeInTheDocument()
+  })
+
+  it('shows no toggle when there is nothing to expand', () => {
+    renderWithI18n(<RouteCard route={{ ...byId('r-no-budget'), stops: [], comments: [], commentsCount: 0 }} />)
+    expect(screen.queryByRole('button', { name: 'Show all' })).not.toBeInTheDocument()
   })
 
   it('keeps the expanded block empty and hidden while collapsed', () => {
     const { container } = renderWithI18n(<RouteCard route={byId('r-full')} moreSlot={<p>Details</p>} />)
-    const more = container.querySelector('#rp-more')
+    const more = document.getElementById(screen.getByRole('button', { name: 'Show all' }).getAttribute('aria-controls')!)
+    expect(container).toContainElement(more)
     expect(more).toHaveAttribute('hidden')
     expect(more).toBeEmptyDOMElement()
   })
@@ -131,7 +139,7 @@ describe('RouteCard edge cases', () => {
     for (let i = 0; i < 2; i++) {
       await user.click(screen.getByRole('button', { name: 'Show all' }))
       expect(screen.getByText('Details')).toBeInTheDocument()
-      await user.click(screen.getByRole('button', { name: 'Collapse' }))
+      await user.click(screen.getAllByRole('button', { name: 'Collapse' })[0])
       expect(screen.queryByText('Details')).not.toBeInTheDocument()
     }
   })
@@ -147,10 +155,10 @@ describe('RouteCard edge cases', () => {
     expect(screen.queryByText('Details')).not.toBeInTheDocument()
   })
 
-  it('documents that defaultOpen without budget shows moreSlot with no collapse control', () => {
+  it('defaultOpen without budget shows moreSlot and a collapse control', () => {
     renderWithI18n(<RouteCard route={byId('r-no-budget')} defaultOpen moreSlot={<p>Details</p>} />)
     expect(screen.getByText('Details')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Collapse' })).not.toBeInTheDocument()
+    expect(screen.getAllByRole('button', { name: 'Collapse' }).length).toBeGreaterThan(0)
   })
 
   it('renders no gallery items when the route has no photos', () => {
@@ -179,9 +187,7 @@ describe('RouteCard edge cases', () => {
     expect(screen.queryByText('First details')).not.toBeInTheDocument()
   })
 
-  // Known bug: the expanded block id 'rp-more' is fixed, so with two cards
-  // aria-controls resolves to the first card's block, not the card that was toggled
-  it.fails('points aria-controls at the expanded block of its own card when two cards are on the page', async () => {
+  it('points aria-controls at the expanded block of its own card when two cards are on the page', async () => {
     const user = userEvent.setup()
     renderWithI18n(
       <>
