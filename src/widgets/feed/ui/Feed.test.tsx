@@ -8,6 +8,8 @@ import { MemoryRouter, useLocation, useNavigationType } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { postLocales } from '@/entities/post/locales'
 import { feedFixtures, postHandlers } from '@/entities/post/mocks'
+import { routeLocales } from '@/entities/route'
+import { routeFixtures, routeHandlers } from '@/entities/route/mocks'
 import { likePostLocales } from '@/features/like-post'
 import { likePostHandlers } from '@/features/like-post/mocks'
 import { savePostLocales } from '@/features/save-post'
@@ -41,6 +43,7 @@ const renderFeed = (url = '/') => {
     {
       feed: feedLocales.en,
       post: postLocales.en,
+      route: routeLocales.en,
       likePost: likePostLocales.en,
       savePost: savePostLocales.en,
     },
@@ -58,6 +61,7 @@ const renderFeedRu = (url = '/') => {
         common: commonLocales.ru,
         feed: feedLocales.ru,
         post: postLocales.ru,
+        route: routeLocales.ru,
         likePost: likePostLocales.ru,
         savePost: savePostLocales.ru,
       },
@@ -129,7 +133,7 @@ beforeEach(() => {
     },
   )
   setWidth(false)
-  server.use(...postHandlers, ...likePostHandlers, ...savePostHandlers)
+  server.use(...postHandlers, ...routeHandlers, ...likePostHandlers, ...savePostHandlers)
 })
 
 afterEach(() => {
@@ -615,5 +619,217 @@ describe('Feed', () => {
       expect(screen.queryByRole('dialog')).toBeNull()
       expect(trigger).not.toHaveFocus()
     })
+  })
+
+  it('places a route card after 2-4 posts', async () => {
+    renderFeed()
+    await screen.findByText(feedPost(0))
+    const heading = await screen.findByRole('heading', { name: routeFixtures[0].title })
+    const route: Element | null = heading.closest('article')
+    const routeIndex = Array.from(document.querySelectorAll<Element>('article')).indexOf(route as Element)
+    expect(routeIndex).toBeGreaterThanOrEqual(2)
+    expect(routeIndex).toBeLessThanOrEqual(4)
+  })
+
+  it('shows only posts when routes fail to load', async () => {
+    server.use(http.get(`${env.apiUrl}/routes`, () => HttpResponse.json({ message: 'boom' }, { status: 500 })))
+    renderFeed()
+    expect(await screen.findByText(feedPost(9))).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).toBeNull()
+  })
+})
+
+// Route-related checks: what the user sees around route cards and which routes pages were requested
+describe('Feed route placement', () => {
+  const routeTitles = routeFixtures.map((r) => r.title)
+  const isRouteArticle = (article: Element) => routeTitles.some((title) => article.textContent?.includes(title))
+  const articles = () => Array.from(document.querySelectorAll('article'))
+  const feedOrder = () => articles().map((article) => article.textContent ?? '')
+  // Number of post cards before each route card, e.g. [2, 3] means: 2 posts, route, 3 posts, route
+  const routeGapPattern = () => {
+    const pattern: number[] = []
+    let posts = 0
+    articles().forEach((article) => {
+      if (isRouteArticle(article)) {
+        pattern.push(posts)
+        posts = 0
+      } else {
+        posts += 1
+      }
+    })
+    return pattern
+  }
+
+  // Counts /routes requests by page; the handler falls through so routeHandlers still answer
+  let routePages: string[] = []
+  beforeEach(() => {
+    routePages = []
+    server.use(
+      http.get(`${env.apiUrl}/routes`, ({ request }) => {
+        routePages.push(new URL(request.url).searchParams.get('page') ?? '0')
+        return undefined
+      }),
+    )
+  })
+
+  // Holds the /routes requests until the returned release() is called
+  function gateRoutes() {
+    let release = () => {}
+    const gate = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    server.use(
+      http.get(`${env.apiUrl}/routes`, async () => {
+        await gate
+        return undefined
+      }),
+    )
+    return release
+  }
+
+  it('keeps the already shown order after Load more', async () => {
+    const user = userEvent.setup()
+    renderFeed()
+    await screen.findByText(feedPost(0))
+    await screen.findByRole('heading', { name: routeFixtures[0].title })
+    const before = feedOrder()
+    expect(before.length).toBeGreaterThan(0)
+
+    await user.click(screen.getByRole('button', { name: 'Load more' }))
+    expect(await screen.findByText(feedPost(10))).toBeInTheDocument()
+    expect(feedOrder().slice(0, before.length)).toEqual(before)
+  })
+
+  it('shows the posts first and places a route when the routes arrive later', async () => {
+    const release = gateRoutes()
+    renderFeed()
+    await screen.findByText(feedPost(0))
+    // No routes yet: the list is cut at the first route slot, so only 2-4 posts are visible
+    expect(articles().length).toBeGreaterThanOrEqual(2)
+    expect(articles().length).toBeLessThanOrEqual(4)
+    expect(articles().every((article) => !isRouteArticle(article))).toBe(true)
+
+    release()
+    expect(await screen.findByRole('heading', { name: routeFixtures[0].title })).toBeInTheDocument()
+    expect(articles().length).toBeGreaterThan(4)
+  })
+
+  it('fetches the next routes page when the list reaches a route slot without a route', async () => {
+    const user = userEvent.setup()
+    renderFeed()
+    await screen.findByText(feedPost(0))
+    // Route page 0 holds 5 routes; 24 posts reach at least 6 route slots
+    for (let i = 0; i < 3 && screen.queryByRole('button', { name: 'Load more' }); i++) {
+      await user.click(screen.getByRole('button', { name: 'Load more' }))
+      await waitFor(() => expect(screen.queryByRole('button', { name: 'Loading' })).toBeNull())
+    }
+    expect(await screen.findByRole('heading', { name: routeFixtures[5].title })).toBeInTheDocument()
+    expect(routePages).toContain('1')
+  })
+
+  it('places routes after 2-4 posts on every slot of the first batch', async () => {
+    renderFeed()
+    await screen.findByText(feedPost(0))
+    await screen.findByRole('heading', { name: routeFixtures[1].title })
+    const pattern = routeGapPattern()
+    expect(pattern.length).toBeGreaterThan(0)
+    // The first gap is measured from the feed start; the last one is partial and not checked
+    pattern.slice(0, -1).forEach((gap) => {
+      expect(gap).toBeGreaterThanOrEqual(2)
+      expect(gap).toBeLessThanOrEqual(4)
+    })
+  })
+
+  it('changes the route placement when the tab changes and restores it when the tab comes back', async () => {
+    // Fixed session seed so the test does not depend on Math.random
+    const spy = vi.spyOn(Math, 'random').mockReturnValue(0.5)
+    try {
+      const user = userEvent.setup()
+      renderFeed()
+      await screen.findByText(feedPost(0))
+      await screen.findByRole('heading', { name: routeFixtures[1].title })
+      const forYou = routeGapPattern()
+
+      await user.click(screen.getByRole('tab', { name: 'Nearby' }))
+      await screen.findByText(feedPost(2))
+      await screen.findByRole('heading', { name: routeFixtures[1].title })
+      const nearby = routeGapPattern()
+      expect(nearby).not.toEqual(forYou)
+
+      await user.click(screen.getByRole('tab', { name: 'For you' }))
+      await screen.findByText(feedPost(0))
+      await screen.findByRole('heading', { name: routeFixtures[1].title })
+      expect(routeGapPattern()).toEqual(forYou)
+    } finally {
+      spy.mockRestore()
+    }
+  })
+
+  it('changes the route placement when a filter changes', async () => {
+    const spy = vi.spyOn(Math, 'random').mockReturnValue(0.5)
+    try {
+      const user = userEvent.setup()
+      renderFeed()
+      await screen.findByText(feedPost(0))
+      await screen.findByRole('heading', { name: routeFixtures[1].title })
+      const unfiltered = routeGapPattern()
+
+      await user.click(screen.getByRole('button', { name: 'Filters' }))
+      await user.click(within(screen.getByRole('dialog', { name: 'Categories' })).getByRole('button', { name: 'Lakes' }))
+      await waitFor(() => expect(screen.queryByText(feedPost(0))).toBeNull())
+      await waitFor(() => expect(screen.getByText(feedPost(2))).toBeInTheDocument())
+      await screen.findByRole('heading', { name: routeFixtures[1].title })
+      expect(routeGapPattern()).not.toEqual(unfiltered)
+    } finally {
+      spy.mockRestore()
+    }
+  })
+
+  it('shows no route card when the post feed is empty, even with routes loaded', async () => {
+    server.use(http.get(`${env.apiUrl}/posts`, () => emptyPage()))
+    renderFeed()
+    expect(await screen.findByText('Nothing here yet')).toBeInTheDocument()
+    await waitFor(() => expect(routePages).toContain('0'))
+    expect(articles()).toHaveLength(0)
+  })
+
+  it('does not request more routes when the post feed is empty', async () => {
+    server.use(http.get(`${env.apiUrl}/posts`, () => emptyPage()))
+    renderFeed()
+    expect(await screen.findByText('Nothing here yet')).toBeInTheDocument()
+    await waitFor(() => expect(routePages).toContain('0'))
+    await new Promise((resolve) => setTimeout(resolve, 50))
+    expect(routePages).not.toContain('1')
+  })
+
+  it('does not request more routes when the posts end before a route slot', async () => {
+    renderFeed('/?tab=friends')
+    await screen.findByText(feedPost(0))
+    await screen.findByRole('heading', { name: routeFixtures[0].title })
+    await waitFor(() => expect(routePages).toContain('0'))
+    await new Promise((resolve) => setTimeout(resolve, 50))
+    expect(routePages).not.toContain('1')
+  })
+
+  it('keeps the route placement above the old posts while a filter is loading', async () => {
+    const spy = vi.spyOn(Math, 'random').mockReturnValue(0.5)
+    try {
+      const user = userEvent.setup()
+      renderFeed()
+      await screen.findByText(feedPost(0))
+      await screen.findByRole('heading', { name: routeFixtures[1].title })
+      const before = feedOrder()
+
+      const release = gatePosts((params) => params.has('category'))
+      await user.click(screen.getByRole('button', { name: 'Filters' }))
+      await user.click(within(screen.getByRole('dialog', { name: 'Categories' })).getByRole('button', { name: 'Lakes' }))
+      // Old posts stay on screen while the filtered page is pending, and their layout must not reshuffle
+      await new Promise((resolve) => setTimeout(resolve, 50))
+      expect(screen.getByText(feedPost(0))).toBeInTheDocument()
+      expect(feedOrder()).toEqual(before)
+      release()
+    } finally {
+      spy.mockRestore()
+    }
   })
 })

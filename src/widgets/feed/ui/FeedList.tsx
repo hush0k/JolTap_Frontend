@@ -1,16 +1,17 @@
 import { useTranslation } from 'react-i18next'
 import { Compass } from 'lucide-react'
 import { PostCard, PostCardSkeleton } from '@/entities/post'
-import type { PostDto } from '@/entities/post'
+import { RouteCard } from '@/entities/route'
 import { LikeButton } from '@/features/like-post'
 import { SaveButton } from '@/features/save-post'
 import { Alert } from '@/shared/ui/Alert'
 import { Button } from '@/shared/ui/Button'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { useInfiniteSentinel } from '../lib/useInfiniteSentinel'
+import type { FeedItem } from '../model/types'
 
 type FeedListProps = {
-  posts: readonly PostDto[]
+  items: readonly FeedItem[]
   isPending: boolean
   isError: boolean
   isRefreshing: boolean
@@ -21,7 +22,7 @@ type FeedListProps = {
 }
 
 export function FeedList({
-  posts,
+  items,
   isPending,
   isError,
   isRefreshing,
@@ -35,7 +36,7 @@ export function FeedList({
     // After a failed load auto-loading stops; the Load more button stays as a manual retry
     enabled: hasNextPage && !isFetchingNextPage && !isError,
     onReach: onLoadMore,
-    resetKey: posts.length,
+    resetKey: items.length,
   })
 
   if (isPending) {
@@ -48,7 +49,7 @@ export function FeedList({
     )
   }
 
-  if (isError && posts.length === 0) {
+  if (isError && items.length === 0) {
     return (
       <div className="flex flex-col items-start gap-3">
         <Alert className="w-full" title={t('feed.error')} text={t('feed.errorText')} />
@@ -59,7 +60,7 @@ export function FeedList({
     )
   }
 
-  if (posts.length === 0) {
+  if (items.length === 0) {
     return <EmptyState icon={Compass} title={t('feed.emptyTitle')} text={t('feed.emptyText')} />
   }
 
@@ -69,14 +70,18 @@ export function FeedList({
         aria-busy={isRefreshing}
         className={`flex flex-col gap-4 transition-opacity motion-reduce:transition-none ${isRefreshing ? 'opacity-60' : ''}`}
       >
-        {posts.map((post) => (
-          <PostCard
-            key={post.id}
-            post={post}
-            likeSlot={<LikeButton postId={post.id} liked={post.likedByMe} likesCount={post.likesCount} />}
-            saveSlot={<SaveButton postId={post.id} saved={post.savedByMe} />}
-          />
-        ))}
+        {items.map((item) => {
+          if (item.type === 'route') return <RouteCard key={item.key} route={item.route} />
+          const { post } = item
+          return (
+            <PostCard
+              key={item.key}
+              post={post}
+              likeSlot={<LikeButton postId={post.id} liked={post.likedByMe} likesCount={post.likesCount} />}
+              saveSlot={<SaveButton postId={post.id} saved={post.savedByMe} />}
+            />
+          )
+        })}
       </div>
 
       {hasNextPage && (
@@ -87,7 +92,7 @@ export function FeedList({
         </div>
       )}
 
-      {isError && posts.length > 0 && (
+      {isError && items.length > 0 && (
         <Alert title={t('feed.error')} text={t('feed.errorText')} />
       )}
 
