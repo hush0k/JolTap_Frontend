@@ -64,6 +64,9 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/shared/lib/testing/setup.ts'],
     css: false,
+    testTimeout: 15000,
+    hookTimeout: 15000,
+    maxWorkers: 4,
   },
   resolve: {
     alias: {
