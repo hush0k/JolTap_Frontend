@@ -69,7 +69,7 @@
 - [ ] UI-переключатель темы
 - [ ] Экспорт бордов RouteCard / RouteExpenseKinds / RoutePost
 
-P2 (feed) закрыт: Feed.test через публичный API, popover/sheet закрываются при пересечении md, шапка sticky, FeedTabs `lg:top-18`. Дальше долги P3–P11.
+P2 (feed) закрыт (9d7dcad): Feed.test через публичный API, popover/sheet закрываются при пересечении md, шапка sticky, FeedTabs `lg:top-18`. P3 (типизация entities/post) закрыт (1b3e258). Дальше долги P4–P11. Перед подключением бэкенда сверить tab/category с OpenAPI (формат `category=a,b`).
 
 ## Следующая задача (передача после /clear): Главная, задача 5 — сайдбары (после закрытия долгов)
 Сделано: задача 4 (RouteCard в ленте, d9b5256). Раньше (задача 3, widgets/feed): табы `?tab=` (sticky `bg-glass`), фильтры (sheet на мобиле / popover на десктопе, бейдж, «Фильтры: … Сбросить»), `FeedList` (скелетоны, `EmptyState`, `Alert` с retry, бесконечный скролл через `useInfiniteSentinel`, текст конца ленты), слоты `likeSlot`/`saveSlot` в `PostCard`; namespace `feed` (ru/kk/en); тексты ru по макету в форме «ты».
