@@ -46,7 +46,7 @@
   - [x] 1. entities/post: `usePostsFeed` (useInfiniteQuery, tab/filters), `FeedTab`/`FeedCategory`, 24 feed-фикстуры (eccfd9e)
   - [x] 2. features/like-post, features/save-post (optimistic + rollback) — df3e5fb
   - [x] 3. widgets/feed (90fa12c) (табы `?tab=`, фильтры: sheet на мобиле / popover 340 на десктопе, бесконечный скролл, skeleton/empty/error)
-  - [ ] 4. RouteCard в ленте (entities/route)
+  - [x] 4. RouteCard в ленте (entities/route; d757f54 MapPreview, 9bfe877 model/api/mocks, 4818288 compact, 4e70f5b details, d9b5256 interleave в ленту; план: docs/route-card-plan.md)
   - [ ] 5. widgets/home-sidebar-left, widgets/home-sidebar-right
   - [ ] 6. features/compose-post (десктопный composer → /routes/new)
   - [ ] 7. pages/home (только сборка; Fab до lg → /routes/new; `max-w-app`)
@@ -69,9 +69,9 @@
 - [ ] UI-переключатель темы
 - [ ] Экспорт бордов RouteCard / RouteExpenseKinds / RoutePost
 
-## Следующая задача (передача после /clear): Главная, задача 4 — RouteCard в ленте
-Сделано (задача 3, widgets/feed): табы `?tab=` (sticky `bg-glass`), фильтры (sheet на мобиле / popover на десктопе, бейдж, «Фильтры: … Сбросить»), `FeedList` (скелетоны, `EmptyState`, `Alert` с retry, бесконечный скролл через `useInfiniteSentinel`, текст конца ленты), слоты `likeSlot`/`saveSlot` в `PostCard`; namespace `feed` (ru/kk/en); тексты ru по макету в форме «ты».
-Дальше: 4 RouteCard в ленте (`entities/route`; макеты `RouteCard.dc.html`, `Home-*-v2-route*`) → 5 widgets/home-sidebar-left/right → 6 features/compose-post (заглушка → /routes/new; `Composer.dc.html`) → 7 pages/home (только сборка; Fab ниже lg → /routes/new; `max-w-app`; BottomTabBar не перекрывает ленту; sticky-отступ FeedTabs под Header; Playwright 375/1440).
+## Следующая задача (передача после /clear): Главная, задача 5 — сайдбары (после закрытия долгов)
+Сделано: задача 4 (RouteCard в ленте, d9b5256). Раньше (задача 3, widgets/feed): табы `?tab=` (sticky `bg-glass`), фильтры (sheet на мобиле / popover на десктопе, бейдж, «Фильтры: … Сбросить»), `FeedList` (скелетоны, `EmptyState`, `Alert` с retry, бесконечный скролл через `useInfiniteSentinel`, текст конца ленты), слоты `likeSlot`/`saveSlot` в `PostCard`; namespace `feed` (ru/kk/en); тексты ru по макету в форме «ты».
+Дальше: 5 widgets/home-sidebar-left/right → 6 features/compose-post (заглушка → /routes/new; `Composer.dc.html`) → 7 pages/home (только сборка; Fab ниже lg → /routes/new; `max-w-app`; BottomTabBar не перекрывает ленту; sticky-отступ FeedTabs под Header; Playwright 375/1440).
 Долг задачи 3: сверка с `Home-*-v2` (Chips/Select/PostCard) не завершена; в Feed.test.tsx глубокие импорты; `useMinWidth(768)` в JS vs CSS `md:`; `FeedTabs` `top-0` vs шапка 72px; открытый popover не закрывается при сужении ниже md; EmptyState по макету (mono-тег, иллюстрация 240x160, заголовок 24, кнопки 44) и размеры Tabs (48, 2px подчёркивание, 15/600) не сверены; kk-переводы проверить носителем; в design.md описание aria-live лайка/сохранения устарело; полный прогон vitest нестабилен (таймауты 5с на холодном старте, по одному файлу проходят).
 Долг задачи 2 (не блокирует): aria-live счётчика vs design.md; сверить эндпоинты со Swagger; гонка при быстром двойном клике по одному посту; у `patchPostCache` есть `as` и нет отдельных тестов; разбить длинную строку `handlers` в `app/mocks/handlers.ts`; kk-переводы проверить носителем; `invalidateQueries`/onSettled добавить с реальным бэкендом.
 
