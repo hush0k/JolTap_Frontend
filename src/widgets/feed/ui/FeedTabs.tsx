@@ -20,7 +20,7 @@ const labelKeys = {
 export function FeedTabs({ tab, onTabChange, trailing }: FeedTabsProps) {
   const { t } = useTranslation('feed')
   return (
-    <div className="sticky top-0 z-10 flex items-center bg-glass pr-2 backdrop-blur-lg">
+    <div className="sticky top-0 z-10 flex items-center bg-glass pr-2 backdrop-blur-lg lg:top-18">
       <Tabs
         aria-label={t('feed.tabsLabel')}
         className="min-w-0 flex-1"

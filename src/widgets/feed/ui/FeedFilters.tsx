@@ -21,6 +21,12 @@ export function FeedFilters({ filters, onChange }: FeedFiltersProps) {
   const { t } = useTranslation('feed')
   const [open, setOpen] = useState(false)
   const wide = useMinWidth(MD)
+  // Crossing md in either direction closes the popover or the sheet instead of swapping one for the other
+  const [prevWide, setPrevWide] = useState(wide)
+  if (prevWide !== wide) {
+    setPrevWide(wide)
+    setOpen(false)
+  }
   const triggerRef = useRef<HTMLButtonElement>(null)
   const popoverRef = useRef<HTMLDivElement>(null)
   const popoverId = useId()

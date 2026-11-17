@@ -6,7 +6,7 @@ import { http, HttpResponse } from 'msw'
 import { I18nextProvider, initReactI18next } from 'react-i18next'
 import { MemoryRouter, useLocation, useNavigationType } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { postLocales } from '@/entities/post/locales'
+import { postLocales } from '@/entities/post'
 import { feedFixtures, postHandlers } from '@/entities/post/mocks'
 import { routeLocales } from '@/entities/route'
 import { routeFixtures, routeHandlers } from '@/entities/route/mocks'
@@ -606,6 +606,19 @@ describe('Feed', () => {
       expect(trigger).not.toHaveFocus()
     })
 
+    it('closes the popover when the viewport narrows below md, without opening the sheet', async () => {
+      const user = userEvent.setup()
+      renderFeed()
+      await screen.findByText(feedPost(0))
+      const trigger = screen.getByRole('button', { name: 'Filters' })
+      await user.click(trigger)
+      expect(screen.getByRole('dialog', { name: 'Categories' })).toBeInTheDocument()
+
+      resizeTo(false)
+      expect(screen.queryByRole('dialog')).toBeNull()
+      expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    })
+
     // Possible issue: the popover cleanup always moves focus back to the trigger, even after an outside click
     it('does not move focus back to the trigger after an outside click', async () => {
       const user = userEvent.setup()
@@ -619,6 +632,17 @@ describe('Feed', () => {
       expect(screen.queryByRole('dialog')).toBeNull()
       expect(trigger).not.toHaveFocus()
     })
+  })
+
+  it('closes the sheet when the viewport widens to md, without opening the popover', async () => {
+    const user = userEvent.setup()
+    renderFeed()
+    await screen.findByText(feedPost(0))
+    await user.click(screen.getByRole('button', { name: 'Filters' }))
+    expect(screen.getByRole('dialog', { name: 'Categories' })).toBeInTheDocument()
+
+    resizeTo(true)
+    expect(screen.queryByRole('dialog')).toBeNull()
   })
 
   it('places a route card after 2-4 posts', async () => {

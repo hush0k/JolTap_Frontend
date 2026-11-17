@@ -47,7 +47,7 @@ export function Header() {
   }
 
   return (
-    <header className="hidden h-18 border-b border-hairline bg-surface lg:block">
+    <header className="sticky top-0 z-20 hidden h-18 border-b border-hairline bg-surface lg:block">
       <div className="mx-auto flex h-full max-w-app items-center gap-6 px-8">
         <Link to="/" className="text-logo text-ink">
           {t('header.logo')}

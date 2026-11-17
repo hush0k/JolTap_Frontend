@@ -69,10 +69,12 @@
 - [ ] UI-переключатель темы
 - [ ] Экспорт бордов RouteCard / RouteExpenseKinds / RoutePost
 
+P2 (feed) закрыт: Feed.test через публичный API, popover/sheet закрываются при пересечении md, шапка sticky, FeedTabs `lg:top-18`. Дальше долги P3–P11.
+
 ## Следующая задача (передача после /clear): Главная, задача 5 — сайдбары (после закрытия долгов)
 Сделано: задача 4 (RouteCard в ленте, d9b5256). Раньше (задача 3, widgets/feed): табы `?tab=` (sticky `bg-glass`), фильтры (sheet на мобиле / popover на десктопе, бейдж, «Фильтры: … Сбросить»), `FeedList` (скелетоны, `EmptyState`, `Alert` с retry, бесконечный скролл через `useInfiniteSentinel`, текст конца ленты), слоты `likeSlot`/`saveSlot` в `PostCard`; namespace `feed` (ru/kk/en); тексты ru по макету в форме «ты».
 Дальше: 5 widgets/home-sidebar-left/right → 6 features/compose-post (заглушка → /routes/new; `Composer.dc.html`) → 7 pages/home (только сборка; Fab ниже lg → /routes/new; `max-w-app`; BottomTabBar не перекрывает ленту; sticky-отступ FeedTabs под Header; Playwright 375/1440).
-Долг задачи 3: сверка с `Home-*-v2` (Chips/Select/PostCard) не завершена; в Feed.test.tsx глубокие импорты; `useMinWidth(768)` в JS vs CSS `md:`; `FeedTabs` `top-0` vs шапка 72px; открытый popover не закрывается при сужении ниже md; EmptyState по макету (mono-тег, иллюстрация 240x160, заголовок 24, кнопки 44) и размеры Tabs (48, 2px подчёркивание, 15/600) не сверены; kk-переводы проверить носителем; в DESIGN.md описание aria-live лайка/сохранения устарело.
+Долг задачи 3: сверка с `Home-*-v2` (Chips/Select/PostCard) не завершена; `useMinWidth(768)` в JS vs CSS `md:`; `lg:top-18` у FeedTabs дублирует высоту шапки h-18; EmptyState по макету (mono-тег, иллюстрация 240x160, заголовок 24, кнопки 44) и размеры Tabs (48, 2px подчёркивание, 15/600) не сверены; kk-переводы проверить носителем; в DESIGN.md описание aria-live лайка/сохранения устарело.
 Долг задачи 2 (не блокирует): aria-live счётчика vs DESIGN.md; сверить эндпоинты со Swagger; гонка при быстром двойном клике по одному посту; у `patchPostCache` есть `as` и нет отдельных тестов; разбить длинную строку `handlers` в `app/mocks/handlers.ts`; kk-переводы проверить носителем; `invalidateQueries`/onSettled добавить с реальным бэкендом.
 
 ## Предыдущая передача: Главная, задача 2
