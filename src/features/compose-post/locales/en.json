@@ -1,0 +1,8 @@
+{
+  "composePost": {
+    "placeholder": "Share a route, photo or place…",
+    "route": "Route",
+    "photo": "Photo",
+    "place": "Place"
+  }
+}
