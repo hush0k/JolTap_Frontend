@@ -5,10 +5,13 @@ import { routeHandlers } from "@/entities/route/mocks"
 import { likePostHandlers } from "@/features/like-post/mocks"
 import { savePostHandlers } from "@/features/save-post/mocks"
 import { homeSidebarRightHandlers } from "@/widgets/home-sidebar-right/mocks"
+import { devHandlers } from "./devHandlers"
 
 // Single registry of MSW handlers. Extension point: when a slice gets mocks,
 // export its handlers from the slice public API and spread them here.
 export const handlers: RequestHandler[] = [
+  // First match wins: dev data from mockData.js overrides slice fixtures in the browser
+  ...devHandlers,
   ...userHandlers,
   ...postHandlers,
   ...routeHandlers,
