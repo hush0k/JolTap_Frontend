@@ -41,6 +41,7 @@
 
   --jt-shadow-card: 0 4px 12px rgba(43, 33, 24, 0.06), 0 16px 40px rgba(43, 33, 24, 0.1);
   --jt-shadow-raised: 0 8px 20px rgba(43, 33, 24, 0.1), 0 20px 50px rgba(43, 33, 24, 0.18);
+  --jt-shadow-soft: 0 2px 8px rgba(43, 33, 24, 0.06), 0 8px 24px rgba(43, 33, 24, 0.09);
   --jt-shadow-fab: 0 2px 6px rgba(138, 90, 0, 0.18), 0 10px 24px rgba(138, 90, 0, 0.16);
 }
 
@@ -79,6 +80,7 @@
 
   --jt-shadow-card: 0 0 0 1px rgba(243, 239, 233, 0.08), 0 16px 40px rgba(0, 0, 0, 0.45);
   --jt-shadow-raised: 0 0 0 1px rgba(243, 239, 233, 0.1), 0 20px 50px rgba(0, 0, 0, 0.6);
+  --jt-shadow-soft: 0 0 0 1px rgba(243, 239, 233, 0.08), 0 8px 24px rgba(0, 0, 0, 0.4);
   --jt-shadow-fab: 0 2px 6px rgba(0, 0, 0, 0.4), 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 
@@ -116,6 +118,7 @@
 
   --shadow-card: var(--jt-shadow-card);
   --shadow-raised: var(--jt-shadow-raised);
+  --shadow-soft: var(--jt-shadow-soft);
   --shadow-fab: var(--jt-shadow-fab);
 }
 
@@ -271,6 +274,11 @@
 
 /* ===== База ===== */
 @layer base {
+  /* Global UI scale: matches the mockup at 90% browser zoom (text tokens are px, spacing is rem) */
+  html {
+    zoom: 0.9;
+  }
+
   body {
     @apply bg-canvas font-sans text-body text-ink antialiased;
   }

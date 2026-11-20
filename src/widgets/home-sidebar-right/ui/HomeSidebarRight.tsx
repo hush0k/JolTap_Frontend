@@ -15,7 +15,7 @@ import { shortName } from '../lib/shortName'
 function Block({ title, href, children }: { title: string; href: string; children: ReactNode }) {
   const { t } = useTranslation('homeSidebarRight')
   return (
-    <section className="flex flex-col gap-0.5 rounded-md bg-card py-3.5 pl-5 pr-3 shadow-raised">
+    <section className="flex flex-col gap-0.5 rounded-md bg-card py-3.5 pl-5 pr-3 shadow-soft">
       <div className="flex items-center justify-between gap-3">
         <h2 className="truncate text-card-title text-ink">{title}</h2>
         <Link
@@ -70,7 +70,7 @@ export function HomeSidebarRight() {
   const failed = <p className="py-3 text-body-sm text-ink-muted">{t('homeSidebarRight.error')}</p>
 
   return (
-    <aside aria-label={t('homeSidebarRight.label')} className="flex flex-col gap-3 pb-6 pl-3 pr-6 pt-6">
+    <aside aria-label={t('homeSidebarRight.label')} className="flex flex-col gap-3 px-6 pb-8 pt-6">
       <Block title={t('homeSidebarRight.topTitle')} href="/rating">
         {top.isPending ? <ListSkeleton /> : top.isError ? failed : (
           <ol className="flex flex-col">
