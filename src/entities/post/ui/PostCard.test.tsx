@@ -15,7 +15,7 @@ describe('PostCard', () => {
   it('shows author, rank, text and location', () => {
     renderWithI18n(<PostCard post={byId('p-one')} />)
     expect(screen.getByText('nomad_dan')).toBeInTheDocument()
-    expect(screen.getByText('Newcomer')).toBeInTheDocument()
+    expect(screen.getByText(/Newcomer/)).toBeInTheDocument()
     expect(screen.getByText('Sunrise above the clouds.')).toBeInTheDocument()
     expect(screen.getByText('Altyn-Emel')).toBeInTheDocument()
   })

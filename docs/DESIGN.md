@@ -153,9 +153,9 @@ Chip, Tag, Badge, CounterBadge, RankChip, Avatar, AvatarGroup, Toast, Tooltip, S
 
 ### Пост (PostCard)
 
-Карточка `card`, радиус `lg` 24, `shadow-raised` (по макету, вместо `shadow-card` и радиуса 12 из правила Cards). «Поле» в макете = `card`. Шапка: Avatar 40, имя 15/600, под ним RankChip высотой 20 и относительное время 13px `ink-muted` (`Intl.RelativeTimeFormat`); справа кнопка «Ещё» 44×44 (`onMoreClick` или `moreSlot`). Текст длиннее 110 символов обрезается, кнопка «ещё/свернуть» высотой 44 (`aria-expanded`, `aria-controls`). Ряд действий: кнопки h44, счётчики DM Mono.
+Карточка `card`, радиус `lg` 24, `shadow-raised` (по макету, вместо `shadow-card` и радиуса 12 из правила Cards). «Поле» в макете = `card`. Шапка: Avatar 40, имя 14/600 (line-height 1.3), под ним строка «Ранг · время» 12px `ink-muted` (line-height 1.4, без RankChip; время — `Intl.RelativeTimeFormat`); справа кнопка «Ещё» 44×44 (`onMoreClick` или `moreSlot`). Текст длиннее 110 символов обрезается, кнопка «ещё/свернуть» высотой 44 (`aria-expanded`, `aria-controls`). Ряд действий: кнопки h44, счётчики DM Mono.
 
-Порядок блоков: шапка, фото, текст, чип места, действия; gap 12, отступы карточки 16 16 8. Шапка: gap 10, колонка имя/ранг gap 3, RankChip `size="sm"` (h20, отступы 8/10, gap 6; `md` — h32). Кнопка «Ещё» рисуется только при `onMoreClick`; `moreSlot` выводится рядом и без неё. Чип места: h28, `rounded-sm` 8, 13/600, иконка MapPin 14, фон `surface-soft` (по макету: отступы 8/10, gap 6). Состояния: лайк `like-bg`/`like`, сохранение `active-bg`/`active-ink`. `aria-label` зависит от состояния: «Нравится, N лайков / Снять лайк, N лайков» и «Сохранить / Убрать из сохранённых»; счётчик лайков с `aria-live=polite`. Стрелки карусели — `IconButton tone="onScrim"` (без `!`-переопределений); неактивные слайды `aria-hidden` + `inert`. Modal рендерится порталом в `document.body` и гасит всплытие клика (`stopPropagation`), чтобы клики в просмотре не доходили до карточки.
+Порядок блоков: шапка, фото, текст, чип места, действия; gap 12, отступы карточки 16 16 8. Шапка: gap 10, колонка имя/«ранг · время» без gap. Кнопка «Ещё» рисуется только при `onMoreClick`; `moreSlot` выводится рядом и без неё. Чип места: h28, `rounded-sm` 8, 13/600, иконка MapPin 14, фон `surface-soft` (по макету: отступы 8/10, gap 6). Состояния: лайк `like-bg`/`like`, сохранение `active-bg`/`active-ink`. `aria-label` зависит от состояния: «Нравится, N лайков / Снять лайк, N лайков» и «Сохранить / Убрать из сохранённых»; счётчик лайков с `aria-live=polite`. Стрелки карусели — `IconButton tone="onScrim"` (без `!`-переопределений); неактивные слайды `aria-hidden` + `inert`. Modal рендерится порталом в `document.body` и гасит всплытие клика (`stopPropagation`), чтобы клики в просмотре не доходили до карточки.
 
 Мозаика фото: блок h-60 `rounded-md`, сетка 2fr/1fr; одно фото занимает весь блок; при 2 фото второе занимает всю правую колонку (`row-span-2`); «+N» 18/600 `on-scrim` на `scrim`. Просмотр фото: Modal `variant="fullscreen"` на `scrim-strong`, текст и иконки `on-scrim`, карусель на scroll-snap, стрелки с `md`, счётчик «2 / 7» DM Mono с `aria-live=polite`, стрелки влево/вправо на клавиатуре.
 
@@ -169,7 +169,7 @@ Chip, Tag, Badge, CounterBadge, RankChip, Avatar, AvatarGroup, Toast, Tooltip, S
 
 ### Tabs
 
-Вкладки-подчёркивание («Для тебя / Друзья», «Активные / Пройденные»): `role=tablist`, высота 48, активная — `ink` и линия `primary` 3px. Сегмент-контрол (свободные места, «Все / Мои / Мои заявки»): трек `surface-soft`, выбранный сегмент `card` + `shadow-card`, `role=radiogroup`.
+Вкладки-подчёркивание («Для тебя / Друзья», «Активные / Пройденные»): `role=tablist`, высота 48, текст 15px, неактивная 400 `ink-muted`, активная 600 `ink`; линия `primary` 2px только под текстом (`px-0.5`), без линии на всю ширину. Нижнюю `hairline`-границу и sticky задаёт обёртка (FeedTabs: `top-14` на мобильной под MobileTopBar, `lg:top-18`). Сегмент-контрол (свободные места, «Все / Мои / Мои заявки»): трек `surface-soft`, выбранный сегмент `card` + `shadow-card`, `role=radiogroup`.
 
 ### Textarea
 
@@ -178,6 +178,10 @@ Chip, Tag, Badge, CounterBadge, RankChip, Avatar, AvatarGroup, Toast, Tooltip, S
 ### SearchInput
 
 Поле поиска (макет приоритетнее): пилюля (`rounded-pill`), высота 44, фон `surface-soft`, без рамки, лупа слева (lucide `Search` 20px, `ink-muted`), отступы `pl-[46px] pr-12`. Шрифт 16px (`text-base`), а не 15px макета: иначе iOS Safari зумит страницу при фокусе. Кнопка очистки (`X` 14px) видна только при непустом значении и не disabled: визуально 28px, пилюля на `card`, область нажатия 44×44 через `::before`. Подпись `sr-only` (по умолчанию `field.search`), `type=search`, нативный крестик скрыт. Focus — кольцо `focus-ring` 2px. Esc и debounce не реализованы.
+
+### MobileTopBar
+
+Мобильная шапка (макет `Home-mobile-v2`), виджет `widgets/mobile-top-bar`, `lg:hidden`, sticky `top-0`. Высота 56, `surface`, отступы `0 4px 0 16px`. Слева лого «JolTap» (`text-logo`, ссылка на `/`, h44, `px-2`, `-ml-2`, радиус 12). Справа две круглые кнопки 44×44: колокольчик (CounterBadge, пока заглушка 5) и кубок → `/rating`; иконки 24, stroke 1.8, `:active` — `surface-soft`.
 
 ### Header
 

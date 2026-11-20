@@ -19,6 +19,7 @@ import { newRoutePageLocales } from '@/pages/new-route/locales'
 import { searchPageLocales } from '@/pages/search/locales'
 import { profilePageLocales } from '@/pages/profile/locales'
 import { headerLocales } from '@/widgets/header/locales'
+import { mobileTopBarLocales } from '@/widgets/mobile-top-bar/locales'
 import { feedLocales } from '@/widgets/feed/locales'
 import { homeSidebarLeftLocales } from '@/widgets/home-sidebar-left/locales'
 import { homeSidebarRightLocales } from '@/widgets/home-sidebar-right/locales'
@@ -48,6 +49,7 @@ export const namespaces = {
   searchPage: searchPageLocales,
   profilePage: profilePageLocales,
   header: headerLocales,
+  mobileTopBar: mobileTopBarLocales,
   feed: feedLocales,
   homeSidebarLeft: homeSidebarLeftLocales,
   homeSidebarRight: homeSidebarRightLocales,

@@ -24,10 +24,9 @@ describe('PostHeader', () => {
     expect(screen.getByText('Aigerim Sadykova')).toBeInTheDocument()
   })
 
-  it('shows the rank title and level', () => {
+  it('shows the rank title next to the time', () => {
     renderWithI18n(<PostHeader post={namedPost} />)
-    expect(screen.getByText('Explorer')).toBeInTheDocument()
-    expect(screen.getByText('Explorer')).toBeInTheDocument()
+    expect(screen.getByText(/Explorer/)).toBeInTheDocument()
   })
 
   it('marks the publication time with a machine-readable datetime', () => {

@@ -9,6 +9,7 @@ import { HomePage } from '@/pages/home'
 import { homePageLocales } from '@/pages/home/locales'
 import { bottomTabBarLocales } from '@/widgets/bottom-tab-bar/locales'
 import { headerLocales } from '@/widgets/header/locales'
+import { mobileTopBarLocales } from '@/widgets/mobile-top-bar/locales'
 import { AppLayout } from './AppLayout'
 
 describe('AppLayout', () => {
@@ -22,10 +23,10 @@ describe('AppLayout', () => {
       <QueryClientProvider client={queryClient}>
         <RouterProvider router={router} />
       </QueryClientProvider>,
-      { header: headerLocales.en, bottomTabBar: bottomTabBarLocales.en, homePage: homePageLocales.en },
+      { header: headerLocales.en, mobileTopBar: mobileTopBarLocales.en, bottomTabBar: bottomTabBarLocales.en, homePage: homePageLocales.en },
     )
     expect(await screen.findByRole('link', { name: /Aigerim Sadykova/ })).toBeInTheDocument()
-    expect(screen.getByRole('banner')).toBeInTheDocument()
+    expect(screen.getAllByRole('banner').length).toBeGreaterThan(0)
     expect(screen.getAllByRole('main')).toHaveLength(1)
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
   })

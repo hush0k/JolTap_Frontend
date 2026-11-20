@@ -30,7 +30,7 @@ export function Tabs({ items, value, onChange, variant = "underline", className 
             aria-label={ariaLabel}
             className={segment
                 ? `flex gap-1 rounded-field bg-surface-soft p-1 ${className}`
-                : `flex border-b border-hairline ${className}`}
+                : `flex ${className}`}
         >
             {items.map((item, i) => {
                 const active = item.value === value
@@ -45,13 +45,15 @@ export function Tabs({ items, value, onChange, variant = "underline", className 
                         tabIndex={active ? 0 : -1}
                         onClick={() => onChange(item.value)}
                         onKeyDown={(e) => onKeyDown(e, i)}
-                        className={`flex-1 cursor-pointer text-button transition-colors motion-reduce:transition-none ` +
+                        className={`flex-1 cursor-pointer transition-colors motion-reduce:transition-none ` +
                             `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ` +
                             (segment
-                                ? `min-h-11 rounded-sm px-3 ${active ? "bg-card text-ink shadow-card" : "text-ink-muted hover:text-ink"}`
-                                : `h-12 border-b-[3px] px-4 ${active ? "border-primary text-ink" : "border-transparent text-ink-muted hover:text-ink"}`)}
+                                ? `min-h-11 rounded-sm px-3 text-button ${active ? "bg-card text-ink shadow-card" : "text-ink-muted hover:text-ink"}`
+                                : `flex h-12 items-center justify-center text-body ${active ? "font-semibold text-ink" : "font-normal text-ink-muted hover:text-ink"}`)}
                     >
-                        {item.label}
+                        {segment ? item.label : (
+                            <span className={`inline-flex h-full items-center border-b-2 px-0.5 ${active ? "border-primary" : "border-transparent"}`}>{item.label}</span>
+                        )}
                     </button>
                 )
             })}

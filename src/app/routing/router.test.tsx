@@ -7,6 +7,7 @@ import { homePageLocales } from '@/pages/home'
 import { loginLocales } from '@/pages/login'
 import { friendsPageLocales } from '@/pages/friends'
 import { headerLocales } from '@/widgets/header'
+import { mobileTopBarLocales } from '@/widgets/mobile-top-bar'
 import { userLocales } from '@/entities/user'
 import { routes } from './router.tsx'
 
@@ -15,6 +16,7 @@ const namespaces = {
   login: loginLocales.en,
   friendsPage: friendsPageLocales.en,
   header: headerLocales.en,
+  mobileTopBar: mobileTopBarLocales.en,
   user: userLocales.en,
 }
 
