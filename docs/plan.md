@@ -50,7 +50,7 @@
   - [x] 5. widgets/home-sidebar-left, widgets/home-sidebar-right (397943d)
   - [x] 6. features/compose-post (десктопный composer → /routes/new) (8c63b47)
   - [x] 6a. Сверка мобильной версии с макетом: BottomTabBar с квадратным «+» (0e9cb15), MobileTopBar, Tabs/FeedTabs underline, PostHeader (8a89266), логотип-знак и двухцветное слово в шапках (c111553, b3d0ad0)
-  - [x] 7. pages/home (HASH) (только сборка, БЕЗ Fab: «+» уже в BottomTabBar; `max-w-app`)
+  - [x] 7. pages/home (317869d) (только сборка, БЕЗ Fab: «+» уже в BottomTabBar; `max-w-app`)
 - [ ] **Шаг 4. widgets**:
   - [x] Header (десктоп, с `lg`; коммиты: 952e65e; долг закрыт: b461311 IconButton `to`, 47613d0 rankless-фикстура, 4a4a8c3 NavItem/useMatch и «+» как ссылка, 56ee9be lazy-страницы и vendor-чанки)
   - [x] BottomTabBar (мобильная навигация, `project/BottomTabBar.dc.html`); проверка в браузере 375/1440. (259666e)
