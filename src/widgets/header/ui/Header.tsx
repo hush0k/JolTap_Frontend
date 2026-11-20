@@ -3,6 +3,7 @@ import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useMatch, useNavigate } from 'react-router'
 import { IconButton } from '@/shared/ui/IconButton'
+import { Logo } from '@/shared/ui/Logo'
 import { SearchInput } from '@/shared/ui/SearchInput'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { ProfileLink } from './ProfileLink'
@@ -49,8 +50,8 @@ export function Header() {
   return (
     <header className="sticky top-0 z-20 hidden h-18 border-b border-hairline bg-surface lg:block">
       <div className="mx-auto flex h-full max-w-app items-center gap-6 px-8">
-        <Link to="/" className="text-logo text-ink">
-          {t('header.logo')}
+        <Link to="/" aria-label={t('header.logo')} className="rounded-xl">
+          <Logo />
         </Link>
         <form role="search" onSubmit={onSearch} className="w-65">
           <SearchInput

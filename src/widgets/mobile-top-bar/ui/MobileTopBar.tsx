@@ -1,6 +1,7 @@
 import { Bell, Trophy } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import { Logo } from '@/shared/ui/Logo'
 import { CounterBadge } from '@/shared/ui/CounterBadge'
 
 const iconLink =
@@ -16,9 +17,10 @@ export function MobileTopBar() {
     <header className="sticky top-0 z-20 flex h-14 items-center justify-between bg-surface pl-4 pr-1 lg:hidden">
       <Link
         to="/"
-        className="-ml-2 inline-flex h-11 items-center rounded-xl px-2 text-logo text-ink active:bg-surface-soft"
+        aria-label={t('mobileTopBar.logo')}
+        className="-ml-2 inline-flex h-11 items-center rounded-xl px-2 active:bg-surface-soft"
       >
-        {t('mobileTopBar.logo')}
+        <Logo />
       </Link>
       <div className="flex items-center">
         <button type="button" aria-label={t('mobileTopBar.notifications')} className={iconLink}>
