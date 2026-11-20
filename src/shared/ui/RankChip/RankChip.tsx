@@ -7,6 +7,8 @@ export type RankChipProps = Omit<HTMLAttributes<HTMLSpanElement>, "children"> & 
     // Already translated rank name
     label?: string
     size?: RankChipSize
+    // Amber tint used in the header profile link; overrides the level colors
+    amber?: boolean
 }
 
 const sizes: Record<RankChipSize, string> = {
@@ -23,11 +25,11 @@ const levels: Record<RankLevel, string> = {
     5: "bg-ink text-canvas",
 }
 
-export function RankChip({ level, label, size = "md", className = "", ...props }: RankChipProps) {
+export function RankChip({ level, label, size = "md", amber = false, className = "", ...props }: RankChipProps) {
     return (
         <span
             {...props}
-            className={`inline-flex items-center rounded-pill text-badge ${sizes[size]} ${levels[level]} ${className}`}
+            className={`inline-flex items-center rounded-xs text-badge ${sizes[size]} ${amber ? "bg-rank-amber-bg text-rank-amber-ink" : levels[level]} ${className}`}
         >
             {label}
         </span>

@@ -8,9 +8,9 @@ import { Skeleton, SkeletonGroup } from '@/shared/ui/Skeleton'
 import { Tooltip } from '@/shared/ui/Tooltip'
 
 const wrapperClass =
-  'relative flex h-13 items-center gap-3 rounded-full py-1.5 pl-1.5 pr-3 transition hover:bg-surface-soft motion-reduce:transition-none'
+  'relative flex h-13 items-center gap-3 rounded-field py-1.5 pl-1.5 pr-1 transition hover:bg-surface-soft motion-reduce:transition-none'
 // Stretched link: the whole pill is clickable while the help button stays a separate control
-const linkClass = 'truncate text-button text-ink after:absolute after:inset-0 after:rounded-full after:content-[""]'
+const linkClass = 'truncate text-button text-ink after:absolute after:inset-0 after:rounded-field after:content-[""]'
 
 export function ProfileLink() {
   const { t } = useTranslation('header')
@@ -54,7 +54,7 @@ export function ProfileLink() {
         <div className="flex items-center gap-1.5 text-caption text-ink-muted">
           <span className="truncate">@{user.username}</span>
           {user.rank ? (
-            <RankChip level={user.rank.level} label={user.rank.title} size="xs" />
+            <RankChip level={user.rank.level} label={user.rank.title} size="xs" amber />
           ) : (
             <>
               <span>· {t('header.noRank')}</span>

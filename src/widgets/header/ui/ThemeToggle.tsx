@@ -12,7 +12,6 @@ export function ThemeToggle() {
     <IconButton
       icon={isDark ? Sun : Moon}
       variant="bordered"
-      shape="round"
       size="lg"
       aria-label={isDark ? t('header.themeToLight') : t('header.themeToDark')}
       onClick={() => setTheme(isDark ? 'light' : 'dark')}

@@ -26,6 +26,8 @@
   --jt-like-bg: #f3e4e2;
   --jt-active-bg: #e3ece7;
   --jt-active-ink: #2e4a3f;
+  --jt-rank-amber-bg: #fdf0d9;
+  --jt-rank-amber-ink: #8a5a00;
   --jt-disabled-bg: #ece6dd;
   --jt-disabled-ink: #5f5d6b;
   --jt-glass: rgba(255, 255, 255, 0.86);
@@ -62,6 +64,8 @@
   --jt-like-bg: #3a2826;
   --jt-active-bg: #2c3a33;
   --jt-active-ink: #8fb3a1;
+  --jt-rank-amber-bg: #3a3020;
+  --jt-rank-amber-ink: #f2b149;
   --jt-disabled-bg: #252220;
   --jt-disabled-ink: #8a8279;
   --jt-glass: rgba(37, 34, 32, 0.86);
@@ -97,6 +101,8 @@
   --color-like-bg: var(--jt-like-bg);
   --color-active-bg: var(--jt-active-bg);
   --color-active-ink: var(--jt-active-ink);
+  --color-rank-amber-bg: var(--jt-rank-amber-bg);
+  --color-rank-amber-ink: var(--jt-rank-amber-ink);
   --color-disabled-bg: var(--jt-disabled-bg);
   --color-disabled-ink: var(--jt-disabled-ink);
   --color-glass: var(--jt-glass);

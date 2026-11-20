@@ -18,6 +18,8 @@ export const routes: RouteObject[] = [
           { index: true, lazy: async () => ({ Component: (await import('@/pages/home')).HomePage }) },
           { path: 'routes', lazy: async () => ({ Component: (await import('@/pages/routes')).RoutesPage }) },
           { path: 'routes/new', lazy: async () => ({ Component: (await import('@/pages/new-route')).NewRoutePage }) },
+          // Stub: companions reuse the friends page until a dedicated screen exists
+          { path: 'companions', lazy: async () => ({ Component: (await import('@/pages/friends')).FriendsPage }) },
           { path: 'friends', lazy: async () => ({ Component: (await import('@/pages/friends')).FriendsPage }) },
           { path: 'rating', lazy: async () => ({ Component: (await import('@/pages/rating')).RatingPage }) },
           { path: 'search', lazy: async () => ({ Component: (await import('@/pages/search')).SearchPage }) },

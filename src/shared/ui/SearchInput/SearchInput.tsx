@@ -69,14 +69,14 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(functi
                 disabled={disabled}
                 value={current}
                 onChange={handleChange}
-                className={`w-full rounded-pill border-0 bg-surface-soft ${fieldSizes[size]} text-base text-ink placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:appearance-none ${className ?? ""}`}
+                className={`w-full rounded-field border-0 bg-surface-soft ${fieldSizes[size]} text-base text-ink placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:appearance-none ${className ?? ""}`}
             />
             {showClear && (
                 <button
                     type={"button"}
                     onClick={handleClear}
                     aria-label={t("field.clearSearch")}
-                    className={`absolute ${clearPositions[size]} flex size-7 cursor-pointer items-center justify-center rounded-pill bg-card text-ink-muted before:absolute before:left-1/2 before:top-1/2 before:size-11 before:-translate-x-1/2 before:-translate-y-1/2 before:content-[''] hover:text-ink focus-visible:outline-2 focus-visible:outline-focus-ring`}
+                    className={`absolute ${clearPositions[size]} flex size-7 cursor-pointer items-center justify-center rounded-sm bg-card text-ink-muted before:absolute before:left-1/2 before:top-1/2 before:size-11 before:-translate-x-1/2 before:-translate-y-1/2 before:content-[''] hover:text-ink focus-visible:outline-2 focus-visible:outline-focus-ring`}
                 >
                     <X size={14} strokeWidth={2.4} aria-hidden />
                 </button>

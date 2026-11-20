@@ -1,7 +1,8 @@
-import { Plus } from 'lucide-react'
+import { Bell, Plus } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useMatch, useNavigate } from 'react-router'
+import { CounterBadge } from '@/shared/ui/CounterBadge'
 import { IconButton } from '@/shared/ui/IconButton'
 import { Logo } from '@/shared/ui/Logo'
 import { SearchInput } from '@/shared/ui/SearchInput'
@@ -11,13 +12,14 @@ import { ThemeToggle } from './ThemeToggle'
 
 const navItems = [
   { to: '/', labelKey: 'header.feed', end: true },
+  { to: '/companions', labelKey: 'header.companions', end: false },
   { to: '/routes', labelKey: 'header.routes', end: false },
   { to: '/friends', labelKey: 'header.friends', end: false },
   { to: '/rating', labelKey: 'header.rating', end: false },
 ] as const
 
 const linkBase =
-  'inline-flex h-10 items-center rounded-full px-3.5 text-button transition motion-reduce:transition-none'
+  'inline-flex h-10 items-center rounded-field px-2.25 text-button transition motion-reduce:transition-none'
 
 // Nav pill; /routes stays inactive on /routes/new (the "+" button owns that page) but active on /routes/123
 function NavItem({ to, end, label }: { to: string; end: boolean; label: string }) {
@@ -49,8 +51,8 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-20 hidden h-18 border-b border-hairline bg-surface lg:block">
-      <div className="mx-auto flex h-full max-w-app items-center gap-6 px-8">
-        <Link to="/" aria-label={t('header.logo')} className="rounded-xl">
+      <div className="mx-auto flex h-full max-w-app items-center gap-3.5 px-6">
+        <Link to="/" aria-label={t('header.logo')} className="rounded-field">
           <Logo />
         </Link>
         <form role="search" onSubmit={onSearch} className="w-65">
@@ -64,7 +66,7 @@ export function Header() {
           />
         </form>
         <nav aria-label={t('header.nav')}>
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-0.5">
             {navItems.map((item) => (
               <li key={item.to}>
                 <NavItem to={item.to} end={item.end} label={t(item.labelKey)} />
@@ -72,18 +74,20 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-1.5">
           <LanguageSwitcher />
           <ThemeToggle />
+          <div className="relative">
+            <IconButton icon={Bell} variant="bordered" size="lg" aria-label={t('header.notifications')} />
+            <CounterBadge count={3} className="absolute -right-1 -top-1 h-4.5! min-w-4.5! ring-surface!" />
+          </div>
           <IconButton
             icon={Plus}
             variant="accent"
-            shape="round"
             size="lg"
             aria-label={t('header.newRoute')}
             to="/routes/new"
           />
-          <span aria-hidden className="mx-1 h-7 w-px bg-hairline" />
           <ProfileLink />
         </div>
       </div>

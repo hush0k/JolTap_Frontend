@@ -32,10 +32,10 @@ const renderHeader = (path = '/') => {
 const nav = () => screen.getByRole('navigation', { name: 'Main navigation' })
 
 describe('Header', () => {
-  it('has the main navigation with four links', () => {
+  it('has the main navigation with five links', () => {
     renderHeader()
     const links = nav().querySelectorAll('a')
-    expect([...links].map((a) => a.textContent)).toEqual(['Feed', 'Routes', 'Friends', 'Rating'])
+    expect([...links].map((a) => a.textContent)).toEqual(['Feed', 'Companions', 'Routes', 'Friends', 'Rating'])
   })
 
   it.each([

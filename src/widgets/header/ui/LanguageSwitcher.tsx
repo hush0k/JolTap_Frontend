@@ -101,7 +101,7 @@ export function LanguageSwitcher() {
         aria-controls={open ? listId : undefined}
         onClick={() => (open ? close(false) : openList())}
         onKeyDown={onButtonKeyDown}
-        className="relative inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-hairline bg-transparent px-3.5 text-button text-ink transition before:absolute before:-inset-0.5 before:content-[''] hover:bg-surface-soft motion-reduce:transition-none"
+        className="relative inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-field border border-hairline bg-surface pl-3 pr-2.5 text-button text-ink transition before:absolute before:-inset-0.5 before:content-[''] hover:bg-surface-soft motion-reduce:transition-none"
       >
         <Globe aria-hidden size={18} />
         <span>{current.toUpperCase()}</span>
