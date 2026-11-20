@@ -34,7 +34,7 @@ export function BottomTabBar({ friendsBadge = 0 }: BottomTabBarProps) {
         aria-label={count > 0 ? t('tabBar.friendsWithBadge', { count }) : undefined}
         className={({ isActive }) =>
           `group flex h-16 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-md text-counter focus-visible:-outline-offset-4 ${
-            isActive ? 'text-ink' : 'text-ink-muted'
+            isActive ? 'font-semibold text-ink' : 'text-ink-muted'
           }`
         }
       >
@@ -42,7 +42,7 @@ export function BottomTabBar({ friendsBadge = 0 }: BottomTabBarProps) {
           <>
             <span
               className={`relative flex h-8 w-14 items-center justify-center rounded-pill transition motion-reduce:transition-none group-active:scale-95 ${
-                isActive ? 'bg-active-bg text-active-ink' : 'group-hover:bg-surface-soft'
+                isActive ? 'text-primary' : 'group-hover:bg-surface-soft'
               }`}
             >
               <Icon aria-hidden="true" size={24} strokeWidth={1.8} fill={isActive ? 'currentColor' : 'none'} />

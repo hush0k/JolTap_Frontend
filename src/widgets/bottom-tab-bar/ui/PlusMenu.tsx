@@ -9,7 +9,7 @@ const items = [
   { to: '/friends', labelKey: 'tabBar.findCompanions', Icon: UserSearch },
 ] as const
 
-// Raised "+" button with a popup menu of creation actions
+// Square "+" button inside the bar with a popup menu of creation actions
 export function PlusMenu() {
   const { t } = useTranslation('bottomTabBar')
   const [open, setOpen] = useState(false)
@@ -50,7 +50,7 @@ export function PlusMenu() {
   }
 
   return (
-    <div ref={rootRef} onKeyDown={onKeyDown} className="relative -mt-3.5 flex w-17 flex-none justify-center">
+    <div ref={rootRef} onKeyDown={onKeyDown} className="relative flex h-16 w-17 flex-none items-center justify-center">
       <button
         ref={buttonRef}
         type="button"
@@ -59,7 +59,7 @@ export function PlusMenu() {
         aria-controls={open ? menuId : undefined}
         aria-label={open ? t('tabBar.closeMenu') : t('tabBar.create')}
         onClick={() => setOpen((value) => !value)}
-        className="flex size-14 items-center justify-center rounded-pill bg-primary text-on-primary shadow-raised transition hover:brightness-95 active:scale-95 focus-visible:outline-offset-3 motion-reduce:transition-none"
+        className="flex size-12 items-center justify-center rounded-md bg-primary text-on-primary transition hover:brightness-95 active:scale-95 focus-visible:outline-offset-3 motion-reduce:transition-none"
       >
         <Plus
           aria-hidden="true"
