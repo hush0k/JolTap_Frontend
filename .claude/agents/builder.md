@@ -1,6 +1,6 @@
 ---
 name: builder
-description: Пишет код компонентов и слайсов по готовому плану, строго по FSD и дизайн-токенам. Use proactively
+description: Пишет код компонентов и слайсов по готовому плану, строго по FSD и дизайн-токенам.
 tools: Read, Edit, Write, Grep, Glob, Bash
 model: sonnet
 ---
