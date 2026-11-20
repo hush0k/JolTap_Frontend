@@ -18,4 +18,5 @@ export interface PopularRouteDto {
   id: string
   title: string
   rating: number
+  followed: number
 }

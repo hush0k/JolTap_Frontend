@@ -16,7 +16,7 @@ export function HomePage() {
         <ComposePost />
         <Feed />
       </div>
-      <div className="sticky top-18 hidden self-start lg:block">
+      <div className="sticky top-18 hidden max-h-[calc(100vh-4.5rem)] self-start overflow-y-auto overscroll-contain lg:block">
         <HomeSidebarRight />
       </div>
     </main>

@@ -63,7 +63,10 @@
 
 P2 (feed) закрыт (9d7dcad): Feed.test через публичный API, popover/sheet закрываются при пересечении md, шапка sticky, FeedTabs `lg:top-18`. P3 (типизация entities/post) закрыт (1b3e258). Лайк/сохранение сериализуются по посту (125cd11), доки сжаты (5c29204), агенты только по просьбе (67bf42a). Тесты только для логики; вёрстку сверяем с макетом без тестов. Дальше долги P4–P11. Перед подключением бэкенда сверить tab/category с OpenAPI (формат `category=a,b`).
 
-## Следующая задача (передача после /clear): Главная, задача 7 — pages/home
+## Следующая задача (передача после /clear): сверка с макетом, пункты 4 и 5
+Сделано: шапка, левый сайдбар, правый сайдбар (компактные карточки, «Данияр С.», квадратная «Предложить», 3/2/3 строк, `followed` в PopularRouteDto — ASSUMPTION: unverified, sticky-колонка с внутренним скролом в HomePage). Дальше: (4) шаги регистрации — слишком крупные, «Продолжить» меньше, сверить с Register/Register-desktop; (5) PostCard по макету; затем свой проход по остальным экранам и тёмной теме. Перед работой на >1 файла — короткий план и ждать ок.
+
+## Предыдущая передача: Главная, задача 7 — pages/home
 Сделано: задачи 1–6 и сверка мобильной версии (6a). Новое с прошлой передачи: `widgets/mobile-top-bar` (`lg:hidden`, h56, sticky top-0, лого + колокольчик с CounterBadge-заглушкой + кубок → /rating), `shared/ui/Logo` (знак `public/JolTapLogo.svg` + «Jol» primary / «Tap» accent, font-extrabold) в обеих шапках, `Tabs` underline 48px/15px, `FeedTabs` сам sticky (`top-14 lg:top-18`, border, glass), `PostHeader` без RankChip (строка «Ранг · время»). DESIGN.md обновлён под макет.
 Готово для сборки: `widgets/feed`, `widgets/home-sidebar-left`, `widgets/home-sidebar-right` (эндпоинты правого — ASSUMPTION: unverified), `features/compose-post`, `widgets/header`, `widgets/mobile-top-bar`, `widgets/bottom-tab-bar`.
 Задача 7 сделана: `pages/home` собран (grid 280/1fr/300 на lg, asides sticky `top-18`, ComposePost + Feed в центре, sr-only h1). Фильтр уже внутри Feed, отступ под BottomTabBar уже в AppLayout. Ждёт сверки глазами на 375/1440 (sticky-колонки выше экрана могут обрезаться; ширина центральной колонки берётся `minmax(0,1fr)`, в DESIGN — 720). Следующее: решить с пользователем, что дальше по плану (см. список выше).
