@@ -10,7 +10,7 @@ export function HomePage() {
     <main className="mx-auto grid w-full max-w-app grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)_300px]">
       <h1 className="sr-only">{t('homePage.title')}</h1>
       <div className="sticky top-18 hidden self-start lg:block">
-        <HomeSidebarLeft />
+        <HomeSidebarLeft badges={{ mates: 2 }} />
       </div>
       <div className="flex min-w-0 flex-col gap-3 lg:py-6">
         <ComposePost />

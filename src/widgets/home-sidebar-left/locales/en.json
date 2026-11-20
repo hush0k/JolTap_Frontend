@@ -14,6 +14,11 @@
     "rating": "Rating",
     "saved": "Saved",
     "settings": "Settings",
-    "footer": "JolTap · a social network about travel in Kazakhstan · 2026"
+    "footer": "JolTap · a social network about travel in Kazakhstan · 2026",
+    "level": "LVL {{level}} / {{max}}",
+    "progress": "Rank progress",
+    "points": "{{xp}} / {{next}} points",
+    "untilRank": "To “{{name}}”: {{xp}}",
+    "maxLevel": "Top rank reached"
   }
 }

@@ -62,7 +62,7 @@ function MenuItem({
     <Link
       to={item.to}
       aria-current={isActive ? 'page' : undefined}
-      className={`flex h-11 items-center gap-3 rounded-xl px-3 text-button transition motion-reduce:transition-none ${
+      className={`flex h-12 items-center gap-3 rounded-field px-3 text-button transition motion-reduce:transition-none ${
         isActive ? 'bg-active-bg text-active-ink' : 'text-ink hover:bg-surface-soft'
       }`}
     >
@@ -83,7 +83,7 @@ function MenuItem({
       {badge ? (
         <span
           aria-hidden
-          className="inline-flex h-5.5 min-w-5.5 items-center justify-center rounded-full bg-primary px-1.75 text-counter font-semibold text-on-primary"
+          className="inline-flex h-5.5 min-w-5.5 items-center justify-center rounded-pill bg-primary px-1.75 text-counter font-semibold text-on-primary"
         >
           {badge}
         </span>
@@ -113,13 +113,13 @@ export function HomeSidebarLeft({ badges }: HomeSidebarLeftProps) {
       className="flex flex-col gap-4 pb-8 pl-6 pr-3 pt-6"
     >
       {isPending ? (
-        <SkeletonGroup className="flex flex-col gap-3.5 rounded-2xl border border-hairline p-4">
+        <SkeletonGroup className="flex flex-col gap-3.5 rounded-md bg-card p-5 shadow-raised">
           <Skeleton variant="circle" className="size-14" />
           <Skeleton className="h-5 w-32" />
           <Skeleton className="h-4 w-24" />
         </SkeletonGroup>
       ) : user ? (
-        <section className="flex flex-col gap-3.5 rounded-2xl border border-hairline bg-surface p-4">
+        <section className="flex flex-col gap-3.5 rounded-md bg-card p-5 shadow-raised">
           <div className="flex items-center gap-3">
             <Avatar src={user.avatarUrl ?? undefined} alt={displayNameOf(user)} size={56} />
             <div className="flex min-w-0 flex-col">
@@ -130,9 +130,14 @@ export function HomeSidebarLeft({ badges }: HomeSidebarLeftProps) {
             </div>
           </div>
           {user.rank ? (
-            <div className="flex items-center gap-2">
-              <RankChip level={user.rank.level} label={rankName(user.rank.level)} size="sm" />
-            </div>
+            <>
+              <div className="flex items-center justify-between">
+                <RankChip level={user.rank.level} label={rankName(user.rank.level)} size="md" />
+                <span className="font-mono text-caption tracking-wider text-ink-muted">
+                  {t('homeSidebarLeft.level', { level: user.rank.level, max: 5 })}
+                </span>
+              </div>
+            </>
           ) : (
             <div className="flex items-center gap-2.5">
               <span
@@ -161,7 +166,7 @@ export function HomeSidebarLeft({ badges }: HomeSidebarLeftProps) {
           </Link>
         </section>
       ) : null}
-      <nav aria-label={t('homeSidebarLeft.navLabel')} className="flex flex-col gap-0.5 p-2">
+      <nav aria-label={t('homeSidebarLeft.navLabel')} className="flex flex-col gap-0.5 rounded-md bg-card p-2 shadow-raised">
         {menu.map((item) => (
           <MenuItem
             key={item.id}
@@ -171,7 +176,7 @@ export function HomeSidebarLeft({ badges }: HomeSidebarLeftProps) {
           />
         ))}
       </nav>
-      <p className="px-2 text-counter text-ink-muted">{t('homeSidebarLeft.footer')}</p>
+      <p className="px-2 text-caption leading-relaxed text-ink-muted">{t('homeSidebarLeft.footer')}</p>
     </aside>
   )
 }
