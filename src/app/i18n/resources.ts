@@ -19,6 +19,8 @@ import { searchPageLocales } from '@/pages/search/locales'
 import { profilePageLocales } from '@/pages/profile/locales'
 import { headerLocales } from '@/widgets/header/locales'
 import { feedLocales } from '@/widgets/feed/locales'
+import { homeSidebarLeftLocales } from '@/widgets/home-sidebar-left/locales'
+import { homeSidebarRightLocales } from '@/widgets/home-sidebar-right/locales'
 import { bottomTabBarLocales } from '@/widgets/bottom-tab-bar/locales'
 import { datePickerLocales } from '@/shared/ui/DatePicker/locales'
 
@@ -45,6 +47,8 @@ export const namespaces = {
   profilePage: profilePageLocales,
   header: headerLocales,
   feed: feedLocales,
+  homeSidebarLeft: homeSidebarLeftLocales,
+  homeSidebarRight: homeSidebarRightLocales,
   bottomTabBar: bottomTabBarLocales,
   common: commonLocales,
 }

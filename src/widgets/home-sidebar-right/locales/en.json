@@ -1,0 +1,15 @@
+{
+  "homeSidebarRight": {
+    "label": "Ranking, travel mates and popular",
+    "topTitle": "Top travelers",
+    "topSubtitle": "This month",
+    "matesTitle": "Mates for you",
+    "popularTitle": "Popular routes",
+    "points": "{{count}} points",
+    "follow": "Add",
+    "added": "Added",
+    "addedNote": "{{name}} added to your mates",
+    "rating": "Rating {{value}}",
+    "error": "Failed to load"
+  }
+}

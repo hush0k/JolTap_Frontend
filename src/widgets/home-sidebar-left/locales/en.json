@@ -1,0 +1,19 @@
+{
+  "homeSidebarLeft": {
+    "profileLabel": "My profile and sections",
+    "navLabel": "My sections",
+    "myProfile": "My profile",
+    "routes": "Routes",
+    "followers": "Followers",
+    "following": "Following",
+    "noRankTitle": "No rank yet.",
+    "noRankHint": "Publish your first route and it will appear.",
+    "feed": "Feed",
+    "mates": "Travel mates",
+    "mine": "My routes",
+    "rating": "Rating",
+    "saved": "Saved",
+    "settings": "Settings",
+    "footer": "JolTap · a social network about travel in Kazakhstan · 2026"
+  }
+}

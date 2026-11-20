@@ -1,0 +1,15 @@
+{
+  "homeSidebarRight": {
+    "label": "Рейтинг, серіктестер және танымал",
+    "topTitle": "Үздік саяхатшылар",
+    "topSubtitle": "Осы айда",
+    "matesTitle": "Саған серіктестер",
+    "popularTitle": "Танымал маршруттар",
+    "points": "{{count}} ұпай",
+    "follow": "Қосу",
+    "added": "Қосылды",
+    "addedNote": "{{name}} серіктестерге қосылды",
+    "rating": "Рейтинг {{value}}",
+    "error": "Жүктеу мүмкін болмады"
+  }
+}
