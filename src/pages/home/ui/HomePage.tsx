@@ -1,11 +1,24 @@
 import { useTranslation } from 'react-i18next'
+import { ComposePost } from '@/features/compose-post'
+import { Feed } from '@/widgets/feed'
+import { HomeSidebarLeft } from '@/widgets/home-sidebar-left'
+import { HomeSidebarRight } from '@/widgets/home-sidebar-right'
 
-// TEMPORARY stub until the real screen is built
 export function HomePage() {
   const { t } = useTranslation('homePage')
   return (
-    <main className="mx-auto w-full max-w-[1280px] px-4 py-6 lg:px-8">
-      <h1 className="text-page-title text-ink">{t('homePage.title')}</h1>
+    <main className="mx-auto grid w-full max-w-app grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)_300px]">
+      <h1 className="sr-only">{t('homePage.title')}</h1>
+      <div className="sticky top-18 hidden self-start lg:block">
+        <HomeSidebarLeft />
+      </div>
+      <div className="flex min-w-0 flex-col gap-3 lg:py-6">
+        <ComposePost />
+        <Feed />
+      </div>
+      <div className="sticky top-18 hidden self-start lg:block">
+        <HomeSidebarRight />
+      </div>
     </main>
   )
 }
