@@ -10,7 +10,7 @@ import { PostHeader } from './PostHeader'
 const renderWithI18n = (ui: ReactElement) => renderI18n(ui, { post: postLocales.en })
 // p-one: author has no displayName, so the username is shown; rank Newcomer, level 1
 const post = postFixtures.find((p) => p.id === 'p-one')!
-// p-three: author Aigerim Sadykova, rank Explorer, level 4
+// p-three: author Aigerim Sadykova, rank Guide, level 4
 const namedPost = postFixtures.find((p) => p.id === 'p-three')!
 
 describe('PostHeader', () => {
@@ -26,7 +26,7 @@ describe('PostHeader', () => {
 
   it('shows the rank title next to the time', () => {
     renderWithI18n(<PostHeader post={namedPost} />)
-    expect(screen.getByText(/Explorer/)).toBeInTheDocument()
+    expect(screen.getByText(/Guide/)).toBeInTheDocument()
   })
 
   it('marks the publication time with a machine-readable datetime', () => {

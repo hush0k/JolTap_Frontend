@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { useRankName } from '@/shared/lib/rankName'
 import { ProgressBar } from '@/shared/ui/ProgressBar'
 import { RankChip } from '@/shared/ui/RankChip'
 import { rankProgress } from '../lib/rankProgress'
@@ -11,8 +12,9 @@ export type RankProgressProps = {
 
 export function RankProgress({ rank, className = '' }: RankProgressProps) {
   const { t } = useTranslation('rank')
+  const rankName = useRankName()
   const percent = Math.round(rankProgress(rank.xp, rank.nextLevelXp))
-  const name = t(`rank.levels.${rank.level}`)
+  const name = rankName(rank.level)
   const hint =
     rank.nextLevelXp === null
       ? t('rank.maxLevel')

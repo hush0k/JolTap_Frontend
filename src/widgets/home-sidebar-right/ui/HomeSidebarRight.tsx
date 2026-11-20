@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Check, Star } from 'lucide-react'
 import { displayNameOf } from '@/entities/user'
 import { formatRating } from '@/entities/route'
+import { useRankName } from '@/shared/lib/rankName'
 import { Avatar } from '@/shared/ui/Avatar'
 import { RankChip } from '@/shared/ui/RankChip'
 import { SectionHeader } from '@/shared/ui/SectionHeader'
@@ -47,6 +48,7 @@ function PreviewIcon() {
 
 export function HomeSidebarRight() {
   const { t, i18n } = useTranslation('homeSidebarRight')
+  const rankName = useRankName()
   const top = useTopTravelers()
   const mates = useMateSuggestions()
   const routes = usePopularRoutes()
@@ -74,7 +76,7 @@ export function HomeSidebarRight() {
                   <Avatar src={user.avatarUrl ?? undefined} alt={name} size={40} />
                   <div className="flex min-w-0 flex-1 flex-col items-start gap-0.5">
                     <span className="w-full truncate text-button-lg text-ink">{name}</span>
-                    {user.rank && <RankChip level={user.rank.level} label={user.rank.title} size="xs" />}
+                    {user.rank && <RankChip level={user.rank.level} label={rankName(user.rank.level)} size="xs" />}
                   </div>
                   <span className="font-mono text-[13px] text-ink-muted" aria-label={t('homeSidebarRight.points', { count: points })}>
                     {points}

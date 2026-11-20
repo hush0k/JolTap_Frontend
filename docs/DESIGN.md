@@ -96,6 +96,8 @@ Button, Chip (с тегами и ранг-чипом), Tabs (вкладки-по
 
 ### Tag, Badge, CounterBadge, RankChip
 
+Название ранга везде берётся из перевода по уровню (`useRankName` из `shared/lib/rankName`, ключи `common` `ui.rankNames.1–5`), а не из `rank.title` API.
+
 Теги (не кликабельные): высота 28, padding 10, радиус 8, gap 6, 13px/600, иконка 14. Тона: neutral/soft, nature, mint, food, beach, mountains, city, active, line (рамка `hairline`), danger, ok, mono (DM Mono). Вариант `small` удалён.
 
 Бейдж статуса (Badge): пилюля, высота 28, padding `0 12 0 8`, 13px/600, иконка 16, gap 6. Тона: ok (`success` на `active-bg`), idle (`ink-muted` на `surface-soft`), line (рамка), bad (`danger` на `danger-surface`).

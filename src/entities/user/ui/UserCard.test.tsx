@@ -29,7 +29,7 @@ const aigerim: UserDto = {
   username: 'aigerim',
   displayName: 'Aigerim Sadykova',
   avatarUrl: null,
-  rank: { level: 4, title: 'Explorer' },
+  rank: { level: 4, title: 'Guide' },
   followersCount: 1280,
   followingCount: 143,
   routesCount: 36,
@@ -48,7 +48,7 @@ describe('UserCard', () => {
     it.each(['compact', 'full'] as const)('%s variant shows no rank chip', (variant) => {
       renderCard({ variant, user: withUser({ rank: null }) })
       expect(screen.getByText('Aigerim Sadykova')).toBeInTheDocument()
-      expect(screen.queryByText('Explorer')).not.toBeInTheDocument()
+      expect(screen.queryByText('Guide')).not.toBeInTheDocument()
     })
   })
 
@@ -56,7 +56,7 @@ describe('UserCard', () => {
     it('shows the display name and the rank level', () => {
       renderCard({ variant: 'compact' })
       expect(screen.getByText('Aigerim Sadykova')).toBeInTheDocument()
-      expect(screen.getByText('Explorer')).toBeInTheDocument()
+      expect(screen.getByText('Guide')).toBeInTheDocument()
     })
 
     it('does not show the stats or the @username', () => {
@@ -94,8 +94,8 @@ describe('UserCard', () => {
 
     it('shows the rank chip with the rank title', () => {
       renderCard({ variant: 'full' })
-      expect(screen.getByText('Explorer')).toBeInTheDocument()
-      expect(screen.getByText('Explorer')).toBeInTheDocument()
+      expect(screen.getByText('Guide')).toBeInTheDocument()
+      expect(screen.getByText('Guide')).toBeInTheDocument()
     })
 
     it('renders the rank slot below the rank chip', () => {

@@ -15,6 +15,7 @@
     "close": "Close",
     "more": "{{count}} more",
     "rankLevel": "LVL {{level}} / 5",
+    "rankNames": { "1": "Newbie", "2": "Traveler", "3": "Explorer", "4": "Guide", "5": "Legend" },
     "collapse": "Collapse",
     "moreCount": "+{{count}}",
     "closeNotification": "Close notification",

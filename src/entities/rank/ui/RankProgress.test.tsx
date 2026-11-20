@@ -26,7 +26,7 @@ const renderUi = (ui: React.ReactElement, instance = i18n) =>
 describe('RankProgress', () => {
   it('shows the rank name, level and progress to the next level', () => {
     renderUi(<RankProgress rank={{ level: 2, code: 'r2', xp: 250, nextLevelXp: 1000 }} />)
-    expect(screen.getByText('Level 2')).toBeInTheDocument()
+    expect(screen.getByText('Traveler')).toBeInTheDocument()
     const bar = screen.getByRole('progressbar', { name: /progress/i })
     expect(bar).toHaveAttribute('aria-valuenow', '25')
     expect(bar).toHaveAttribute('aria-valuemin', '0')
@@ -42,16 +42,16 @@ describe('RankProgress', () => {
 
   it('shows level 1 with an empty bar and the full xp needed', () => {
     renderUi(<RankProgress rank={{ level: 1, code: 'r1', xp: 0, nextLevelXp: 500 }} />)
-    expect(screen.getByText('Level 1')).toBeInTheDocument()
-    const bar = screen.getByRole('progressbar', { name: 'Level 1 progress' })
+    expect(screen.getByText('Newbie')).toBeInTheDocument()
+    const bar = screen.getByRole('progressbar', { name: 'Newbie progress' })
     expect(bar).toHaveAttribute('aria-valuenow', '0')
     expect(screen.getByText('500 XP to next level')).toBeInTheDocument()
   })
 
   it('shows level 5 with its name in the accessible progress label', () => {
     renderUi(<RankProgress rank={{ level: 5, code: 'r5', xp: 9000, nextLevelXp: null }} />)
-    expect(screen.getByText('Level 5')).toBeInTheDocument()
-    expect(screen.getByRole('progressbar', { name: 'Level 5 progress' })).toBeInTheDocument()
+    expect(screen.getByText('Legend')).toBeInTheDocument()
+    expect(screen.getByRole('progressbar', { name: 'Legend progress' })).toBeInTheDocument()
   })
 
   it('shows an empty bar when no xp is earned yet', () => {
@@ -79,8 +79,8 @@ describe('RankProgress', () => {
 
   it('renders russian labels when the language is ru', () => {
     renderUi(<RankProgress rank={{ level: 2, code: 'r2', xp: 250, nextLevelXp: 1000 }} />, createI18n('ru'))
-    expect(screen.getByText('Уровень 2')).toBeInTheDocument()
-    expect(screen.getByRole('progressbar', { name: 'Прогресс: Уровень 2' })).toHaveAttribute('aria-valuenow', '25')
+    expect(screen.getByText('Турист')).toBeInTheDocument()
+    expect(screen.getByRole('progressbar', { name: 'Прогресс: Турист' })).toHaveAttribute('aria-valuenow', '25')
     expect(screen.getByText('До следующего уровня 750 XP')).toBeInTheDocument()
   })
 
@@ -91,7 +91,7 @@ describe('RankProgress', () => {
 
   it('renders kazakh labels when the language is kk', () => {
     renderUi(<RankProgress rank={{ level: 1, code: 'r1', xp: 0, nextLevelXp: 500 }} />, createI18n('kk'))
-    expect(screen.getByText('1-деңгей')).toBeInTheDocument()
+    expect(screen.getByText('Жаңадан бастаушы')).toBeInTheDocument()
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0')
     expect(screen.getByText('Келесі деңгейге дейін 500 XP')).toBeInTheDocument()
   })

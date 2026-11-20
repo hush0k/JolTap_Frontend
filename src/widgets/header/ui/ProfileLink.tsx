@@ -2,6 +2,7 @@ import { ChevronDown, HelpCircle } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { displayNameOf, useCurrentUser } from '@/entities/user'
+import { useRankName } from '@/shared/lib/rankName'
 import { Avatar } from '@/shared/ui/Avatar'
 import { RankChip } from '@/shared/ui/RankChip'
 import { Skeleton, SkeletonGroup } from '@/shared/ui/Skeleton'
@@ -15,6 +16,7 @@ const linkClass = 'truncate text-button text-ink after:absolute after:inset-0 af
 export function ProfileLink() {
   const { t } = useTranslation('header')
   const { data: user, isPending } = useCurrentUser()
+  const rankName = useRankName()
 
   if (isPending) {
     return (
@@ -54,7 +56,7 @@ export function ProfileLink() {
         <div className="flex items-center gap-1.5 text-caption text-ink-muted">
           <span className="truncate">@{user.username}</span>
           {user.rank ? (
-            <RankChip level={user.rank.level} label={user.rank.title} size="xs" amber />
+            <RankChip level={user.rank.level} label={rankName(user.rank.level)} size="xs" amber />
           ) : (
             <>
               <span>· {t('header.noRank')}</span>

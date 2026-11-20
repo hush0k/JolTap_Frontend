@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useRankName } from '@/shared/lib/rankName'
 import { RankChip } from '@/shared/ui/RankChip'
 import { displayNameOf } from '../lib/formatUser'
 import type { UserDto } from '../model/types'
@@ -38,6 +39,7 @@ export function UserCard({
   className = '',
 }: UserCardProps) {
   const { t, i18n } = useTranslation('user')
+  const rankName = useRankName()
   const locale = i18n.language
   const name = displayNameOf(user)
   const interactive = Boolean(href || onClick)
@@ -75,7 +77,7 @@ export function UserCard({
           </div>
         </div>
         <div className="flex flex-col gap-2">
-          {user.rank && <RankChip level={user.rank.level} label={user.rank.title} className="self-start" />}
+          {user.rank && <RankChip level={user.rank.level} label={rankName(user.rank.level)} className="self-start" />}
           {rankSlot}
         </div>
         <div className="grid grid-cols-3 gap-2 border-y border-hairline py-3">
@@ -96,7 +98,7 @@ export function UserCard({
       <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
         <p className="w-full min-w-0 text-body font-semibold text-ink">{nameEl}</p>
         {user.rank && (
-          <RankChip level={user.rank.level} label={user.rank.title} className="h-5! gap-1.5! px-2! text-counter" />
+          <RankChip level={user.rank.level} label={rankName(user.rank.level)} className="h-5! gap-1.5! px-2! text-counter" />
         )}
       </div>
       {actions && <div className="relative z-10 shrink-0">{actions}</div>}

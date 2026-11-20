@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link, useMatch } from 'react-router'
 import { displayNameOf, useCurrentUser } from '@/entities/user'
+import { useRankName } from '@/shared/lib/rankName'
 import { Avatar } from '@/shared/ui/Avatar'
 import { RankChip } from '@/shared/ui/RankChip'
 import { Skeleton, SkeletonGroup } from '@/shared/ui/Skeleton'
@@ -103,6 +104,7 @@ function Stat({ value, label }: { value: number; label: string }) {
 // Left column of the home screen (desktop): profile summary + section menu
 export function HomeSidebarLeft({ badges }: HomeSidebarLeftProps) {
   const { t } = useTranslation('homeSidebarLeft')
+  const rankName = useRankName()
   const { data: user, isPending } = useCurrentUser()
 
   return (
@@ -129,7 +131,7 @@ export function HomeSidebarLeft({ badges }: HomeSidebarLeftProps) {
           </div>
           {user.rank ? (
             <div className="flex items-center gap-2">
-              <RankChip level={user.rank.level} label={user.rank.title} size="sm" />
+              <RankChip level={user.rank.level} label={rankName(user.rank.level)} size="sm" />
             </div>
           ) : (
             <div className="flex items-center gap-2.5">
