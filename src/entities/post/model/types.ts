@@ -32,6 +32,15 @@ export type PostDto = {
   savedByMe: boolean
 }
 
+// ASSUMPTION: unverified against OpenAPI
+export type CommentDto = {
+  id: string
+  author: PostAuthor
+  text: string
+  // ISO 8601 date-time
+  createdAt: string
+}
+
 export const FEED_TABS = ['for-you', 'nearby', 'friends'] as const
 
 export const FEED_CATEGORIES = ['mountains', 'cities', 'lakes', 'hikes', 'auto'] as const

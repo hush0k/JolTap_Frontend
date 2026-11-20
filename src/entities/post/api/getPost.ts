@@ -1,9 +1,15 @@
 import { apiClient } from '@/shared/api'
 import type { PageResponse } from '@/shared/api'
-import type { FeedCategory, FeedTab, PostDto } from '../model/types'
+import type { CommentDto, FeedCategory, FeedTab, PostDto } from '../model/types'
 
 export async function getPost(id: string): Promise<PostDto> {
   const { data } = await apiClient.get<PostDto>(`/posts/${encodeURIComponent(id)}`)
+  return data
+}
+
+// ASSUMPTION: unverified against OpenAPI
+export async function getPostComments(id: string): Promise<CommentDto[]> {
+  const { data } = await apiClient.get<CommentDto[]>(`/posts/${encodeURIComponent(id)}/comments`)
   return data
 }
 

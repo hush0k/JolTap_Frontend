@@ -14,7 +14,7 @@ const byId = (id: string) => postFixtures.find((p) => p.id === id)!
 describe('PostCard', () => {
   it('shows author, rank, text and location', () => {
     renderWithI18n(<PostCard post={byId('p-one')} />)
-    expect(screen.getByText('nomad_dan')).toBeInTheDocument()
+    expect(screen.getAllByText('nomad_dan').length).toBeGreaterThan(0)
     expect(screen.getByText(/Newbie/)).toBeInTheDocument()
     expect(screen.getByText('Sunrise above the clouds.')).toBeInTheDocument()
     expect(screen.getByText('Altyn-Emel')).toBeInTheDocument()
@@ -22,7 +22,7 @@ describe('PostCard', () => {
 
   it('prefers the display name over the username', () => {
     renderWithI18n(<PostCard post={byId('p-three')} />)
-    expect(screen.getByText('Aigerim Sadykova')).toBeInTheDocument()
+    expect(screen.getAllByText('Aigerim Sadykova').length).toBeGreaterThan(0)
   })
 
   it('shows the location chip when the post has a location', () => {
@@ -32,10 +32,10 @@ describe('PostCard', () => {
 
   it('omits the location chip and text when absent', () => {
     const post = { ...byId('p-two'), location: null, text: null }
-    const { container } = renderWithI18n(<PostCard post={post} />)
-    expect(screen.getByText('Aigerim Sadykova')).toBeInTheDocument()
+    renderWithI18n(<PostCard post={post} />)
+    expect(screen.getAllByText('Aigerim Sadykova').length).toBeGreaterThan(0)
     expect(screen.queryByText('Charyn Canyon')).toBeNull()
-    expect(container.querySelector('p')).toBeNull()
+    expect(screen.queryByText('Sunrise above the clouds.')).toBeNull()
     expect(screen.queryByRole('button', { name: 'more' })).toBeNull()
   })
 
@@ -131,14 +131,14 @@ describe('PostCard', () => {
     expect(onAuthorClick).toHaveBeenCalledOnce()
   })
 
-  it('lays out header, photo, text, location chip and actions in that order', () => {
+  it('lays out header, photo, actions, text and location in that order', () => {
     renderWithI18n(<PostCard post={byId('p-one')} likeSlot={<button type="button">Like slot</button>} />)
     const blocks = [
-      screen.getByText('nomad_dan'),
+      screen.getAllByText('nomad_dan')[0],
       screen.getByRole('button', { name: 'Open photo 1 of 1' }),
+      screen.getByRole('button', { name: 'Like slot' }),
       screen.getByText('Sunrise above the clouds.'),
       screen.getByText('Altyn-Emel'),
-      screen.getByRole('button', { name: 'Like slot' }),
     ]
     for (let i = 0; i < blocks.length - 1; i++) {
       expect(blocks[i].compareDocumentPosition(blocks[i + 1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()

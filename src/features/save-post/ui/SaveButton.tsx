@@ -17,8 +17,8 @@ export function SaveButton({ postId, saved }: SaveButtonProps) {
       aria-pressed={saved}
       aria-label={t(saved ? 'savePost.unsave' : 'savePost.save')}
       onClick={() => mutate({ save: !saved })}
-      className={`inline-flex h-11 min-w-11 items-center justify-center rounded-pill px-3 transition motion-reduce:transition-none ${
-        saved ? 'bg-active-bg text-active-ink' : 'text-ink-muted hover:bg-surface-soft'
+      className={`inline-flex size-11 items-center justify-center rounded-field transition motion-reduce:transition-none ${
+        saved ? 'text-active-ink' : 'text-ink hover:bg-surface-soft'
       }`}
     >
       <Bookmark aria-hidden className={`size-5 ${saved ? 'fill-current' : ''}`} />

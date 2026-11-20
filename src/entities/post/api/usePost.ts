@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { FEED_TABS } from '../model/types'
 import type { FeedCategory, FeedTab } from '../model/types'
-import { getPost } from './getPost'
+import { getPost, getPostComments } from './getPost'
 
 export const postKeys = {
   all: ['post'] as const,
@@ -13,6 +13,7 @@ export const postKeys = {
   // Tab segment of a feed key built by `feed`
   feedTab: (queryKey: readonly unknown[]): FeedTab | undefined => FEED_TABS.find((tab) => tab === queryKey[2]),
   detail: (id: string) => [...postKeys.details(), id] as const,
+  comments: (id: string) => [...postKeys.all, 'comments', id] as const,
 }
 
 export function usePost(id: string | undefined) {
@@ -20,5 +21,13 @@ export function usePost(id: string | undefined) {
     queryKey: postKeys.detail(id ?? ''),
     queryFn: () => getPost(id as string),
     enabled: Boolean(id),
+  })
+}
+
+export function usePostComments(id: string, enabled: boolean) {
+  return useQuery({
+    queryKey: postKeys.comments(id),
+    queryFn: () => getPostComments(id),
+    enabled,
   })
 }

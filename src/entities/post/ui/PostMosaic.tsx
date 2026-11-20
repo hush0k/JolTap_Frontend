@@ -66,7 +66,7 @@ export function PostMosaic({ images }: PostMosaicProps) {
 
   return (
     <>
-      <div className="h-60 overflow-hidden rounded-md">
+      <div className="h-[380px] overflow-hidden">
         {total === 1 ? (
           <MosaicCell image={images[0]} index={0} total={total} onOpen={open} />
         ) : (

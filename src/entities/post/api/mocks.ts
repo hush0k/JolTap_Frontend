@@ -2,7 +2,7 @@ import { http, HttpResponse } from 'msw'
 import type { PageResponse } from '@/shared/api'
 import { env } from '@/shared/config'
 import { FEED_CATEGORIES, FEED_TABS } from '../model/types'
-import type { FeedCategory, FeedTab, PostAuthor, PostDto, PostImage } from '../model/types'
+import type { CommentDto, FeedCategory, FeedTab, PostAuthor, PostDto, PostImage } from '../model/types'
 
 const authors: PostAuthor[] = [
   {
@@ -137,6 +137,16 @@ export function feedFor(tab: FeedTab, filters: readonly FeedCategory[]): PostDto
 
 const base = env.apiUrl
 
+const commenters: PostAuthor[] = [
+  { id: 'u3', username: 'madina_k', displayName: 'Мадина К.', avatarUrl: null, rank: { level: 2, title: 'Traveler' } },
+  { id: 'u4', username: 'timur_b', displayName: 'Тимур Б.', avatarUrl: null, rank: { level: 1, title: 'Newcomer' } },
+]
+
+const commentFixtures: CommentDto[] = [
+  { id: 'c1', author: commenters[0], text: 'Прошли в мае, у моста лучше быть до полудня.', createdAt: hoursAgo(3) },
+  { id: 'c2', author: commenters[1], text: 'Сколько стоит въезд в нацпарк?', createdAt: hoursAgo(1) },
+]
+
 export const postHandlers = [
   http.get(`${base}/posts`, ({ request }) => {
     const url = new URL(request.url)
@@ -159,6 +169,11 @@ export const postHandlers = [
       totalPages: Math.ceil(source.length / size),
     }
     return HttpResponse.json(body)
+  }),
+  http.get(`${base}/posts/:id/comments`, ({ params }) => {
+    const post = postFixtures.find((p) => p.id === params.id)
+    if (!post) return HttpResponse.json({ message: 'Post not found' }, { status: 404 })
+    return HttpResponse.json(post.commentsCount > 0 ? commentFixtures : [])
   }),
   http.get(`${base}/posts/:id`, ({ params }) => {
     const post = postFixtures.find((p) => p.id === params.id)

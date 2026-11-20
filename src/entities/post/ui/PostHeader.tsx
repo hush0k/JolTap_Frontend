@@ -35,7 +35,7 @@ export function PostHeader({ post, onAuthorClick, onMoreClick, moreSlot }: PostH
   const identityClass = 'flex min-w-0 flex-1 items-center gap-2.5 text-left'
 
   return (
-    <header className="flex items-center gap-2.5">
+    <header className="flex items-center gap-2.5 px-4 pb-3 pt-3">
       {onAuthorClick ? (
         <button
           type="button"
