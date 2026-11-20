@@ -15,6 +15,12 @@ import { LikeButton } from './LikeButton'
 
 const POST_ID = 'p-none'
 
+const fixture = (id: string): PostDto => {
+  const found = postFixtures.find((p) => p.id === id)
+  if (!found) throw new Error(`no fixture ${id}`)
+  return found
+}
+
 function Harness() {
   const { data } = usePost(POST_ID)
   if (!data) return null
@@ -23,8 +29,7 @@ function Harness() {
 
 const setup = () => {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } })
-  const post = postFixtures.find((p) => p.id === POST_ID)!
-  queryClient.setQueryData(['post', 'detail', POST_ID], post)
+  queryClient.setQueryData(postKeys.detail(POST_ID), fixture(POST_ID))
   renderWithI18n(
     <QueryClientProvider client={queryClient}>
       <Harness />
@@ -60,6 +65,48 @@ describe('LikeButton', () => {
 
     await waitFor(() => expect(screen.getByRole('button', { name: 'Like, 3 likes' })).toHaveAttribute('aria-pressed', 'false'))
   })
+
+  it('returns to the pre-click state after a fast double click and never shows a negative count', async () => {
+    server.use(
+      http.post(`${env.apiUrl}/posts/:id/like`, async () => {
+        await delay(100)
+        return new HttpResponse(null, { status: 204 })
+      }),
+      http.delete(`${env.apiUrl}/posts/:id/like`, () => new HttpResponse(null, { status: 204 })),
+    )
+    setup()
+    await userEvent.click(await screen.findByRole('button', { name: 'Like, 3 likes' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Unlike, 4 likes' }))
+
+    expect(screen.getByRole('button', { name: 'Like, 3 likes' })).toHaveAttribute('aria-pressed', 'false')
+    // Stays in the pre-click state once both requests have been answered
+    await new Promise((resolve) => setTimeout(resolve, 400))
+    expect(screen.getByRole('button', { name: 'Like, 3 likes' })).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  it('ends in the state of the second click when the first like fails and the unlike succeeds', async () => {
+    server.use(
+      http.post(
+        `${env.apiUrl}/posts/:id/like`,
+        async () => {
+          await delay(100)
+          return HttpResponse.json({ message: 'fail' }, { status: 500 })
+        },
+        { once: true },
+      ),
+      http.delete(`${env.apiUrl}/posts/:id/like`, async () => {
+        await delay(100)
+        return new HttpResponse(null, { status: 204 })
+      }),
+    )
+    setup()
+    await userEvent.click(await screen.findByRole('button', { name: 'Like, 3 likes' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Unlike, 4 likes' }))
+
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Like, 3 likes' })).toHaveAttribute('aria-pressed', 'false'))
+    await new Promise((resolve) => setTimeout(resolve, 300))
+    expect(screen.getByRole('button', { name: 'Like, 3 likes' })).toHaveAttribute('aria-pressed', 'false')
+  })
 })
 
 describe('LikeButton in the feed', () => {
@@ -80,7 +127,7 @@ describe('LikeButton in the feed', () => {
     const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } })
     const page = (content: PostDto[], pageNo: number) => ({ content, page: pageNo, size: 10, totalElements: 2, totalPages: 2 })
     queryClient.setQueryData(postKeys.feed('for-you', []), {
-      pages: [page([postFixtures.find((p) => p.id === 'p-one')!], 0), page([postFixtures.find((p) => p.id === 'p-none')!], 1)],
+      pages: [page([fixture('p-one')], 0), page([fixture('p-none')], 1)],
       pageParams: [0, 1],
     })
     renderWithI18n(
@@ -94,6 +141,33 @@ describe('LikeButton in the feed', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Like, 3 likes' }))
 
     expect(screen.getByRole('button', { name: 'Unlike, 4 likes' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: 'Unlike, 128 likes' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('rolls back only the target post on page 2 when its like fails', async () => {
+    server.use(
+      http.post(`${env.apiUrl}/posts/:id/like`, async () => {
+        await delay(100)
+        return HttpResponse.json({ message: 'fail' }, { status: 500 })
+      }),
+    )
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } })
+    const page = (content: PostDto[], pageNo: number) => ({ content, page: pageNo, size: 10, totalElements: 2, totalPages: 2 })
+    queryClient.setQueryData(postKeys.feed('for-you', []), {
+      pages: [page([fixture('p-one')], 0), page([fixture('p-none')], 1)],
+      pageParams: [0, 1],
+    })
+    renderWithI18n(
+      <QueryClientProvider client={queryClient}>
+        <FeedHarness />
+      </QueryClientProvider>,
+      { likePost: likePostLocales.en },
+    )
+
+    await userEvent.click(screen.getByRole('button', { name: 'Like, 3 likes' }))
+    expect(screen.getByRole('button', { name: 'Unlike, 4 likes' })).toBeInTheDocument()
+
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Like, 3 likes' })).toHaveAttribute('aria-pressed', 'false'))
     expect(screen.getByRole('button', { name: 'Unlike, 128 likes' })).toHaveAttribute('aria-pressed', 'true')
   })
 })

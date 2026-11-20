@@ -60,8 +60,8 @@ describe('useSavePost', () => {
     client.setQueryData(FRIENDS, feed([page([post('p-none')], 0, 1)]))
     client.setQueryData(DETAIL, post('p-none'))
 
-    const { result } = renderHook(() => useSavePost(), { wrapper: wrapperFor(client) })
-    act(() => result.current.mutate({ postId: 'p-none', save: true }))
+    const { result } = renderHook(() => useSavePost('p-none'), { wrapper: wrapperFor(client) })
+    act(() => result.current.mutate({ save: true }))
 
     await waitFor(() => expect(feedPosts(client, FRIENDS)[0].savedByMe).toBe(true))
     expect(result.current.isPending).toBe(true)
@@ -76,8 +76,8 @@ describe('useSavePost', () => {
     client.setQueryData(FOR_YOU, feed([page([post('p-one')], 0, 1), page([post('p-none')], 1, 2)]))
     client.setQueryData(DETAIL, post('p-none'))
 
-    const { result } = renderHook(() => useSavePost(), { wrapper: wrapperFor(client) })
-    act(() => result.current.mutate({ postId: 'p-none', save: true }))
+    const { result } = renderHook(() => useSavePost('p-none'), { wrapper: wrapperFor(client) })
+    act(() => result.current.mutate({ save: true }))
 
     await waitFor(() => expect(result.current.isError).toBe(true))
     expect(feedPosts(client)[1]).toMatchObject({ savedByMe: false })
@@ -99,8 +99,8 @@ describe('useSavePost', () => {
     const client = createClient()
     client.setQueryData(postKeys.detail('p-two'), post('p-two'))
 
-    const { result } = renderHook(() => useSavePost(), { wrapper: wrapperFor(client) })
-    act(() => result.current.mutate({ postId: 'p-two', save: false }))
+    const { result } = renderHook(() => useSavePost('p-two'), { wrapper: wrapperFor(client) })
+    act(() => result.current.mutate({ save: false }))
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
     expect(methods).toEqual(['DELETE'])
@@ -111,8 +111,8 @@ describe('useSavePost', () => {
     server.use(...savePostHandlers)
     const client = createClient()
 
-    const { result } = renderHook(() => useSavePost(), { wrapper: wrapperFor(client) })
-    act(() => result.current.mutate({ postId: 'p-none', save: true }))
+    const { result } = renderHook(() => useSavePost('p-none'), { wrapper: wrapperFor(client) })
+    act(() => result.current.mutate({ save: true }))
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
     expect(client.getQueryCache().getAll()).toHaveLength(0)
@@ -130,14 +130,118 @@ describe('useSavePost', () => {
     client.setQueryData(postKeys.detail('p-none'), post('p-none'))
     client.setQueryData(postKeys.detail('p-one'), { ...post('p-one'), savedByMe: false })
 
-    const { result } = renderHook(() => useSavePost(), { wrapper: wrapperFor(client) })
-    act(() => result.current.mutate({ postId: 'p-none', save: true }))
+    const { result } = renderHook(() => ({ none: useSavePost('p-none'), one: useSavePost('p-one') }), { wrapper: wrapperFor(client) })
+    act(() => result.current.none.mutate({ save: true }))
     await waitFor(() => expect(client.getQueryData<PostDto>(postKeys.detail('p-none'))?.savedByMe).toBe(true))
 
-    act(() => result.current.mutate({ postId: 'p-one', save: true }))
+    act(() => result.current.one.mutate({ save: true }))
     await waitFor(() => expect(client.getQueryData<PostDto>(postKeys.detail('p-one'))?.savedByMe).toBe(true))
 
     await waitFor(() => expect(client.getQueryData<PostDto>(postKeys.detail('p-none'))?.savedByMe).toBe(false))
     expect(client.getQueryData<PostDto>(postKeys.detail('p-one'))).toMatchObject({ savedByMe: true })
+  })
+
+  // BUG (reproduction): a failed earlier click must not overwrite the state set by a newer click
+  it('ends in the state of the last click when the first of three requests fails', async () => {
+    server.use(
+      // Only the first POST fails, the later one succeeds
+      http.post(
+        `${env.apiUrl}/posts/:id/save`,
+        async () => {
+          await delay(100)
+          return HttpResponse.json({ message: 'fail' }, { status: 500 })
+        },
+        { once: true },
+      ),
+      ...savePostHandlers,
+    )
+    const client = createClient()
+    client.setQueryData(DETAIL, post('p-none'))
+
+    const { result } = renderHook(() => useSavePost('p-none'), { wrapper: wrapperFor(client) })
+    act(() => result.current.mutate({ save: true }))
+    act(() => result.current.mutate({ save: false }))
+    act(() => result.current.mutate({ save: true }))
+    await waitFor(() => expect(client.isMutating()).toBe(0))
+
+    expect(client.getQueryData<PostDto>(DETAIL)).toMatchObject({ savedByMe: true })
+  })
+
+  // BUG (reproduction): without a per-post scope the DELETE can overtake the slower POST
+  it('sends requests for one post in click order', async () => {
+    const methods: string[] = []
+    server.use(
+      http.post(`${env.apiUrl}/posts/:id/save`, async () => {
+        await delay(100)
+        methods.push('POST')
+        return new HttpResponse(null, { status: 204 })
+      }),
+      http.delete(`${env.apiUrl}/posts/:id/save`, () => {
+        methods.push('DELETE')
+        return new HttpResponse(null, { status: 204 })
+      }),
+    )
+    const client = createClient()
+    client.setQueryData(DETAIL, post('p-none'))
+
+    const { result } = renderHook(() => useSavePost('p-none'), { wrapper: wrapperFor(client) })
+    act(() => result.current.mutate({ save: true }))
+    act(() => result.current.mutate({ save: false }))
+    await waitFor(() => expect(client.isMutating()).toBe(0))
+
+    expect(methods).toEqual(['POST', 'DELETE'])
+  })
+
+  it('creates no cache entries when a save fails with nothing cached', async () => {
+    server.use(http.post(`${env.apiUrl}/posts/:id/save`, () => HttpResponse.json({ message: 'fail' }, { status: 500 })))
+    const client = createClient()
+
+    const { result } = renderHook(() => useSavePost('p-none'), { wrapper: wrapperFor(client) })
+    act(() => result.current.mutate({ save: true }))
+
+    await waitFor(() => expect(result.current.isError).toBe(true))
+    expect(client.getQueryCache().getAll()).toHaveLength(0)
+  })
+
+  it('rolls back only the target post on page 2 when the save fails', async () => {
+    server.use(delayedSave(500))
+    const client = createClient()
+    client.setQueryData(FOR_YOU, feed([page([post('p-one')], 0, 2), page([post('p-none')], 1, 2)]))
+
+    const { result } = renderHook(() => useSavePost('p-none'), { wrapper: wrapperFor(client) })
+    act(() => result.current.mutate({ save: true }))
+
+    await waitFor(() => expect(result.current.isError).toBe(true))
+    expect(feedPosts(client)[0]).toMatchObject({ id: 'p-one', savedByMe: post('p-one').savedByMe })
+    expect(feedPosts(client)[1]).toMatchObject({ id: 'p-none', savedByMe: false })
+  })
+
+  // BUG (reproduction): same as in like-post. The failed save is not rolled back while the unsave is queued,
+  // and the unsave's rollback restores the optimistic "saved" state of the failed save.
+  it('restores the server state when an earlier save and a later unsave both fail', async () => {
+    server.use(
+      http.post(
+        `${env.apiUrl}/posts/:id/save`,
+        async () => {
+          await delay(100)
+          return HttpResponse.json({ message: 'fail' }, { status: 500 })
+        },
+        { once: true },
+      ),
+      http.delete(`${env.apiUrl}/posts/:id/save`, async () => {
+        await delay(100)
+        return HttpResponse.json({ message: 'fail' }, { status: 500 })
+      }),
+    )
+    const client = createClient()
+    client.setQueryData(DETAIL, post('p-none'))
+
+    const { result } = renderHook(() => useSavePost('p-none'), { wrapper: wrapperFor(client) })
+    act(() => result.current.mutate({ save: true }))
+    act(() => result.current.mutate({ save: false }))
+    await waitFor(() => expect(client.isMutating()).toBe(0))
+
+    // The server never stored a save, so the post must show the original state
+    expect(client.getQueryData<PostDto>(DETAIL)).toMatchObject({ savedByMe: post('p-none').savedByMe })
   })
 })

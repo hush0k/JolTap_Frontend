@@ -64,10 +64,10 @@ describe('useLikePost', () => {
     seedFeed(client)
     seedFeed(client, NEARBY)
     client.setQueryData(DETAIL, post('p-none'))
-    const untouchedPage1Post = client.getQueryData<InfiniteData<PageResponse<PostDto>, number>>(FOR_YOU)!.pages[0].content[0]
+    const untouchedPage1Post = feedPosts(client)[0]
 
-    const { result } = renderHook(() => useLikePost(), { wrapper: wrapperFor(client) })
-    act(() => result.current.mutate({ postId: 'p-none', like: true }))
+    const { result } = renderHook(() => useLikePost('p-none'), { wrapper: wrapperFor(client) })
+    act(() => result.current.mutate({ like: true }))
 
     await waitFor(() => expect(feedPosts(client, NEARBY)[1].likedByMe).toBe(true))
     // Still pending on the server, yet the cache already shows the new state
@@ -85,8 +85,8 @@ describe('useLikePost', () => {
     seedFeed(client)
     client.setQueryData(DETAIL, post('p-none'))
 
-    const { result } = renderHook(() => useLikePost(), { wrapper: wrapperFor(client) })
-    act(() => result.current.mutate({ postId: 'p-none', like: true }))
+    const { result } = renderHook(() => useLikePost('p-none'), { wrapper: wrapperFor(client) })
+    act(() => result.current.mutate({ like: true }))
 
     await waitFor(() => expect(result.current.isError).toBe(true))
     expect(feedPosts(client)[1]).toMatchObject({ likedByMe: false, likesCount: 3 })
@@ -108,8 +108,8 @@ describe('useLikePost', () => {
     const client = createClient()
     client.setQueryData(DETAIL, post('p-one'))
 
-    const { result } = renderHook(() => useLikePost(), { wrapper: wrapperFor(client) })
-    act(() => result.current.mutate({ postId: 'p-one', like: false }))
+    const { result } = renderHook(() => useLikePost('p-one'), { wrapper: wrapperFor(client) })
+    act(() => result.current.mutate({ like: false }))
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
     expect(methods).toEqual(['DELETE'])
@@ -122,8 +122,8 @@ describe('useLikePost', () => {
     // Inconsistent cache: marked as liked but with no likes counted
     client.setQueryData(DETAIL, { ...post('p-none'), likedByMe: true, likesCount: 0 })
 
-    const { result } = renderHook(() => useLikePost(), { wrapper: wrapperFor(client) })
-    act(() => result.current.mutate({ postId: 'p-none', like: false }))
+    const { result } = renderHook(() => useLikePost('p-none'), { wrapper: wrapperFor(client) })
+    act(() => result.current.mutate({ like: false }))
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
     expect(client.getQueryData<PostDto>(DETAIL)).toMatchObject({ likedByMe: false, likesCount: 0 })
@@ -139,8 +139,8 @@ describe('useLikePost', () => {
     )
     const client = createClient()
 
-    const { result } = renderHook(() => useLikePost(), { wrapper: wrapperFor(client) })
-    act(() => result.current.mutate({ postId: 'p-none', like: true }))
+    const { result } = renderHook(() => useLikePost('p-none'), { wrapper: wrapperFor(client) })
+    act(() => result.current.mutate({ like: true }))
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
     expect(requests).toEqual(['p-none'])
@@ -159,14 +159,144 @@ describe('useLikePost', () => {
     client.setQueryData(postKeys.detail('p-none'), post('p-none'))
     client.setQueryData(postKeys.detail('p-one'), { ...post('p-one'), likedByMe: false, likesCount: 128 })
 
-    const { result } = renderHook(() => useLikePost(), { wrapper: wrapperFor(client) })
-    act(() => result.current.mutate({ postId: 'p-none', like: true }))
+    const { result } = renderHook(() => ({ none: useLikePost('p-none'), one: useLikePost('p-one') }), { wrapper: wrapperFor(client) })
+    act(() => result.current.none.mutate({ like: true }))
     await waitFor(() => expect(client.getQueryData<PostDto>(postKeys.detail('p-none'))?.likedByMe).toBe(true))
 
-    act(() => result.current.mutate({ postId: 'p-one', like: true }))
+    act(() => result.current.one.mutate({ like: true }))
     await waitFor(() => expect(client.getQueryData<PostDto>(postKeys.detail('p-one'))?.likedByMe).toBe(true))
 
     await waitFor(() => expect(client.getQueryData<PostDto>(postKeys.detail('p-none'))?.likedByMe).toBe(false))
     expect(client.getQueryData<PostDto>(postKeys.detail('p-one'))).toMatchObject({ likedByMe: true, likesCount: 129 })
+  })
+
+  // Assumption check: onMutate of a second click runs at once, only mutationFn waits in the scope queue
+  it('applies a second click optimistically while the first request is still in flight', async () => {
+    server.use(delayedLike(204, 200), likePostHandlers[1])
+    const client = createClient()
+    client.setQueryData(DETAIL, post('p-none'))
+
+    const { result } = renderHook(() => useLikePost('p-none'), { wrapper: wrapperFor(client) })
+    act(() => result.current.mutate({ like: true }))
+    await waitFor(() => expect(client.getQueryData<PostDto>(DETAIL)?.likedByMe).toBe(true))
+    act(() => result.current.mutate({ like: false }))
+
+    await waitFor(() => expect(client.getQueryData<PostDto>(DETAIL)).toMatchObject({ likedByMe: false, likesCount: 3 }))
+    expect(client.isMutating({ mutationKey: ['post', 'like', 'p-none'] })).toBe(2)
+    await waitFor(() => expect(client.isMutating()).toBe(0))
+  })
+
+  // BUG (reproduction): a failed earlier click must not overwrite the state set by a newer click
+  it('ends in the state of the last click when the first of three requests fails', async () => {
+    server.use(
+      // Only the first POST fails, the later one succeeds
+      http.post(`${env.apiUrl}/posts/:id/like`, async () => {
+        await delay(100)
+        return HttpResponse.json({ message: 'fail' }, { status: 500 })
+      }, { once: true }),
+      ...likePostHandlers,
+    )
+    const client = createClient()
+    client.setQueryData(DETAIL, post('p-none'))
+
+    const { result } = renderHook(() => useLikePost('p-none'), { wrapper: wrapperFor(client) })
+    act(() => result.current.mutate({ like: true }))
+    act(() => result.current.mutate({ like: false }))
+    act(() => result.current.mutate({ like: true }))
+    await waitFor(() => expect(client.isMutating()).toBe(0))
+
+    expect(client.getQueryData<PostDto>(DETAIL)).toMatchObject({ likedByMe: true, likesCount: 4 })
+  })
+
+  // BUG (reproduction): without a per-post scope the DELETE can overtake the slower POST
+  it('sends requests for one post in click order', async () => {
+    const methods: string[] = []
+    server.use(
+      http.post(`${env.apiUrl}/posts/:id/like`, async () => {
+        await delay(100)
+        methods.push('POST')
+        return new HttpResponse(null, { status: 204 })
+      }),
+      http.delete(`${env.apiUrl}/posts/:id/like`, () => {
+        methods.push('DELETE')
+        return new HttpResponse(null, { status: 204 })
+      }),
+    )
+    const client = createClient()
+    client.setQueryData(DETAIL, post('p-none'))
+
+    const { result } = renderHook(() => useLikePost('p-none'), { wrapper: wrapperFor(client) })
+    act(() => result.current.mutate({ like: true }))
+    act(() => result.current.mutate({ like: false }))
+    await waitFor(() => expect(client.isMutating()).toBe(0))
+
+    expect(methods).toEqual(['POST', 'DELETE'])
+  })
+
+  it('keeps the count at zero through a rapid like and unlike of a post with no likes', async () => {
+    server.use(...likePostHandlers)
+    const client = createClient()
+    client.setQueryData(DETAIL, { ...post('p-none'), likedByMe: false, likesCount: 0 })
+
+    const { result } = renderHook(() => useLikePost('p-none'), { wrapper: wrapperFor(client) })
+    act(() => result.current.mutate({ like: true }))
+    act(() => result.current.mutate({ like: false }))
+
+    await waitFor(() => expect(client.isMutating()).toBe(0))
+    expect(client.getQueryData<PostDto>(DETAIL)).toMatchObject({ likedByMe: false, likesCount: 0 })
+  })
+
+  it('does not hold a like of one post behind a slow like of another post', async () => {
+    const finished: string[] = []
+    server.use(
+      http.post(`${env.apiUrl}/posts/p-none/like`, async () => {
+        await delay(300)
+        finished.push('p-none')
+        return new HttpResponse(null, { status: 204 })
+      }),
+      http.post(`${env.apiUrl}/posts/p-one/like`, () => {
+        finished.push('p-one')
+        return new HttpResponse(null, { status: 204 })
+      }),
+    )
+    const client = createClient()
+    client.setQueryData(postKeys.detail('p-none'), post('p-none'))
+    client.setQueryData(postKeys.detail('p-one'), { ...post('p-one'), likedByMe: false, likesCount: 128 })
+
+    const { result } = renderHook(() => ({ none: useLikePost('p-none'), one: useLikePost('p-one') }), { wrapper: wrapperFor(client) })
+    act(() => result.current.none.mutate({ like: true }))
+    act(() => result.current.one.mutate({ like: true }))
+
+    await waitFor(() => expect(client.isMutating()).toBe(0))
+    expect(finished).toEqual(['p-one', 'p-none'])
+  })
+
+  // BUG (reproduction): the failed like is not rolled back because the unlike is queued behind it.
+  // The unlike then fails too, and its rollback restores the optimistic "liked" state of the failed like.
+  it('restores the server state when an earlier like and a later unlike both fail', async () => {
+    server.use(
+      http.post(
+        `${env.apiUrl}/posts/:id/like`,
+        async () => {
+          await delay(100)
+          return HttpResponse.json({ message: 'fail' }, { status: 500 })
+        },
+        { once: true },
+      ),
+      http.delete(`${env.apiUrl}/posts/:id/like`, async () => {
+        await delay(100)
+        return HttpResponse.json({ message: 'fail' }, { status: 500 })
+      }),
+    )
+    const client = createClient()
+    client.setQueryData(DETAIL, post('p-none'))
+
+    const { result } = renderHook(() => useLikePost('p-none'), { wrapper: wrapperFor(client) })
+    act(() => result.current.mutate({ like: true }))
+    act(() => result.current.mutate({ like: false }))
+    await waitFor(() => expect(client.isMutating()).toBe(0))
+
+    // The server never stored a like, so the post must show the original state
+    expect(client.getQueryData<PostDto>(DETAIL)).toMatchObject({ likedByMe: false, likesCount: 3 })
   })
 })

@@ -10,14 +10,14 @@ type LikeButtonProps = {
 
 export function LikeButton({ postId, liked, likesCount }: LikeButtonProps) {
   const { t } = useTranslation('likePost')
-  const { mutate } = useLikePost()
+  const { mutate } = useLikePost(postId)
 
   return (
     <button
       type="button"
       aria-pressed={liked}
       aria-label={`${t(liked ? 'likePost.unlike' : 'likePost.like')}, ${t('likePost.count', { count: likesCount })}`}
-      onClick={() => mutate({ postId, like: !liked })}
+      onClick={() => mutate({ like: !liked })}
       className={`inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-pill px-3 text-body-sm font-semibold transition motion-reduce:transition-none ${
         liked ? 'bg-like-bg text-like' : 'text-ink-muted hover:bg-surface-soft'
       }`}

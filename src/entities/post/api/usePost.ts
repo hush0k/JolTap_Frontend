@@ -6,10 +6,13 @@ import { getPost } from './getPost'
 export const postKeys = {
   all: ['post'] as const,
   // Filters are sorted here (and only here) so that their order never changes the key
-  feed: (tab: FeedTab, filters: readonly FeedCategory[]) => [...postKeys.all, 'feed', tab, [...filters].sort()] as const,
+  // Prefixes matching every feed / every detail query
+  feeds: () => [...postKeys.all, 'feed'] as const,
+  details: () => [...postKeys.all, 'detail'] as const,
+  feed: (tab: FeedTab, filters: readonly FeedCategory[]) => [...postKeys.feeds(), tab, [...filters].sort()] as const,
   // Tab segment of a feed key built by `feed`
   feedTab: (queryKey: readonly unknown[]): FeedTab | undefined => FEED_TABS.find((tab) => tab === queryKey[2]),
-  detail: (id: string) => [...postKeys.all, 'detail', id] as const,
+  detail: (id: string) => [...postKeys.details(), id] as const,
 }
 
 export function usePost(id: string | undefined) {

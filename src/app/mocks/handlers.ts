@@ -7,4 +7,10 @@ import { savePostHandlers } from "@/features/save-post/mocks"
 
 // Single registry of MSW handlers. Extension point: when a slice gets mocks,
 // export its handlers from the slice public API and spread them here.
-export const handlers: RequestHandler[] = [...userHandlers, ...postHandlers, ...routeHandlers, ...likePostHandlers, ...savePostHandlers]
+export const handlers: RequestHandler[] = [
+  ...userHandlers,
+  ...postHandlers,
+  ...routeHandlers,
+  ...likePostHandlers,
+  ...savePostHandlers,
+]
