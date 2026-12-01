@@ -41,7 +41,7 @@ export function FeedList({
 
   if (isPending) {
     return (
-      <div className="flex flex-col gap-1 overflow-hidden rounded-md shadow-raised [&>*]:rounded-none [&>*]:shadow-none">
+      <div className="flex flex-col gap-1 overflow-hidden rounded-md [&>*]:rounded-none">
         <PostCardSkeleton />
         <PostCardSkeleton />
         <PostCardSkeleton />
@@ -68,7 +68,7 @@ export function FeedList({
     <div className="flex flex-col gap-4">
       <div
         aria-busy={isRefreshing}
-        className={`flex flex-col gap-1 overflow-hidden rounded-md shadow-raised transition-opacity motion-reduce:transition-none [&>*]:rounded-none [&>*]:shadow-none ${isRefreshing ? 'opacity-60' : ''}`}
+        className={`flex flex-col gap-1 overflow-hidden rounded-md transition-opacity motion-reduce:transition-none [&>*]:rounded-none ${isRefreshing ? 'opacity-60' : ''}`}
       >
         {items.map((item) => {
           if (item.type === 'route') return <RouteCard key={item.key} route={item.route} />

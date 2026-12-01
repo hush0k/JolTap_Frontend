@@ -67,7 +67,7 @@ export function UserCard({
   if (variant === 'full') {
     return (
       <article
-        className={`relative flex flex-col gap-4 rounded-lg bg-card p-5 shadow-raised ${className}`}
+        className={`relative flex flex-col gap-4 rounded-lg bg-card p-5 ${className}`}
       >
         <div className="flex items-center gap-4">
           <UserAvatar src={user.avatarUrl} name={name} className="size-18 text-[27px]" />
@@ -92,7 +92,7 @@ export function UserCard({
 
   return (
     <article
-      className={`relative flex items-center gap-3 rounded-md bg-card py-3 pl-4 pr-3 shadow-raised ${className}`}
+      className={`relative flex items-center gap-3 rounded-md bg-card py-3 pl-4 pr-3 ${className}`}
     >
       <UserAvatar src={user.avatarUrl} name={name} className="size-11 text-[17px]" />
       <div className="flex min-w-0 flex-1 flex-col items-start gap-1">

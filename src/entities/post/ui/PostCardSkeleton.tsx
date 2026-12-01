@@ -2,7 +2,7 @@ import { Skeleton, SkeletonGroup } from '@/shared/ui/Skeleton'
 
 export function PostCardSkeleton() {
   return (
-    <SkeletonGroup className="flex flex-col gap-3 rounded-lg bg-card px-4 pb-2 pt-4 shadow-raised">
+    <SkeletonGroup className="flex flex-col gap-3 rounded-lg bg-card px-4 pb-2 pt-4">
       <div className="flex items-center gap-2.5">
         <Skeleton variant="circle" className="size-10" />
         <div className="flex flex-col gap-[3px]">

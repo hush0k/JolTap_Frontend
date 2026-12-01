@@ -113,13 +113,13 @@ export function HomeSidebarLeft({ badges }: HomeSidebarLeftProps) {
       className="flex flex-col gap-4 pb-8 pl-6 pr-3 pt-6"
     >
       {isPending ? (
-        <SkeletonGroup className="flex flex-col gap-3.5 rounded-md bg-card p-5 shadow-raised">
+        <SkeletonGroup className="flex flex-col gap-3.5 rounded-md bg-card p-5">
           <Skeleton variant="circle" className="size-14" />
           <Skeleton className="h-5 w-32" />
           <Skeleton className="h-4 w-24" />
         </SkeletonGroup>
       ) : user ? (
-        <section className="flex flex-col gap-3.5 rounded-md bg-card p-5 shadow-raised">
+        <section className="flex flex-col gap-3.5 rounded-md bg-card p-5">
           <div className="flex items-center gap-3">
             <Avatar src={user.avatarUrl ?? undefined} alt={displayNameOf(user)} size={56} />
             <div className="flex min-w-0 flex-col">
@@ -166,7 +166,7 @@ export function HomeSidebarLeft({ badges }: HomeSidebarLeftProps) {
           </Link>
         </section>
       ) : null}
-      <nav aria-label={t('homeSidebarLeft.navLabel')} className="flex flex-col gap-0.5 rounded-md bg-card p-2 shadow-raised">
+      <nav aria-label={t('homeSidebarLeft.navLabel')} className="flex flex-col gap-0.5 rounded-md bg-card p-2">
         {menu.map((item) => (
           <MenuItem
             key={item.id}

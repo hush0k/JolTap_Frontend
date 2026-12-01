@@ -50,7 +50,7 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, class
   return (
     <article
       aria-labelledby={headingId}
-      className={`flex flex-col gap-3 rounded-lg bg-card px-4 pb-4 pt-4 shadow-raised ${className}`}
+      className={`flex flex-col gap-3 rounded-lg bg-card px-4 pb-4 pt-4 ${className}`}
     >
       <RouteHeader route={route} />
       <RouteMetrics route={route} headingId={headingId} />

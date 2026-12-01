@@ -45,7 +45,7 @@ export function PostCard({
   const long = text ? needsTruncation(text) : false
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-md bg-card pb-2 text-ink shadow-raised">
+    <article className="flex flex-col overflow-hidden rounded-md bg-card pb-2 text-ink">
       <PostHeader
         post={post}
         onAuthorClick={onAuthorClick}

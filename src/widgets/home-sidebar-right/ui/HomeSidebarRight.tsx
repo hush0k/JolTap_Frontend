@@ -15,7 +15,7 @@ import { shortName } from '../lib/shortName'
 function Block({ title, href, children }: { title: string; href: string; children: ReactNode }) {
   const { t } = useTranslation('homeSidebarRight')
   return (
-    <section className="flex flex-col gap-0.5 rounded-md bg-card py-3.5 pl-5 pr-3 shadow-soft">
+    <section className="flex flex-col gap-0.5 rounded-md bg-card py-3.5 pl-5 pr-3">
       <div className="flex items-center justify-between gap-3">
         <h2 className="truncate text-card-title text-ink">{title}</h2>
         <Link
