@@ -5,6 +5,7 @@ import { displayNameOf, useCurrentUser } from '@/entities/user'
 import { useRankName } from '@/shared/lib/rankName'
 import { Avatar } from '@/shared/ui/Avatar'
 import { RankChip } from '@/shared/ui/RankChip'
+import { ProgressBar } from '@/shared/ui/ProgressBar'
 import { Skeleton, SkeletonGroup } from '@/shared/ui/Skeleton'
 
 type MenuId = 'feed' | 'mates' | 'mine' | 'rating' | 'saved' | 'settings'
@@ -95,8 +96,8 @@ function MenuItem({
 function Stat({ value, label }: { value: number; label: string }) {
   return (
     <div className="flex flex-col">
-      <span className="font-mono text-body-lg font-semibold text-ink">{value}</span>
-      <span className="text-counter text-ink-muted">{label}</span>
+      <span className="text-card-title font-bold text-ink">{value}</span>
+      <span className="text-body-sm font-normal text-ink-muted">{label}</span>
     </div>
   )
 }
@@ -123,21 +124,44 @@ export function HomeSidebarLeft({ badges }: HomeSidebarLeftProps) {
           <div className="flex items-center gap-3">
             <Avatar src={user.avatarUrl ?? undefined} alt={displayNameOf(user)} size={56} />
             <div className="flex min-w-0 flex-col">
-              <span className="truncate text-body-lg font-semibold text-ink">
+              <span className="truncate text-card-title font-bold text-ink">
                 {displayNameOf(user)}
               </span>
               <span className="truncate text-body-sm text-ink-muted">@{user.username}</span>
             </div>
           </div>
           {user.rank ? (
-            <>
+            <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between">
                 <RankChip level={user.rank.level} label={rankName(user.rank.level)} size="md" />
                 <span className="font-mono text-caption tracking-wider text-ink-muted">
                   {t('homeSidebarLeft.level', { level: user.rank.level, max: 5 })}
                 </span>
               </div>
-            </>
+              {user.rankProgress ? (
+                <>
+                  <ProgressBar
+                    value={user.rankProgress.points}
+                    max={user.rankProgress.nextLevelPoints}
+                    aria-label={t('homeSidebarLeft.progress')}
+                  />
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-mono text-caption tracking-wider text-ink">
+                      {t('homeSidebarLeft.points', {
+                        xp: user.rankProgress.points,
+                        next: user.rankProgress.nextLevelPoints,
+                      })}
+                    </span>
+                    <span className="text-counter text-ink-muted">
+                      {t('homeSidebarLeft.untilRank', {
+                        name: rankName(Math.min(5, user.rank.level + 1)),
+                        xp: user.rankProgress.nextLevelPoints - user.rankProgress.points,
+                      })}
+                    </span>
+                  </div>
+                </>
+              ) : null}
+            </div>
           ) : (
             <div className="flex items-center gap-2.5">
               <span
@@ -159,7 +183,7 @@ export function HomeSidebarLeft({ badges }: HomeSidebarLeftProps) {
           </div>
           <Link
             to="/profile"
-            className="inline-flex items-center gap-1 text-button text-primary hover:underline"
+            className="inline-flex items-center gap-1 text-button font-bold text-ink hover:text-primary"
           >
             {t('homeSidebarLeft.myProfile')}
             <ArrowRight aria-hidden size={16} />

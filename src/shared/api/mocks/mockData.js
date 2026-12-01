@@ -10,6 +10,7 @@ export const currentUser = {
   followersCount: 248,
   followingCount: 131,
   routesCount: 12,
+  rankProgress: { points: 320, nextLevelPoints: 500 },
 }
 
 export const users = [

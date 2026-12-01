@@ -12,6 +12,8 @@ export type UserDto = {
   followersCount: number
   followingCount: number
   routesCount?: number
+  // Points toward the next rank; absent at max level
+  rankProgress?: { points: number; nextLevelPoints: number }
 }
 
 // Minimal fields needed to render a user in lists
