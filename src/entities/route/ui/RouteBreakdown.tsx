@@ -62,14 +62,14 @@ function IconSquare({ icon: Icon, className = '', iconClass = 'size-5' }: { icon
   )
 }
 
-function BudgetItem({ item, currency }: { item: RouteBudgetItem; currency: string }) {
+function BudgetItem({ item, currency, iconColor }: { item: RouteBudgetItem; currency: string; iconColor: string }) {
   const { t, i18n } = useTranslation('route')
   // Server may send a kind we do not know yet: fall back to a neutral icon and no label
   const KindIcon = EXPENSE_ICONS[item.expenseKind] ?? Wallet
   const kindKey: (typeof EXPENSE_KEYS)[RouteExpenseKind] | undefined = EXPENSE_KEYS[item.expenseKind]
   return (
     <li className="flex gap-3 border-t border-hairline py-3 first:border-t-0">
-      <IconSquare icon={KindIcon} className="size-10" iconClass="size-[22px]" />
+      <IconSquare icon={KindIcon} className={`size-10 ${iconColor}`} iconClass="size-[22px]" />
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
@@ -147,7 +147,7 @@ function Category({ category, currency }: { category: RouteBudgetCategory; curre
       </h4>
       <ul id={listId} hidden={!open} className="border-t border-hairline px-3">
         {category.items.map((item) => (
-          <BudgetItem key={item.id} item={item} currency={currency} />
+          <BudgetItem key={item.id} item={item} currency={currency} iconColor={iconColor} />
         ))}
       </ul>
     </section>
