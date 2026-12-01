@@ -51,8 +51,10 @@ const CATEGORY_ICON_COLORS: Record<string, string> = {
 const DEFAULT_ICON_COLOR = 'bg-ink-muted text-on-primary'
 
 // "other" always goes last, the rest keep server order
+const normKey = (v: unknown) => String(v ?? '').trim().toLowerCase()
+
 const sortCategories = (list: RouteBudgetCategory[]) =>
-  [...list].sort((a, b) => Number(a.id === 'other') - Number(b.id === 'other'))
+  [...list].sort((a, b) => Number(normKey(a.id) === 'other') - Number(normKey(b.id) === 'other'))
 
 function IconSquare({ icon: Icon, className = '', iconClass = 'size-5' }: { icon: LucideIcon; className?: string; iconClass?: string }) {
   return (
@@ -65,8 +67,9 @@ function IconSquare({ icon: Icon, className = '', iconClass = 'size-5' }: { icon
 function BudgetItem({ item, currency, iconColor }: { item: RouteBudgetItem; currency: string; iconColor: string }) {
   const { t, i18n } = useTranslation('route')
   // Server may send a kind we do not know yet: fall back to a neutral icon and no label
-  const KindIcon = EXPENSE_ICONS[item.expenseKind] ?? Wallet
-  const kindKey: (typeof EXPENSE_KEYS)[RouteExpenseKind] | undefined = EXPENSE_KEYS[item.expenseKind]
+  const kind = normKey(item.expenseKind) as RouteExpenseKind
+  const KindIcon = EXPENSE_ICONS[kind] ?? Wallet
+  const kindKey: (typeof EXPENSE_KEYS)[RouteExpenseKind] | undefined = EXPENSE_KEYS[kind]
   return (
     <li className="flex gap-3 border-t border-hairline py-3 first:border-t-0">
       <IconSquare icon={KindIcon} className={`size-10 ${iconColor}`} iconClass="size-[22px]" />
@@ -124,8 +127,9 @@ function Category({ category, currency }: { category: RouteBudgetCategory; curre
   const [open, setOpen] = useState(true)
   const listId = useId()
   const sum = category.items.reduce((acc, item) => acc + item.amount, 0)
-  const icon = CATEGORY_ICONS[category.id] ?? Wallet
-  const iconColor = CATEGORY_ICON_COLORS[category.id] ?? DEFAULT_ICON_COLOR
+  const catKey = normKey(category.id)
+  const icon = CATEGORY_ICONS[catKey] ?? Wallet
+  const iconColor = CATEGORY_ICON_COLORS[catKey] ?? DEFAULT_ICON_COLOR
   return (
     <section aria-label={category.name} className="overflow-hidden rounded-md border border-hairline">
       <h4>
