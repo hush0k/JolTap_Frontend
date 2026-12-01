@@ -11,7 +11,7 @@ export function ActiveFiltersBar({ filters, onReset }: ActiveFiltersBarProps) {
   const { t } = useTranslation('feed')
   if (filters.length === 0) return null
   return (
-    <div className="flex items-center gap-2 text-body-sm text-ink-muted">
+    <div className="flex items-center gap-2 px-4 md:px-0 text-body-sm text-ink-muted">
       <p className="min-w-0 flex-1">
         <span>{t('feed.activeFilters')}</span>{' '}
         <span className="font-semibold text-ink">{filters.map((c) => t(`feed.category.${c}`)).join(', ')}</span>

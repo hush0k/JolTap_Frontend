@@ -51,7 +51,7 @@ export function Feed() {
   return (
     <section className="flex flex-col gap-3">
       <FeedTabs tab={tab} onTabChange={setTab} trailing={<FeedFilters filters={filters} onChange={setFilters} />} />
-      <div className="flex flex-col gap-4 px-4 md:px-0">
+      <div className="flex flex-col gap-4">
         <ActiveFiltersBar filters={filters} onReset={() => setFilters([])} />
         <FeedList
           items={items}
