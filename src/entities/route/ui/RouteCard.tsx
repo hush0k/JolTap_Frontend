@@ -1,7 +1,6 @@
 import { useId, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChevronUp } from 'lucide-react'
 import { MapPreview } from '@/shared/ui/MapPreview'
 import { formatKm } from '../lib/formatRoute'
 import type { RouteSummaryDto } from '../model/types'
@@ -67,11 +66,10 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, class
       )}
       <RouteGallery photos={route.photos} onOpen={setPhotoIndex} />
       {route.story && <RouteStory story={route.story} />}
-      {route.budget && !open ? (
+      {route.budget ? (
         <RouteBudget budget={route.budget} open={open} onToggle={toggle} controlsId={moreId} />
       ) : (
-        hasMore &&
-        !open && (
+        hasMore && (
           <div className="flex justify-center">
             <RouteExpandToggle open={open} onToggle={toggle} controlsId={moreId} />
           </div>
@@ -83,14 +81,6 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, class
             {route.budget && <RouteBreakdown budget={route.budget} days={route.durationDays} />}
             <RoutePoints stops={route.stops} distanceKm={route.distanceKm} />
             <RouteRating value={rating} onChange={setRating} />
-            <button
-              type="button"
-              onClick={toggle}
-              className="flex h-11 items-center justify-center gap-1 self-center rounded-field text-button font-semibold text-ink"
-            >
-              {t('route.collapse')}
-              <ChevronUp aria-hidden className="size-4" />
-            </button>
             <RouteComments
               comments={route.comments}
               count={route.commentsCount}

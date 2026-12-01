@@ -33,6 +33,7 @@
     "comment": "Comment",
     "share": "Share",
     "save": "Save",
+    "saved": "Saved",
     "unsave": "Remove from saved",
     "viewComments": "View all comments ({{count}})",
     "percent": "{{pct}}%",

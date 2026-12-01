@@ -82,7 +82,7 @@ describe('RouteCard expanded: comments', () => {
   it('the collapsed view comments link expands the card with comments open', async () => {
     const user = userEvent.setup()
     renderWithI18n(<RouteCard route={byId('r-full')} />)
-    await user.click(screen.getByRole('button', { name: 'View all comments (12)' }))
+    await user.click(screen.getByRole('button', { name: 'Show more comments' }))
     expect(screen.getByText('Traveler 1')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Hide comments' })).toBeInTheDocument()
   })

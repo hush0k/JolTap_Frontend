@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Bookmark, Heart, MessageCircle, Share } from 'lucide-react'
+import { Bookmark, Heart, MessageCircle, Share, Users } from 'lucide-react'
 import { Button } from '@/shared/ui/Button'
 import { IconButton } from '@/shared/ui/IconButton'
 import type { RouteSummaryDto } from '../model/types'
@@ -34,10 +34,15 @@ export function RouteActions({ route, onViewComments }: RouteActionsProps) {
       >
         {followed ? t('route.following') : t('route.follow')}
       </Button>
-      <p className="text-badge font-normal text-ink-muted">
-        {t('route.followedLabel')} <b className="font-mono font-semibold text-ink">{followers}</b>
-        {' · '}
-        {t('route.savedLabel')} <b className="font-mono font-semibold text-ink">{saves}</b>
+      <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-badge font-normal text-ink-muted">
+        <span className="inline-flex items-center gap-1.5">
+          <Users aria-hidden className="size-4" />
+          {t('route.followedLabel')}: <b className="font-mono font-semibold text-ink">{followers}</b>
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <Bookmark aria-hidden className="size-4" />
+          {t('route.savedLabel')}: <b className="font-mono font-semibold text-ink">{saves}</b>
+        </span>
       </p>
       <div className="-mx-2 flex items-center gap-0.5">
         <button
@@ -60,6 +65,7 @@ export function RouteActions({ route, onViewComments }: RouteActionsProps) {
           className={`${pill} ${saved ? 'text-ink' : 'text-ink-muted'}`}
         >
           <Bookmark aria-hidden className={`size-5 ${saved ? 'fill-current' : ''}`} />
+          {saved ? t('route.saved') : t('route.save')}
         </button>
       </div>
       <p className="text-badge font-normal text-ink-muted">
@@ -69,7 +75,7 @@ export function RouteActions({ route, onViewComments }: RouteActionsProps) {
       </p>
       {route.commentsCount > 0 && onViewComments && (
         <button type="button" onClick={onViewComments} className="h-11 w-fit rounded-sm text-body-sm text-ink-muted">
-          {t('route.viewComments', { count: route.commentsCount })}
+          {t('route.commentsMore')}
         </button>
       )}
     </div>
