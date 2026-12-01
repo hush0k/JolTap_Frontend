@@ -206,7 +206,7 @@
   --text-logo--font-weight: 600;
   --text-logo--letter-spacing: -0.2px;
 
-  --container-app: 1280px;
+  --container-app: 1536px;
 
   --animate-shimmer: shimmer 1.5s infinite;
   --animate-toast-progress: toast-progress linear forwards;
