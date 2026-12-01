@@ -68,15 +68,14 @@ describe('RouteCard', () => {
     expect(document.getElementById(toggle.getAttribute('aria-controls')!)).toBeInTheDocument()
     expect(screen.queryByText('Details')).not.toBeInTheDocument()
     await user.click(toggle)
-    expect(screen.getAllByRole('button', { name: 'Collapse' })[0]).toHaveAttribute('aria-expanded', 'true')
     expect(screen.getByText('Details')).toBeInTheDocument()
-    await user.click(screen.getAllByRole('button', { name: 'Collapse' })[0])
+    await user.click(screen.getByRole('button', { name: 'Collapse' }))
     expect(screen.queryByText('Details')).not.toBeInTheDocument()
   })
 
   it('starts expanded with defaultOpen', () => {
     renderWithI18n(<RouteCard route={byId('r-full')} defaultOpen />)
-    expect(screen.getAllByRole('button', { name: 'Collapse' })[0]).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('button', { name: 'Collapse' })).toBeInTheDocument()
   })
 
   it('renders a custom map slot instead of the placeholder', () => {
@@ -150,6 +149,7 @@ describe('RouteCard edge cases', () => {
     toggle.focus()
     await user.keyboard('{Enter}')
     expect(screen.getByText('Details')).toBeInTheDocument()
+    screen.getByRole('button', { name: 'Collapse' }).focus()
     await user.keyboard(' ')
     expect(screen.queryByText('Details')).not.toBeInTheDocument()
   })

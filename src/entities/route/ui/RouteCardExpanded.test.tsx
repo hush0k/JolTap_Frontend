@@ -11,30 +11,16 @@ const renderWithI18n = (ui: ReactElement) => renderI18n(ui, { route: routeLocale
 const byId = (id: string) => routeFixtures.find((r) => r.id === id)!
 
 describe('RouteCard expanded: budget', () => {
-  it('shows people, total, share bar, shares and a closed accordion per category', () => {
+  it('shows the share bar and category items without a click', () => {
     renderWithI18n(<RouteCard route={byId('r-full')} defaultOpen />)
-    expect(screen.getByText('People')).toBeInTheDocument()
     expect(screen.getByRole('img', { name: /Budget shares: Transport 60%, Lodging 40%/ })).toBeInTheDocument()
-    const accordion = screen.getByRole('button', { name: /Transport/ })
-    expect(accordion).toHaveAttribute('aria-expanded', 'false')
-    expect(screen.queryByText('Car rental')).not.toBeInTheDocument()
-  })
-
-  it('opens a category to show item details', async () => {
-    const user = userEvent.setup()
-    renderWithI18n(<RouteCard route={byId('r-full')} defaultOpen />)
-    const accordion = screen.getByRole('button', { name: /Transport/ })
-    await user.click(accordion)
-    expect(accordion).toHaveAttribute('aria-expanded', 'true')
-    const panel = document.getElementById(accordion.getAttribute('aria-controls')!)!
-    expect(within(panel).getByText('Car rental')).toBeInTheDocument()
-    expect(within(panel).getByText('Per day')).toBeInTheDocument()
-    expect(within(panel).getByText('SUV, 3 days')).toBeInTheDocument()
-    expect(within(panel).getByText('3 x 33 000')).toBeInTheDocument()
-    expect(within(panel).getByLabelText("Author's rating: 4 of 5")).toBeInTheDocument()
-    expect(within(panel).getByRole('link', { name: 'Rental site' })).toHaveAttribute('href', 'https://example.com/rental')
-    await user.click(accordion)
-    expect(screen.queryByText('Car rental')).not.toBeInTheDocument()
+    const section = within(screen.getByRole('region', { name: 'Transport' }))
+    expect(section.getByText('Car rental')).toBeInTheDocument()
+    expect(section.getByText('Per day')).toBeInTheDocument()
+    expect(section.getByText('SUV, 3 days')).toBeInTheDocument()
+    expect(section.getByText('3 x 33 000')).toBeInTheDocument()
+    expect(section.getByLabelText("Author's rating: 4 of 5")).toBeInTheDocument()
+    expect(section.getByRole('link', { name: 'Rental site' })).toHaveAttribute('href', 'https://example.com/rental')
   })
 })
 

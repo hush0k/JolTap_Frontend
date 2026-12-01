@@ -26,8 +26,9 @@ export function RouteRating({ value, onChange: setValue }: RouteRatingProps) {
   }
 
   return (
-    <section className="flex flex-col gap-2">
+    <section className="flex flex-col gap-2 rounded-lg bg-sand-100 p-4">
       <h3 id={labelId} className="text-body font-semibold text-ink">{t('route.ratingMine')}</h3>
+      <p className="text-body-sm text-ink-muted">{t('route.ratingHint')}</p>
       <div role="radiogroup" aria-labelledby={labelId} className="-ml-2 flex">
         {STARS.map((star) => (
           <button

@@ -1,6 +1,7 @@
 import { useId, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { ChevronUp } from 'lucide-react'
 import { MapPreview } from '@/shared/ui/MapPreview'
 import { formatKm } from '../lib/formatRoute'
 import type { RouteSummaryDto } from '../model/types'
@@ -66,10 +67,11 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, class
       )}
       <RouteGallery photos={route.photos} onOpen={setPhotoIndex} />
       {route.story && <RouteStory story={route.story} />}
-      {route.budget ? (
+      {route.budget && !open ? (
         <RouteBudget budget={route.budget} open={open} onToggle={toggle} controlsId={moreId} />
       ) : (
-        hasMore && (
+        hasMore &&
+        !open && (
           <div className="flex justify-center">
             <RouteExpandToggle open={open} onToggle={toggle} controlsId={moreId} />
           </div>
@@ -78,15 +80,16 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, class
       <div id={moreId} hidden={!open} className="flex flex-col gap-4">
         {open && (
           <>
-            {route.budget && <RouteBreakdown budget={route.budget} />}
+            {route.budget && <RouteBreakdown budget={route.budget} days={route.durationDays} />}
             <RoutePoints stops={route.stops} distanceKm={route.distanceKm} />
             <RouteRating value={rating} onChange={setRating} />
             <button
               type="button"
               onClick={toggle}
-              className="h-11 w-fit rounded-field text-button font-semibold text-ink"
+              className="flex h-11 items-center justify-center gap-1 self-center rounded-field text-button font-semibold text-ink"
             >
               {t('route.collapse')}
+              <ChevronUp aria-hidden className="size-4" />
             </button>
             <RouteComments
               comments={route.comments}
