@@ -18,10 +18,11 @@ const KIND_KEYS = {
 } as const
 
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
-  transport: Car,
   lodging: BedDouble,
+  transport: Car,
   food: Utensils,
-  gear: Backpack,
+  tickets: Ticket,
+  other: Wallet,
 }
 
 const EXPENSE_ICONS: Record<RouteExpenseKind, LucideIcon> = {
@@ -39,13 +40,19 @@ const EXPENSE_KEYS = {
 } as const satisfies Record<RouteExpenseKind, string>
 
 // Per-category icon background and icon color (tokens only)
+// Known categories: lodging green, transport dark blue, food yellow, tickets and fees brown, other gray (always last)
 const CATEGORY_ICON_COLORS: Record<string, string> = {
+  lodging: 'bg-primary text-on-primary',
   transport: 'bg-indigo-800 text-on-primary',
-  lodging: 'bg-forest-700 text-on-primary',
   food: 'bg-mustard-400 text-on-accent',
-  gear: 'bg-burgundy-500 text-on-primary',
+  tickets: 'bg-burgundy-500 text-on-primary',
+  other: 'bg-ink-muted text-on-primary',
 }
-const DEFAULT_ICON_COLOR = 'bg-ink text-on-primary'
+const DEFAULT_ICON_COLOR = 'bg-ink-muted text-on-primary'
+
+// "other" always goes last, the rest keep server order
+const sortCategories = (list: RouteBudgetCategory[]) =>
+  [...list].sort((a, b) => Number(a.id === 'other') - Number(b.id === 'other'))
 
 function IconSquare({ icon: Icon, className = '', iconClass = 'size-5' }: { icon: LucideIcon; className?: string; iconClass?: string }) {
   return (
@@ -147,10 +154,11 @@ function Category({ category, currency }: { category: RouteBudgetCategory; curre
   )
 }
 
-// Full budget: total, people and days, share bar with a two-column legend, always-open categories
+// Full budget: total, people and days, share bar with a two-column legend, collapsible categories
 export function RouteBreakdown({ budget, days }: { budget: RouteBudget; days?: number }) {
   const { t } = useTranslation('route')
-  const sharesLabel = `${t('route.budgetShares')}: ${budget.categories
+  const categories = sortCategories(budget.categories)
+  const sharesLabel = `${t('route.budgetShares')}: ${categories
     .map((c) => `${c.name} ${t('route.percent', { pct: c.pct })}`)
     .join(', ')}`
 
@@ -168,12 +176,12 @@ export function RouteBreakdown({ budget, days }: { budget: RouteBudget; days?: n
         </p>
       </div>
       <div role="img" aria-label={sharesLabel} className="flex h-2 overflow-hidden rounded-pill bg-surface-soft">
-        {budget.categories.map((c, i) => (
+        {categories.map((c, i) => (
           <span key={c.id} className={SEGMENT_COLORS[i % SEGMENT_COLORS.length]} style={{ width: `${c.pct}%` }} />
         ))}
       </div>
       <ul className="grid grid-cols-2 gap-x-4 gap-y-1">
-        {budget.categories.map((c, i) => (
+        {categories.map((c, i) => (
           <li key={c.id} className="flex items-center gap-2 text-body-sm text-ink">
             <span aria-hidden className={`size-2.5 shrink-0 rounded-pill ${SEGMENT_COLORS[i % SEGMENT_COLORS.length]}`} />
             <span className="flex-1">{c.name}</span>
@@ -182,7 +190,7 @@ export function RouteBreakdown({ budget, days }: { budget: RouteBudget; days?: n
         ))}
       </ul>
       <div className="flex flex-col gap-2">
-        {budget.categories.map((c) => (
+        {categories.map((c) => (
           <Category key={c.id} category={c} currency={budget.currency} />
         ))}
       </div>
