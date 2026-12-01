@@ -70,7 +70,7 @@ export function HomeSidebarRight() {
   const failed = <p className="py-3 text-body-sm text-ink-muted">{t('homeSidebarRight.error')}</p>
 
   return (
-    <aside aria-label={t('homeSidebarRight.label')} className="flex flex-col gap-3 px-6 pb-8 pt-6">
+    <aside aria-label={t('homeSidebarRight.label')} className="flex flex-col gap-3 pb-8 pl-3 pr-6 pt-6">
       <Block title={t('homeSidebarRight.topTitle')} href="/rating">
         {top.isPending ? <ListSkeleton /> : top.isError ? failed : (
           <ol className="flex flex-col">
