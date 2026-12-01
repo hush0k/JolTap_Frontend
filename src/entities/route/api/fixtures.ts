@@ -166,4 +166,5 @@ export const routeFixtures: RouteSummaryDto[] = [
   route({ id: 'r-no-comments', title: 'Kok-Zhailau plateau', author: traveler, difficulty: 'medium', region: 'Almaty', distanceKm: 45, stopCount: 3, photoCount: 3, seed: 6, commentsCount: 0 }),
   route({ id: 'r-no-dates', title: 'Medeu to Shymbulak', author: guide, difficulty: 'easy', region: 'Almaty', distanceKm: 15, stopCount: 3, photoCount: 2, seed: 7, dates: null, durationDays: 1, commentsCount: 3 }),
   route({ id: 'r-last', title: 'Sharyn and Black Canyon', author: traveler, difficulty: 'medium', region: 'Almaty region', distanceKm: 420, stopCount: 6, photoCount: 4, seed: 8, commentsCount: 6 }),
+  route({ id: 'r-new', title: 'Tamgaly Tas petroglyphs', author: guide, difficulty: 'easy', region: 'Almaty region', distanceKm: 170, stopCount: 3, photoCount: 4, seed: 9, durationDays: 1, commentsCount: 5 }),
 ]

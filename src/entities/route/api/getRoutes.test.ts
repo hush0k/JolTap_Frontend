@@ -18,7 +18,7 @@ describe('getRoutes', () => {
     expect(page.content.map((r) => r.id)).toEqual(routeFixtures.slice(0, 5).map((r) => r.id))
     expect(page.page).toBe(0)
     expect(page.size).toBe(5)
-    expect(page.totalElements).toBe(8)
+    expect(page.totalElements).toBe(9)
     expect(page.totalPages).toBe(2)
   })
 
@@ -43,10 +43,10 @@ describe('getRoutes', () => {
   })
 
   it('returns all routes in one page when the size covers the whole list', async () => {
-    const page = await getRoutes({ page: 0, size: 8 })
+    const page = await getRoutes({ page: 0, size: 9 })
 
     expect(page.totalPages).toBe(1)
-    expect(page.content).toHaveLength(8)
+    expect(page.content).toHaveLength(9)
   })
 
   it('sends zero-based page and size as query params', async () => {
@@ -78,13 +78,13 @@ describe('getRoutes', () => {
 
 describe('route fixtures', () => {
   it('cover the required edge cases', () => {
-    expect(routeFixtures).toHaveLength(8)
+    expect(routeFixtures).toHaveLength(9)
     expect(routeFixtures.some((r) => r.budget === null)).toBe(true)
     expect(routeFixtures.some((r) => r.rating === null)).toBe(true)
     expect(routeFixtures.some((r) => r.stops.length === 2)).toBe(true)
     expect(routeFixtures.some((r) => r.stops.length === 7)).toBe(true)
     expect(routeFixtures.some((r) => r.commentsCount === 0 && r.comments.length === 0)).toBe(true)
-    expect(new Set(routeFixtures.map((r) => r.id)).size).toBe(8)
+    expect(new Set(routeFixtures.map((r) => r.id)).size).toBe(9)
   })
 
   it('have stops that start at the start point, end at the finish, and grow in distance', () => {
