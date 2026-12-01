@@ -22,7 +22,7 @@ export function ComposePost() {
   const { data: user } = useCurrentUser();
 
   return (
-    <section className="hidden flex-col gap-3 rounded-2xl border border-hairline bg-surface p-4 lg:flex">
+    <section className="hidden flex-col gap-3 rounded-md border border-hairline bg-surface p-4 lg:flex">
       <div className="flex items-center gap-3">
         {user && (
           <Avatar
@@ -33,7 +33,7 @@ export function ComposePost() {
         )}
         <Link
           to={NEW_ROUTE}
-          className="flex h-12 flex-1 items-center rounded-full border border-hairline bg-surface-soft px-4 text-body text-ink-muted transition hover:border-border-strong motion-reduce:transition-none"
+          className="flex h-12 flex-1 items-center rounded-field border border-hairline bg-surface-soft px-4 text-body text-ink-muted transition hover:border-border-strong motion-reduce:transition-none"
         >
           {t("composePost.placeholder")}
         </Link>
@@ -43,7 +43,7 @@ export function ComposePost() {
           <Link
             key={id}
             to={NEW_ROUTE}
-            className="inline-flex h-11 items-center gap-2 rounded-full px-4 text-button text-ink transition hover:bg-surface-soft motion-reduce:transition-none"
+            className="inline-flex h-11 items-center gap-2 rounded-field px-4 text-button text-ink transition hover:bg-surface-soft motion-reduce:transition-none"
           >
             <Icon className="size-5 text-primary" />
             {t(`composePost.${id}`)}
