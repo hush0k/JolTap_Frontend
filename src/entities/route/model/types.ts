@@ -32,7 +32,13 @@ export type RouteBudgetItemKind = 'fixed' | 'perPerson' | 'perDay' | 'estimate'
 
 export type RouteBudgetLink = { title: string; url: string }
 
+// ASSUMPTION: unverified (OpenAPI unavailable) — expense kind drives the item icon and pill
+export type RouteExpenseKind =
+  | 'car' | 'taxi' | 'rent' | 'plane' | 'train' | 'bus' | 'hotel' | 'apartment' | 'cottage'
+  | 'hostel' | 'camping' | 'food' | 'ticket' | 'gear' | 'gift' | 'link' | 'phone' | 'cart'
+
 export type RouteBudgetItem = {
+  expenseKind: RouteExpenseKind
   id: string
   title: string
   kind: RouteBudgetItemKind

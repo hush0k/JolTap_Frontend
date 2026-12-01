@@ -67,6 +67,7 @@ const budget: RouteBudget = {
       items: [
         {
           id: 'fuel',
+          expenseKind: 'car',
           title: 'Fuel',
           kind: 'estimate',
           lines: ['Round trip, about 780 km'],
@@ -77,6 +78,7 @@ const budget: RouteBudget = {
         },
         {
           id: 'rental',
+          expenseKind: 'rent',
           title: 'Car rental',
           kind: 'perDay',
           lines: ['SUV, 3 days'],
@@ -94,6 +96,7 @@ const budget: RouteBudget = {
       items: [
         {
           id: 'guesthouse',
+          expenseKind: 'hotel',
           title: 'Guesthouse',
           kind: 'perPerson',
           lines: ['2 nights'],

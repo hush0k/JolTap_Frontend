@@ -85,6 +85,24 @@
     "ratingWordBad": "плохо",
     "ratingWordOkay": "нормально",
     "ratingWordGood": "хорошо",
-    "ratingWordExcellent": "отлично"
+    "ratingWordExcellent": "отлично",
+    "expenseCar": "Авто",
+    "expenseTaxi": "Такси",
+    "expenseRent": "Аренда",
+    "expensePlane": "Самолёт",
+    "expenseTrain": "Поезд",
+    "expenseBus": "Автобус",
+    "expenseHotel": "Отель",
+    "expenseApartment": "Квартира",
+    "expenseCottage": "Дом",
+    "expenseHostel": "Хостел",
+    "expenseCamping": "Кемпинг",
+    "expenseFood": "Еда",
+    "expenseTicket": "Билеты",
+    "expenseGear": "Снаряжение",
+    "expenseGift": "Подарки",
+    "expenseLink": "Ссылка",
+    "expensePhone": "Телефон",
+    "expenseCart": "Покупки"
   }
 }

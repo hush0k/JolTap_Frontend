@@ -1,9 +1,11 @@
 import { useTranslation } from 'react-i18next'
-import { Backpack, BedDouble, Car, ChevronUp, Star, Utensils, Wallet } from 'lucide-react'
+import {
+  Backpack, BedDouble, Building2, Bus, Car, CarTaxiFront, ChevronUp, ExternalLink, Gift, Hotel, House, KeyRound,
+  Link, Phone, Plane, ShoppingCart, Star, Tent, Ticket, TrainFront, Utensils, Wallet,
+} from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { Tag } from '@/shared/ui/Tag'
 import { formatMoney, formatRating } from '../lib/formatRoute'
-import type { RouteBudget, RouteBudgetCategory, RouteBudgetItem } from '../model/types'
+import type { RouteBudget, RouteBudgetCategory, RouteBudgetItem, RouteExpenseKind } from '../model/types'
 
 const SEGMENT_COLORS = ['bg-forest-700', 'bg-mustard-400', 'bg-burgundy-500', 'bg-indigo-800', 'bg-indigo-100']
 
@@ -21,24 +23,43 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   gear: Backpack,
 }
 
-function IconSquare({ icon: Icon, className = '' }: { icon: LucideIcon; className?: string }) {
+const EXPENSE_ICONS: Record<RouteExpenseKind, LucideIcon> = {
+  car: Car, taxi: CarTaxiFront, rent: KeyRound, plane: Plane, train: TrainFront, bus: Bus,
+  hotel: Hotel, apartment: Building2, cottage: House, hostel: BedDouble, camping: Tent,
+  food: Utensils, ticket: Ticket, gear: Backpack, gift: Gift, link: Link, phone: Phone, cart: ShoppingCart,
+}
+
+const EXPENSE_KEYS = {
+  car: 'route.expenseCar', taxi: 'route.expenseTaxi', rent: 'route.expenseRent', plane: 'route.expensePlane',
+  train: 'route.expenseTrain', bus: 'route.expenseBus', hotel: 'route.expenseHotel', apartment: 'route.expenseApartment',
+  cottage: 'route.expenseCottage', hostel: 'route.expenseHostel', camping: 'route.expenseCamping',
+  food: 'route.expenseFood', ticket: 'route.expenseTicket', gear: 'route.expenseGear', gift: 'route.expenseGift',
+  link: 'route.expenseLink', phone: 'route.expensePhone', cart: 'route.expenseCart',
+} as const satisfies Record<RouteExpenseKind, string>
+
+function IconSquare({ icon: Icon, className = '', iconClass = 'size-5' }: { icon: LucideIcon; className?: string; iconClass?: string }) {
   return (
     <span aria-hidden className={`flex shrink-0 items-center justify-center rounded-md bg-surface-soft text-ink ${className}`}>
-      <Icon className="size-5" />
+      <Icon className={iconClass} strokeWidth={1.8} />
     </span>
   )
 }
 
-function BudgetItem({ item, currency, icon }: { item: RouteBudgetItem; currency: string; icon: LucideIcon }) {
+function BudgetItem({ item, currency }: { item: RouteBudgetItem; currency: string }) {
   const { t, i18n } = useTranslation('route')
+  const KindIcon = EXPENSE_ICONS[item.expenseKind]
   return (
     <li className="flex gap-3 border-t border-hairline py-3 first:border-t-0">
-      <IconSquare icon={icon} className="size-10" />
+      <IconSquare icon={KindIcon} className="size-10" iconClass="size-[22px]" />
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
             <span className="text-body font-semibold text-ink">{item.title}</span>
-            <Tag tone="neutral">{t(KIND_KEYS[item.kind])}</Tag>
+            <span className="inline-flex h-[22px] items-center gap-1 rounded-sm bg-active-bg px-2 text-badge font-semibold text-active-ink">
+              <KindIcon aria-hidden className="size-3.5" strokeWidth={1.8} />
+              {t(EXPENSE_KEYS[item.expenseKind])}
+            </span>
+            <span className="text-badge text-ink-muted">{t(KIND_KEYS[item.kind])}</span>
           </div>
           <span className="shrink-0 font-mono text-body font-semibold text-ink">{formatMoney(item.amount, currency)}</span>
         </div>
@@ -66,7 +87,8 @@ function BudgetItem({ item, currency, icon }: { item: RouteBudgetItem; currency:
           <ul className="flex flex-wrap gap-x-3 gap-y-1">
             {item.links.map((link) => (
               <li key={link.url}>
-                <a href={link.url} target="_blank" rel="noopener noreferrer" className="rounded-sm text-body-sm font-semibold text-ink underline">
+                <a href={link.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 rounded-sm text-body-sm font-semibold text-ink underline">
+                  <ExternalLink aria-hidden className="size-4 shrink-0" strokeWidth={1.8} />
                   {link.title}
                 </a>
               </li>
@@ -95,7 +117,7 @@ function Category({ category, currency }: { category: RouteBudgetCategory; curre
       </div>
       <ul className="border-t border-hairline px-3">
         {category.items.map((item) => (
-          <BudgetItem key={item.id} item={item} currency={currency} icon={icon} />
+          <BudgetItem key={item.id} item={item} currency={currency} />
         ))}
       </ul>
     </section>
@@ -141,7 +163,7 @@ export function RouteBreakdown({ budget, days }: { budget: RouteBudget; days?: n
           <Category key={c.id} category={c} currency={budget.currency} />
         ))}
       </div>
-      <p className="flex justify-between gap-3 border-t border-hairline pt-3 text-body font-semibold text-ink">
+      <p className="flex items-baseline justify-between gap-3 border-t border-hairline pt-3 text-section-title text-ink">
         <span>{t('route.budgetTotal')}</span>
         <span className="font-mono">{formatMoney(budget.total, budget.currency)}</span>
       </p>

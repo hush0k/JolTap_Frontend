@@ -73,6 +73,24 @@
     "ratingWordBad": "poor",
     "ratingWordOkay": "okay",
     "ratingWordGood": "good",
-    "ratingWordExcellent": "excellent"
+    "ratingWordExcellent": "excellent",
+    "expenseCar": "Car",
+    "expenseTaxi": "Taxi",
+    "expenseRent": "Rental",
+    "expensePlane": "Plane",
+    "expenseTrain": "Train",
+    "expenseBus": "Bus",
+    "expenseHotel": "Hotel",
+    "expenseApartment": "Apartment",
+    "expenseCottage": "Cottage",
+    "expenseHostel": "Hostel",
+    "expenseCamping": "Camping",
+    "expenseFood": "Food",
+    "expenseTicket": "Tickets",
+    "expenseGear": "Gear",
+    "expenseGift": "Gifts",
+    "expenseLink": "Link",
+    "expensePhone": "Phone",
+    "expenseCart": "Shopping"
   }
 }

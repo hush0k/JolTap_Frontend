@@ -73,6 +73,24 @@
     "ratingWordBad": "жаман",
     "ratingWordOkay": "орташа",
     "ratingWordGood": "жақсы",
-    "ratingWordExcellent": "тамаша"
+    "ratingWordExcellent": "тамаша",
+    "expenseCar": "Көлік",
+    "expenseTaxi": "Такси",
+    "expenseRent": "Жалға алу",
+    "expensePlane": "Ұшақ",
+    "expenseTrain": "Пойыз",
+    "expenseBus": "Автобус",
+    "expenseHotel": "Қонақүй",
+    "expenseApartment": "Пәтер",
+    "expenseCottage": "Үй",
+    "expenseHostel": "Хостел",
+    "expenseCamping": "Кемпинг",
+    "expenseFood": "Тамақ",
+    "expenseTicket": "Билеттер",
+    "expenseGear": "Жабдық",
+    "expenseGift": "Сыйлықтар",
+    "expenseLink": "Сілтеме",
+    "expensePhone": "Телефон",
+    "expenseCart": "Сатып алу"
   }
 }
