@@ -1,3 +1,4 @@
+import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   Backpack, BedDouble, Building2, Bus, Car, CarTaxiFront, ChevronUp, ExternalLink, Gift, Hotel, House, KeyRound,
@@ -37,9 +38,18 @@ const EXPENSE_KEYS = {
   link: 'route.expenseLink', phone: 'route.expensePhone', cart: 'route.expenseCart',
 } as const satisfies Record<RouteExpenseKind, string>
 
+// Per-category icon background and icon color (tokens only)
+const CATEGORY_ICON_COLORS: Record<string, string> = {
+  transport: 'bg-indigo-800 text-on-primary',
+  lodging: 'bg-forest-700 text-on-primary',
+  food: 'bg-mustard-400 text-on-accent',
+  gear: 'bg-burgundy-500 text-on-primary',
+}
+const DEFAULT_ICON_COLOR = 'bg-ink text-on-primary'
+
 function IconSquare({ icon: Icon, className = '', iconClass = 'size-5' }: { icon: LucideIcon; className?: string; iconClass?: string }) {
   return (
-    <span aria-hidden className={`flex shrink-0 items-center justify-center rounded-md bg-surface-soft text-ink ${className}`}>
+    <span aria-hidden className={`flex shrink-0 items-center justify-center rounded-md ${className.includes('bg-') ? '' : 'bg-surface-soft text-ink'} ${className}`}>
       <Icon className={iconClass} strokeWidth={1.8} />
     </span>
   )
@@ -104,20 +114,31 @@ function BudgetItem({ item, currency }: { item: RouteBudgetItem; currency: strin
 
 function Category({ category, currency }: { category: RouteBudgetCategory; currency: string }) {
   const { t } = useTranslation('route')
+  const [open, setOpen] = useState(true)
+  const listId = useId()
   const sum = category.items.reduce((acc, item) => acc + item.amount, 0)
   const icon = CATEGORY_ICONS[category.id] ?? Wallet
+  const iconColor = CATEGORY_ICON_COLORS[category.id] ?? DEFAULT_ICON_COLOR
   return (
-    <section aria-label={category.name} className="rounded-md border border-hairline">
-      <div className="flex items-center gap-3 px-3 py-3">
-        <IconSquare icon={icon} className="size-10" />
-        <div className="flex min-w-0 flex-1 flex-col">
-          <h4 className="text-body font-semibold text-ink">{category.name}</h4>
-          <p className="text-badge text-ink-muted">{t('route.itemsCount', { count: category.items.length })}</p>
-        </div>
-        <span className="font-mono text-body-sm font-semibold text-ink">{formatMoney(sum, currency)}</span>
-        <ChevronUp aria-hidden className="size-4 shrink-0 text-ink-muted" />
-      </div>
-      <ul className="border-t border-hairline px-3">
+    <section aria-label={category.name} className="overflow-hidden rounded-md border border-hairline">
+      <h4>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={listId}
+          onClick={() => setOpen((v) => !v)}
+          className="flex w-full items-center gap-3 bg-surface-soft px-3 py-3 text-left transition-colors hover:bg-hairline"
+        >
+          <IconSquare icon={icon} className={`size-10 ${iconColor}`} />
+          <span className="flex min-w-0 flex-1 flex-col">
+            <span className="text-body font-semibold text-ink">{category.name}</span>
+            <span className="text-badge font-normal text-ink-muted">{t('route.itemsCount', { count: category.items.length })}</span>
+          </span>
+          <span className="font-mono text-body-sm font-semibold text-ink">{formatMoney(sum, currency)}</span>
+          <ChevronUp aria-hidden className={`size-4 shrink-0 text-ink-muted transition-transform ${open ? '' : 'rotate-180'}`} />
+        </button>
+      </h4>
+      <ul id={listId} hidden={!open} className="border-t border-hairline px-3">
         {category.items.map((item) => (
           <BudgetItem key={item.id} item={item} currency={currency} />
         ))}

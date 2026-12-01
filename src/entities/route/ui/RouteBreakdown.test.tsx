@@ -1,4 +1,5 @@
 import { screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { renderWithI18n } from '@/shared/lib/testing'
 import { routeFixtures } from '../api/fixtures'
@@ -54,6 +55,20 @@ describe('RouteBreakdown', () => {
       expect(a).toHaveAttribute('href', link.url)
       expect(a).toHaveAttribute('rel', 'noopener noreferrer')
     }
+  })
+
+  it('collapses and expands a category from its header', async () => {
+    const user = userEvent.setup()
+    render()
+    const c = budget.categories[0]
+    const section = within(screen.getByRole('region', { name: c.name }))
+    const toggle = section.getByRole('button')
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await user.click(toggle)
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(section.queryByText(c.items[0].title)).not.toBeVisible()
+    await user.click(toggle)
+    expect(section.getByText(c.items[0].title)).toBeVisible()
   })
 
   it('shows the total again at the bottom', () => {
