@@ -29,7 +29,7 @@ describe('RoutePoints', () => {
 
   it('shows all two stops without a toggle', () => {
     render(makeStops(2))
-    expect(screen.getByRole('heading', { name: 'Route points · 2' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Route points' })).toBeInTheDocument()
     expect(screen.getAllByRole('listitem')).toHaveLength(2)
     expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
@@ -69,9 +69,11 @@ describe('RoutePoints', () => {
   })
 
   it('shows the one-way distance and per-stop km and type', () => {
-    render(makeStops(2))
-    expect(screen.getByText('120 km one way')).toBeInTheDocument()
-    expect(screen.getAllByText('Viewpoint').length).toBeGreaterThan(0)
+    render(makeStops(3))
+    expect(screen.getByText('3 stops · 120 km')).toBeInTheDocument()
+    expect(screen.getByText('Viewpoint')).toBeInTheDocument()
+    expect(screen.getByText('Start')).toBeInTheDocument()
+    expect(screen.getByText('Finish')).toBeInTheDocument()
     expect(screen.getByText('10 km')).toBeInTheDocument()
   })
 })

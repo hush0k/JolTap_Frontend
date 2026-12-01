@@ -62,7 +62,7 @@ describe('RouteCard edge cases', () => {
     const user = userEvent.setup()
     renderWithI18n(<RouteCard route={byId('r-two-stops')} />)
     await user.click(screen.getByRole('button', { name: 'Show all' }))
-    expect(screen.getByRole('heading', { name: 'Route points · 2' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Route points' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /Show all \d+ stops?/ })).not.toBeInTheDocument()
   })
 
@@ -70,7 +70,7 @@ describe('RouteCard edge cases', () => {
     const user = userEvent.setup()
     renderWithI18n(<RouteCard route={byId('r-seven-stops')} />)
     await user.click(screen.getByRole('button', { name: 'Show all' }))
-    const points = screen.getByRole('heading', { name: 'Route points · 7' }).closest('section')!
+    const points = screen.getByRole('heading', { name: 'Route points' }).closest('section')!
     expect(within(points).getAllByRole('listitem')).toHaveLength(3)
     await user.click(within(points).getByRole('button', { name: 'Show all 7 stops' }))
     expect(within(points).getAllByRole('listitem')).toHaveLength(7)

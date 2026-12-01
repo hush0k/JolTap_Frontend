@@ -28,9 +28,9 @@ describe('RouteCard expanded: points', () => {
   it('shows the first three stops and toggles the full list', async () => {
     const user = userEvent.setup()
     renderWithI18n(<RouteCard route={byId('r-seven-stops')} defaultOpen />)
-    expect(screen.getByRole('heading', { name: 'Route points · 7' })).toBeInTheDocument()
-    expect(screen.getByText('780 km one way')).toBeInTheDocument()
-    const section = within(screen.getByRole('heading', { name: 'Route points · 7' }).closest('section')!)
+    expect(screen.getByRole('heading', { name: 'Route points' })).toBeInTheDocument()
+    expect(screen.getByText('7 stops · 780 km')).toBeInTheDocument()
+    const section = within(screen.getByRole('heading', { name: 'Route points' }).closest('section')!)
     expect(section.getByText('Stop 3')).toBeInTheDocument()
     expect(section.queryByText('Stop 4')).not.toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Show all 7 stops' }))
