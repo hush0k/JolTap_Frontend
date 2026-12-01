@@ -45,7 +45,6 @@
     "itemsCount_one": "{{count}} item",
     "itemsCount_other": "{{count}} items",
     "itemRatingTitle": "Author's rating",
-    "ratingHint": "Been on this route? Rate it.",
     "pointsTitle": "Route points",
     "pointsShowAll_one": "Show all {{count}} stop",
     "pointsShowAll_other": "Show all {{count}} stops",
@@ -56,10 +55,10 @@
     "stopFood": "Food",
     "stopSight": "Sight",
     "stopFinish": "Finish",
-    "ratingMine": "Your rating",
-    "ratingPrompt": "Tap a star to rate",
+    "ratingMine": "Rate this route",
+    "ratingPrompt": "You haven't rated this route yet",
     "ratingStar": "{{value}} of 5",
-    "ratingThanks": "Thank you! Your rating: {{value}} of 5",
+    "ratingThanks": "Your rating: {{value}} · {{word}}",
     "commentsHide": "Hide comments",
     "commentsMore": "Show more comments",
     "commentsShown": "{{shown}} of {{total}}",
@@ -69,6 +68,11 @@
     "followedLabel": "Followed",
     "savedLabel": "Saved",
     "likesTitle": "Likes",
-    "commentsTitle": "Comments"
+    "commentsTitle": "Comments",
+    "ratingWordTerrible": "terrible",
+    "ratingWordBad": "poor",
+    "ratingWordOkay": "okay",
+    "ratingWordGood": "good",
+    "ratingWordExcellent": "excellent"
   }
 }

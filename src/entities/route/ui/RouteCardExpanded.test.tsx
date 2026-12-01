@@ -49,11 +49,11 @@ describe('RouteCard expanded: rating', () => {
   it('rates with the stars and announces the result', async () => {
     const user = userEvent.setup()
     renderWithI18n(<RouteCard route={byId('r-full')} defaultOpen />)
-    const group = screen.getByRole('radiogroup', { name: 'Your rating' })
+    const group = screen.getByRole('radiogroup', { name: 'Rate this route' })
     expect(within(group).getAllByRole('radio')).toHaveLength(5)
     await user.click(within(group).getByRole('radio', { name: '4 of 5' }))
     expect(within(group).getByRole('radio', { name: '4 of 5' })).toBeChecked()
-    expect(screen.getByText('Thank you! Your rating: 4 of 5')).toHaveAttribute('aria-live', 'polite')
+    expect(screen.getByText('Your rating: 4 · good')).toHaveAttribute('aria-live', 'polite')
   })
 
   it('moves the rating with arrow keys', async () => {

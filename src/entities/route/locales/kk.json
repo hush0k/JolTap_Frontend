@@ -45,7 +45,6 @@
     "itemsCount_one": "{{count}} позиция",
     "itemsCount_other": "{{count}} позиция",
     "itemRatingTitle": "Автор бағасы",
-    "ratingHint": "Бұл маршрутта болдыңыз ба? Бағалаңыз.",
     "pointsTitle": "Маршрут нүктелері",
     "pointsShowAll_one": "Барлық {{count}} нүктені көрсету",
     "pointsShowAll_other": "Барлық {{count}} нүктені көрсету",
@@ -56,10 +55,10 @@
     "stopFood": "Тамақ",
     "stopSight": "Көрікті жер",
     "stopFinish": "Финиш",
-    "ratingMine": "Сіздің бағаңыз",
-    "ratingPrompt": "Бағалау үшін жұлдызды басыңыз",
+    "ratingMine": "Маршрутты бағалаңыз",
+    "ratingPrompt": "Сіз маршрутты әлі бағаламадыңыз",
     "ratingStar": "5-тен {{value}}",
-    "ratingThanks": "Рақмет! Сіздің бағаңыз: 5-тен {{value}}",
+    "ratingThanks": "Сіздің бағаңыз: {{value}} · {{word}}",
     "commentsHide": "Пікірлерді жасыру",
     "commentsMore": "Тағы пікірлерді көрсету",
     "commentsShown": "{{total}} ішінен {{shown}}",
@@ -69,6 +68,11 @@
     "followedLabel": "Ілесті",
     "savedLabel": "Сақтады",
     "likesTitle": "Ұнайды",
-    "commentsTitle": "Пікірлер"
+    "commentsTitle": "Пікірлер",
+    "ratingWordTerrible": "өте жаман",
+    "ratingWordBad": "жаман",
+    "ratingWordOkay": "орташа",
+    "ratingWordGood": "жақсы",
+    "ratingWordExcellent": "тамаша"
   }
 }

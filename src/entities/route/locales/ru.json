@@ -55,7 +55,6 @@
     "itemsCount_many": "{{count}} позиций",
     "itemsCount_other": "{{count}} позиции",
     "itemRatingTitle": "Оценка автора",
-    "ratingHint": "Были на этом маршруте? Оцените его.",
     "pointsTitle": "Точки маршрута",
     "pointsShowAll_one": "Показать все {{count}} точку",
     "pointsShowAll_few": "Показать все {{count}} точки",
@@ -68,10 +67,10 @@
     "stopFood": "Еда",
     "stopSight": "Достопримечательность",
     "stopFinish": "Финиш",
-    "ratingMine": "Ваша оценка",
-    "ratingPrompt": "Нажмите на звезду, чтобы оценить",
+    "ratingMine": "Оцените маршрут",
+    "ratingPrompt": "Вы ещё не оценили маршрут",
     "ratingStar": "{{value}} из 5",
-    "ratingThanks": "Спасибо! Ваша оценка: {{value}} из 5",
+    "ratingThanks": "Ваша оценка: {{value}} · {{word}}",
     "commentsHide": "Скрыть комментарии",
     "commentsMore": "Показать ещё комментарии",
     "commentsShown": "{{shown}} из {{total}}",
@@ -81,6 +80,11 @@
     "followedLabel": "Следовали",
     "savedLabel": "Сохранили",
     "likesTitle": "Нравится",
-    "commentsTitle": "Комментарии"
+    "commentsTitle": "Комментарии",
+    "ratingWordTerrible": "ужасно",
+    "ratingWordBad": "плохо",
+    "ratingWordOkay": "нормально",
+    "ratingWordGood": "хорошо",
+    "ratingWordExcellent": "отлично"
   }
 }

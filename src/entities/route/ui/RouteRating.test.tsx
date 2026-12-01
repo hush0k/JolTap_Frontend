@@ -18,7 +18,7 @@ const star = (value: number) => screen.getByRole('radio', { name: `${value} of 5
 describe('RouteRating', () => {
   it('starts empty with a prompt and only the first star in the tab order', () => {
     render(null)
-    expect(screen.getByText('Tap a star to rate')).toHaveAttribute('aria-live', 'polite')
+    expect(screen.getByText("You haven't rated this route yet")).toHaveAttribute('aria-live', 'polite')
     for (let v = 1; v <= 5; v++) expect(star(v)).toHaveAttribute('aria-checked', 'false')
     expect(star(1)).toHaveAttribute('tabindex', '0')
     expect(star(2)).toHaveAttribute('tabindex', '-1')
@@ -27,7 +27,7 @@ describe('RouteRating', () => {
   it('shows the given rating and keeps only the checked star in the tab order', () => {
     render(3)
     expect(star(3)).toBeChecked()
-    expect(screen.getByText('Thank you! Your rating: 3 of 5')).toBeInTheDocument()
+    expect(screen.getByText('Your rating: 3 · okay')).toBeInTheDocument()
     expect(star(3)).toHaveAttribute('tabindex', '0')
     expect(star(1)).toHaveAttribute('tabindex', '-1')
   })
@@ -39,7 +39,7 @@ describe('RouteRating', () => {
     await user.keyboard('{ArrowRight}')
     expect(star(2)).toBeChecked()
     expect(star(2)).toHaveFocus()
-    expect(screen.getByText('Thank you! Your rating: 2 of 5')).toBeInTheDocument()
+    expect(screen.getByText('Your rating: 2 · poor')).toBeInTheDocument()
   })
 
   it('steps down with ArrowLeft and does not go below 1', async () => {
@@ -59,7 +59,7 @@ describe('RouteRating', () => {
     star(5).focus()
     await user.keyboard('{ArrowRight}')
     expect(star(5)).toBeChecked()
-    expect(screen.getByText('Thank you! Your rating: 5 of 5')).toBeInTheDocument()
+    expect(screen.getByText('Your rating: 5 · excellent')).toBeInTheDocument()
   })
 
   it('treats ArrowUp and ArrowDown like the horizontal arrows', async () => {
