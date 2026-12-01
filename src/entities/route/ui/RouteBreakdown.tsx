@@ -47,7 +47,9 @@ function IconSquare({ icon: Icon, className = '', iconClass = 'size-5' }: { icon
 
 function BudgetItem({ item, currency }: { item: RouteBudgetItem; currency: string }) {
   const { t, i18n } = useTranslation('route')
-  const KindIcon = EXPENSE_ICONS[item.expenseKind]
+  // Server may send a kind we do not know yet: fall back to a neutral icon and no label
+  const KindIcon = EXPENSE_ICONS[item.expenseKind] ?? Wallet
+  const kindKey: (typeof EXPENSE_KEYS)[RouteExpenseKind] | undefined = EXPENSE_KEYS[item.expenseKind]
   return (
     <li className="flex gap-3 border-t border-hairline py-3 first:border-t-0">
       <IconSquare icon={KindIcon} className="size-10" iconClass="size-[22px]" />
@@ -57,7 +59,7 @@ function BudgetItem({ item, currency }: { item: RouteBudgetItem; currency: strin
             <span className="text-body font-semibold text-ink">{item.title}</span>
             <span className="inline-flex h-[22px] items-center gap-1 rounded-sm bg-active-bg px-2 text-badge font-semibold text-active-ink">
               <KindIcon aria-hidden className="size-3.5" strokeWidth={1.8} />
-              {t(EXPENSE_KEYS[item.expenseKind])}
+              {kindKey ? t(kindKey) : null}
             </span>
             <span className="text-badge text-ink-muted">{t(KIND_KEYS[item.kind])}</span>
           </div>

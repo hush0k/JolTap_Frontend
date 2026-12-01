@@ -4,7 +4,7 @@ import { renderWithI18n } from '@/shared/lib/testing'
 import { routeFixtures } from '../api/fixtures'
 import { formatMoney as formatMoneyRaw } from '../lib/formatRoute'
 import { routeLocales } from '../locales'
-import type { RouteBudget } from '../model/types'
+import type { RouteBudget, RouteExpenseKind } from '../model/types'
 import { RouteBreakdown } from './RouteBreakdown'
 
 const budget = routeFixtures.find((r) => r.id === 'r-full')!.budget as RouteBudget
@@ -60,5 +60,15 @@ describe('RouteBreakdown', () => {
     render()
     const totals = screen.getAllByText(formatMoney(budget.total, budget.currency))
     expect(totals.length).toBeGreaterThanOrEqual(2)
+  })
+
+  it('does not crash on an unknown expense kind from the server', () => {
+    const item = budget.categories[0].items[0]
+    const odd: RouteBudget = {
+      ...budget,
+      categories: [{ id: 'unknown', name: 'Other', pct: 100, items: [{ ...item, title: 'odd-item', expenseKind: 'CAR' as RouteExpenseKind }] }],
+    }
+    render(odd)
+    expect(screen.getByText('odd-item')).toBeInTheDocument()
   })
 })
