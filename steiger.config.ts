@@ -12,7 +12,7 @@ export default defineConfig([
   },
   {
     // Slice mocks live in a separate entry (<slice>/mocks.ts) to keep msw out of the prod bundle
-    files: ['./src/app/mocks/**'],
+    files: ['./src/app/mocks/**', './src/app/dev/**'],
     rules: {
       'fsd/no-public-api-sidestep': 'off',
     },

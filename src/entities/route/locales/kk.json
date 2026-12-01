@@ -28,16 +28,12 @@
     "collapse": "Жасыру",
     "follow": "Маршрутты ұстану",
     "following": "Сіз ұстанудасыз",
-    "followedCount": "Ұстанғандар {{count}}",
-    "savedCount": "Сақтағандар {{count}}",
     "like": "Ұнайды",
     "unlike": "Ұнатуды алу",
     "comment": "Пікір қалдыру",
     "share": "Бөлісу",
     "save": "Сақтау",
     "unsave": "Сақталғандардан алу",
-    "likesLabel": "Ұнайды {{count}}",
-    "commentsLabel": "Пікірлер {{count}}",
     "viewComments": "Барлық пікірді көру ({{count}})",
     "percent": "{{pct}}%",
     "budgetPeople": "Адам саны",
@@ -67,6 +63,10 @@
     "commentsShown": "{{total}} ішінен {{shown}}",
     "lightboxLabel": "Суретті көру",
     "lightboxPrev": "Алдыңғы сурет",
-    "lightboxNext": "Келесі сурет"
+    "lightboxNext": "Келесі сурет",
+    "followedLabel": "Ілесті",
+    "savedLabel": "Сақтады",
+    "likesTitle": "Ұнайды",
+    "commentsTitle": "Пікірлер"
   }
 }

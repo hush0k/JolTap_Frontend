@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Bookmark, Heart, MessageCircle, Share2 } from 'lucide-react'
+import { Bookmark, Heart, MessageCircle, Share } from 'lucide-react'
 import { Button } from '@/shared/ui/Button'
 import { IconButton } from '@/shared/ui/IconButton'
 import type { RouteSummaryDto } from '../model/types'
@@ -25,7 +25,7 @@ export function RouteActions({ route, onViewComments }: RouteActionsProps) {
   const saves = route.savesCount + (saved ? 1 : 0) - (route.savedByMe ? 1 : 0)
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2.5 border-t border-hairline pt-4">
       <Button
         variant={followed ? 'outline' : 'primary'}
         fit="full"
@@ -34,9 +34,10 @@ export function RouteActions({ route, onViewComments }: RouteActionsProps) {
       >
         {followed ? t('route.following') : t('route.follow')}
       </Button>
-      <p className="flex gap-3 text-badge text-ink-muted">
-        <span>{t('route.followedCount', { count: followers })}</span>
-        <span>{t('route.savedCount', { count: saves })}</span>
+      <p className="text-badge font-normal text-ink-muted">
+        {t('route.followedLabel')} <b className="font-mono font-semibold text-ink">{followers}</b>
+        {' · '}
+        {t('route.savedLabel')} <b className="font-mono font-semibold text-ink">{saves}</b>
       </p>
       <div className="-mx-2 flex items-center gap-0.5">
         <button
@@ -44,12 +45,12 @@ export function RouteActions({ route, onViewComments }: RouteActionsProps) {
           aria-pressed={liked}
           aria-label={liked ? t('route.unlike') : t('route.like')}
           onClick={() => setLiked((v) => !v)}
-          className={`${pill} ${liked ? 'text-danger' : 'text-ink-muted'}`}
+          className={`${pill} ${liked ? 'text-like' : 'text-ink-muted'}`}
         >
           <Heart aria-hidden className={`size-5 ${liked ? 'fill-current' : ''}`} />
         </button>
         <IconButton icon={MessageCircle} aria-label={t('route.comment')} className="rounded-pill text-ink-muted" />
-        <IconButton icon={Share2} aria-label={t('route.share')} className="rounded-pill text-ink-muted" />
+        <IconButton icon={Share} aria-label={t('route.share')} className="rounded-pill text-ink-muted" />
         <span className="flex-1" />
         <button
           type="button"
@@ -61,12 +62,13 @@ export function RouteActions({ route, onViewComments }: RouteActionsProps) {
           <Bookmark aria-hidden className={`size-5 ${saved ? 'fill-current' : ''}`} />
         </button>
       </div>
-      <p className="flex gap-3 text-body-sm text-ink">
-        <span>{t('route.likesLabel', { count: likes })}</span>
-        <span>{t('route.commentsLabel', { count: route.commentsCount })}</span>
+      <p className="text-badge font-normal text-ink-muted">
+        {t('route.likesTitle')} <b className="font-mono font-semibold text-ink">{likes}</b>
+        {' · '}
+        {t('route.commentsTitle')} <b className="font-mono font-semibold text-ink">{route.commentsCount}</b>
       </p>
       {route.commentsCount > 0 && onViewComments && (
-        <button type="button" onClick={onViewComments} className="w-fit rounded-sm text-body-sm text-ink-muted">
+        <button type="button" onClick={onViewComments} className="h-11 w-fit rounded-sm text-body-sm text-ink-muted">
           {t('route.viewComments', { count: route.commentsCount })}
         </button>
       )}

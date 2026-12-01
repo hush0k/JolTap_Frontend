@@ -28,16 +28,12 @@
     "collapse": "Collapse",
     "follow": "Follow route",
     "following": "Following",
-    "followedCount": "Followed {{count}}",
-    "savedCount": "Saved {{count}}",
     "like": "Like",
     "unlike": "Remove like",
     "comment": "Comment",
     "share": "Share",
     "save": "Save",
     "unsave": "Remove from saved",
-    "likesLabel": "Likes {{count}}",
-    "commentsLabel": "Comments {{count}}",
     "viewComments": "View all comments ({{count}})",
     "percent": "{{pct}}%",
     "budgetPeople": "People",
@@ -67,6 +63,10 @@
     "commentsShown": "{{shown}} of {{total}}",
     "lightboxLabel": "Photo viewer",
     "lightboxPrev": "Previous photo",
-    "lightboxNext": "Next photo"
+    "lightboxNext": "Next photo",
+    "followedLabel": "Followed",
+    "savedLabel": "Saved",
+    "likesTitle": "Likes",
+    "commentsTitle": "Comments"
   }
 }

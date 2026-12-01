@@ -2,6 +2,7 @@
 import { DisplaySections } from './DisplaySections'
 import { FormsSections } from './FormsSections'
 import { PostSections } from './PostSections'
+import { RouteSections } from './RouteSections'
 
 export function UiShowcasePage() {
   return (
@@ -11,6 +12,7 @@ export function UiShowcasePage() {
         <FormsSections />
         <DisplaySections />
         <PostSections />
+        <RouteSections />
       </div>
     </main>
   )

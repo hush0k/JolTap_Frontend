@@ -36,16 +36,12 @@
     "collapse": "Свернуть",
     "follow": "Следовать маршруту",
     "following": "Вы следуете",
-    "followedCount": "Следовали {{count}}",
-    "savedCount": "Сохранили {{count}}",
     "like": "Нравится",
     "unlike": "Снять лайк",
     "comment": "Комментировать",
     "share": "Поделиться",
     "save": "Сохранить",
     "unsave": "Убрать из сохранённых",
-    "likesLabel": "Нравится {{count}}",
-    "commentsLabel": "Комментарии {{count}}",
     "viewComments": "Смотреть все комментарии ({{count}})",
     "percent": "{{pct}}%",
     "budgetPeople": "Количество людей",
@@ -77,6 +73,10 @@
     "commentsShown": "{{shown}} из {{total}}",
     "lightboxLabel": "Просмотр фото",
     "lightboxPrev": "Предыдущее фото",
-    "lightboxNext": "Следующее фото"
+    "lightboxNext": "Следующее фото",
+    "followedLabel": "Следовали",
+    "savedLabel": "Сохранили",
+    "likesTitle": "Нравится",
+    "commentsTitle": "Комментарии"
   }
 }

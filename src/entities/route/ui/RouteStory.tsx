@@ -11,18 +11,18 @@ export function RouteStory({ story }: { story: string }) {
   const text = truncatable && !expanded ? truncateStory(story, limit) : story
 
   return (
-    <section className="flex flex-col gap-1.5">
-      <h3 className="text-body font-semibold text-ink">{t('route.storyTitle')}</h3>
+    <section className="flex flex-col gap-3 border-t border-hairline pt-4">
+      <h3 className="text-section-title text-ink">{t('route.storyTitle')}</h3>
       <p className="text-body text-ink">
         {text}
+        {truncatable && !expanded && <span aria-hidden>… </span>}
         {truncatable && (
           <>
-            {' '}
             <button
               type="button"
               aria-expanded={expanded}
               onClick={() => setExpanded((v) => !v)}
-              className="rounded-sm font-semibold text-ink-muted"
+              className="rounded-sm font-semibold text-active-ink"
             >
               {expanded ? t('route.storyLess') : t('route.storyMore')}
             </button>
