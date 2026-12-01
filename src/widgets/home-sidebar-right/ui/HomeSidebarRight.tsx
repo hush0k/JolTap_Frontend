@@ -17,7 +17,7 @@ function Block({ title, href, children }: { title: string; href: string; childre
   return (
     <section className="flex flex-col gap-0.5 rounded-md bg-card py-3.5 pl-5 pr-3">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="truncate text-card-title text-ink">{title}</h2>
+        <h2 className="truncate text-button-lg text-ink">{title}</h2>
         <Link
           to={href}
           className="inline-flex shrink-0 items-center gap-1 rounded-xs text-button text-active-ink focus-visible:outline-2 focus-visible:outline-focus-ring"
