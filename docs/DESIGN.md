@@ -168,7 +168,17 @@ Chip, Tag, Badge, CounterBadge, RankChip, Avatar, AvatarGroup, Toast, Tooltip, S
 
 ### Rating
 
-Звёзды оценки: пользовательская оценка — `primary` (светлая лес, тёмная светлый лес); пустые — контур `border-strong`; кнопки 36×44, `role=radiogroup` + `role=radio` с `aria-label` «N из 5». Фактический рейтинг других — звезда `mustard-ink` + число DM Mono. Прогресс: трек `surface-soft` 6px (10px в ранге), заливка `primary`, `role=progressbar` с aria-valuenow; рядом всегда число. Кольцевая шкала сводки — SVG, штрих 8px `primary` по треку `surface-soft`.
+Звёзды оценки: пользовательская оценка — `primary` (светлая лес, тёмная светлый лес); пустые — контур `border-strong`; кнопки 36×44 (оценка маршрута — см. «Маршрут (RouteCard)»), `role=radiogroup` + `role=radio` с `aria-label` «N из 5». Фактический рейтинг других — звезда `mustard-ink` + число DM Mono. Прогресс: трек `surface-soft` 6px (10px в ранге), заливка `primary`, `role=progressbar` с aria-valuenow; рядом всегда число. Кольцевая шкала сводки — SVG, штрих 8px `primary` по треку `surface-soft`.
+
+### Маршрут (RouteCard)
+
+Сверено с макетом (RouteCard.dc.html, RouteExpenseKinds.dc.html); при расхождении прав макет.
+
+- **Точки (RoutePoints):** номер — круг 28px, `bg-active-bg` + `text-active-ink`, DM Mono; между кругами вертикальная линия `border-hairline`. На первой и последней точке пилюли «Старт»/«Финиш» (`surface-soft`). Подпись «N точек · X км» — `text-ink-muted`. Кнопка «Показать все N точек» / «Свернуть список» с шевроном, `aria-expanded`, высота 44px.
+- **Оценка (RouteRating):** строка «Оцените маршрут» на `canvas`, 5 звёзд 30px цвета `accent` (кнопка 44px), подпись `text-ink-muted` с `aria-live`: «Ваша оценка: N · слово» или «Вы ещё не оценили маршрут». `role=radiogroup`, выбор стрелками.
+- **Бюджет (RouteBudget):** итог крупно (`text-card-title`); сам блок бюджета — переключатель раскрытия, отдельной кнопки «Свернуть» нет. Без бюджета, но с содержимым — отдельный RouteExpandToggle.
+- **Расходы (RouteBreakdown):** категории всегда раскрыты; у позиции иконка Lucide по виду расхода и пилюля вида (`surface-soft`); ссылки с иконкой, `rel="noopener noreferrer"`. Полоса долей — `role=img`, легенда в две колонки. Внизу крупный «Итого» (`font-mono text-section-title`).
+- **Действия (RouteActions):** счётчики «Followed: N» / «Saved: N» с иконками `Users`/`Bookmark`; кнопка сохранения-пилюля с текстом (save/saved); кнопка комментариев с текстом.
 
 ### Sheet
 
