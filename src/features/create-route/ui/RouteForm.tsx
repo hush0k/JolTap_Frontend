@@ -83,7 +83,7 @@ export function RouteForm({ onCreated, onExit }: RouteFormProps) {
             )}
 
             {/* On mobile the buttons stick to the screen bottom so they stay visible without scrolling */}
-            <div className={"sticky bottom-0 -mx-5 flex flex-col gap-2 bg-canvas px-5 pt-2 pb-4 md:static md:mx-0 md:px-0 md:pb-0"}>
+            <div className={"sticky bottom-0 -mx-5 flex flex-col gap-2 bg-surface px-5 pt-2 pb-4 md:static md:mx-0 md:px-0 md:pb-0"}>
                 <Button type={"submit"} fit={"full"} size={"lg"} loading={mutation.isPending} disabled={last && uploading}>
                     {last ? (uploading ? t("createRoute.waitUpload") : t("createRoute.submit")) : t("createRoute.next")}
                 </Button>

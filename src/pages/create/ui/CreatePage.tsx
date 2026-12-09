@@ -71,8 +71,12 @@ export function CreatePage() {
           </header>
 
           {type === null && <TypeChoice onChoose={choose} />}
-          {type === 'post' && <PostForm onCreated={() => finish('post')} />}
-          {type === 'route' && <RouteForm onCreated={() => finish('route')} onExit={() => choose(null)} />}
+          {type !== null && (
+            <div className="rounded-md border border-hairline bg-surface p-5 md:p-6">
+              {type === 'post' && <PostForm onCreated={() => finish('post')} />}
+              {type === 'route' && <RouteForm onCreated={() => finish('route')} onExit={() => choose(null)} />}
+            </div>
+          )}
         </>
       )}
     </main>

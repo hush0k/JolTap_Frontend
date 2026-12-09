@@ -65,7 +65,7 @@ export function PostForm({ onCreated }: PostFormProps) {
             {mutation.isError && <Alert title={t("createPost.failedTitle")} text={t("createPost.failedText")} />}
 
             {/* On mobile the button sticks to the screen bottom so it stays visible without scrolling */}
-            <div className={"sticky bottom-0 -mx-5 bg-canvas px-5 pt-2 pb-4 md:static md:mx-0 md:px-0 md:pb-0"}>
+            <div className={"sticky bottom-0 -mx-5 bg-surface px-5 pt-2 pb-4 md:static md:mx-0 md:px-0 md:pb-0"}>
                 <Button type={"submit"} fit={"full"} size={"lg"} loading={mutation.isPending} disabled={uploading}>
                     {uploading ? t("createPost.waitUpload") : t("createPost.submit")}
                 </Button>

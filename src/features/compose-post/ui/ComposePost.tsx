@@ -5,7 +5,8 @@ import { Link } from "react-router";
 import { displayNameOf, useCurrentUser } from "@/entities/user";
 import { Avatar } from "@/shared/ui/Avatar";
 
-const NEW_ROUTE = "/routes/new";
+const NEW_POST = "/create?type=post";
+const NEW_ROUTE = "/create?type=route";
 
 const actions: readonly {
   id: "route" | "photo" | "place";
@@ -16,7 +17,7 @@ const actions: readonly {
   { id: "place", Icon: MapPin },
 ];
 
-// Desktop-only stub: every click leads to the route creation screen
+// Desktop-only shortcut: the route button opens the route form, everything else the post form
 export function ComposePost() {
   const { t } = useTranslation("composePost");
   const { data: user } = useCurrentUser();
@@ -32,7 +33,7 @@ export function ComposePost() {
           />
         )}
         <Link
-          to={NEW_ROUTE}
+          to={NEW_POST}
           className="flex h-12 flex-1 items-center rounded-field border border-hairline bg-surface-soft px-4 text-body text-ink-muted transition hover:border-border-strong motion-reduce:transition-none"
         >
           {t("composePost.placeholder")}
@@ -42,7 +43,7 @@ export function ComposePost() {
         {actions.map(({ id, Icon }) => (
           <Link
             key={id}
-            to={NEW_ROUTE}
+            to={id === "route" ? NEW_ROUTE : NEW_POST}
             className="inline-flex h-11 items-center gap-2 rounded-field px-4 text-button text-ink transition hover:bg-surface-soft motion-reduce:transition-none"
           >
             <Icon className="size-5 text-primary" />
