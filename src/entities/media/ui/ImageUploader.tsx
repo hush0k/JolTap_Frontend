@@ -38,7 +38,7 @@ export function ImageUploader({ label, max, onChange, onBusyChange }: ImageUploa
                         <img src={item.preview} alt={""} className={"size-full object-cover"} />
                         {item.status === "uploading" && (
                             <span className={"absolute inset-0 flex items-center justify-center bg-scrim"} role={"status"}>
-                                <Loader2 aria-label={t("media.uploading")} className={"animate-spin text-on-primary"} />
+                                <Loader2 aria-label={t("media.uploading")} className={"animate-spin text-on-scrim"} />
                             </span>
                         )}
                         {item.status === "error" && (
@@ -46,7 +46,7 @@ export function ImageUploader({ label, max, onChange, onBusyChange }: ImageUploa
                                 type={"button"}
                                 onClick={() => retry(item.key)}
                                 aria-label={t("media.retry")}
-                                className={"absolute inset-0 flex items-center justify-center bg-scrim text-on-primary"}
+                                className={"absolute inset-0 flex items-center justify-center bg-scrim text-on-scrim"}
                             >
                                 <RotateCw aria-hidden size={22} />
                             </button>
@@ -55,7 +55,7 @@ export function ImageUploader({ label, max, onChange, onBusyChange }: ImageUploa
                             type={"button"}
                             onClick={() => remove(item.key)}
                             aria-label={t("media.remove")}
-                            className={"absolute right-1 top-1 flex size-7 items-center justify-center rounded-pill bg-scrim text-on-primary"}
+                            className={"absolute right-1 top-1 flex size-7 items-center justify-center rounded-pill bg-scrim text-on-scrim"}
                         >
                             <X aria-hidden size={16} />
                         </button>

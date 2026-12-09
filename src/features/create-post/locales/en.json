@@ -1,0 +1,15 @@
+{
+  "createPost": {
+    "content": "Post text",
+    "contentPlaceholder": "Tell us what you saw and felt",
+    "photos": "Photos",
+    "submit": "Publish",
+    "waitUpload": "Uploading photos…",
+    "failedTitle": "Could not publish the post",
+    "failedText": "Check your connection and try again.",
+    "errors": {
+      "required": "Required field",
+      "empty": "Add some text or at least one photo"
+    }
+  }
+}

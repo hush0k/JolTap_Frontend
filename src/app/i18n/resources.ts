@@ -4,6 +4,7 @@ import { loginLocales } from '@/pages/login/locales'
 import { authLocales } from '@/features/auth/locales'
 import { registerPageLocales } from '@/pages/register/locales'
 import { registerLocales } from '@/features/register/locales'
+import { createPostLocales } from '@/features/create-post/locales'
 import { likePostLocales } from '@/features/like-post/locales'
 import { savePostLocales } from '@/features/save-post/locales'
 import { composePostLocales } from '@/features/compose-post/locales'
@@ -41,6 +42,7 @@ export const namespaces = {
   user: userLocales,
   post: postLocales,
   route: routeLocales,
+  createPost: createPostLocales,
   likePost: likePostLocales,
   savePost: savePostLocales,
   composePost: composePostLocales,
