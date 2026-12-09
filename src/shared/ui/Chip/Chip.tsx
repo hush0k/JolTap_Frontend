@@ -20,7 +20,7 @@ export function Chip({ selected = false, className = "", children, disabled, ...
                     ? "cursor-not-allowed border-hairline bg-disabled-bg text-disabled-ink font-medium "
                     : selected
                         ? "cursor-pointer border-primary bg-active-bg font-semibold text-active-ink active:scale-[.97] "
-                        : "cursor-pointer border-border-strong bg-card font-medium text-ink hover:bg-surface-soft " +
+                        : "cursor-pointer border-border-strong bg-card font-medium text-ink hover:bg-ink/5 " +
                           "active:scale-[.97] active:border-primary active:bg-active-bg ") +
                 className}
         >
