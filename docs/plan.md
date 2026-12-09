@@ -81,6 +81,14 @@ P2 (feed) закрыт (9d7dcad): Feed.test через публичный API, p
 
 Правило: каждый шаг завершается своим коммитом (английское сообщение), хэш пишем в чекбокс; в конце шага обновить блок «Следующая задача» ниже.
 
+## Страница создания поста и маршрута (ветка `sis`)
+- [x] entities/location (страна/город по UUID, живой OpenAPI) и entities/media (ImageUploader + uploadImage)
+- [x] features/create-post (PostForm, `POST /api/post`)
+- [x] features/create-route (3 шага: основное, расходы по 5 категориям, описание и фото; `POST /api/routes` + `/foods|apartments|transportations|tickets|others|media`)
+- [x] pages/create (`/create?type=post|route`; `/routes/new` и `/posts/new` редиректят; «+» в Header ведёт на `/create`; старая заглушка new-route удалена)
+- Допущения: загрузка фото `POST /api/v1/media/upload` (multipart `file`, ответ `{id,url}`) не проверена, меняется в одном файле `entities/media/api/uploadImage.ts`; списка городов в OpenAPI есть (`/api/cities/translations`).
+- Долг: браузерная проверка 375/1440 не сделана (по правилам делает пользователь); точки маршрута вводятся списком lat/lng, без карты; docs/DESIGN.md не дополнен разделом про форму создания; `register` всё ещё использует числовые id городов (бэк уже на UUID).
+
 ## Следующая задача (передача после /clear): RouteCard round 2 завершён, ждём решения пользователя
 Сделано: шаг 2 (3724a2b) — RoutePoints по макету (бейджи-номера, линия `border-hairline`, пилюли Старт/Финиш, подпись «N точек · X км» из plural-ключей `stopsCount`/`kmCount`, кнопка с шевроном). Ключ `pointsSum` удалён, `pointsTitle` = «Точки маршрута».
 Сделано: иконки позиций в RouteBreakdown берут цвет своей категории (раньше были серыми `surface-soft`).
