@@ -1,0 +1,20 @@
+{
+  "createPage": {
+    "back": "Back",
+    "chooseTitle": "What do you want to create?",
+    "chooseSubtitle": "Share an impression or describe a route for other travelers.",
+    "post": "Post",
+    "postText": "A short story with photos about a place you visited.",
+    "route": "Route",
+    "routeText": "Waypoints, expenses, stays and tips so others can repeat the trip.",
+    "postTitle": "New post",
+    "postSubtitle": "Choose a place and tell us about it.",
+    "routeTitle": "New route",
+    "routeSubtitle": "Fill in the basics, add expenses and a description.",
+    "doneTitlePost": "Post published",
+    "doneTitleRoute": "Route published",
+    "doneText": "It is already in the feed.",
+    "toFeed": "To the feed",
+    "createMore": "Create more"
+  }
+}

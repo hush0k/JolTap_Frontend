@@ -1,4 +1,4 @@
-import { createBrowserRouter, type RouteObject } from 'react-router'
+import { createBrowserRouter, Navigate, type RouteObject } from 'react-router'
 import { RootLayout } from '@/app/layouts/RootLayout.tsx'
 import { AppLayout } from '@/app/layouts/AppLayout.tsx'
 import { RouteFallback } from '@/app/layouts/RouteFallback.tsx'
@@ -17,7 +17,10 @@ export const routes: RouteObject[] = [
         children: [
           { index: true, lazy: async () => ({ Component: (await import('@/pages/home')).HomePage }) },
           { path: 'routes', lazy: async () => ({ Component: (await import('@/pages/routes')).RoutesPage }) },
-          { path: 'routes/new', lazy: async () => ({ Component: (await import('@/pages/new-route')).NewRoutePage }) },
+          { path: 'create', lazy: async () => ({ Component: (await import('@/pages/create')).CreatePage }) },
+          // Old creation links keep working and open the matching form
+          { path: 'routes/new', element: <Navigate to="/create?type=route" replace /> },
+          { path: 'posts/new', element: <Navigate to="/create?type=post" replace /> },
           // Stub: companions reuse the friends page until a dedicated screen exists
           { path: 'companions', lazy: async () => ({ Component: (await import('@/pages/friends')).FriendsPage }) },
           { path: 'friends', lazy: async () => ({ Component: (await import('@/pages/friends')).FriendsPage }) },

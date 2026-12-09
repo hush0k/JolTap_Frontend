@@ -85,8 +85,8 @@ export function Header() {
             icon={Plus}
             variant="accent"
             size="lg"
-            aria-label={t('header.newRoute')}
-            to="/routes/new"
+            aria-label={t('header.create')}
+            to="/create"
           />
           <ProfileLink />
         </div>

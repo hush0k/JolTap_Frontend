@@ -19,7 +19,7 @@ import { homePageLocales } from '@/pages/home/locales'
 import { routesPageLocales } from '@/pages/routes/locales'
 import { friendsPageLocales } from '@/pages/friends/locales'
 import { ratingPageLocales } from '@/pages/rating/locales'
-import { newRoutePageLocales } from '@/pages/new-route/locales'
+import { createPageLocales } from '@/pages/create/locales'
 import { searchPageLocales } from '@/pages/search/locales'
 import { profilePageLocales } from '@/pages/profile/locales'
 import { headerLocales } from '@/widgets/header/locales'
@@ -53,7 +53,7 @@ export const namespaces = {
   routesPage: routesPageLocales,
   friendsPage: friendsPageLocales,
   ratingPage: ratingPageLocales,
-  newRoutePage: newRoutePageLocales,
+  createPage: createPageLocales,
   searchPage: searchPageLocales,
   profilePage: profilePageLocales,
   header: headerLocales,

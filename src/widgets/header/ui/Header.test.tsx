@@ -84,12 +84,12 @@ describe('Header', () => {
     expect(nav().querySelector('[aria-current]')).toBeNull()
   })
 
-  it('the plus button is a link to the new route page', async () => {
+  it('the plus button is a link to the create page', async () => {
     renderHeader()
-    const plus = screen.getByRole('link', { name: 'New route' })
-    expect(plus).toHaveAttribute('href', '/routes/new')
+    const plus = screen.getByRole('link', { name: 'Create' })
+    expect(plus).toHaveAttribute('href', '/create')
     await userEvent.click(plus)
-    expect(screen.getByTestId('where')).toHaveTextContent('/routes/new')
+    expect(screen.getByTestId('where')).toHaveTextContent('/create')
   })
 
   it('the profile link has an accessible name with the open-profile text', async () => {
@@ -131,7 +131,7 @@ describe('Header', () => {
     await waitFor(() => expect(screen.getByRole('link', { name: /Profile/ })).toBeInTheDocument())
     expect(screen.getByRole('link', { name: 'Routes' })).toHaveAttribute('aria-current', 'page')
     expect(screen.getByRole('button', { name: 'Language' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'New route' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Create' })).toBeInTheDocument()
     expect(screen.queryByText('@aigerim')).not.toBeInTheDocument()
   })
 

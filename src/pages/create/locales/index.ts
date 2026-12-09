@@ -3,4 +3,4 @@ import ru from './ru.json'
 import kk from './kk.json'
 import en from './en.json'
 
-export const newRoutePageLocales = { ru, kk, en } satisfies Locales<typeof ru>
+export const createPageLocales = { ru, kk, en } satisfies Locales<typeof ru>
