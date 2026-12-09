@@ -66,7 +66,7 @@ export function ImageUploader({ label, max, onChange, onBusyChange }: ImageUploa
                         <button
                             type={"button"}
                             onClick={() => inputRef.current?.click()}
-                            className={"flex aspect-square w-full flex-col items-center justify-center gap-1 rounded-sm border border-dashed border-border-strong bg-card text-body-sm text-ink-muted transition-colors hover:bg-surface-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"}
+                            className={"flex aspect-square w-full flex-col items-center justify-center gap-1 rounded-sm border border-dashed border-border-strong bg-card text-body-sm text-ink-muted transition-colors hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"}
                         >
                             <ImagePlus aria-hidden size={24} />
                             {t("media.add")}
