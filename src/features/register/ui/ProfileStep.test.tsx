@@ -10,10 +10,7 @@ import { emptyProfile, type ProfileData } from '../model/types'
 import { ProfileStep } from './ProfileStep'
 
 // Список стран и городов нужен только для Select; в этих тестах он не важен
-vi.mock('../model/useLocations', () => ({
-  useCountries: () => ({ status: 'success', data: [] }),
-  useCities: () => ({ status: 'idle', data: [] }),
-}))
+vi.mock('@/entities/location', () => ({ LocationFields: () => null }))
 
 const i18n = createInstance()
 void i18n.use(initReactI18next).init({

@@ -8,10 +8,6 @@
     "firstName": "Аты",
     "lastName": "Тегі",
     "birthDate": "Туған күні",
-    "country": "Ел",
-    "city": "Қала",
-    "choose": "Таңда",
-    "cityDisabled": "Алдымен ел",
     "email": "Email",
     "errors": {
       "emailRequired": "Email енгіз",
@@ -20,10 +16,7 @@
       "emailTaken": "Бұл email тіркелген — кір немесе басқа email көрсет",
       "tooShort": "Кемінде {{count}} таңба",
       "nicknameTaken": "Бұл никнейм бос емес — басқасын ойлап тап"
-    },
-    "loading": "Жүктеліп жатыр…",
-    "loadFailed": "Жүктеу мүмкін болмады",
-    "noCities": "Қалалар жоқ"
+    }
   },
   "photo": {
     "title": "Фото қос",

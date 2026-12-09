@@ -8,10 +8,6 @@
     "firstName": "First name",
     "lastName": "Last name",
     "birthDate": "Date of birth",
-    "country": "Country",
-    "city": "City",
-    "choose": "Choose",
-    "cityDisabled": "Country first",
     "email": "Email",
     "errors": {
       "emailRequired": "Enter your email",
@@ -20,10 +16,7 @@
       "emailTaken": "This email is already registered — log in or use another one",
       "tooShort": "At least {{count}} characters",
       "nicknameTaken": "This nickname is taken — try another one"
-    },
-    "loading": "Loading…",
-    "loadFailed": "Couldn't load",
-    "noCities": "No cities"
+    }
   },
   "photo": {
     "title": "Add a photo",

@@ -12,8 +12,9 @@ type RegisterRequest = {
     lastName?: string
     // ГГГГ-ММ-ДД
     dateOfBirth?: string
-    countryId?: number
-    cityId?: number
+    // UUID
+    countryId?: string
+    cityId?: string
 }
 
 export type RegisterErrorKind = "emailTaken" | "nicknameTaken" | "invalid" | "network" | "unknown"
@@ -31,8 +32,8 @@ export class RegisterError extends Error {
 // Пустые необязательные поля не отправляем: у бэкенда для них минимальная длина 2
 const optional = (value: string) => value.trim() || undefined
 
-// В форме id хранится строкой; пустая строка — не выбрано
-const optionalId = (value: string) => (value ? Number(value) : undefined)
+// Id — UUID-строка; пустая строка — не выбрано
+const optionalId = (value: string) => value || undefined
 
 // ДД.ММ.ГГГГ → ГГГГ-ММ-ДД; дата уже проверена на первом шаге
 function toIsoDate(value: string) {

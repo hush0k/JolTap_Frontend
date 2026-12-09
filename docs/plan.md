@@ -87,7 +87,7 @@ P2 (feed) закрыт (9d7dcad): Feed.test через публичный API, p
 - [x] features/create-route (3 шага: основное, расходы по 5 категориям, описание и фото; `POST /api/routes` + `/foods|apartments|transportations|tickets|others|media`)
 - [x] pages/create (`/create?type=post|route`; `/routes/new` и `/posts/new` редиректят; «+» в Header ведёт на `/create`; старая заглушка new-route удалена)
 - Допущения: загрузка фото `POST /api/v1/media/upload` (multipart `file`, ответ `{id,url}`) не проверена, меняется в одном файле `entities/media/api/uploadImage.ts`; списка городов в OpenAPI есть (`/api/cities/translations`).
-- Долг: браузерная проверка 375/1440 не сделана (по правилам делает пользователь); точки маршрута вводятся списком lat/lng, без карты; docs/DESIGN.md не дополнен разделом про форму создания; `register` всё ещё использует числовые id городов (бэк уже на UUID).
+- Долг: браузерная проверка 375/1440 не сделана (по правилам делает пользователь); точки маршрута вводятся списком lat/lng, без карты; docs/DESIGN.md не дополнен разделом про форму создания; id стран и городов в `register` переведены на UUID (общий entities/location).
 
 ## Следующая задача (передача после /clear): RouteCard round 2 завершён, ждём решения пользователя
 Сделано: шаг 2 (3724a2b) — RoutePoints по макету (бейджи-номера, линия `border-hairline`, пилюли Старт/Финиш, подпись «N точек · X км» из plural-ключей `stopsCount`/`kmCount`, кнопка с шевроном). Ключ `pointsSum` удалён, `pointsTitle` = «Точки маршрута».

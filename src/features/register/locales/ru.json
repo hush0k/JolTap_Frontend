@@ -8,10 +8,6 @@
     "firstName": "Имя",
     "lastName": "Фамилия",
     "birthDate": "Дата рождения",
-    "country": "Страна",
-    "city": "Город",
-    "choose": "Выбери",
-    "cityDisabled": "Сначала страна",
     "email": "Email",
     "errors": {
       "emailRequired": "Введи email",
@@ -20,10 +16,7 @@
       "emailTaken": "Этот email уже зарегистрирован — войди или укажи другой",
       "tooShort": "Минимум {{count}} символа",
       "nicknameTaken": "Этот никнейм уже занят — придумай другой"
-    },
-    "loading": "Загружаем…",
-    "loadFailed": "Не удалось загрузить",
-    "noCities": "Нет городов"
+    }
   },
   "photo": {
     "title": "Добавь фото",

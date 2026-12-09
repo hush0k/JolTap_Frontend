@@ -1,12 +1,12 @@
 import { type FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { LocationFields } from "@/entities/location";
 import { Button } from "@/shared/ui/Button";
 import { DatePicker } from "@/shared/ui/DatePicker";
 import { Input } from "@/shared/ui/Input";
 import { EMAIL_MAX_LENGTH, NAME_MAX_LENGTH, NAME_MIN_LENGTH, NICKNAME_MAX_LENGTH } from "../model/limits";
 import type { ProfileData } from "../model/types";
 import { isBirthDateValid, isEmailValid, isOptionalNameValid, normalizeNickname } from "../model/validation";
-import { LocationFields } from "./LocationFields";
 import { StepHeading } from "./StepHeading";
 
 type ProfileStepProps = {
@@ -113,6 +113,7 @@ export function ProfileStep({ value, onChange, onNext, takenField = null }: Prof
                 </div>
 
                 <LocationFields
+                    optional
                     country={value.country}
                     city={value.city}
                     onChange={(location) => onChange({ ...value, ...location })}
