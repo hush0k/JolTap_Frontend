@@ -7,6 +7,8 @@ import { registerLocales } from '@/features/register/locales'
 import { likePostLocales } from '@/features/like-post/locales'
 import { savePostLocales } from '@/features/save-post/locales'
 import { composePostLocales } from '@/features/compose-post/locales'
+import { locationLocales } from '@/entities/location/locales'
+import { mediaLocales } from '@/entities/media/locales'
 import { rankLocales } from '@/entities/rank/locales'
 import { userLocales } from '@/entities/user/locales'
 import { postLocales } from '@/entities/post/locales'
@@ -33,6 +35,8 @@ export const namespaces = {
   auth: authLocales,
   registerPage: registerPageLocales,
   register: registerLocales,
+  location: locationLocales,
+  media: mediaLocales,
   rank: rankLocales,
   user: userLocales,
   post: postLocales,

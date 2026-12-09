@@ -1,0 +1,11 @@
+{
+  "location": {
+    "country": "Country",
+    "city": "City",
+    "choose": "Choose",
+    "loading": "Loading…",
+    "loadFailed": "Failed to load",
+    "cityDisabled": "Choose a country first",
+    "noCities": "No cities"
+  }
+}

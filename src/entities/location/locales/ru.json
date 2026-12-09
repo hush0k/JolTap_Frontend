@@ -1,0 +1,11 @@
+{
+  "location": {
+    "country": "Страна",
+    "city": "Город",
+    "choose": "Выберите",
+    "loading": "Загрузка…",
+    "loadFailed": "Не удалось загрузить",
+    "cityDisabled": "Сначала страну",
+    "noCities": "Нет городов"
+  }
+}
