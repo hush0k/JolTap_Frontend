@@ -1,0 +1,193 @@
+{
+  "createRoute": {
+    "choose": "Таңдаңыз",
+    "step": "{{total}}-ден {{current}}-қадам",
+    "steps": {
+      "basics": "Негізгі",
+      "expenses": "Шығындар",
+      "details": "Сипаттама және фото"
+    },
+    "name": "Маршрут атауы",
+    "namePlaceholder": "Мысалы, Алматы — Шарын",
+    "difficulty": "Күрделілігі",
+    "startedAt": "Басталу күні",
+    "endedAt": "Аяқталу күні",
+    "travelers": "Саяхатшылар саны",
+    "distance": "Қашықтық, км",
+    "description": "Маршрут сипаттамасы",
+    "descriptionPlaceholder": "Нені көру керек, қайда тоқтау, қандай кеңестер",
+    "photos": "Фото",
+    "next": "Келесі",
+    "back": "Артқа",
+    "submit": "Маршрутты жариялау",
+    "waitUpload": "Фото жүктелуде…",
+    "failedTitle": "Маршрутты толық сақтау мүмкін болмады",
+    "failedText": "Байланысты тексеріп, түймені қайта басыңыз: сақталғандар қайта жіберілмейді.",
+    "errors": {
+      "required": "Міндетті өріс",
+      "tooLong": "Мән тым ұзын",
+      "invalidDate": "Күнді КК.АА.ЖЖЖЖ пішімінде енгізіңіз",
+      "endBeforeStart": "Аяқталу басталудан бұрын",
+      "invalidNumber": "Нөлден кем емес сан енгізіңіз",
+      "invalidPath": "Ендігі −90…90, бойлығы −180…180 болатын кемінде екі нүкте керек"
+    },
+    "path": {
+      "title": "Маршрут нүктелері",
+      "hint": "Міндетті емес. Қосқанда кемінде екі нүкте керек: ендік және бойлық.",
+      "lat": "Ендік {{n}}",
+      "lng": "Бойлық {{n}}",
+      "remove": "{{n}}-нүктені жою",
+      "add": "Нүкте қосу"
+    },
+    "categories": {
+      "FOOD": "Тамақ",
+      "APARTMENT": "Тұрғын үй",
+      "TRANSPORTATION": "Көлік",
+      "TICKET": "Билеттер",
+      "OTHER": "Басқа"
+    },
+    "expenses": {
+      "addTitle": "Шығын қосу",
+      "empty": "Шығындар әлі жоқ. Жоғарыдан санат таңдаңыз. Бұл қадамды өткізіп жіберуге болады.",
+      "remove": "Шығынды жою",
+      "name": "Атауы",
+      "price": "Сома",
+      "currency": "Валюта",
+      "more": "Қосымша",
+      "website": "Сайт",
+      "phone": "Телефон",
+      "description": "Ескертпе"
+    },
+    "food": {
+      "placeType": "Орын түрі",
+      "dish": "Не жедіңіз",
+      "rating": "Баға"
+    },
+    "apartment": {
+      "type": "Тұрғын үй түрі",
+      "mealPlan": "Тамақтану",
+      "nights": "Түн саны",
+      "guests": "Қонақ саны"
+    },
+    "transport": {
+      "type": "Көлік түрі",
+      "fuel": "Отын",
+      "from": "Қайдан",
+      "to": "Қайда",
+      "distance": "Қашықтық, км",
+      "roundTrip": "Бару және қайту"
+    },
+    "ticket": {
+      "quantity": "Билет саны"
+    },
+    "other": {
+      "type": "Шығын түрі"
+    },
+    "enums": {
+      "difficulty": {
+        "EASY": "Жеңіл",
+        "MEDIUM": "Орташа",
+        "HARD": "Күрделі",
+        "LEGENDARY": "Аңызға айналған"
+      },
+      "foodPlaceType": {
+        "RESTAURANT": "Мейрамхана",
+        "CAFE": "Кафе",
+        "COFFEE_SHOP": "Кофейня",
+        "BAKERY": "Наубайхана",
+        "FAST_FOOD": "Фастфуд",
+        "STREET_FOOD": "Көше тағамы",
+        "FOOD_COURT": "Фудкорт",
+        "CANTEEN": "Асхана",
+        "BAR": "Бар",
+        "PUB": "Паб",
+        "BUFFET": "Шведтік үстел",
+        "PIZZERIA": "Пиццерия",
+        "SUSHI_BAR": "Суши-бар",
+        "STEAKHOUSE": "Стейк-хаус",
+        "VEGETARIAN_PLACE": "Вегетариандік орын",
+        "DESSERT_SHOP": "Кондитерлік",
+        "ICE_CREAM_SHOP": "Балмұздақ",
+        "TEA_HOUSE": "Шайхана",
+        "NATIONAL_CUISINE": "Ұлттық ас",
+        "BAZAAR": "Базар",
+        "SUPERMARKET": "Супермаркет",
+        "HOTEL_RESTAURANT": "Қонақүй мейрамханасы",
+        "OTHER": "Басқа"
+      },
+      "fuelType": {
+        "AI_92": "АИ-92",
+        "AI_95": "АИ-95",
+        "AI_98": "АИ-98",
+        "AI_100": "АИ-100",
+        "DIESEL": "Дизель",
+        "GAS_PROPANE": "Газ (пропан)",
+        "GAS_METHANE": "Газ (метан)",
+        "ELECTRIC": "Электр",
+        "HYBRID": "Гибрид"
+      },
+      "mealPlan": {
+        "ROOM_ONLY": "Тамақсыз",
+        "BREAKFAST_ONLY": "Тек таңғы ас",
+        "HALF_BOARD": "Жарты пансион",
+        "FULL_BOARD": "Толық пансион",
+        "ALL_INCLUSIVE": "Барлығы қосылған",
+        "ULTRA_ALL_INCLUSIVE": "Ультра барлығы қосылған"
+      },
+      "otherExpenseType": {
+        "EQUIPMENT": "Жабдық",
+        "SHOPPING": "Сатып алулар",
+        "SOUVENIRS": "Cыйлықтар",
+        "VISA_AND_DOCUMENTS": "Виза және құжаттар",
+        "INSURANCE": "Сақтандыру",
+        "COMMUNICATION": "Байланыс",
+        "MEDICINE": "Дәрі-дәрмек",
+        "TIPS": "Шайпұл",
+        "OTHER": "Басқа"
+      },
+      "transportType": {
+        "PLANE": "Ұшақ",
+        "TRAIN": "Пойыз",
+        "INTERCITY_BUS": "Қалааралық автобус",
+        "CITY_BUS": "Қалалық автобус",
+        "TAXI": "Такси",
+        "PERSONAL_CAR": "Жеке көлік",
+        "CAR_RENTAL": "Көлік жалдау",
+        "CARPOOL": "Қосалқы жолаушылар",
+        "MOTORCYCLE": "Мотоцикл",
+        "BICYCLE": "Велосипед",
+        "BOAT": "Қайық",
+        "FERRY": "Паром",
+        "CRUISE_SHIP": "Круиздік лайнер",
+        "METRO": "Метро",
+        "TRAM": "Трамвай",
+        "WALKING": "Жаяу",
+        "HORSE": "Ат",
+        "HELICOPTER": "Тікұшақ",
+        "OTHER": "Басқа"
+      },
+      "accommodationType": {
+        "HOTEL": "Қонақүй",
+        "MOTEL": "Мотель",
+        "HOSTEL": "Хостел",
+        "APART_HOTEL": "Апарт-қонақүй",
+        "RESORT": "Курорт",
+        "BOUTIQUE_HOTEL": "Бутик-қонақүй",
+        "GUEST_HOUSE": "Қонақ үй",
+        "BED_AND_BREAKFAST": "Таңғы асты шағын қонақүй",
+        "SANATORIUM": "Санаторий",
+        "APARTMENT": "Апартамент",
+        "VILLA": "Вилла",
+        "COTTAGE": "Коттедж",
+        "FARM_STAY": "Ферма",
+        "CAMPING": "Кемпинг",
+        "GLAMPING": "Глэмпинг",
+        "RECREATION_BASE": "Демалыс базасы",
+        "MOUNTAIN_HUT": "Тау пана үйі",
+        "YURT": "Киіз үй",
+        "CAPSULE_HOTEL": "Капсулалық қонақүй",
+        "CRUISE_SHIP": "Круиздік лайнер"
+      }
+    }
+  }
+}

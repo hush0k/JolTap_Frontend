@@ -1,0 +1,193 @@
+{
+  "createRoute": {
+    "choose": "Выберите",
+    "step": "Шаг {{current}} из {{total}}",
+    "steps": {
+      "basics": "Основное",
+      "expenses": "Расходы",
+      "details": "Описание и фото"
+    },
+    "name": "Название маршрута",
+    "namePlaceholder": "Например, Алматы — Чарын",
+    "difficulty": "Сложность",
+    "startedAt": "Дата начала",
+    "endedAt": "Дата окончания",
+    "travelers": "Количество путешественников",
+    "distance": "Расстояние, км",
+    "description": "Описание маршрута",
+    "descriptionPlaceholder": "Что посмотреть, где остановиться, какие советы",
+    "photos": "Фото",
+    "next": "Далее",
+    "back": "Назад",
+    "submit": "Опубликовать маршрут",
+    "waitUpload": "Загружаем фото…",
+    "failedTitle": "Не удалось сохранить маршрут полностью",
+    "failedText": "Проверьте соединение и нажмите кнопку ещё раз: уже сохранённое повторно не отправится.",
+    "errors": {
+      "required": "Обязательное поле",
+      "tooLong": "Слишком длинное значение",
+      "invalidDate": "Введите дату в формате ДД.ММ.ГГГГ",
+      "endBeforeStart": "Окончание раньше начала",
+      "invalidNumber": "Введите число, не меньше нуля",
+      "invalidPath": "Нужно минимум две точки с широтой от −90 до 90 и долготой от −180 до 180"
+    },
+    "path": {
+      "title": "Точки маршрута",
+      "hint": "Необязательно. Если добавляете, нужно минимум две точки: широта и долгота.",
+      "lat": "Широта {{n}}",
+      "lng": "Долгота {{n}}",
+      "remove": "Удалить точку {{n}}",
+      "add": "Добавить точку"
+    },
+    "categories": {
+      "FOOD": "Еда",
+      "APARTMENT": "Жильё",
+      "TRANSPORTATION": "Транспорт",
+      "TICKET": "Билеты",
+      "OTHER": "Другое"
+    },
+    "expenses": {
+      "addTitle": "Добавить расход",
+      "empty": "Расходов пока нет. Выберите категорию выше. Этот шаг можно пропустить.",
+      "remove": "Удалить расход",
+      "name": "Название",
+      "price": "Сумма",
+      "currency": "Валюта",
+      "more": "Дополнительно",
+      "website": "Сайт",
+      "phone": "Телефон",
+      "description": "Заметка"
+    },
+    "food": {
+      "placeType": "Тип заведения",
+      "dish": "Что ели",
+      "rating": "Оценка"
+    },
+    "apartment": {
+      "type": "Тип жилья",
+      "mealPlan": "Питание",
+      "nights": "Ночей",
+      "guests": "Гостей"
+    },
+    "transport": {
+      "type": "Вид транспорта",
+      "fuel": "Топливо",
+      "from": "Откуда",
+      "to": "Куда",
+      "distance": "Расстояние, км",
+      "roundTrip": "Туда и обратно"
+    },
+    "ticket": {
+      "quantity": "Количество билетов"
+    },
+    "other": {
+      "type": "Вид расхода"
+    },
+    "enums": {
+      "difficulty": {
+        "EASY": "Лёгкий",
+        "MEDIUM": "Средний",
+        "HARD": "Сложный",
+        "LEGENDARY": "Легендарный"
+      },
+      "foodPlaceType": {
+        "RESTAURANT": "Ресторан",
+        "CAFE": "Кафе",
+        "COFFEE_SHOP": "Кофейня",
+        "BAKERY": "Пекарня",
+        "FAST_FOOD": "Фастфуд",
+        "STREET_FOOD": "Уличная еда",
+        "FOOD_COURT": "Фудкорт",
+        "CANTEEN": "Столовая",
+        "BAR": "Бар",
+        "PUB": "Паб",
+        "BUFFET": "Шведский стол",
+        "PIZZERIA": "Пиццерия",
+        "SUSHI_BAR": "Суши-бар",
+        "STEAKHOUSE": "Стейк-хаус",
+        "VEGETARIAN_PLACE": "Вегетарианское место",
+        "DESSERT_SHOP": "Кондитерская",
+        "ICE_CREAM_SHOP": "Мороженое",
+        "TEA_HOUSE": "Чайхана",
+        "NATIONAL_CUISINE": "Национальная кухня",
+        "BAZAAR": "Базар",
+        "SUPERMARKET": "Супермаркет",
+        "HOTEL_RESTAURANT": "Ресторан при отеле",
+        "OTHER": "Другое"
+      },
+      "fuelType": {
+        "AI_92": "АИ-92",
+        "AI_95": "АИ-95",
+        "AI_98": "АИ-98",
+        "AI_100": "АИ-100",
+        "DIESEL": "Дизель",
+        "GAS_PROPANE": "Газ (пропан)",
+        "GAS_METHANE": "Газ (метан)",
+        "ELECTRIC": "Электро",
+        "HYBRID": "Гибрид"
+      },
+      "mealPlan": {
+        "ROOM_ONLY": "Без питания",
+        "BREAKFAST_ONLY": "Только завтрак",
+        "HALF_BOARD": "Полупансион",
+        "FULL_BOARD": "Полный пансион",
+        "ALL_INCLUSIVE": "Всё включено",
+        "ULTRA_ALL_INCLUSIVE": "Ультра всё включено"
+      },
+      "otherExpenseType": {
+        "EQUIPMENT": "Снаряжение",
+        "SHOPPING": "Покупки",
+        "SOUVENIRS": "Сувениры",
+        "VISA_AND_DOCUMENTS": "Виза и документы",
+        "INSURANCE": "Страховка",
+        "COMMUNICATION": "Связь",
+        "MEDICINE": "Лекарства",
+        "TIPS": "Чаевые",
+        "OTHER": "Другое"
+      },
+      "transportType": {
+        "PLANE": "Самолёт",
+        "TRAIN": "Поезд",
+        "INTERCITY_BUS": "Междугородный автобус",
+        "CITY_BUS": "Городской автобус",
+        "TAXI": "Такси",
+        "PERSONAL_CAR": "Свой автомобиль",
+        "CAR_RENTAL": "Аренда авто",
+        "CARPOOL": "Попутчики",
+        "MOTORCYCLE": "Мотоцикл",
+        "BICYCLE": "Велосипед",
+        "BOAT": "Лодка",
+        "FERRY": "Паром",
+        "CRUISE_SHIP": "Круизный лайнер",
+        "METRO": "Метро",
+        "TRAM": "Трамвай",
+        "WALKING": "Пешком",
+        "HORSE": "Лошадь",
+        "HELICOPTER": "Вертолёт",
+        "OTHER": "Другое"
+      },
+      "accommodationType": {
+        "HOTEL": "Отель",
+        "MOTEL": "Мотель",
+        "HOSTEL": "Хостел",
+        "APART_HOTEL": "Апарт-отель",
+        "RESORT": "Курорт",
+        "BOUTIQUE_HOTEL": "Бутик-отель",
+        "GUEST_HOUSE": "Гостевой дом",
+        "BED_AND_BREAKFAST": "Мини-отель с завтраком",
+        "SANATORIUM": "Санаторий",
+        "APARTMENT": "Апартаменты",
+        "VILLA": "Вилла",
+        "COTTAGE": "Коттедж",
+        "FARM_STAY": "Ферма",
+        "CAMPING": "Кемпинг",
+        "GLAMPING": "Глэмпинг",
+        "RECREATION_BASE": "База отдыха",
+        "MOUNTAIN_HUT": "Горный приют",
+        "YURT": "Юрта",
+        "CAPSULE_HOTEL": "Капсульный отель",
+        "CRUISE_SHIP": "Круизный лайнер"
+      }
+    }
+  }
+}
