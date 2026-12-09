@@ -1,4 +1,3 @@
-export { ImageUploader } from "./ui/ImageUploader"
-export { uploadImage } from "./api/uploadImage"
-export type { UploadedImage } from "./model/types"
+export { ImagePicker } from "./ui/ImagePicker"
+export { uploadImages } from "./api/uploadImages"
 export { mediaLocales } from "./locales"

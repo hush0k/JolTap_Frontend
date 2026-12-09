@@ -1,10 +1,11 @@
 import { type FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ImageUploader } from "@/entities/media";
+import { ImagePicker } from "@/entities/media";
 import { LocationFields } from "@/entities/location";
 import { Alert } from "@/shared/ui/Alert";
 import { Button } from "@/shared/ui/Button";
 import { Textarea } from "@/shared/ui/Textarea";
+import { PhotosFailedError } from "../api/createPost";
 import { useCreatePost } from "../api/useCreatePost";
 import { emptyPostForm, POST_MAX_IMAGES, POST_MAX_LENGTH, type PostFormData } from "../model/types";
 import { type PostFormErrors, validatePost } from "../model/validation";
@@ -17,7 +18,6 @@ export function PostForm({ onCreated }: PostFormProps) {
     const { t } = useTranslation("createPost")
     const [data, setData] = useState<PostFormData>(emptyPostForm)
     const [errors, setErrors] = useState<PostFormErrors>({})
-    const [uploading, setUploading] = useState(false)
     const mutation = useCreatePost()
 
     const update = (change: Partial<PostFormData>) => {
@@ -55,19 +55,23 @@ export function PostForm({ onCreated }: PostFormProps) {
                 error={errorText(errors.content)}
             />
 
-            <ImageUploader
+            <ImagePicker
                 label={t("createPost.photos")}
                 max={POST_MAX_IMAGES}
-                onChange={(images) => setData((prev) => ({ ...prev, images }))}
-                onBusyChange={setUploading}
+                value={data.images}
+                onChange={(images) => update({ images })}
             />
 
-            {mutation.isError && <Alert title={t("createPost.failedTitle")} text={t("createPost.failedText")} />}
+            {mutation.isError && (
+                mutation.error instanceof PhotosFailedError
+                    ? <Alert title={t("createPost.photosFailedTitle")} text={t("createPost.photosFailedText")} />
+                    : <Alert title={t("createPost.failedTitle")} text={t("createPost.failedText")} />
+            )}
 
             {/* On mobile the button sticks to the screen bottom so it stays visible without scrolling */}
             <div className={"sticky bottom-0 -mx-5 bg-surface px-5 pt-2 pb-4 md:static md:mx-0 md:px-0 md:pb-0"}>
-                <Button type={"submit"} fit={"full"} size={"lg"} loading={mutation.isPending} disabled={uploading}>
-                    {uploading ? t("createPost.waitUpload") : t("createPost.submit")}
+                <Button type={"submit"} fit={"full"} size={"lg"} loading={mutation.isPending}>
+                    {t("createPost.submit")}
                 </Button>
             </div>
         </form>

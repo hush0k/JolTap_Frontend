@@ -1,15 +1,14 @@
 import { useTranslation } from "react-i18next";
-import { ImageUploader } from "@/entities/media";
+import { ImagePicker } from "@/entities/media";
 import { Textarea } from "@/shared/ui/Textarea";
 import { ROUTE_DESCRIPTION_MAX, ROUTE_MAX_IMAGES, type RouteFormData } from "../model/types";
 
 type DetailsStepProps = {
     value: RouteFormData
     onChange: (change: Partial<RouteFormData>) => void
-    onBusyChange: (busy: boolean) => void
 }
 
-export function DetailsStep({ value, onChange, onBusyChange }: DetailsStepProps) {
+export function DetailsStep({ value, onChange }: DetailsStepProps) {
     const { t } = useTranslation("createRoute")
     return (
         <div className={"flex flex-col gap-4"}>
@@ -22,11 +21,11 @@ export function DetailsStep({ value, onChange, onBusyChange }: DetailsStepProps)
                 maxLength={ROUTE_DESCRIPTION_MAX}
                 onChange={(e) => onChange({ description: e.target.value })}
             />
-            <ImageUploader
+            <ImagePicker
                 label={t("createRoute.photos")}
                 max={ROUTE_MAX_IMAGES}
+                value={value.images}
                 onChange={(images) => onChange({ images })}
-                onBusyChange={onBusyChange}
             />
         </div>
     )

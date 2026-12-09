@@ -15,6 +15,6 @@ describe("validatePost", () => {
 
     it("rejects a post with neither text nor photos, but accepts photos alone", () => {
         expect(validatePost({ ...valid, content: "  " })).toEqual({ content: "empty" })
-        expect(validatePost({ ...valid, content: "", images: [{ id: "1", url: "u" }] })).toEqual({})
+        expect(validatePost({ ...valid, content: "", images: [new File(["x"], "a.png", { type: "image/png" })] })).toEqual({})
     })
 })

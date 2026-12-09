@@ -20,7 +20,6 @@
     "next": "Next",
     "back": "Back",
     "submit": "Publish route",
-    "waitUpload": "Uploading photos…",
     "failedTitle": "Could not save the whole route",
     "failedText": "Check your connection and press the button again: what is already saved will not be sent twice.",
     "errors": {

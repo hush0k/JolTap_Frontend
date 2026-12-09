@@ -1,3 +1,4 @@
+import { uploadImages } from "@/entities/media"
 import { apiClient } from "@/shared/api"
 import { env } from "@/shared/config"
 import type { Expense, RouteFormData } from "../model/types"
@@ -104,10 +105,10 @@ export async function createRoute(data: RouteFormData, submission: RouteSubmissi
                 return apiClient.post(`/routes/${routeId}/${path}`, body, config)
             },
         })),
-        ...data.images.map((image) => ({
-            key: `media:${image.id}`,
-            run: () => apiClient.post(`/routes/${routeId}/media`, { mediaId: image.id }, config),
-        })),
+        // Photos: POST /routes/{routeId}/media, multipart "files", all in one request
+        ...(data.images.length > 0
+            ? [{ key: "media", run: () => uploadImages(`/routes/${routeId}/media`, data.images) }]
+            : []),
     ].filter((job) => !submission.done.has(job.key))
 
     const results = await Promise.allSettled(

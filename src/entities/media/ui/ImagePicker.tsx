@@ -1,28 +1,35 @@
-import { type ChangeEvent, useRef } from "react";
+import { type ChangeEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ImagePlus, Loader2, RotateCw, X } from "lucide-react";
+import { ImagePlus, X } from "lucide-react";
 import { FieldError } from "@/shared/ui/Field";
-import { useImageUploads } from "../model/useImageUploads";
-import type { UploadedImage } from "../model/types";
+import { type PickError, pickImages } from "../lib/validateImages";
 
 const ACCEPT = "image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
 
-type ImageUploaderProps = {
+type ImagePickerProps = {
     label?: string
     max: number
-    // Called with the successfully uploaded images, in picking order
-    onChange: (images: UploadedImage[]) => void
-    // Called when uploads start or finish, so the form can block submit
-    onBusyChange?: (busy: boolean) => void
+    // Files chosen so far; they are sent to the backend by the form after the post or route is created
+    value: File[]
+    onChange: (files: File[]) => void
 }
 
-export function ImageUploader({ label, max, onChange, onBusyChange }: ImageUploaderProps) {
+// Object URL lives exactly as long as the tile is shown
+function Preview({ file }: { file: File }) {
+    const url = useMemo(() => URL.createObjectURL(file), [file])
+    useEffect(() => () => URL.revokeObjectURL(url), [url])
+    return <img src={url} alt={""} className={"size-full object-cover"} />
+}
+
+export function ImagePicker({ label, max, value, onChange }: ImagePickerProps) {
     const { t } = useTranslation("media")
     const inputRef = useRef<HTMLInputElement>(null)
-    const { items, error, add, remove, retry } = useImageUploads({ max, onChange, onBusyChange })
+    const [error, setError] = useState<PickError | null>(null)
 
     const handleInput = (e: ChangeEvent<HTMLInputElement>) => {
-        add(Array.from(e.target.files ?? []))
+        const { accepted, error: problem } = pickImages(Array.from(e.target.files ?? []), max - value.length)
+        setError(problem)
+        if (accepted.length > 0) onChange([...value, ...accepted])
         // Reset so picking the same file again still fires
         e.target.value = ""
     }
@@ -33,27 +40,18 @@ export function ImageUploader({ label, max, onChange, onBusyChange }: ImageUploa
             <input ref={inputRef} type={"file"} accept={ACCEPT} multiple onChange={handleInput} className={"hidden"} />
 
             <ul className={"grid grid-cols-3 gap-2 sm:grid-cols-4"}>
-                {items.map((item) => (
-                    <li key={item.key} className={"relative aspect-square overflow-hidden rounded-sm bg-surface-soft"}>
-                        <img src={item.preview} alt={""} className={"size-full object-cover"} />
-                        {item.status === "uploading" && (
-                            <span className={"absolute inset-0 flex items-center justify-center bg-scrim"} role={"status"}>
-                                <Loader2 aria-label={t("media.uploading")} className={"animate-spin text-on-scrim"} />
-                            </span>
-                        )}
-                        {item.status === "error" && (
-                            <button
-                                type={"button"}
-                                onClick={() => retry(item.key)}
-                                aria-label={t("media.retry")}
-                                className={"absolute inset-0 flex items-center justify-center bg-scrim text-on-scrim"}
-                            >
-                                <RotateCw aria-hidden size={22} />
-                            </button>
-                        )}
+                {value.map((file, index) => (
+                    <li
+                        key={`${file.name}-${file.size}-${file.lastModified}-${index}`}
+                        className={"relative aspect-square overflow-hidden rounded-sm bg-surface-soft"}
+                    >
+                        <Preview file={file} />
                         <button
                             type={"button"}
-                            onClick={() => remove(item.key)}
+                            onClick={() => {
+                                setError(null)
+                                onChange(value.filter((_, i) => i !== index))
+                            }}
                             aria-label={t("media.remove")}
                             className={"absolute right-1 top-1 flex size-7 items-center justify-center rounded-pill bg-scrim text-on-scrim"}
                         >
@@ -61,7 +59,7 @@ export function ImageUploader({ label, max, onChange, onBusyChange }: ImageUploa
                         </button>
                     </li>
                 ))}
-                {items.length < max && (
+                {value.length < max && (
                     <li>
                         <button
                             type={"button"}

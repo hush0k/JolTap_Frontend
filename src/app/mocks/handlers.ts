@@ -1,7 +1,6 @@
 import type { RequestHandler } from "msw"
 import { userHandlers } from "@/entities/user/mocks"
 import { locationHandlers } from "@/entities/location/mocks"
-import { mediaHandlers } from "@/entities/media/mocks"
 import { postHandlers } from "@/entities/post/mocks"
 import { routeHandlers } from "@/entities/route/mocks"
 import { createPostHandlers } from "@/features/create-post/mocks"
@@ -17,7 +16,6 @@ export const handlers: RequestHandler[] = [
   // First match wins: dev data from mockData.js overrides slice fixtures in the browser
   ...devHandlers,
   ...locationHandlers,
-  ...mediaHandlers,
   ...userHandlers,
   ...postHandlers,
   ...routeHandlers,

@@ -24,7 +24,6 @@ export function RouteForm({ onCreated, onExit }: RouteFormProps) {
     const [data, setData] = useState<RouteFormData>(emptyRouteForm)
     const [basicsErrors, setBasicsErrors] = useState<BasicsErrors>({})
     const [expenseErrors, setExpenseErrors] = useState<ExpenseErrors>({})
-    const [uploading, setUploading] = useState(false)
     const mutation = useCreateRoute()
 
     const update = (change: Partial<RouteFormData>) => setData((prev) => ({ ...prev, ...change }))
@@ -76,7 +75,7 @@ export function RouteForm({ onCreated, onExit }: RouteFormProps) {
                     onChange={(expenses) => update({ expenses })}
                 />
             )}
-            {step === 2 && <DetailsStep value={data} onChange={update} onBusyChange={setUploading} />}
+            {step === 2 && <DetailsStep value={data} onChange={update} />}
 
             {mutation.isError && (
                 <Alert title={t("createRoute.failedTitle")} text={t("createRoute.failedText")} />
@@ -84,8 +83,8 @@ export function RouteForm({ onCreated, onExit }: RouteFormProps) {
 
             {/* On mobile the buttons stick to the screen bottom so they stay visible without scrolling */}
             <div className={"sticky bottom-0 -mx-5 flex flex-col gap-2 bg-surface px-5 pt-2 pb-4 md:static md:mx-0 md:px-0 md:pb-0"}>
-                <Button type={"submit"} fit={"full"} size={"lg"} loading={mutation.isPending} disabled={last && uploading}>
-                    {last ? (uploading ? t("createRoute.waitUpload") : t("createRoute.submit")) : t("createRoute.next")}
+                <Button type={"submit"} fit={"full"} size={"lg"} loading={mutation.isPending}>
+                    {last ? t("createRoute.submit") : t("createRoute.next")}
                 </Button>
                 <Button fit={"full"} size={"lg"} variant={"text"} onClick={handleBack} disabled={mutation.isPending}>
                     {t("createRoute.back")}

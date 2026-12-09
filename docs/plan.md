@@ -86,7 +86,7 @@ P2 (feed) закрыт (9d7dcad): Feed.test через публичный API, p
 - [x] features/create-post (PostForm, `POST /api/post`)
 - [x] features/create-route (3 шага: основное, расходы по 5 категориям, описание и фото; `POST /api/routes` + `/foods|apartments|transportations|tickets|others|media`)
 - [x] pages/create (`/create?type=post|route`; `/routes/new` и `/posts/new` редиректят; «+» в Header ведёт на `/create`; старая заглушка new-route удалена)
-- Допущения: загрузка фото `POST /api/v1/media/upload` (multipart `file`, ответ `{id,url}`) не проверена, меняется в одном файле `entities/media/api/uploadImage.ts`; списка городов в OpenAPI есть (`/api/cities/translations`).
+- Фото: форма хранит файлы локально (`entities/media/ImagePicker`), после создания шлёт multipart `files` на `POST /api/post/{id}/images` и `POST /api/routes/{id}/media` (`uploadImages`); сжатие делает бэк. Повторная отправка не дублирует пост/маршрут.
 - Долг: браузерная проверка 375/1440 не сделана (по правилам делает пользователь); точки маршрута вводятся списком lat/lng, без карты; docs/DESIGN.md не дополнен разделом про форму создания; id стран и городов в `register` переведены на UUID (общий entities/location).
 
 ## Следующая задача (передача после /clear): RouteCard round 2 завершён, ждём решения пользователя

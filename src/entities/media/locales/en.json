@@ -2,8 +2,6 @@
   "media": {
     "add": "Add",
     "remove": "Remove photo",
-    "retry": "Retry upload",
-    "uploading": "Uploading",
     "hint": "Up to {{max}} photos, 10 MB each",
     "errors": {
       "type": "Only images can be uploaded",

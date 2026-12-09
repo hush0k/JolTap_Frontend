@@ -1,4 +1,3 @@
-import type { UploadedImage } from "@/entities/media"
 import type { Category, Difficulty } from "./options"
 
 export const ROUTE_NAME_MAX = 255
@@ -49,7 +48,8 @@ export type RouteFormData = {
     path: PathPoint[]
     expenses: Expense[]
     description: string
-    images: UploadedImage[]
+    // Photos are sent after the route is created
+    images: File[]
 }
 
 export const emptyRouteForm: RouteFormData = {
