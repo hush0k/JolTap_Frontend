@@ -1,4 +1,4 @@
-export { apiClient } from "./client"
+export { apiClient, onSessionExpired } from "./client"
 export { getCityName } from "./cityName"
 export { getCurrentUserId } from "./currentUserId"
 export { tokenStorage } from "./tokenStorage"

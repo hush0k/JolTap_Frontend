@@ -23,20 +23,36 @@ apiClient.interceptors.request.use((config) => {
     return config
 })
 
+// Сессия закончилась: refresh-токена нет или бэкенд его отклонил. Что делать дальше
+// (например, уйти на страницу входа), решает приложение: слой shared про роутер не знает.
+let sessionExpiredListener: (() => void) | null = null
+
+export function onSessionExpired(listener: (() => void) | null): void {
+    sessionExpiredListener = listener
+}
+
+function expireSession(): void {
+    tokenStorage.clear()
+    sessionExpiredListener?.()
+}
+
 // Обновление access-токена. Если сразу несколько запросов получили 401,
 // refresh уходит один раз, остальные ждут его результата.
 let refreshing: Promise<string | null> | null = null
 
 async function refreshAccessToken(): Promise<string | null> {
     const refreshToken = tokenStorage.getRefresh()
-    if (!refreshToken) return null
+    if (!refreshToken) {
+        expireSession()
+        return null
+    }
 
     try {
         const { data } = await apiClient.post<TokenResponse>("/auth/refresh", { refreshToken })
         tokenStorage.set(data)
         return data.accessToken
     } catch {
-        tokenStorage.clear()
+        expireSession()
         return null
     }
 }
@@ -48,7 +64,12 @@ apiClient.interceptors.response.use(
     async (error: AxiosError) => {
         const config = error.config as RetriableConfig | undefined
 
-        if (error.response?.status !== 401 || !config || config._retried || isPublic(config.url)) {
+        if (error.response?.status !== 401 || !config || isPublic(config.url)) {
+            return Promise.reject(error)
+        }
+        // Новый токен тоже не подошёл: сессия недействительна
+        if (config._retried) {
+            expireSession()
             return Promise.reject(error)
         }
 
