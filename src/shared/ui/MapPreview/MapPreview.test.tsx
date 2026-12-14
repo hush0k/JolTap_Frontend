@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { useEffect } from 'react'
 import { createInstance } from 'i18next'
 import { I18nextProvider, initReactI18next } from 'react-i18next'
 import { describe, expect, it, vi } from 'vitest'
@@ -8,6 +9,17 @@ import { MapPreview } from './MapPreview'
 import { COMPASS_RIGHT, MAP_HEIGHT, MAP_WIDTH, MARKER_R, ZOOM_BUTTONS_LEFT } from './helpers/mapLayout'
 import { MAP_ZOOM_LEVELS } from './helpers/zoomLevels'
 import type { MapPreviewProps } from './MapPreview'
+
+// Leaflet cannot load tiles in jsdom: the mock fails at once, so the schematic SVG map is shown
+vi.mock('./layers/LeafletRouteMap', () => ({
+  LeafletRouteMap: ({ onFail, ariaLabel }: { onFail: () => void; ariaLabel: string }) => {
+    useEffect(() => {
+      if (failTiles) onFail()
+    }, [onFail])
+    return <div role="img" aria-label={ariaLabel} data-testid="leaflet-map" />
+  },
+}))
+let failTiles = true
 
 const i18n = createInstance()
 void i18n.use(initReactI18next).init({
@@ -34,6 +46,14 @@ const renderMap = (props: Partial<MapPreviewProps> = {}) =>
   )
 
 describe('MapPreview', () => {
+  it('shows the real map until tiles fail to load', async () => {
+    failTiles = false
+    renderMap()
+    expect(screen.getByTestId('leaflet-map')).toBeInTheDocument()
+    failTiles = true
+  })
+
+
   it('exposes the map as an image with the given label', () => {
     renderMap()
     expect(screen.getByRole('img', { name: 'Route map' })).toBeInTheDocument()
