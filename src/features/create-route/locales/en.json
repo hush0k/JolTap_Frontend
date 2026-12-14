@@ -28,15 +28,21 @@
       "invalidDate": "Enter a date as DD.MM.YYYY",
       "endBeforeStart": "End is before the start",
       "invalidNumber": "Enter a number, zero or more",
-      "invalidPath": "At least two points: latitude −90…90, longitude −180…180"
+      "invalidPath": "At least two points are needed"
     },
     "path": {
       "title": "Route points",
-      "hint": "Optional. If you add any, at least two points are needed: latitude and longitude.",
-      "lat": "Latitude {{n}}",
-      "lng": "Longitude {{n}}",
+      "hint": "Optional. If you add any, at least two points are needed. Find a place or click the map.",
       "remove": "Remove point {{n}}",
-      "add": "Add point"
+      "search": "Search a place",
+      "searchPlaceholder": "City, landmark or address",
+      "searching": "Searching…",
+      "nothingFound": "Nothing found",
+      "searchError": "Search is unavailable, click the map instead",
+      "mapLabel": "Map: click to add a point, drag a marker to move it",
+      "noMap": "The map is not set up: add VITE_MAPTILER_KEY to .env.",
+      "moveUp": "Move point {{n}} up",
+      "moveDown": "Move point {{n}} down"
     },
     "categories": {
       "FOOD": "Food",

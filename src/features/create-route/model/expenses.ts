@@ -1,5 +1,5 @@
 import type { Category } from "./options"
-import type { Expense, PathPoint } from "./types"
+import type { Expense } from "./types"
 
 export function newExpense(category: Category): Expense {
     const base = {
@@ -15,4 +15,3 @@ export function newExpense(category: Category): Expense {
     }
 }
 
-export const newPoint = (): PathPoint => ({ id: crypto.randomUUID(), lat: "", lng: "" })

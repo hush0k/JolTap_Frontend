@@ -12,7 +12,6 @@ const optional = (value: string) => value.trim() || undefined
 const optionalNumber = (value: string) => parseAmount(value) ?? undefined
 
 function routeBody(data: RouteFormData) {
-    const points = data.path.filter((p) => p.lat.trim() && p.lng.trim())
     return {
         name: data.name.trim(),
         difficulty: data.difficulty || undefined,
@@ -22,9 +21,7 @@ function routeBody(data: RouteFormData) {
         endedAt: toIsoDate(data.endedAt),
         travelersCount: data.travelers,
         distanceKilometers: optionalNumber(data.distanceKm),
-        path: points.length >= 2
-            ? points.map((p) => ({ lat: Number(p.lat.replace(",", ".")), lng: Number(p.lng.replace(",", ".")) }))
-            : undefined,
+        path: data.path.length >= 2 ? data.path.map(({ lat, lng }) => ({ lat, lng })) : undefined,
         description: optional(data.description),
     }
 }

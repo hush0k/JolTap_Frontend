@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { newExpense, newPoint } from "./expenses";
+import { newExpense } from "./expenses";
+import { newPoint } from "./path";
 import { emptyRouteForm } from "./types";
 import { parseAmount, toIsoDate, validateBasics, validateExpenses } from "./validation";
 
@@ -16,11 +17,10 @@ describe("validateBasics", () => {
         expect(validateBasics({ ...form, startedAt: "31.02.2026" }).dates).toBe("invalidDate")
     })
 
-    it("needs at least two valid path points when a path is started", () => {
-        const point = { ...newPoint(), lat: "43.2", lng: "76.9" }
+    it("needs at least two path points when a path is started", () => {
+        const point = newPoint(43.2, 76.9)
         expect(validateBasics({ ...form, path: [point] }).path).toBe("invalidPath")
-        expect(validateBasics({ ...form, path: [point, { ...point, id: "2", lat: "91" }] }).path).toBe("invalidPath")
-        expect(validateBasics({ ...form, path: [point, { ...point, id: "2" }] }).path).toBeUndefined()
+        expect(validateBasics({ ...form, path: [point, newPoint(43.3, 77)] }).path).toBeUndefined()
     })
 })
 

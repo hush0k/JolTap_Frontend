@@ -1,4 +1,4 @@
-import type { Expense, PathPoint, RouteFormData } from "./types"
+import type { Expense, RouteFormData } from "./types"
 import { ROUTE_NAME_MAX } from "./types"
 
 // Codes are keys of createRoute.errors in locales
@@ -32,13 +32,6 @@ export function parseAmount(value: string): number | null {
 
 const isAmountOk = (value: string) => value.trim() === "" || parseAmount(value) !== null
 
-export function isPointValid(point: PathPoint) {
-    const lat = Number(point.lat.replace(",", "."))
-    const lng = Number(point.lng.replace(",", "."))
-    return point.lat.trim() !== "" && point.lng.trim() !== "" &&
-        Number.isFinite(lat) && lat >= -90 && lat <= 90 && Number.isFinite(lng) && lng >= -180 && lng <= 180
-}
-
 export function validateBasics(data: RouteFormData): BasicsErrors {
     const errors: BasicsErrors = {}
     if (!data.name.trim()) errors.name = "required"
@@ -51,9 +44,8 @@ export function validateBasics(data: RouteFormData): BasicsErrors {
 
     if (!isAmountOk(data.distanceKm)) errors.distance = "invalidNumber"
 
-    // Path is optional, but the backend wants at least two valid points when it is given
-    const filled = data.path.filter((p) => p.lat.trim() || p.lng.trim())
-    if (filled.length > 0 && (filled.length < 2 || !filled.every(isPointValid))) errors.path = "invalidPath"
+    // Path is optional, but the backend wants at least two points when it is given
+    if (data.path.length === 1) errors.path = "invalidPath"
     return errors
 }
 

@@ -5,7 +5,8 @@ export const ROUTE_DESCRIPTION_MAX = 5000
 export const ROUTE_MAX_IMAGES = 10
 export const EXPENSE_DESCRIPTION_MAX = 2000
 
-export type PathPoint = { id: string; lat: string; lng: string }
+// A point picked by search or on the map; name is a place name or, until it is found, the coordinates
+export type PathPoint = { id: string; name: string; lat: number; lng: number }
 
 type ExpenseBase = {
     id: string
