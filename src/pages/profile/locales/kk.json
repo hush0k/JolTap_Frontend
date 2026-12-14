@@ -2,7 +2,6 @@
   "profilePage": {
     "tabsLabel": "Профиль бөлімдері",
     "tabs": {
-      "overview": "Шолу",
       "achievements": "Жетістіктер",
       "publications": "Жарияланымдар"
     }

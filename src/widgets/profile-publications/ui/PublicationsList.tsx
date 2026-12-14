@@ -11,12 +11,14 @@ type PublicationsListProps = {
   // Key of the item to scroll to
   focusKey: string
   onBack: () => void
+  // Owner of the publications; the signed-in user when omitted
+  userId?: string
 }
 
 // Opened from a tile: the user's posts and routes as full cards, scrolled to the chosen one
-export function ProfilePublicationsList({ focusKey, onBack }: PublicationsListProps) {
+export function ProfilePublicationsList({ focusKey, onBack, userId }: PublicationsListProps) {
   const { t } = useTranslation('profilePublications')
-  const { user, items, isPending } = useProfilePublications()
+  const { user, items, isPending } = useProfilePublications(userId)
 
   useEffect(() => {
     if (!isPending) document.getElementById(focusKey)?.scrollIntoView({ block: 'start' })

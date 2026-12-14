@@ -9,6 +9,11 @@
     "points": "{{xp}} / {{next}} очков",
     "untilRank": "До «{{name}}»: {{xp}}",
     "maxLevel": "Достигнут высший ранг",
-    "archetype": "Архетип"
+    "archetype": "Архетип",
+    "publications": "Публикации",
+    "followers": "Подписчики",
+    "following": "Подписки",
+    "follow": "Подписаться",
+    "followingNow": "Вы подписаны"
   }
 }

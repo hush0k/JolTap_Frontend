@@ -29,3 +29,14 @@ export function useUser(id: string | undefined) {
 export function useCurrentUser() {
   return useUserQuery(userKeys.me, async () => getUser(await getCurrentUserId()), true)
 }
+
+// Id of the signed-in user (the subject of the access token), without loading the profile
+export function useCurrentUserId() {
+  return useQuery({ queryKey: [...userKeys.me, 'id'], queryFn: getCurrentUserId, staleTime: Infinity })
+}
+
+// The profile of the given user, or of the signed-in one when no id is passed
+export function useProfileUser(userId?: string) {
+  const me = useCurrentUserId()
+  return useUser(userId ?? me.data)
+}

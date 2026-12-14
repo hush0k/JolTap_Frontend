@@ -47,9 +47,9 @@ function Tile({ item, big }: { item: Publication; big: boolean }) {
 }
 
 // "Publications" tab: tiles of the user's posts and routes; a tile opens the list at that item
-export function ProfilePublications() {
+export function ProfilePublications({ userId }: { userId?: string }) {
   const { t } = useTranslation('profilePublications')
-  const { items, isPending, isError } = useProfilePublications()
+  const { items, isPending, isError } = useProfilePublications(userId)
 
   if (isPending) {
     return (

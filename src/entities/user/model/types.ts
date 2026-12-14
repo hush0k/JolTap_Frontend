@@ -28,18 +28,6 @@ export type ProfileExtraDto = {
   savedCount: number
 }
 
-// NOT IN BACKEND YET (profile overview tab): mock-only, like ProfileExtraDto
-export type ProfileOverviewDto = {
-  countries: { code: string; name: string }[]
-  countriesTotal: number
-  kmTotal: number
-  daysTotal: number
-  routesTotal: number
-  // Days on the road per month (12 values), per year
-  activity: { year: number; daysByMonth: number[] }[]
-  likesReceived: number
-}
-
 // NOT IN BACKEND YET (profile achievements tab): rating and rank events, mock-only.
 // Earned achievements are real (entities/achievement).
 export type ProfileEventDto = {

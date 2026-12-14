@@ -9,6 +9,11 @@
     "points": "{{xp}} / {{next}} ұпай",
     "untilRank": "«{{name}}» дейін: {{xp}}",
     "maxLevel": "Ең жоғары дәрежеге жеттіңіз",
-    "archetype": "Архетип"
+    "archetype": "Архетип",
+    "publications": "Жарияланымдар",
+    "followers": "Жазылушылар",
+    "following": "Жазылымдар",
+    "follow": "Жазылу",
+    "followingNow": "Жазылғансыз"
   }
 }

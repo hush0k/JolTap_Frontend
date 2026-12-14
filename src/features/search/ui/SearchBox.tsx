@@ -51,7 +51,7 @@ export function SearchBox() {
 
   const selectPerson = (person: SearchPerson) => {
     recent.add({ id: person.id, name: displayNameOf(person), avatarUrl: person.avatarUrl })
-    close()
+    go(`/users/${person.id}`)
   }
 
   const pickRecent = (person: RecentPerson) => {

@@ -44,7 +44,7 @@ function Entry({ item, month }: { item: TimelineItem; month: string }) {
 }
 
 // "Achievements" tab: a timeline of earned achievements. Rating and rank events are not on the backend yet (mocks only).
-export function ProfileAchievements() {
+function OwnAchievements() {
   const { t, i18n } = useTranslation('profileAchievements')
   const { data: user } = useCurrentUser()
   const { data: achievements, isPending, isError } = useAchievements()
@@ -80,5 +80,16 @@ export function ProfileAchievements() {
         })}
       </ol>
     </section>
+  )
+}
+
+// The backend serves achievements of the signed-in user only (GET /user-achievements), so another user's tab is empty for now
+export function ProfileAchievements({ userId }: { userId?: string }) {
+  const { t } = useTranslation('profileAchievements')
+  if (!userId) return <OwnAchievements />
+  return (
+    <div className="rounded-lg bg-card p-6">
+      <EmptyState title={t('profileAchievements.emptyTitle')} text={t('profileAchievements.emptyText')} />
+    </div>
   )
 }

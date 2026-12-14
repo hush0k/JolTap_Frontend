@@ -1,12 +1,12 @@
 import { useMemo } from 'react'
 import { useUserPosts } from '@/entities/post'
 import { useUserRoutes } from '@/entities/route'
-import { useCurrentUser } from '@/entities/user'
+import { useProfileUser } from '@/entities/user'
 import { buildPublications } from '../lib/buildPublications'
 
-// Posts and routes of the signed-in user as one list
-export function useProfilePublications() {
-  const { data: user } = useCurrentUser()
+// Posts and routes of the given user (the signed-in one by default) as one list
+export function useProfilePublications(userId?: string) {
+  const { data: user } = useProfileUser(userId)
   const posts = useUserPosts(user?.id)
   const routes = useUserRoutes(user?.id)
   const items = useMemo(() => buildPublications(posts.data ?? [], routes.data ?? []), [posts.data, routes.data])

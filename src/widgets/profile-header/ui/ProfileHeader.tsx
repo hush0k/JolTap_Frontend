@@ -1,8 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
-import { MapPin, Pencil, Share2, ShieldCheck, Compass } from 'lucide-react'
+import { Check, MapPin, Pencil, Plus, Share2, ShieldCheck, Compass } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { displayNameOf, useCurrentUser, useProfileExtra } from '@/entities/user'
+import { useUserPosts } from '@/entities/post'
+import { displayNameOf, useProfileExtra, useProfileUser } from '@/entities/user'
 import type { UserDto } from '@/entities/user'
 import { getCityName } from '@/shared/api'
 import { env } from '@/shared/config'
@@ -22,7 +23,7 @@ function RankCard({ user }: { user: UserDto }) {
   if (!rank && !extra) return null
 
   return (
-    <section className="flex w-full flex-col gap-4 rounded-md border border-hairline p-5 lg:w-90 lg:shrink-0">
+    <section className="flex w-full flex-col gap-4 rounded-md border border-hairline p-5">
       {rank && (
         <div className="flex items-center gap-4">
           <span aria-hidden className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-active-bg text-primary">
@@ -72,11 +73,35 @@ function RankCard({ user }: { user: UserDto }) {
   )
 }
 
-// Name, place, bio and actions of the signed-in user, with the rank card on the right.
-// The bio and archetype are not on the backend yet: they show only with mock data.
-export function ProfileHeader() {
+function Stats({ user }: { user: UserDto }) {
   const { t, i18n } = useTranslation('profileHeader')
-  const { data: user, isPending } = useCurrentUser()
+  const posts = useUserPosts(user.id)
+  // Publications are routes and posts together; shown once both counts are known
+  const publications = posts.data ? (user.routesCount ?? 0) + posts.data.length : null
+  const format = new Intl.NumberFormat(i18n.language)
+  const items = [
+    { key: 'publications', value: publications },
+    { key: 'followers', value: user.followersCount },
+    { key: 'following', value: user.followingCount },
+  ] as const
+  return (
+    <dl className="grid grid-cols-3 gap-2 rounded-md border border-hairline p-4 text-center">
+      {items.map(({ key, value }) => (
+        <div key={key} className="flex flex-col gap-0.5">
+          <dd className="order-first text-page-title font-bold text-ink">{value === null ? '—' : format.format(value)}</dd>
+          <dt className="text-counter text-ink-muted">{t(`profileHeader.${key}`)}</dt>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+// Name, place, bio and actions of a user (the signed-in one when no id is passed), with the stats and rank card on the right.
+// The bio and archetype are not on the backend yet: they show only with mock data.
+export function ProfileHeader({ userId }: { userId?: string }) {
+  const { t, i18n } = useTranslation('profileHeader')
+  const isOwn = !userId
+  const { data: user, isPending } = useProfileUser(userId)
   const { data: extra } = useProfileExtra(user?.id)
   const { data: city } = useQuery({
     queryKey: ['city-name', user?.cityId, i18n.language],
@@ -84,6 +109,8 @@ export function ProfileHeader() {
     enabled: Boolean(user?.cityId),
   })
   const [copied, setCopied] = useState(false)
+  // NOT IN BACKEND YET: POST /api/followers is not wired, the toggle is local
+  const [following, setFollowing] = useState(false)
 
   const share = async () => {
     await navigator.clipboard.writeText(window.location.href)
@@ -121,7 +148,19 @@ export function ProfileHeader() {
           )}
           {extra?.bio && <p className="text-body text-ink">{extra.bio}</p>}
           <div className="mt-1 flex flex-wrap gap-2">
-            {env.useMocks && (
+            {!isOwn && (
+              <Button
+                size="sm"
+                fit="fit"
+                aria-pressed={following}
+                variant={following ? 'outline' : 'primary'}
+                onClick={() => setFollowing((on) => !on)}
+                iconLeft={following ? <Check aria-hidden size={16} /> : <Plus aria-hidden size={16} />}
+              >
+                {following ? t('profileHeader.followingNow') : t('profileHeader.follow')}
+              </Button>
+            )}
+            {isOwn && env.useMocks && (
               <Button variant="outline" size="sm" fit="fit" iconLeft={<Pencil aria-hidden size={16} />}>
                 {t('profileHeader.edit')}
               </Button>
@@ -132,7 +171,10 @@ export function ProfileHeader() {
           </div>
         </div>
       </div>
-      <RankCard user={user} />
+      <div className="flex w-full flex-col gap-4 lg:w-90 lg:shrink-0">
+        <Stats user={user} />
+        <RankCard user={user} />
+      </div>
     </section>
   )
 }

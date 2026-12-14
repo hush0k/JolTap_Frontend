@@ -2,7 +2,6 @@
   "profilePage": {
     "tabsLabel": "Profile sections",
     "tabs": {
-      "overview": "Overview",
       "achievements": "Achievements",
       "publications": "Publications"
     }

@@ -2,7 +2,6 @@
   "profilePage": {
     "tabsLabel": "Разделы профиля",
     "tabs": {
-      "overview": "Обзор",
       "achievements": "Достижения",
       "publications": "Публикации"
     }

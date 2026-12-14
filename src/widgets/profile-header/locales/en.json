@@ -9,6 +9,11 @@
     "points": "{{xp}} / {{next}} points",
     "untilRank": "To “{{name}}”: {{xp}}",
     "maxLevel": "Top rank reached",
-    "archetype": "Archetype"
+    "archetype": "Archetype",
+    "publications": "Publications",
+    "followers": "Followers",
+    "following": "Following",
+    "follow": "Follow",
+    "followingNow": "Following"
   }
 }
