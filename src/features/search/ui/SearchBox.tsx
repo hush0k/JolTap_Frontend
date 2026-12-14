@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
-import { displayNameOf } from '@/entities/user'
+import { displayNameOf, useFollow } from '@/entities/user'
 import { SearchInput } from '@/shared/ui/SearchInput'
 import { useSearch, useSuggestedPeople } from '../api/useSearch'
 import type { RecentPerson, SearchPerson } from '../model/types'
@@ -16,8 +16,7 @@ export function SearchBox() {
   const inputRef = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
-  // NOT IN BACKEND YET: POST /api/followers is not wired, the toggle is local like in the home sidebar
-  const [followed, setFollowed] = useState<ReadonlySet<string>>(new Set())
+  const follow = useFollow()
   const recent = useRecentSearches()
   const results = useSearch(query)
   const suggested = useSuggestedPeople()
@@ -41,13 +40,6 @@ export function SearchBox() {
     close()
     void navigate(to)
   }
-
-  const toggleFollow = (id: string) =>
-    setFollowed((prev) => {
-      const next = new Set(prev)
-      if (!next.delete(id)) next.add(id)
-      return next
-    })
 
   const selectPerson = (person: SearchPerson) => {
     recent.add({ id: person.id, name: displayNameOf(person), avatarUrl: person.avatarUrl })
@@ -87,8 +79,7 @@ export function SearchBox() {
           results={results}
           suggested={suggested}
           recent={{ items: recent.items, onPick: pickRecent, onRemove: recent.remove, onClear: recent.clear }}
-          followed={followed}
-          onToggleFollow={toggleFollow}
+          follow={follow}
           onSelectPerson={selectPerson}
           onSelectRoute={(route) => go(`/routes/${route.id}`)}
           onSelectPlace={(place) => go(`/routes?country=${place.id}`)}

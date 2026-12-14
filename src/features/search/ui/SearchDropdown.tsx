@@ -5,7 +5,7 @@ import { Skeleton, SkeletonGroup } from '@/shared/ui/Skeleton'
 import { isEmptyResults } from '../lib/search'
 import type { RecentPerson, SearchPerson, SearchPlace, SearchResults, SearchRoute } from '../model/types'
 import { PersonAvatar } from './PersonAvatar'
-import { PersonRow } from './PersonRow'
+import { PersonRow, type PersonRowProps } from './PersonRow'
 import { PlaceRow, RouteRow } from './ResultRows'
 import { SearchEmpty } from './SearchEmpty'
 
@@ -17,8 +17,7 @@ export type SearchDropdownProps = {
   results: Status & { term: string; data?: SearchResults }
   suggested: Status & { data?: SearchPerson[] }
   recent: { items: RecentPerson[]; onPick: (person: RecentPerson) => void; onRemove: (id: string) => void; onClear: () => void }
-  followed: ReadonlySet<string>
-  onToggleFollow: (id: string) => void
+  follow: PersonRowProps['follow']
   onSelectPerson: (person: SearchPerson) => void
   onSelectRoute: (route: SearchRoute) => void
   onSelectPlace: (place: SearchPlace) => void
@@ -94,12 +93,12 @@ function RecentList({ recent }: { recent: SearchDropdownProps['recent'] }) {
 }
 
 export function SearchDropdown(props: SearchDropdownProps) {
-  const { query, results, suggested, recent, followed, onToggleFollow, onSelectPerson, onSelectRoute, onSelectPlace } = props
+  const { query, results, suggested, recent, follow, onSelectPerson, onSelectRoute, onSelectPlace } = props
   const { t } = useTranslation('search')
 
   const failed = <p className="px-3 py-6 text-center text-body-sm text-ink-muted">{t('search.error')}</p>
   const personRow = (person: SearchPerson, term: string) => (
-    <PersonRow key={person.id} person={person} term={term} followed={followed.has(person.id)} onSelect={onSelectPerson} onToggleFollow={onToggleFollow} />
+    <PersonRow key={person.id} person={person} term={term} follow={follow} onSelect={onSelectPerson} />
   )
 
   if (!query) {

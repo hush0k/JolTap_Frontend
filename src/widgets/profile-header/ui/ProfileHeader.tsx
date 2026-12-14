@@ -3,7 +3,7 @@ import { Check, MapPin, Pencil, Plus, Share2, ShieldCheck, Compass } from 'lucid
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useUserPosts } from '@/entities/post'
-import { displayNameOf, useProfileExtra, useProfileUser } from '@/entities/user'
+import { displayNameOf, useFollow, useProfileExtra, useProfileUser } from '@/entities/user'
 import type { UserDto } from '@/entities/user'
 import { getCityName } from '@/shared/api'
 import { env } from '@/shared/config'
@@ -109,8 +109,7 @@ export function ProfileHeader({ userId }: { userId?: string }) {
     enabled: Boolean(user?.cityId),
   })
   const [copied, setCopied] = useState(false)
-  // NOT IN BACKEND YET: POST /api/followers is not wired, the toggle is local
-  const [following, setFollowing] = useState(false)
+  const follow = useFollow()
 
   const share = async () => {
     await navigator.clipboard.writeText(window.location.href)
@@ -131,6 +130,7 @@ export function ProfileHeader({ userId }: { userId?: string }) {
   }
 
   const name = displayNameOf(user)
+  const following = follow.isFollowing(user.id)
   return (
     <section className="flex flex-col gap-6 rounded-lg bg-card p-5 lg:flex-row lg:p-6" aria-label={t('profileHeader.label')}>
       <div className="flex min-w-0 flex-1 flex-col gap-4 sm:flex-row sm:gap-6">
@@ -152,9 +152,9 @@ export function ProfileHeader({ userId }: { userId?: string }) {
               <Button
                 size="sm"
                 fit="fit"
-                aria-pressed={following}
+                disabled={following || !follow.isReady}
                 variant={following ? 'outline' : 'primary'}
-                onClick={() => setFollowing((on) => !on)}
+                onClick={() => follow.follow(user.id)}
                 iconLeft={following ? <Check aria-hidden size={16} /> : <Plus aria-hidden size={16} />}
               >
                 {following ? t('profileHeader.followingNow') : t('profileHeader.follow')}

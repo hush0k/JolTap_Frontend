@@ -38,6 +38,9 @@ export const ranklessUserFixture: UserDto = toDto(userResponses[3])
 // The signed-in user (the id in the mock access token, see setMockSession)
 export const currentUserFixture: UserDto = userFixtures[0]
 
+// Users the signed-in mock user (u1) followed during this session
+const followed = new Set<string>()
+
 const page = (total: number) => ({ content: [], page: 0, size: 1, totalElements: total, totalPages: total })
 const root = env.apiRootUrl
 
@@ -64,11 +67,23 @@ export const userHandlers = [
     ] satisfies ProfileEventDto[]),
   ),
   http.get(`${root}/followers/:id`, ({ params }) =>
-    HttpResponse.json({ followersList: page(counts[params.id as string]?.followersCount ?? 0) }),
+    HttpResponse.json({
+      followersList: page((counts[params.id as string]?.followersCount ?? 0) + (followed.has(params.id as string) ? 1 : 0)),
+    }),
   ),
-  http.get(`${root}/followers/:id/following`, ({ params }) =>
-    HttpResponse.json({ followingList: page(counts[params.id as string]?.followingCount ?? 0) }),
-  ),
+  http.get(`${root}/followers/:id/following`, ({ params }) => {
+    const mine = params.id === 'u1'
+    const total = (counts[params.id as string]?.followingCount ?? 0) + (mine ? followed.size : 0)
+    return HttpResponse.json({
+      followingList: { ...page(total), content: mine ? [...followed].map((id) => ({ id })) : [] },
+    })
+  }),
+  http.post(`${root}/followers`, async ({ request }) => {
+    const { followingId } = (await request.json()) as { followerId: string; followingId: string }
+    if (followed.has(followingId)) return HttpResponse.json({ message: 'Already following' }, { status: 409 })
+    followed.add(followingId)
+    return HttpResponse.json({}, { status: 201 })
+  }),
   http.get(`${root}/routes/user/:id`, ({ params }) =>
     HttpResponse.json(page(counts[params.id as string]?.routesCount ?? 0)),
   ),

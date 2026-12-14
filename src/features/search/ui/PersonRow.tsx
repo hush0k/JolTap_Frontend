@@ -7,19 +7,19 @@ import type { SearchPerson } from '../model/types'
 import { HighlightMatch } from './HighlightMatch'
 import { PersonAvatar } from './PersonAvatar'
 
-type PersonRowProps = {
+export type PersonRowProps = {
   person: SearchPerson
   // Highlighted part of the name and nickname; empty for suggestions
   term?: string
-  followed: boolean
+  follow: { isFollowing: (id: string) => boolean; follow: (id: string) => void; isReady: boolean }
   onSelect: (person: SearchPerson) => void
-  onToggleFollow: (id: string) => void
 }
 
-export function PersonRow({ person, term = '', followed, onSelect, onToggleFollow }: PersonRowProps) {
+export function PersonRow({ person, term = '', follow, onSelect }: PersonRowProps) {
   const { t } = useTranslation('search')
   const rankName = useRankName()
   const name = displayNameOf(person)
+  const followed = follow.isFollowing(person.id)
   return (
     <li className="flex items-center gap-2 rounded-md hover:bg-surface-soft">
       <button
@@ -42,9 +42,9 @@ export function PersonRow({ person, term = '', followed, onSelect, onToggleFollo
       </button>
       <button
         type="button"
-        aria-pressed={followed}
-        onClick={() => onToggleFollow(person.id)}
-        className="mr-2 inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-field px-2 text-button text-active-ink focus-visible:outline-2 focus-visible:outline-focus-ring"
+        disabled={followed || !follow.isReady}
+        onClick={() => follow.follow(person.id)}
+        className="mr-2 inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-field px-2 text-button text-active-ink disabled:cursor-default focus-visible:outline-2 focus-visible:outline-focus-ring"
       >
         {followed ? <Check aria-hidden size={16} /> : <Plus aria-hidden size={16} />}
         {followed ? t('search.following') : t('search.follow')}

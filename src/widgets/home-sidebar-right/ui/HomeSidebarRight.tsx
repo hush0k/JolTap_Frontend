@@ -1,9 +1,8 @@
-import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { ArrowRight, Star } from 'lucide-react'
-import { displayNameOf } from '@/entities/user'
+import { displayNameOf, useFollow } from '@/entities/user'
 import { formatRating } from '@/entities/route'
 import { useRankName } from '@/shared/lib/rankName'
 import { Avatar } from '@/shared/ui/Avatar'
@@ -63,9 +62,7 @@ export function HomeSidebarRight() {
   const top = useTopTravelers()
   const mates = useMateSuggestions()
   const routes = usePopularRoutes()
-  const [added, setAdded] = useState<Record<string, boolean>>({})
-
-  const toggle = (id: string) => setAdded((prev) => ({ ...prev, [id]: !prev[id] }))
+  const follow = useFollow()
 
   const failed = <p className="py-3 text-body-sm text-ink-muted">{t('homeSidebarRight.error')}</p>
 
@@ -95,7 +92,7 @@ export function HomeSidebarRight() {
           <ul className="flex flex-col">
             {mates.data.slice(0, 2).map(({ user }) => {
               const name = shortName(displayNameOf(user))
-              const on = !!added[user.id]
+              const on = follow.isFollowing(user.id)
               return (
                 <li key={user.id} className="flex min-h-12 items-center gap-2.5">
                   <Avatar src={user.avatarUrl ?? undefined} alt={name} size={32} />
@@ -104,8 +101,8 @@ export function HomeSidebarRight() {
                   </div>
                   <button
                     type="button"
-                    aria-pressed={on}
-                    onClick={() => toggle(user.id)}
+                    disabled={on || !follow.isReady}
+                    onClick={() => follow.follow(user.id)}
                     className={`inline-flex h-8 shrink-0 cursor-pointer items-center rounded-field px-3 text-button transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${
                       on ? 'bg-active-bg text-active-ink' : 'bg-primary text-on-primary'
                     }`}
