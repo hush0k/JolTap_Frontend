@@ -3,7 +3,8 @@
     "tabsLabel": "Профиль бөлімдері",
     "tabs": {
       "overview": "Шолу",
-      "achievements": "Жетістіктер"
+      "achievements": "Жетістіктер",
+      "publications": "Жарияланымдар"
     }
   }
 }

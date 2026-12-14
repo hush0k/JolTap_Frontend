@@ -3,7 +3,8 @@
     "tabsLabel": "Profile sections",
     "tabs": {
       "overview": "Overview",
-      "achievements": "Achievements"
+      "achievements": "Achievements",
+      "publications": "Publications"
     }
   }
 }

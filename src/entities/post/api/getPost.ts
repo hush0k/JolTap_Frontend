@@ -26,6 +26,21 @@ export async function getPostComments(id: string): Promise<CommentDto[]> {
   return data
 }
 
+// NOT IN BACKEND YET: GET /api/post has no author filter, so all pages are loaded and filtered here.
+// Needs a `userId` parameter on the backend.
+export async function getUserPosts(userId: string, context: PostContext = defaultContext): Promise<PostDto[]> {
+  const posts: PostResponse[] = []
+  for (let page = 0; ; page++) {
+    const { data } = await apiClient.get<PageResponse<PostResponse>>('/post', {
+      ...root,
+      params: { page, size: 100, sort: 'createdAt,desc' },
+    })
+    posts.push(...data.content.filter((post) => post.user.id === userId))
+    if (page + 1 >= data.totalPages) break
+  }
+  return Promise.all(posts.map((post) => toDto(post, context)))
+}
+
 export type GetPostsParams = {
   page?: number
   size?: number

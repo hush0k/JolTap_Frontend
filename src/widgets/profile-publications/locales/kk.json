@@ -1,0 +1,13 @@
+{
+  "profilePublications": {
+    "label": "Жарияланымдар",
+    "title": "Жарияланымдар",
+    "back": "Артқа",
+    "post": "Пост",
+    "routeCaption_one": "{{region}} · {{count}} күн",
+    "routeCaption_other": "{{region}} · {{count}} күн",
+    "error": "Жарияланымдарды жүктеу мүмкін болмады",
+    "emptyTitle": "Жарияланымдар әзірге жоқ",
+    "emptyText": "Алғашқы пост немесе маршрутты жасаңыз, ол осында пайда болады."
+  }
+}

@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { env } from '@/shared/config'
 import { server } from '@/shared/api/mocks/server'
 import { feedFor, postFixtures, postHandlers } from './mocks'
-import { getPosts } from './getPost'
+import { getPosts, getUserPosts } from './getPost'
 
 // The root URL may be relative (VITE_API_ROOT_URL), so resolve the pathname against the origin
 const postsPathname = new URL(`${env.apiRootUrl}/post`, location.origin).pathname
@@ -83,5 +83,21 @@ describe('getPosts', () => {
     server.use(http.get(`${env.apiRootUrl}/post`, () => HttpResponse.json({ message: 'boom' }, { status: 500 })))
 
     await expect(getPosts({ tab: 'for-you' })).rejects.toMatchObject({ response: { status: 500 } })
+  })
+})
+
+describe('getUserPosts', () => {
+  it('walks every page and keeps only the posts of the user', async () => {
+    const own = postFixtures.filter((p) => p.author.id === postFixtures[0].author.id)
+    const pages = new Set<string | null>()
+    server.events.on('request:start', ({ request }) => {
+      const url = new URL(request.url)
+      if (url.pathname === postsPathname) pages.add(url.searchParams.get('page'))
+    })
+
+    const posts = await getUserPosts(postFixtures[0].author.id)
+
+    expect(posts.map((p) => p.id).sort()).toEqual(own.map((p) => p.id).sort())
+    expect(pages.has('0')).toBe(true)
   })
 })

@@ -56,3 +56,15 @@ export async function getRoutes(
   })
   return { ...data, content: await Promise.all(data.content.map((route) => toDto(route, context))) }
 }
+
+// Routes of one user (GET /api/routes/user/{id}); the first 30 are enough for a profile
+export async function getUserRoutes(
+  userId: string,
+  context: RoutesContext = defaultContext,
+): Promise<RouteSummaryDto[]> {
+  const { data } = await apiClient.get<PageResponse<RouteResponse>>(`/routes/user/${encodeURIComponent(userId)}`, {
+    ...root,
+    params: { page: 0, size: 30, sort: 'createdAt,desc' },
+  })
+  return Promise.all(data.content.map((route) => toDto(route, context)))
+}

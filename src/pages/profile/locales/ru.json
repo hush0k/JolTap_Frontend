@@ -3,7 +3,8 @@
     "tabsLabel": "Разделы профиля",
     "tabs": {
       "overview": "Обзор",
-      "achievements": "Достижения"
+      "achievements": "Достижения",
+      "publications": "Публикации"
     }
   }
 }

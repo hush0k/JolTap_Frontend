@@ -1,4 +1,4 @@
-export { useRoutesFeed, ROUTES_PAGE_SIZE } from './api/useRoutesFeed'
+export { useRoutesFeed, useUserRoutes, ROUTES_PAGE_SIZE } from './api/useRoutesFeed'
 export { routeKeys } from './api/routeKeys'
 export { getRoutes } from './api/getRoutes'
 export type { GetRoutesParams } from './api/getRoutes'

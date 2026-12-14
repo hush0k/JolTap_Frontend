@@ -1,0 +1,15 @@
+{
+  "profilePublications": {
+    "label": "Публикации",
+    "title": "Публикации",
+    "back": "Назад",
+    "post": "Пост",
+    "routeCaption_one": "{{region}} · {{count}} день",
+    "routeCaption_few": "{{region}} · {{count}} дня",
+    "routeCaption_many": "{{region}} · {{count}} дней",
+    "routeCaption_other": "{{region}} · {{count}} дня",
+    "error": "Не удалось загрузить публикации",
+    "emptyTitle": "Публикаций пока нет",
+    "emptyText": "Создай первый пост или маршрут, и он появится здесь."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "profilePublications": {
+    "label": "Publications",
+    "title": "Publications",
+    "back": "Back",
+    "post": "Post",
+    "routeCaption_one": "{{region}} · {{count}} day",
+    "routeCaption_other": "{{region}} · {{count}} days",
+    "error": "Failed to load publications",
+    "emptyTitle": "No publications yet",
+    "emptyText": "Create your first post or route and it will show up here."
+  }
+}

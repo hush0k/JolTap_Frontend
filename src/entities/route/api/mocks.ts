@@ -121,3 +121,18 @@ export const routeHandlers = [
   partOf('tickets'),
   partOf('others'),
 ]
+
+// Routes of a user. Fixture authors are not the mock user, so every fixture counts as theirs.
+// Registered before userHandlers, which only serve this path for counters.
+export const userRoutesHandlers = [
+  http.get(`${root}/routes/user/:id`, ({ request }) => {
+    const size = Number(new URL(request.url).searchParams.get('size') ?? 10)
+    return HttpResponse.json({
+      content: routeFixtures.slice(0, size).map(toRouteResponse),
+      page: 0,
+      size,
+      totalElements: routeFixtures.length,
+      totalPages: Math.ceil(routeFixtures.length / size),
+    })
+  }),
+]

@@ -1,0 +1,56 @@
+import { ArrowLeft } from 'lucide-react'
+import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+import { PostCard } from '@/entities/post'
+import { RouteCard } from '@/entities/route'
+import { LikeButton } from '@/features/like-post'
+import { SaveButton } from '@/features/save-post'
+import { useProfilePublications } from '../model/useProfilePublications'
+
+type PublicationsListProps = {
+  // Key of the item to scroll to
+  focusKey: string
+  onBack: () => void
+}
+
+// Opened from a tile: the user's posts and routes as full cards, scrolled to the chosen one
+export function ProfilePublicationsList({ focusKey, onBack }: PublicationsListProps) {
+  const { t } = useTranslation('profilePublications')
+  const { user, items, isPending } = useProfilePublications()
+
+  useEffect(() => {
+    if (!isPending) document.getElementById(focusKey)?.scrollIntoView({ block: 'start' })
+  }, [isPending, focusKey])
+
+  return (
+    <div className="flex flex-col gap-3">
+      <header className="sticky top-14 z-10 flex items-center gap-4 rounded-lg bg-card px-4 py-3 lg:top-18">
+        <button
+          type="button"
+          onClick={onBack}
+          aria-label={t('profilePublications.back')}
+          className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full text-ink hover:bg-surface-soft focus-visible:outline-2 focus-visible:outline-focus-ring"
+        >
+          <ArrowLeft aria-hidden size={22} />
+        </button>
+        <div className="flex flex-col">
+          <h1 className="text-section-title text-ink">{t('profilePublications.title')}</h1>
+          {user && <span className="text-body-sm text-ink-muted">@{user.username}</span>}
+        </div>
+      </header>
+      {items.map((item) => (
+        <div key={item.key} id={item.key} className="scroll-mt-36">
+          {item.type === 'route' ? (
+            <RouteCard route={item.route} />
+          ) : (
+            <PostCard
+              post={item.post}
+              likeSlot={<LikeButton postId={item.post.id} liked={item.post.likedByMe} likesCount={item.post.likesCount} />}
+              saveSlot={<SaveButton postId={item.post.id} saved={item.post.savedByMe} />}
+            />
+          )}
+        </div>
+      ))}
+    </div>
+  )
+}
