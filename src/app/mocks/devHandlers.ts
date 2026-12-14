@@ -5,12 +5,9 @@ import {
   friendRequests,
   friends,
   leaderboard,
-  mateSuggestions,
-  popularRoutes,
   posts,
   routes,
   searchResults,
-  topTravelers,
   users,
 } from "@/shared/api/mocks/mockData"
 
@@ -48,9 +45,6 @@ export const devHandlers: RequestHandler[] = [
     const route = byId(routes, params.id)
     return route ? json(route) : json({ message: "Route not found" }, { status: 404 })
   }),
-  http.get("*/home/top-travelers", () => json(topTravelers)),
-  http.get("*/home/mate-suggestions", () => json(mateSuggestions)),
-  http.get("*/home/popular-routes", () => json(popularRoutes)),
   http.get(`${base}/rating`, ({ request }) => json(paged(leaderboard, request))),
   http.get(`${base}/friends`, ({ request }) => json(paged(friends, request))),
   http.get(`${base}/friends/requests`, () => json(friendRequests)),

@@ -1,22 +1,19 @@
 import type { UserSummary } from '@/entities/user'
 
-// ASSUMPTION: unverified — the backend has no endpoints for these blocks yet
+// UI models of the three blocks; built from backend lists (see lib/toSummary.ts)
 export interface TopTravelerDto {
   user: UserSummary
   points: number
 }
 
-// ASSUMPTION: unverified
 export interface MateSuggestionDto {
   user: UserSummary
-  // Short reason, e.g. "3 общих маршрута"
-  reason: string
 }
 
-// ASSUMPTION: unverified
+// NOT IN BACKEND YET: rating and followers of a route, so both are optional
 export interface PopularRouteDto {
   id: string
   title: string
-  rating: number
-  followed: number
+  rating?: number
+  followed?: number
 }

@@ -93,7 +93,7 @@ export function HomeSidebarRight() {
       <Block title={t('homeSidebarRight.matesTitle')} href="/friends">
         {mates.isPending ? <ListSkeleton /> : mates.isError ? failed : (
           <ul className="flex flex-col">
-            {mates.data.slice(0, 2).map(({ user, reason }) => {
+            {mates.data.slice(0, 2).map(({ user }) => {
               const name = shortName(displayNameOf(user))
               const on = !!added[user.id]
               return (
@@ -101,7 +101,6 @@ export function HomeSidebarRight() {
                   <Avatar src={user.avatarUrl ?? undefined} alt={name} size={32} />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-button text-ink">{name}</p>
-                    <p className="truncate text-badge text-ink-muted">{reason}</p>
                   </div>
                   <button
                     type="button"
@@ -128,14 +127,16 @@ export function HomeSidebarRight() {
                 <PreviewIcon />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-button text-ink">{route.title}</p>
-                  <p className="mt-0.5 flex items-center gap-1 text-caption text-ink-muted">
-                    <Star aria-hidden size={12} className="fill-current" />
-                    <span aria-label={t('homeSidebarRight.rating', { value: formatRating(route.rating, i18n.language) })}>
-                      {formatRating(route.rating, i18n.language)}
-                    </span>
-                    <span aria-hidden>·</span>
-                    <span>{t('homeSidebarRight.followed', { count: route.followed })}</span>
-                  </p>
+                  {route.rating !== undefined && route.followed !== undefined && (
+                    <p className="mt-0.5 flex items-center gap-1 text-caption text-ink-muted">
+                      <Star aria-hidden size={12} className="fill-current" />
+                      <span aria-label={t('homeSidebarRight.rating', { value: formatRating(route.rating, i18n.language) })}>
+                        {formatRating(route.rating, i18n.language)}
+                      </span>
+                      <span aria-hidden>·</span>
+                      <span>{t('homeSidebarRight.followed', { count: route.followed })}</span>
+                    </p>
+                  )}
                 </div>
               </li>
             ))}
