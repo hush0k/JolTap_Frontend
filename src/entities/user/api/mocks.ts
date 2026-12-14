@@ -3,7 +3,7 @@ import { env } from '@/shared/config'
 import { buildRankScale } from '@/shared/lib/rankScale'
 import { rankHandlers, rankResponseFixtures } from '@/shared/api/mocks/rankMocks'
 import { toUserDto } from '../lib/toUserDto'
-import type { ProfileExtraDto, ProfileOverviewDto, UserCounts, UserDto, UserResponse } from '../model/types'
+import type { ProfileEventDto, ProfileExtraDto, ProfileOverviewDto, UserCounts, UserDto, UserResponse } from '../model/types'
 
 const user = (id: string, nickname: string, firstName: string | null, rankIndex: number | null, exp: number) => ({
   id, nickname, firstName, lastName: null, dateOfBirth: null,
@@ -53,8 +53,6 @@ export const userHandlers = [
     HttpResponse.json({
       bio: 'Собираю маршруты по горам и озёрам. Люблю походы на выходные и рассветы на перевалах.',
       ratingPlace: 12,
-      achievementsDone: 9,
-      achievementsTotal: 18,
       archetype: { name: 'Первопроходец', hint: 'Любит новые маршруты' },
       savedCount: 48,
     } satisfies ProfileExtraDto),
@@ -75,6 +73,12 @@ export const userHandlers = [
       ],
       likesReceived: 2400,
     } satisfies ProfileOverviewDto),
+  ),
+  http.get(`${root}/users/:id/events-extra`, () =>
+    HttpResponse.json([
+      { id: 'e1', type: 'rating', date: '2026-10-05T10:00:00Z', title: '14 место в рейтинге Алматы', text: 'Итоги месяца: ты вошёл в топ-20 города. Награда начислена автоматически.', points: 150 },
+      { id: 'e2', type: 'rank', date: '2026-06-20T10:00:00Z', title: 'Новый ранг: Исследователь', text: 'Уровень 3 из 5. Дальше — «Гид», до него 180 очков.', points: null },
+    ] satisfies ProfileEventDto[]),
   ),
   http.get(`${root}/followers/:id`, ({ params }) =>
     HttpResponse.json({ followersList: page(counts[params.id as string]?.followersCount ?? 0) }),

@@ -27,6 +27,7 @@ import { mobileTopBarLocales } from '@/widgets/mobile-top-bar/locales'
 import { feedLocales } from '@/widgets/feed/locales'
 import { profileHeaderLocales } from '@/widgets/profile-header/locales'
 import { profileOverviewLocales } from '@/widgets/profile-overview/locales'
+import { profileAchievementsLocales } from '@/widgets/profile-achievements/locales'
 import { profileSidebarLocales } from '@/widgets/profile-sidebar/locales'
 import { homeSidebarLeftLocales } from '@/widgets/home-sidebar-left/locales'
 import { homeSidebarRightLocales } from '@/widgets/home-sidebar-right/locales'
@@ -66,6 +67,7 @@ export const namespaces = {
   profileHeader: profileHeaderLocales,
   profileSidebar: profileSidebarLocales,
   profileOverview: profileOverviewLocales,
+  profileAchievements: profileAchievementsLocales,
   homeSidebarRight: homeSidebarRightLocales,
   bottomTabBar: bottomTabBarLocales,
   common: commonLocales,

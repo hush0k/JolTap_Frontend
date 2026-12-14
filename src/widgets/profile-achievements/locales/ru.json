@@ -1,0 +1,17 @@
+{
+  "profileAchievements": {
+    "label": "Достижения",
+    "kind": {
+      "rating": "Рейтинг",
+      "achievement": "Достижение",
+      "rank": "Ранг"
+    },
+    "points_one": "+{{count}} очко ранга",
+    "points_few": "+{{count}} очка ранга",
+    "points_many": "+{{count}} очков ранга",
+    "points_other": "+{{count}} очков ранга",
+    "error": "Не удалось загрузить достижения",
+    "emptyTitle": "Пока нет достижений",
+    "emptyText": "Публикуй маршруты и посты, и они появятся здесь."
+  }
+}

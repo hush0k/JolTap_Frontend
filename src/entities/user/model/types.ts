@@ -24,8 +24,6 @@ export type ProfileExtraDto = {
   bio: string | null
   // Place in the global rating
   ratingPlace: number
-  achievementsDone: number
-  achievementsTotal: number
   archetype: { name: string; hint: string }
   savedCount: number
 }
@@ -40,6 +38,18 @@ export type ProfileOverviewDto = {
   // Days on the road per month (12 values), per year
   activity: { year: number; daysByMonth: number[] }[]
   likesReceived: number
+}
+
+// NOT IN BACKEND YET (profile achievements tab): rating and rank events, mock-only.
+// Earned achievements are real (entities/achievement).
+export type ProfileEventDto = {
+  id: string
+  type: 'rating' | 'rank'
+  // ISO 8601 date-time
+  date: string
+  title: string
+  text: string
+  points: number | null
 }
 
 // Counters the backend has no field for: taken from the total of the related lists

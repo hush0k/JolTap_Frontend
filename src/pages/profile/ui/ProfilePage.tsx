@@ -1,11 +1,12 @@
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams } from 'react-router'
 import { Tabs } from '@/shared/ui/Tabs'
+import { ProfileAchievements } from '@/widgets/profile-achievements'
 import { ProfileHeader } from '@/widgets/profile-header'
 import { ProfileOverview } from '@/widgets/profile-overview'
 import { ProfileSidebar } from '@/widgets/profile-sidebar'
 
-const TABS = ['overview'] as const
+const TABS = ['overview', 'achievements'] as const
 type Tab = (typeof TABS)[number]
 
 export function ProfilePage() {
@@ -29,7 +30,7 @@ export function ProfilePage() {
             onChange={(id) => navigate(id === 'overview' ? '/profile' : `/profile/${id}`)}
           />
         </div>
-        <ProfileOverview />
+        {active === 'overview' ? <ProfileOverview /> : <ProfileAchievements />}
       </div>
     </main>
   )

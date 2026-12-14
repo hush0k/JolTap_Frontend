@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { apiClient } from '@/shared/api'
 import { env } from '@/shared/config'
-import type { ProfileExtraDto, ProfileOverviewDto } from '../model/types'
+import type { ProfileEventDto, ProfileExtraDto, ProfileOverviewDto } from '../model/types'
 
 // NOT IN BACKEND YET: served by MSW only. Real requests are never sent (see env.useMocks),
 // so blocks built on this data are absent in production.
@@ -35,6 +35,22 @@ export function useProfileOverview(id: string | undefined) {
   return useQuery({
     queryKey: ['user', 'overview-extra', id ?? ''],
     queryFn: () => getProfileOverview(id as string),
+    enabled: env.useMocks && Boolean(id),
+  })
+}
+
+async function getProfileEvents(id: string): Promise<ProfileEventDto[]> {
+  const { data } = await apiClient.get<ProfileEventDto[]>(`/users/${encodeURIComponent(id)}/events-extra`, {
+    baseURL: env.apiRootUrl,
+  })
+  return data
+}
+
+// Rating and rank events of the achievements timeline: mocks only
+export function useProfileEvents(id: string | undefined) {
+  return useQuery({
+    queryKey: ['user', 'events-extra', id ?? ''],
+    queryFn: () => getProfileEvents(id as string),
     enabled: env.useMocks && Boolean(id),
   })
 }

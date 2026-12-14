@@ -1,6 +1,7 @@
 import { Award, Bookmark, Compass, Route, Settings, Trophy, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import { useAchievements, useAchievementsTotal } from '@/entities/achievement'
 import { displayNameOf, useCurrentUser, useProfileExtra } from '@/entities/user'
 import { Avatar } from '@/shared/ui/Avatar'
 import { Skeleton, SkeletonGroup } from '@/shared/ui/Skeleton'
@@ -13,6 +14,8 @@ export function ProfileSidebar() {
   const { t } = useTranslation('profileSidebar')
   const { data: user, isPending } = useCurrentUser()
   const { data: extra } = useProfileExtra(user?.id)
+  const { data: earned } = useAchievements()
+  const { data: total } = useAchievementsTotal()
 
   const items: Item[] = [
     { id: 'rating', to: '/rating', icon: Trophy, label: t('profileSidebar.rating'), value: extra && t('profileSidebar.place', { place: extra.ratingPlace }) },
@@ -21,7 +24,7 @@ export function ProfileSidebar() {
       to: '/profile/achievements',
       icon: Award,
       label: t('profileSidebar.achievements'),
-      value: extra && t('profileSidebar.achievementsCount', { done: extra.achievementsDone, total: extra.achievementsTotal }),
+      value: earned && total !== undefined ? t('profileSidebar.achievementsCount', { done: earned.length, total }) : undefined,
     },
     ...(extra ? [{ id: 'archetype', to: '/profile', icon: Compass, label: t('profileSidebar.archetype'), value: extra.archetype.name }] : []),
     { id: 'routes', to: '/routes', icon: Route, label: t('profileSidebar.routes'), value: user?.routesCount?.toString() },

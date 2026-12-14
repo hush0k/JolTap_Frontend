@@ -1,0 +1,15 @@
+{
+  "profileAchievements": {
+    "label": "Achievements",
+    "kind": {
+      "rating": "Rating",
+      "achievement": "Achievement",
+      "rank": "Rank"
+    },
+    "points_one": "+{{count}} rank point",
+    "points_other": "+{{count}} rank points",
+    "error": "Failed to load achievements",
+    "emptyTitle": "No achievements yet",
+    "emptyText": "Publish routes and posts and they will show up here."
+  }
+}
