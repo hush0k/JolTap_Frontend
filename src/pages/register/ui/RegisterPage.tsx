@@ -43,8 +43,9 @@ export function RegisterPage() {
     const handleBack = () => (step === 1 ? navigate("/login") : goTo((step - 1) as Step))
 
     const handleSubmit = async (password: string) => {
+        let signedIn: boolean
         try {
-            await register({ ...profile, photo, password })
+            signedIn = (await register({ ...profile, photo, password })).signedIn
         } catch (error) {
             // Занятые email и ник исправляются на первом шаге — туда и возвращаем
             const taken = error instanceof RegisterError ? takenFields[error.kind] : undefined
@@ -55,7 +56,8 @@ export function RegisterPage() {
             }
             throw error
         }
-        navigate("/login", { replace: true })
+        // Фото загружается под входом: раз вход уже есть, ведём в приложение
+        navigate(signedIn ? "/" : "/login", { replace: true })
     }
 
     const handleProfileNext = () => {
