@@ -89,6 +89,9 @@ P2 (feed) закрыт (9d7dcad): Feed.test через публичный API, p
 - Фото: форма хранит файлы локально (`entities/media/ImagePicker`), после создания шлёт multipart `files` на `POST /api/post/{id}/images` и `POST /api/routes/{id}/media` (`uploadImages`); сжатие делает бэк. Повторная отправка не дублирует пост/маршрут.
 - Долг: браузерная проверка 375/1440 не сделана (по правилам делает пользователь); точки маршрута вводятся списком lat/lng, без карты; docs/DESIGN.md не дополнен разделом про форму создания; id стран и городов в `register` переведены на UUID (общий entities/location).
 
+## Заглушка «в разработке»
+- [x] `widgets/in-development` (заголовок страницы + карточка «Страница в разработке», кнопка «На главную»); подключена в `pages/rating|friends|search|routes`. Когда страница получит реальный экран, заменить `<InDevelopment />` на виджеты.
+
 ## Защита страниц
 - [x] `app/routing/PrivateRoute`: без сессии (`tokenStorage.hasSession()`) все страницы, кроме `/login` и `/register`, ведут на `/login` с `state.from`; после входа `LoginForm` возвращает на запрошенную страницу (только пути на этом же сайте). `/dev/ui` остаётся открытым (dev). Автовыход: `shared/api/client.ts` зовёт `onSessionExpired`, когда refresh-токена нет/он отклонён или повторный запрос снова 401; `app/session/watchSession` чистит кэш запросов и ведёт на `/login` с `state.from` (на /login и /register ничего не делает). Подключено в `main.tsx`.
 
