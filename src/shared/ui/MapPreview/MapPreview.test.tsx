@@ -10,13 +10,14 @@ import { COMPASS_RIGHT, MAP_HEIGHT, MAP_WIDTH, MARKER_R, ZOOM_BUTTONS_LEFT } fro
 import { MAP_ZOOM_LEVELS } from './helpers/zoomLevels'
 import type { MapPreviewProps } from './MapPreview'
 
-// Leaflet cannot load tiles in jsdom: the mock fails at once, so the schematic SVG map is shown
-vi.mock('./layers/LeafletRouteMap', () => ({
-  LeafletRouteMap: ({ onFail, ariaLabel }: { onFail: () => void; ariaLabel: string }) => {
+// MapLibre cannot load tiles in jsdom: the mock fails at once, so the schematic SVG map is shown
+vi.mock('./helpers/mapKey', () => ({ hasMapKey: true, MAP_STYLE_URL: '' }))
+vi.mock('./layers/MapLibreRouteMap', () => ({
+  MapLibreRouteMap: ({ onFail, ariaLabel }: { onFail: () => void; ariaLabel: string }) => {
     useEffect(() => {
       if (failTiles) onFail()
     }, [onFail])
-    return <div role="img" aria-label={ariaLabel} data-testid="leaflet-map" />
+    return <div role="img" aria-label={ariaLabel} data-testid="real-map" />
   },
 }))
 let failTiles = true
@@ -49,7 +50,7 @@ describe('MapPreview', () => {
   it('shows the real map until tiles fail to load', async () => {
     failTiles = false
     renderMap()
-    expect(screen.getByTestId('leaflet-map')).toBeInTheDocument()
+    expect(screen.getByTestId('real-map')).toBeInTheDocument()
     failTiles = true
   })
 

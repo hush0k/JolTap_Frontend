@@ -4,7 +4,8 @@ import { Compass, Minus, Plus } from "lucide-react";
 import { Button } from "../Button";
 import { IconButton } from "../IconButton";
 import { MAP_ZOOM_LEVELS } from "./helpers/zoomLevels";
-import { LeafletRouteMap } from "./layers/LeafletRouteMap";
+import { hasMapKey } from "./helpers/mapKey";
+import { MapLibreRouteMap } from "./layers/MapLibreRouteMap";
 import { SvgRouteMap } from "./layers/SvgRouteMap";
 
 export type MapPoint = {
@@ -51,10 +52,10 @@ export function MapPreview({ points, segments = [], zoom = 1, onZoomChange, onOp
     return (
         <div className={`flex flex-col gap-3 ${className}`}>
             <div className="relative isolate h-[250px] w-full overflow-hidden rounded-md bg-surface-soft">
-                {tilesFailed ? (
+                {tilesFailed || !hasMapKey ? (
                     <SvgRouteMap points={points} segments={segments} scale={scale} ariaLabel={ariaLabel} />
                 ) : (
-                    <LeafletRouteMap
+                    <MapLibreRouteMap
                         points={points}
                         segments={segments}
                         levelIndex={levelIndex}
