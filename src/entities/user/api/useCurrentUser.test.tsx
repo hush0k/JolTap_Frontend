@@ -2,10 +2,11 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { renderHook, waitFor } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
 import type { ReactNode } from 'react'
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { setMockSession } from '@/shared/api'
 import { server } from '@/shared/api/mocks/server'
 import { currentUserFixture, userHandlers } from '@/entities/user/mocks'
-import { useCurrentUser } from './useCurrentUser'
+import { useCurrentUser } from './useUser'
 
 const createWrapper = () => {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
@@ -15,7 +16,9 @@ const createWrapper = () => {
 }
 
 describe('useCurrentUser', () => {
-  it('loads the signed-in user from /users/me', async () => {
+  beforeEach(() => setMockSession('u1'))
+
+  it('loads the signed-in user by the id in the access token', async () => {
     server.use(...userHandlers)
     const { result } = renderHook(() => useCurrentUser(), { wrapper: createWrapper() })
 
@@ -24,7 +27,8 @@ describe('useCurrentUser', () => {
   })
 
   it('supports a user without a rank', async () => {
-    server.use(http.get('*/users/me', () => HttpResponse.json({ ...currentUserFixture, rank: null })))
+    setMockSession('u4')
+    server.use(...userHandlers)
     const { result } = renderHook(() => useCurrentUser(), { wrapper: createWrapper() })
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
@@ -32,7 +36,7 @@ describe('useCurrentUser', () => {
   })
 
   it('is pending before the response arrives and has no data yet', () => {
-    server.use(http.get('*/users/me', () => new Promise<never>(() => {})))
+    server.use(http.get('*/users/:id', () => new Promise<never>(() => {})), ...userHandlers)
     const { result } = renderHook(() => useCurrentUser(), { wrapper: createWrapper() })
 
     expect(result.current.isPending).toBe(true)
@@ -40,7 +44,7 @@ describe('useCurrentUser', () => {
   })
 
   it('reports an error when the request fails', async () => {
-    server.use(http.get('*/users/me', () => HttpResponse.json({ message: 'Unauthorized' }, { status: 401 })))
+    server.use(http.get('*/users/:id', () => HttpResponse.json({ message: 'Server error' }, { status: 500 })), ...userHandlers)
     const { result } = renderHook(() => useCurrentUser(), { wrapper: createWrapper() })
 
     await waitFor(() => expect(result.current.isError).toBe(true))

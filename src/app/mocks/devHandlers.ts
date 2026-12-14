@@ -2,7 +2,6 @@ import { http, HttpResponse, type JsonBodyType, type RequestHandler } from "msw"
 import type { PageResponse } from "@/shared/api"
 import { env } from "@/shared/config"
 import {
-  currentUser,
   friendRequests,
   friends,
   leaderboard,
@@ -38,11 +37,7 @@ const byId = (items: unknown[], id: unknown) => items.find((item) => (item as { 
 // Dev-only handlers backed by shared mockData.js. They are registered before the
 // per-slice handlers, so the browser shows this data while slice tests keep their own fixtures.
 export const devHandlers: RequestHandler[] = [
-  http.get(`${base}/users/me`, () => json(currentUser)),
-  http.get(`${base}/users/:id`, ({ params }) => {
-    const user = byId(users, params.id)
-    return user ? json(user) : json({ message: "User not found" }, { status: 404 })
-  }),
+  // Users are served by the slice mocks in the backend shape (entities/user)
   http.get(`${base}/posts`, ({ request }) => json(paged(posts, request))),
   http.get(`${base}/posts/:id`, ({ params }) => {
     const post = byId(posts, params.id)

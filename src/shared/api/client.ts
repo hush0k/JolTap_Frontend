@@ -64,3 +64,14 @@ apiClient.interceptors.response.use(
         return apiClient(config)
     },
 )
+
+// Access-токен живёт только в памяти: после перезагрузки страницы он пуст, а refresh есть.
+// Тогда обновляем его тем же общим запросом, что и при 401.
+export async function ensureAccessToken(): Promise<string | null> {
+    const current = tokenStorage.getAccess()
+    if (current) return current
+    refreshing ??= refreshAccessToken().finally(() => {
+        refreshing = null
+    })
+    return refreshing
+}

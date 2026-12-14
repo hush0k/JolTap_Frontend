@@ -117,17 +117,17 @@ describe('Header', () => {
     expect(screen.getByTestId('where')).toHaveTextContent('/search?q=a%26b%3Fc')
   })
 
-  it('shows a profile skeleton while /users/me is loading', () => {
-    server.use(http.get('*/users/me', () => new Promise<never>(() => {})))
+  it('shows a profile skeleton while /users/:id is loading', () => {
+    server.use(http.get('*/users/:id', () => new Promise<never>(() => {})), ...userHandlers)
     renderHeader()
     expect(screen.getByRole('status')).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /Profile/ })).not.toBeInTheDocument()
     expect(screen.queryByText('@aigerim')).not.toBeInTheDocument()
   })
 
-  it('keeps the navigation and controls usable when /users/me fails', async () => {
+  it('keeps the navigation and controls usable when /users/:id fails', async () => {
     renderHeader('/routes')
-    server.use(http.get('*/users/me', () => HttpResponse.json({ message: 'Server error' }, { status: 500 })))
+    server.use(http.get('*/users/:id', () => HttpResponse.json({ message: 'Server error' }, { status: 500 })), ...userHandlers)
     await waitFor(() => expect(screen.getByRole('link', { name: /Profile/ })).toBeInTheDocument())
     expect(screen.getByRole('link', { name: 'Routes' })).toHaveAttribute('aria-current', 'page')
     expect(screen.getByRole('button', { name: 'Language' })).toBeInTheDocument()

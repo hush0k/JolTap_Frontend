@@ -1,5 +1,7 @@
 export { apiClient } from "./client"
+export { getCurrentUserId } from "./currentUserId"
 export { tokenStorage } from "./tokenStorage"
 export { fetchAllPages } from "./fetchAllPages"
 export type { TokenResponse, ApiErrorResponse, PageResponse } from "./types"
+export { setMockSession } from "./mocks/mockSession"
 export { startMockWorker } from "./mocks/startWorker"

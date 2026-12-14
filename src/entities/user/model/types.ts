@@ -1,14 +1,35 @@
 import type { RankLevel } from '@/shared/ui/RankChip'
 
-// ASSUMPTION: OpenAPI (http://localhost:8084/v3/api-docs) was unavailable,
-// so this shape is not yet verified against the backend contract.
+// UserResponseDto from the backend (GET /api/users/{id})
+export type UserResponse = {
+  id: string
+  nickname: string
+  firstName: string | null
+  lastName: string | null
+  // ISO 8601 date
+  dateOfBirth: string | null
+  avatar: string | null
+  countryId: string | null
+  cityId: string | null
+  rankId: string | null
+  // Total points
+  exp: number
+  language: string | null
+  createdAt: string
+  updatedAt: string
+}
+
+// Counters the backend has no field for: taken from the total of the related lists
+export type UserCounts = { followersCount: number; followingCount: number; routesCount: number }
+
+// UI model built from UserResponse + counters + the rank scale (see lib/toUserDto.ts)
 export type UserDto = {
   id: string
   username: string
   displayName: string | null
   avatarUrl: string | null
   // null until the user earns their first rank
-  rank: { level: RankLevel; title: string } | null
+  rank: { level: RankLevel } | null
   followersCount: number
   followingCount: number
   routesCount?: number

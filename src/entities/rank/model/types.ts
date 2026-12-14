@@ -1,7 +1,6 @@
 export type RankLevel = 1 | 2 | 3 | 4 | 5
 
-// ASSUMPTION: OpenAPI (http://localhost:8084/v3/api-docs) was unreachable,
-// so this shape is not yet verified against the backend contract.
+// UI model (not a backend DTO)
 export type RankDto = {
   level: RankLevel
   code: string

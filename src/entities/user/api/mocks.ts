@@ -1,62 +1,61 @@
 import { http, HttpResponse } from 'msw'
-import type { UserDto } from '../model/types'
+import { env } from '@/shared/config'
+import { buildRankScale } from '@/shared/lib/rankScale'
+import { rankHandlers, rankResponseFixtures } from '@/shared/api/mocks/rankMocks'
+import { toUserDto } from '../lib/toUserDto'
+import type { UserCounts, UserDto, UserResponse } from '../model/types'
 
-export const userFixtures: UserDto[] = [
-  {
-    id: 'u1',
-    username: 'aigerim',
-    displayName: 'Aigerim Sadykova',
-    avatarUrl: 'https://picsum.photos/id/64/200/200',
-    rank: { level: 4, title: 'Explorer' },
-    followersCount: 1280,
-    followingCount: 143,
-    routesCount: 36,
-  },
-  {
-    id: 'u2',
-    username: 'nomad_dan',
-    displayName: null,
-    avatarUrl: null,
-    rank: { level: 1, title: 'Newcomer' },
-    followersCount: 0,
-    followingCount: 12,
-    routesCount: 0,
-  },
-  {
-    id: 'u3',
-    username: 'tengri',
-    displayName: 'Tengri Travel',
-    avatarUrl: null,
-    rank: { level: 5, title: 'Legend' },
-    followersCount: 25400,
-    followingCount: 58,
-    routesCount: 214,
-  },
+const user = (id: string, nickname: string, firstName: string | null, rankIndex: number | null, exp: number) => ({
+  id, nickname, firstName, lastName: null, dateOfBirth: null,
+  avatar: id === 'u1' ? 'https://picsum.photos/id/64/200/200' : null,
+  countryId: null, cityId: null, language: 'ru',
+  rankId: rankIndex === null ? null : rankResponseFixtures[rankIndex].id,
+  exp, createdAt: '2026-01-01T00:00:00Z', updatedAt: '2026-01-01T00:00:00Z',
+}) satisfies UserResponse
+
+// What the backend returns (GET /api/users/{id})
+export const userResponses: UserResponse[] = [
+  { ...user('u1', 'aigerim', 'Aigerim', 3, 1280), lastName: 'Sadykova' },
+  user('u2', 'nomad_dan', null, 0, 40),
+  user('u3', 'tengri', 'Tengri Travel', 4, 5000),
+  // Fresh account without a rank
+  user('u4', 'new_traveler', 'New Traveler', null, 0),
 ]
 
-// User without a rank (fresh account); kept out of userFixtures
-export const ranklessUserFixture: UserDto = {
-  id: 'u4',
-  username: 'new_traveler',
-  displayName: 'New Traveler',
-  avatarUrl: null,
-  rank: null,
-  followersCount: 0,
-  followingCount: 0,
-  routesCount: 0,
+const counts: Record<string, UserCounts> = {
+  u1: { followersCount: 1280, followingCount: 143, routesCount: 36 },
+  u2: { followersCount: 0, followingCount: 12, routesCount: 0 },
+  u3: { followersCount: 25400, followingCount: 58, routesCount: 214 },
+  u4: { followersCount: 0, followingCount: 0, routesCount: 0 },
 }
 
-const allUsers: UserDto[] = [...userFixtures, ranklessUserFixture]
+const scale = buildRankScale(rankResponseFixtures)
+const toDto = (u: UserResponse): UserDto => toUserDto(u, counts[u.id], scale)
 
-// The signed-in user served by GET /users/me
+// The same users as the UI model sees them
+export const userFixtures: UserDto[] = userResponses.slice(0, 3).map(toDto)
+export const ranklessUserFixture: UserDto = toDto(userResponses[3])
+// The signed-in user (the id in the mock access token, see setMockSession)
 export const currentUserFixture: UserDto = userFixtures[0]
 
+const page = (total: number) => ({ content: [], page: 0, size: 1, totalElements: total, totalPages: total })
+const root = env.apiRootUrl
+
 export const userHandlers = [
-  // Must come before '/users/:id', otherwise "me" is treated as an id
-  http.get('*/users/me', () => HttpResponse.json(currentUserFixture)),
-  http.get('*/users/:id', ({ params }) => {
-    const user = allUsers.find((u) => u.id === params.id)
-    if (!user) return HttpResponse.json({ message: 'User not found' }, { status: 404 })
-    return HttpResponse.json(user)
+  // The user hooks need the rank scale to resolve the rank level
+  ...rankHandlers,
+  http.get(`${root}/users/:id`, ({ params }) => {
+    const found = userResponses.find((u) => u.id === params.id)
+    if (!found) return HttpResponse.json({ message: 'User not found' }, { status: 404 })
+    return HttpResponse.json(found)
   }),
+  http.get(`${root}/followers/:id`, ({ params }) =>
+    HttpResponse.json({ followersList: page(counts[params.id as string]?.followersCount ?? 0) }),
+  ),
+  http.get(`${root}/followers/:id/following`, ({ params }) =>
+    HttpResponse.json({ followingList: page(counts[params.id as string]?.followingCount ?? 0) }),
+  ),
+  http.get(`${root}/routes/user/:id`, ({ params }) =>
+    HttpResponse.json(page(counts[params.id as string]?.routesCount ?? 0)),
+  ),
 ]

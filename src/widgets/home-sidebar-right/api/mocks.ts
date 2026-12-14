@@ -7,10 +7,10 @@ const aigerim: UserSummary = {
   username: 'aigerim',
   displayName: 'Айгерим Садыкова',
   avatarUrl: 'https://picsum.photos/id/64/200/200',
-  rank: { level: 4, title: 'Explorer' },
+  rank: { level: 4 },
 }
-const dan: UserSummary = { id: 'u2', username: 'nomad_dan', displayName: 'Данияр Сейтказин', avatarUrl: null, rank: { level: 1, title: 'Newcomer' } }
-const tengri: UserSummary = { id: 'u3', username: 'tengri', displayName: 'Тенгри Травел', avatarUrl: null, rank: { level: 5, title: 'Legend' } }
+const dan: UserSummary = { id: 'u2', username: 'nomad_dan', displayName: 'Данияр Сейтказин', avatarUrl: null, rank: { level: 1 } }
+const tengri: UserSummary = { id: 'u3', username: 'tengri', displayName: 'Тенгри Травел', avatarUrl: null, rank: { level: 5 } }
 
 const top: TopTravelerDto[] = [
   { user: tengri, points: 9420 },
