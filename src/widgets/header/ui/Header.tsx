@@ -1,11 +1,10 @@
 import { Bell, Plus } from 'lucide-react'
-import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useMatch, useNavigate } from 'react-router'
+import { Link, useMatch } from 'react-router'
+import { SearchBox } from '@/features/search'
 import { CounterBadge } from '@/shared/ui/CounterBadge'
 import { IconButton } from '@/shared/ui/IconButton'
 import { Logo } from '@/shared/ui/Logo'
-import { SearchInput } from '@/shared/ui/SearchInput'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { ProfileLink } from './ProfileLink'
 import { ThemeToggle } from './ThemeToggle'
@@ -40,14 +39,6 @@ function NavItem({ to, end, label }: { to: string; end: boolean; label: string }
 // Desktop header; below lg it is hidden (the bottom tab bar takes over)
 export function Header() {
   const { t } = useTranslation('header')
-  const navigate = useNavigate()
-  const [query, setQuery] = useState('')
-
-  const onSearch = (event: FormEvent) => {
-    event.preventDefault()
-    const q = query.trim()
-    if (q) void navigate(`/search?q=${encodeURIComponent(q)}`)
-  }
 
   return (
     <header className="sticky top-0 z-20 hidden h-18 border-b border-hairline bg-surface lg:block">
@@ -55,16 +46,7 @@ export function Header() {
         <Link to="/" aria-label={t('header.logo')} className="rounded-field">
           <Logo />
         </Link>
-        <form role="search" onSubmit={onSearch} className="w-65">
-          <SearchInput
-            size="sm"
-            name="q"
-            label={t('header.search')}
-            placeholder={t('header.searchPlaceholder')}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </form>
+        <SearchBox />
         <nav aria-label={t('header.nav')}>
           <ul className="flex items-center gap-0.5">
             {navItems.map((item) => (

@@ -1,8 +1,6 @@
 {
   "header": {
     "logo": "JolTap",
-    "search": "Поиск",
-    "searchPlaceholder": "Маршруты, места, люди",
     "nav": "Основная навигация",
     "feed": "Лента",
     "companions": "Попутчики",

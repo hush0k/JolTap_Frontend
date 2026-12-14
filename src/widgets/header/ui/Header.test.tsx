@@ -60,18 +60,6 @@ describe('Header', () => {
     expect(screen.getByRole('link', { name: 'JolTap' })).toHaveAttribute('href', '/')
   })
 
-  it('submits the search to /search?q=', async () => {
-    renderHeader()
-    await userEvent.type(screen.getByRole('searchbox', { name: 'Search' }), 'altyn emel{Enter}')
-    expect(screen.getByTestId('where')).toHaveTextContent('/search?q=altyn%20emel')
-  })
-
-  it('does not search for an empty query', async () => {
-    renderHeader()
-    await userEvent.type(screen.getByRole('searchbox', { name: 'Search' }), '   {Enter}')
-    expect(screen.getByTestId('where')).toHaveTextContent(/^\/$/)
-  })
-
   it('keeps Routes current on a route detail page', () => {
     renderHeader('/routes/123')
     expect(screen.getByRole('link', { name: 'Routes' })).toHaveAttribute('aria-current', 'page')
@@ -103,18 +91,6 @@ describe('Header', () => {
     expect(screen.getByRole('button', { name: 'Language' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /dark theme|light theme/ })).toBeInTheDocument()
     expect(await screen.findByRole('link', { name: /Aigerim Sadykova/ })).toBeInTheDocument()
-  })
-
-  it('trims the search query before navigating', async () => {
-    renderHeader()
-    await userEvent.type(screen.getByRole('searchbox', { name: 'Search' }), '   altyn   {Enter}')
-    expect(screen.getByTestId('where')).toHaveTextContent('/search?q=altyn')
-  })
-
-  it('encodes special characters in the search query', async () => {
-    renderHeader()
-    await userEvent.type(screen.getByRole('searchbox', { name: 'Search' }), 'a&b?c{Enter}')
-    expect(screen.getByTestId('where')).toHaveTextContent('/search?q=a%26b%3Fc')
   })
 
   it('shows a profile skeleton while /users/:id is loading', () => {

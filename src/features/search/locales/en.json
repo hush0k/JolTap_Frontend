@@ -1,0 +1,19 @@
+{
+  "search": {
+    "label": "Search",
+    "placeholder": "Routes, places, people",
+    "recent": "Recent",
+    "clearRecent": "Clear",
+    "removeRecent": "Remove “{{name}}” from recent",
+    "suggested": "People you may know",
+    "people": "People",
+    "routes": "Routes",
+    "places": "Places",
+    "follow": "Follow",
+    "following": "Following",
+    "emptyTitle": "Nothing found for “{{query}}”",
+    "emptyText": "Check the spelling or try another word: a place, a route name or a nickname.",
+    "clearQuery": "Clear search",
+    "error": "Search failed"
+  }
+}
