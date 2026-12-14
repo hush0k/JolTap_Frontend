@@ -1,6 +1,6 @@
-import { useRef, type KeyboardEvent } from "react";
+import { useRef, type KeyboardEvent, type ReactNode } from "react";
 
-export type TabItem = { value: string; label: string }
+export type TabItem = { value: string; label: ReactNode }
 export type TabsProps = {
     items: TabItem[]
     value: string

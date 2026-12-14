@@ -14,6 +14,12 @@
     "emptyTitle": "Nothing found for “{{query}}”",
     "emptyText": "Check the spelling or try another word: a place, a route name or a nickname.",
     "clearQuery": "Clear search",
-    "error": "Search failed"
+    "error": "Search failed",
+    "recommended": "Recommended",
+    "noRecentTitle": "No recent searches",
+    "noRecentText": "People and places you open will show up here.",
+    "cancel": "Cancel",
+    "all": "All",
+    "resultTypes": "Result type"
   }
 }

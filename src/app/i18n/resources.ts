@@ -29,6 +29,7 @@ import { feedLocales } from '@/widgets/feed/locales'
 import { profileHeaderLocales } from '@/widgets/profile-header/locales'
 import { profileAchievementsLocales } from '@/widgets/profile-achievements/locales'
 import { profilePublicationsLocales } from '@/widgets/profile-publications/locales'
+import { searchExploreLocales } from '@/widgets/search-explore/locales'
 import { inDevelopmentLocales } from '@/widgets/in-development/locales'
 import { profileSidebarLocales } from '@/widgets/profile-sidebar/locales'
 import { homeSidebarLeftLocales } from '@/widgets/home-sidebar-left/locales'
@@ -72,6 +73,7 @@ export const namespaces = {
   inDevelopment: inDevelopmentLocales,
   profileAchievements: profileAchievementsLocales,
   profilePublications: profilePublicationsLocales,
+  searchExplore: searchExploreLocales,
   homeSidebarRight: homeSidebarRightLocales,
   bottomTabBar: bottomTabBarLocales,
   common: commonLocales,

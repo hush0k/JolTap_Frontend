@@ -1,0 +1,9 @@
+{
+  "searchExplore": {
+    "label": "Маршруттар мен посттар",
+    "post": "Пост",
+    "routeCaption_one": "{{region}} · {{count}} күн",
+    "routeCaption_other": "{{region}} · {{count}} күн",
+    "error": "Топтаманы жүктеу мүмкін болмады"
+  }
+}

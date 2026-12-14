@@ -26,7 +26,7 @@ export type SearchDropdownProps = {
 
 const panel = 'absolute left-0 top-full z-30 mt-2 max-h-[calc(100vh-6rem)] w-105 overflow-y-auto rounded-md bg-card p-2 shadow-raised'
 
-function Section({ title, titleId, children }: { title: string; titleId: string; children: ReactNode }) {
+export function Section({ title, titleId, children }: { title: string; titleId: string; children: ReactNode }) {
   return (
     <section aria-labelledby={titleId} className="flex flex-col gap-1">
       <h3 id={titleId} className="px-3 pb-1 pt-2 text-section-title text-ink">
@@ -37,7 +37,7 @@ function Section({ title, titleId, children }: { title: string; titleId: string;
   )
 }
 
-function ListSkeleton() {
+export function ListSkeleton() {
   return (
     <SkeletonGroup className="flex flex-col gap-3 px-3 py-2">
       {[0, 1, 2].map((i) => (

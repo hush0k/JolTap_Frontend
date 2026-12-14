@@ -13,9 +13,11 @@ export type PersonRowProps = {
   term?: string
   follow: { isFollowing: (id: string) => boolean; follow: (id: string) => void; isReady: boolean }
   onSelect: (person: SearchPerson) => void
+  // Circle avatar (mobile mockup) instead of the rounded square
+  round?: boolean
 }
 
-export function PersonRow({ person, term = '', follow, onSelect }: PersonRowProps) {
+export function PersonRow({ person, term = '', follow, onSelect, round = false }: PersonRowProps) {
   const { t } = useTranslation('search')
   const rankName = useRankName()
   const name = displayNameOf(person)
@@ -27,7 +29,7 @@ export function PersonRow({ person, term = '', follow, onSelect }: PersonRowProp
         onClick={() => onSelect(person)}
         className="flex min-h-14 min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-left focus-visible:outline-2 focus-visible:outline-focus-ring"
       >
-        <PersonAvatar name={name} src={person.avatarUrl} className="size-12 rounded-field text-base" />
+        <PersonAvatar name={name} src={person.avatarUrl} className={`size-12 text-base ${round ? 'rounded-full' : 'rounded-field'}`} />
         <span className="min-w-0 flex-1">
           <span className="flex items-center gap-2">
             <span className="truncate text-button-lg text-ink">

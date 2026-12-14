@@ -6,4 +6,4 @@ export type SearchPlace = { id: string; name: string }
 export type SearchResults = { people: SearchPerson[]; routes: SearchRoute[]; places: SearchPlace[] }
 
 // A person the user opened from the results; shown as a chip in "Recent"
-export type RecentPerson = { id: string; name: string; avatarUrl: string | null }
+export type RecentPerson = { id: string; name: string; avatarUrl: string | null; username?: string }

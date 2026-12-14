@@ -1,0 +1,9 @@
+{
+  "searchExplore": {
+    "label": "Routes and posts",
+    "post": "Post",
+    "routeCaption_one": "{{region}} · {{count}} day",
+    "routeCaption_other": "{{region}} · {{count}} days",
+    "error": "Failed to load the selection"
+  }
+}
