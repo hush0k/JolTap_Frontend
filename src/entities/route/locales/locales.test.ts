@@ -12,7 +12,7 @@ const baseKeys = (locale: Locale) =>
 const hasKey = (locale: Locale, base: string) =>
   base in locale.route || `${base}_one` in locale.route || `${base}_other` in locale.route
 
-const sources = import.meta.glob(['../ui/*.{ts,tsx}', '../lib/*.{ts,tsx}', '!../**/*.test.{ts,tsx}'], {
+const sources = import.meta.glob(['../ui/*.{ts,tsx}', '../lib/*.{ts,tsx}', '../api/*.{ts,tsx}', '!../**/*.test.{ts,tsx}'], {
   query: '?raw',
   import: 'default',
   eager: true,

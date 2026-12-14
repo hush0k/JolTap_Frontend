@@ -13,6 +13,16 @@ export type ApiErrorResponse = {
     details: string[]
 }
 
+// UserBriefDto: автор поста или маршрута
+export type UserBriefDto = {
+    id: string
+    firstName: string | null
+    lastName: string | null
+    nickname: string
+    avatar: string | null
+    rankId: string | null
+}
+
 // Страница списка (PageResponse*Dto в OpenAPI)
 export type PageResponse<T> = {
     content: T[]

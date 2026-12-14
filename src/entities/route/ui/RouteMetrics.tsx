@@ -10,6 +10,7 @@ export function RouteMetrics({ route, headingId }: { route: RouteSummaryDto; hea
     easy: t('route.difficultyEasy'),
     medium: t('route.difficultyMedium'),
     hard: t('route.difficultyHard'),
+    legendary: t('route.difficultyLegendary'),
   }[route.difficulty]
 
   const metrics = [

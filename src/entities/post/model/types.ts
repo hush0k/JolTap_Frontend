@@ -1,20 +1,11 @@
+import type { UserBriefDto } from '@/shared/api'
 import type { RankLevel } from '@/shared/ui/RankChip'
-
-// UserBriefDto of the backend
-export type UserBrief = {
-  id: string
-  firstName: string | null
-  lastName: string | null
-  nickname: string
-  avatar: string | null
-  rankId: string | null
-}
 
 // PostResponseDto from the backend (GET /api/post, /api/post/{id}).
 // NOT IN BACKEND YET: likes, comments and saves, so those fields are optional and absent in real responses.
 export type PostResponse = {
   id: string
-  user: UserBrief
+  user: UserBriefDto
   countryId: string
   cityId: string
   content: string | null

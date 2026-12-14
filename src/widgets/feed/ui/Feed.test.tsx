@@ -656,7 +656,7 @@ describe('Feed', () => {
   })
 
   it('shows only posts when routes fail to load', async () => {
-    server.use(http.get(`${env.apiUrl}/routes`, () => HttpResponse.json({ message: 'boom' }, { status: 500 })))
+    server.use(http.get(`${env.apiRootUrl}/routes`, () => HttpResponse.json({ message: 'boom' }, { status: 500 })))
     renderFeed()
     expect(await screen.findByText(feedPost(9))).toBeInTheDocument()
     expect(screen.queryByRole('alert')).toBeNull()
@@ -689,7 +689,7 @@ describe('Feed route placement', () => {
   beforeEach(() => {
     routePages = []
     server.use(
-      http.get(`${env.apiUrl}/routes`, ({ request }) => {
+      http.get(`${env.apiRootUrl}/routes`, ({ request }) => {
         routePages.push(new URL(request.url).searchParams.get('page') ?? '0')
         return undefined
       }),
@@ -703,7 +703,7 @@ describe('Feed route placement', () => {
       release = resolve
     })
     server.use(
-      http.get(`${env.apiUrl}/routes`, async () => {
+      http.get(`${env.apiRootUrl}/routes`, async () => {
         await gate
         return undefined
       }),

@@ -1,7 +1,79 @@
+import type { UserBriefDto } from '@/shared/api'
 import type { RankLevel } from '@/shared/ui/RankChip'
 
-// ASSUMPTION: OpenAPI (http://localhost:8084/v3/api-docs) was unavailable,
-// so these shapes are not yet verified against the backend contract.
+// Backend DTOs (RouteResponseDto and the expense / media DTOs of /api/routes/{routeId}/...).
+// NOT IN BACKEND YET: rating, likes, saves, follows and comments, so those fields are optional and absent in real responses.
+export type Coordinate = { lat: number; lng: number }
+
+export type RouteResponse = {
+  id: string
+  name: string
+  user: UserBriefDto
+  difficulty: 'EASY' | 'MEDIUM' | 'HARD' | 'LEGENDARY' | null
+  countryId: string | null
+  cityId: string | null
+  // ISO 8601 dates
+  startedAt: string | null
+  endedAt: string | null
+  travelersCount: number | null
+  distanceKilometers: number | null
+  path: Coordinate[] | null
+  description: string | null
+  createdAt: string
+  updatedAt: string
+  rating?: RouteRatingSummary | null
+  followersCount?: number
+  savesCount?: number
+  likesCount?: number
+  commentsCount?: number
+  comments?: RouteComment[]
+  likedByMe?: boolean
+  savedByMe?: boolean
+  followedByMe?: boolean
+  myRating?: number | null
+}
+
+export type RouteMediaResponse = { id: string; routeId: string; fullUrl: string; thumbUrl: string; position: number | null }
+
+// Fields shared by every expense DTO
+type ExpenseResponse = {
+  id: string
+  routeId: string
+  name: string
+  website: string | null
+  phoneNumber: string | null
+  description: string | null
+  price: number | null
+  currency: string | null
+}
+
+export type ApartmentResponse = ExpenseResponse & {
+  accommodationType: string | null
+  mealPlan: string | null
+  numberOfNights: number | null
+  numberOfGuests: number | null
+}
+export type FoodResponse = ExpenseResponse & { foodPlaceType: string | null; food: string | null; rating: number | null }
+export type TransportationResponse = ExpenseResponse & {
+  transportType: string | null
+  fuelType: string | null
+  roundTrip: boolean
+  distanceKm: number | null
+}
+export type TicketResponse = ExpenseResponse & { quantity: number | null; totalPrice: number | null }
+export type OtherResponse = ExpenseResponse & { otherExpenseType: string | null }
+
+// Everything the backend keeps apart from the route itself
+export type RouteParts = {
+  media: RouteMediaResponse[]
+  apartments: ApartmentResponse[]
+  foods: FoodResponse[]
+  transportations: TransportationResponse[]
+  tickets: TicketResponse[]
+  others: OtherResponse[]
+}
+
+// UI models built from the responses above (see lib/toRouteDto.ts)
 export type RouteAuthorRole = 'guide' | 'traveler'
 
 export type RouteAuthor = {
@@ -10,7 +82,7 @@ export type RouteAuthor = {
   username: string
   avatarUrl: string | null
   role: RouteAuthorRole
-  rank?: { level: RankLevel; title: string }
+  rank?: { level: RankLevel }
 }
 
 export type RouteStopType = 'start' | 'viewpoint' | 'camp' | 'food' | 'sight' | 'finish'
@@ -32,7 +104,7 @@ export type RouteBudgetItemKind = 'fixed' | 'perPerson' | 'perDay' | 'estimate'
 
 export type RouteBudgetLink = { title: string; url: string }
 
-// ASSUMPTION: unverified (OpenAPI unavailable) — expense kind drives the item icon and pill
+// Derived from the backend accommodation / transport / other-expense types; drives the item icon and pill
 export type RouteExpenseKind =
   | 'car' | 'taxi' | 'rent' | 'plane' | 'train' | 'bus' | 'hotel' | 'apartment' | 'cottage'
   | 'hostel' | 'camping' | 'food' | 'ticket' | 'gear' | 'gift' | 'link' | 'phone' | 'cart'
@@ -76,9 +148,9 @@ export type RouteComment = {
   createdAt: string
 }
 
-export type RoutePhoto = { id: string; url: string; alt: string | null }
+export type RoutePhoto = { id: string; url: string; thumbUrl?: string; alt: string | null }
 
-export type RouteDifficulty = 'easy' | 'medium' | 'hard'
+export type RouteDifficulty = 'easy' | 'medium' | 'hard' | 'legendary'
 
 export type RouteRatingSummary = { avg: number; count: number }
 

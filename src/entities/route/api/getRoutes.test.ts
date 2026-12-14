@@ -52,7 +52,7 @@ describe('getRoutes', () => {
   it('sends zero-based page and size as query params', async () => {
     const seen: string[] = []
     server.use(
-      http.get(`${env.apiUrl}/routes`, ({ request }) => {
+      http.get(`${env.apiRootUrl}/routes`, ({ request }) => {
         seen.push(new URL(request.url).search)
         return HttpResponse.json({ content: [], page: 2, size: 4, totalElements: 0, totalPages: 0 })
       }),
@@ -60,17 +60,17 @@ describe('getRoutes', () => {
 
     await getRoutes({ page: 2, size: 4 })
 
-    expect(seen).toEqual(['?page=2&size=4'])
+    expect(seen).toEqual(['?page=2&size=4&sort=createdAt,desc'])
   })
 
   it('rejects when the server responds with an error', async () => {
-    server.use(http.get(`${env.apiUrl}/routes`, () => HttpResponse.json({ message: 'boom' }, { status: 500 })))
+    server.use(http.get(`${env.apiRootUrl}/routes`, () => HttpResponse.json({ message: 'boom' }, { status: 500 })))
 
     await expect(getRoutes()).rejects.toMatchObject({ response: { status: 500 } })
   })
 
   it('rejects when the network is unavailable', async () => {
-    server.use(http.get(`${env.apiUrl}/routes`, () => HttpResponse.error()))
+    server.use(http.get(`${env.apiRootUrl}/routes`, () => HttpResponse.error()))
 
     await expect(getRoutes()).rejects.toThrow()
   })

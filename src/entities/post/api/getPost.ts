@@ -1,10 +1,9 @@
-import { apiClient } from '@/shared/api'
+import { apiClient, getCityName } from '@/shared/api'
 import type { PageResponse } from '@/shared/api'
 import { env } from '@/shared/config'
 import type { RankScale } from '@/shared/lib/rankScale'
 import { toPostDto } from '../lib/toPostDto'
 import type { CommentDto, FeedCategory, FeedTab, PostDto, PostResponse } from '../model/types'
-import { getCityName } from './cityName'
 
 // What mapping a response needs besides the response itself
 export type PostContext = { scale: RankScale; language: string }

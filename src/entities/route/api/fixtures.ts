@@ -15,7 +15,7 @@ const guide: RouteAuthor = {
   username: 'aigerim',
   avatarUrl: null,
   role: 'guide',
-  rank: { level: 4, title: 'Explorer' },
+  rank: { level: 4 },
 }
 
 const traveler: RouteAuthor = {

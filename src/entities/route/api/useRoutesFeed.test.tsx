@@ -2,11 +2,11 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { act, renderHook, waitFor } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
 import type { ReactNode } from 'react'
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 import { env } from '@/shared/config'
 import { server } from '@/shared/api/mocks/server'
 import { routeFixtures } from './fixtures'
-import { routeHandlers } from './mocks'
+import { routeHandlers, routeResponseFixtures } from './mocks'
 import { routeKeys } from './routeKeys'
 import { ROUTES_PAGE_SIZE, useRoutesFeed } from './useRoutesFeed'
 
@@ -18,8 +18,12 @@ const createWrapper = () => {
 }
 
 describe('useRoutesFeed', () => {
-  it('paginates by 5 and stops at the last page', async () => {
+  // Tests that override /routes still need the rank scale, cities and route parts
+  beforeEach(() => {
     server.use(...routeHandlers)
+  })
+
+  it('paginates by 5 and stops at the last page', async () => {
     const { result } = renderHook(() => useRoutesFeed(), { wrapper: createWrapper() })
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
@@ -40,7 +44,7 @@ describe('useRoutesFeed', () => {
   it('requests zero-based pages of the feed page size', async () => {
     const requests: string[] = []
     server.use(
-      http.get(`${env.apiUrl}/routes`, ({ request }) => {
+      http.get(`${env.apiRootUrl}/routes`, ({ request }) => {
         requests.push(new URL(request.url).search)
         return HttpResponse.json({ content: [], page: 0, size: 5, totalElements: 0, totalPages: 0 })
       }),
@@ -49,12 +53,12 @@ describe('useRoutesFeed', () => {
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
 
-    expect(requests).toEqual(['?page=0&size=5'])
+    expect(requests).toEqual(['?page=0&size=5&sort=createdAt,desc'])
   })
 
   it('has no next page when the list is empty', async () => {
     server.use(
-      http.get(`${env.apiUrl}/routes`, () =>
+      http.get(`${env.apiRootUrl}/routes`, () =>
         HttpResponse.json({ content: [], page: 0, size: 5, totalElements: 0, totalPages: 0 }),
       ),
     )
@@ -67,9 +71,9 @@ describe('useRoutesFeed', () => {
   })
 
   it('has no next page when exactly one full page is returned', async () => {
-    const content = routeFixtures.slice(0, 5)
+    const content = routeResponseFixtures.slice(0, 5)
     server.use(
-      http.get(`${env.apiUrl}/routes`, () =>
+      http.get(`${env.apiRootUrl}/routes`, () =>
         HttpResponse.json({ content, page: 0, size: 5, totalElements: 5, totalPages: 1 }),
       ),
     )
@@ -82,7 +86,7 @@ describe('useRoutesFeed', () => {
   })
 
   it('reports an error when the first page fails', async () => {
-    server.use(http.get(`${env.apiUrl}/routes`, () => HttpResponse.json({ message: 'boom' }, { status: 500 })))
+    server.use(http.get(`${env.apiRootUrl}/routes`, () => HttpResponse.json({ message: 'boom' }, { status: 500 })))
     const { result } = renderHook(() => useRoutesFeed(), { wrapper: createWrapper() })
 
     await waitFor(() => expect(result.current.isError).toBe(true))
@@ -93,11 +97,11 @@ describe('useRoutesFeed', () => {
 
   it('keeps the loaded pages when a later page fails', async () => {
     server.use(
-      http.get(`${env.apiUrl}/routes`, ({ request }) => {
+      http.get(`${env.apiRootUrl}/routes`, ({ request }) => {
         const page = Number(new URL(request.url).searchParams.get('page'))
         if (page >= 1) return HttpResponse.json({ message: 'boom' }, { status: 500 })
         return HttpResponse.json({
-          content: routeFixtures.slice(0, 5),
+          content: routeResponseFixtures.slice(0, 5),
           page: 0,
           size: 5,
           totalElements: 8,
