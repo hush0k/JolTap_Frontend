@@ -177,6 +177,8 @@ export type RouteSummaryDto = {
   photos: RoutePhoto[]
   story: string | null
   budget: RouteBudget | null
+  // The list does not carry expenses (6 requests per route): they load on demand, see useRouteBudget
+  budgetDeferred?: boolean
   followersCount: number
   savesCount: number
   likesCount: number

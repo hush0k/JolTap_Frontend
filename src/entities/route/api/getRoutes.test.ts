@@ -5,7 +5,7 @@ import { server } from '@/shared/api/mocks/server'
 import { formatRouteDates } from '../lib/formatRoute'
 import { routeFixtures } from './fixtures'
 import { routeHandlers } from './mocks'
-import { getRoutes } from './getRoutes'
+import { getRouteBudget, getRoutes } from './getRoutes'
 
 beforeEach(() => {
   server.use(...routeHandlers)
@@ -73,6 +73,32 @@ describe('getRoutes', () => {
     server.use(http.get(`${env.apiRootUrl}/routes`, () => HttpResponse.error()))
 
     await expect(getRoutes()).rejects.toThrow()
+  })
+})
+
+describe('lazy budget', () => {
+  const names = { lodging: 'L', transport: 'T', food: 'F', tickets: 'K', other: 'O' }
+
+  it('does not request expenses for the list, only for getRouteBudget', async () => {
+    const seen: string[] = []
+    server.use(http.get(`${env.apiRootUrl}/routes/:id/:part`, ({ params }) => {
+      seen.push(String(params.part))
+      return HttpResponse.json([])
+    }))
+
+    const page = await getRoutes({ size: 1 })
+    expect(page.content[0]).toMatchObject({ budget: null, budgetDeferred: true })
+    expect(seen).toEqual(['media'])
+
+    await getRouteBudget('r1', 2, names)
+    expect(seen.slice(1).sort()).toEqual(['apartments', 'foods', 'others', 'tickets', 'transportations'])
+  })
+
+  it('builds the budget from the expense lists', async () => {
+    const full = routeFixtures.find((r) => r.budget)!
+    const budget = await getRouteBudget(full.id, full.participants, names)
+
+    expect(budget?.total).toBe(full.budget!.total)
   })
 })
 

@@ -2,6 +2,7 @@ import { useId, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MapPreview } from '@/shared/ui/MapPreview'
+import { useRouteBudget } from '../api/useRouteBudget'
 import { formatKm } from '../lib/formatRoute'
 import type { RouteSummaryDto } from '../model/types'
 import { RouteActions } from './RouteActions'
@@ -37,7 +38,8 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, class
   const headingId = useId()
   const moreId = useId()
 
-  const hasMore = route.budget !== null || route.stops.length > 0 || route.commentsCount > 0 || route.comments.length > 0
+  const { budget } = useRouteBudget(route, open)
+  const hasMore = route.budget !== null || route.budgetDeferred === true || route.stops.length > 0 || route.commentsCount > 0 || route.comments.length > 0
   const toggle = () => setOpen((v) => !v)
 
   const points = route.stops.map((s) => ({ id: s.id, label: s.name, lat: s.lat, lng: s.lng, kind: s.type }))
@@ -66,8 +68,8 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, class
       )}
       <RouteGallery photos={route.photos} onOpen={setPhotoIndex} />
       {route.story && <RouteStory story={route.story} />}
-      {route.budget ? (
-        <RouteBudget budget={route.budget} open={open} onToggle={toggle} controlsId={moreId} />
+      {route.budget || route.budgetDeferred ? (
+        <RouteBudget budget={budget} open={open} onToggle={toggle} controlsId={moreId} />
       ) : (
         hasMore && (
           <div className="flex justify-center">
@@ -78,7 +80,7 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, class
       <div id={moreId} hidden={!open} className="flex flex-col gap-4">
         {open && (
           <>
-            {route.budget && <RouteBreakdown budget={route.budget} days={route.durationDays} />}
+            {budget && <RouteBreakdown budget={budget} days={route.durationDays} />}
             <RoutePoints stops={route.stops} distanceKm={route.distanceKm} />
             <RouteRating value={rating} onChange={setRating} />
             <RouteComments

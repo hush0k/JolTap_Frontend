@@ -2,8 +2,9 @@ import { apiClient, getCityName } from '@/shared/api'
 import type { PageResponse } from '@/shared/api'
 import { env } from '@/shared/config'
 import { toRouteDto, type RouteContext } from '../lib/toRouteDto'
+import { toBudget, type BudgetCategoryId } from '../lib/routeBudget'
 import type {
-  ApartmentResponse, FoodResponse, OtherResponse, RouteMediaResponse, RouteParts, RouteResponse,
+  ApartmentResponse, FoodResponse, OtherResponse, RouteBudget, RouteMediaResponse, RouteResponse,
   RouteSummaryDto, TicketResponse, TransportationResponse,
 } from '../model/types'
 
@@ -16,34 +17,33 @@ export type GetRoutesParams = {
 export type RoutesContext = Omit<RouteContext, 'region'> & { language: string }
 
 const root = { baseURL: env.apiRootUrl }
-const defaultContext: RoutesContext = {
-  scale: [],
-  language: 'ru',
-  categoryNames: { lodging: 'Lodging', transport: 'Transport', food: 'Food', tickets: 'Tickets', other: 'Other' },
-}
+const defaultContext: RoutesContext = { scale: [], language: 'ru' }
 
 const list = async <T>(routeId: string, path: string): Promise<T[]> =>
   (await apiClient.get<T[]>(`/routes/${encodeURIComponent(routeId)}/${path}`, root)).data
 
-// The backend keeps photos and every kind of expense on its own endpoint: one request each
-async function getRouteParts(routeId: string): Promise<RouteParts> {
-  const [media, apartments, foods, transportations, tickets, others] = await Promise.all([
-    list<RouteMediaResponse>(routeId, 'media'),
+// The backend keeps every kind of expense on its own endpoint: one request each, so the list does not load them
+export async function getRouteBudget(
+  routeId: string,
+  people: number,
+  names: Record<BudgetCategoryId, string>,
+): Promise<RouteBudget | null> {
+  const [apartments, foods, transportations, tickets, others] = await Promise.all([
     list<ApartmentResponse>(routeId, 'apartments'),
     list<FoodResponse>(routeId, 'foods'),
     list<TransportationResponse>(routeId, 'transportations'),
     list<TicketResponse>(routeId, 'tickets'),
     list<OtherResponse>(routeId, 'others'),
   ])
-  return { media, apartments, foods, transportations, tickets, others }
+  return toBudget({ media: [], apartments, foods, transportations, tickets, others }, people, names)
 }
 
 async function toDto(route: RouteResponse, { language, ...context }: RoutesContext): Promise<RouteSummaryDto> {
-  const [parts, region] = await Promise.all([
-    getRouteParts(route.id),
+  const [media, region] = await Promise.all([
+    list<RouteMediaResponse>(route.id, 'media'),
     route.cityId ? getCityName(route.cityId, language) : null,
   ])
-  return toRouteDto(route, parts, { ...context, region })
+  return toRouteDto(route, media, { ...context, region })
 }
 
 export async function getRoutes(

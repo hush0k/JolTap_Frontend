@@ -1,14 +1,11 @@
 import { levelOfRank, type RankScale } from '@/shared/lib/rankScale'
 import type { UserBriefDto } from '@/shared/api'
-import type { RouteAuthor, RouteDates, RouteDifficulty, RouteParts, RouteResponse, RouteSummaryDto } from '../model/types'
-import { toBudget, type BudgetCategoryId } from './routeBudget'
+import type { RouteAuthor, RouteDates, RouteDifficulty, RouteMediaResponse, RouteResponse, RouteSummaryDto } from '../model/types'
 import { pathToStops } from './routePath'
 
 // What mapping a route needs besides the backend data
 export type RouteContext = {
   scale: RankScale
-  // Translated names of the budget categories
-  categoryNames: Record<BudgetCategoryId, string>
   // City name of the route (the route only has an id)
   region: string | null
 }
@@ -34,7 +31,8 @@ function durationDays({ start, end }: RouteDates | { start: string; end: string 
   return Number.isFinite(days) && days > 0 ? days : 1
 }
 
-export function toRouteDto(route: RouteResponse, parts: RouteParts, context: RouteContext): RouteSummaryDto {
+// Expenses are not part of the list: the budget loads on demand (see getRouteBudget)
+export function toRouteDto(route: RouteResponse, media: RouteMediaResponse[], context: RouteContext): RouteSummaryDto {
   const dates = route.startedAt && route.endedAt ? { start: route.startedAt, end: route.endedAt } : null
   const people = route.travelersCount ?? 1
   return {
@@ -50,11 +48,12 @@ export function toRouteDto(route: RouteResponse, parts: RouteParts, context: Rou
     participants: people,
     distanceKm: route.distanceKilometers ?? 0,
     stops: pathToStops(route.id, route.path),
-    photos: [...parts.media]
+    photos: [...media]
       .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
       .map((m) => ({ id: m.id, url: m.fullUrl, thumbUrl: m.thumbUrl, alt: null })),
     story: route.description,
-    budget: toBudget(parts, people, context.categoryNames),
+    budget: null,
+    budgetDeferred: true,
     followersCount: route.followersCount ?? 0,
     savesCount: route.savesCount ?? 0,
     likesCount: route.likesCount ?? 0,
