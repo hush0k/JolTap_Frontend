@@ -1,5 +1,8 @@
 {
   "profilePage": {
-    "title": "Profile"
+    "tabsLabel": "Profile sections",
+    "tabs": {
+      "overview": "Overview"
+    }
   }
 }

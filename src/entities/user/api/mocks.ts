@@ -3,7 +3,7 @@ import { env } from '@/shared/config'
 import { buildRankScale } from '@/shared/lib/rankScale'
 import { rankHandlers, rankResponseFixtures } from '@/shared/api/mocks/rankMocks'
 import { toUserDto } from '../lib/toUserDto'
-import type { ProfileExtraDto, UserCounts, UserDto, UserResponse } from '../model/types'
+import type { ProfileExtraDto, ProfileOverviewDto, UserCounts, UserDto, UserResponse } from '../model/types'
 
 const user = (id: string, nickname: string, firstName: string | null, rankIndex: number | null, exp: number) => ({
   id, nickname, firstName, lastName: null, dateOfBirth: null,
@@ -58,6 +58,23 @@ export const userHandlers = [
       archetype: { name: 'Первопроходец', hint: 'Любит новые маршруты' },
       savedCount: 48,
     } satisfies ProfileExtraDto),
+  ),
+  http.get(`${root}/users/:id/overview-extra`, () =>
+    HttpResponse.json({
+      countries: [
+        { code: 'KZ', name: 'Казахстан' }, { code: 'KG', name: 'Кыргызстан' }, { code: 'UZ', name: 'Узбекистан' },
+        { code: 'GE', name: 'Грузия' }, { code: 'TR', name: 'Турция' }, { code: 'AM', name: 'Армения' }, { code: 'AZ', name: 'Азербайджан' },
+      ],
+      countriesTotal: 195,
+      kmTotal: 4820,
+      daysTotal: 63,
+      routesTotal: 12,
+      activity: [
+        { year: 2026, daysByMonth: [2, 0, 4, 6, 9, 12, 8, 10, 7, 3, 2, 0] },
+        { year: 2025, daysByMonth: [0, 1, 0, 3, 5, 8, 11, 9, 4, 2, 0, 1] },
+      ],
+      likesReceived: 2400,
+    } satisfies ProfileOverviewDto),
   ),
   http.get(`${root}/followers/:id`, ({ params }) =>
     HttpResponse.json({ followersList: page(counts[params.id as string]?.followersCount ?? 0) }),

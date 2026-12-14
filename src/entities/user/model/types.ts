@@ -30,6 +30,18 @@ export type ProfileExtraDto = {
   savedCount: number
 }
 
+// NOT IN BACKEND YET (profile overview tab): mock-only, like ProfileExtraDto
+export type ProfileOverviewDto = {
+  countries: { code: string; name: string }[]
+  countriesTotal: number
+  kmTotal: number
+  daysTotal: number
+  routesTotal: number
+  // Days on the road per month (12 values), per year
+  activity: { year: number; daysByMonth: number[] }[]
+  likesReceived: number
+}
+
 // Counters the backend has no field for: taken from the total of the related lists
 export type UserCounts = { followersCount: number; followingCount: number; routesCount: number }
 

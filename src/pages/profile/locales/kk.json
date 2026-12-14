@@ -1,5 +1,8 @@
 {
   "profilePage": {
-    "title": "Профиль"
+    "tabsLabel": "Профиль бөлімдері",
+    "tabs": {
+      "overview": "Шолу"
+    }
   }
 }
