@@ -23,7 +23,7 @@ function RankCard({ user }: { user: UserDto }) {
   if (!rank && !extra) return null
 
   return (
-    <section className="flex w-full flex-col gap-4 rounded-md border border-hairline p-5">
+    <section className="col-span-2 flex w-full flex-col gap-4 rounded-md border border-hairline p-5">
       {rank && (
         <div className="flex items-center gap-4">
           <span aria-hidden className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-active-bg text-primary">
@@ -85,10 +85,10 @@ function Stats({ user }: { user: UserDto }) {
     { key: 'following', value: user.followingCount },
   ] as const
   return (
-    <dl className="grid grid-cols-3 gap-2 rounded-md border border-hairline p-4 text-center">
+    <dl className="col-start-2 row-start-1 grid grid-cols-3 gap-1 text-center lg:gap-2 lg:rounded-md lg:border lg:border-hairline lg:p-4">
       {items.map(({ key, value }) => (
         <div key={key} className="flex flex-col gap-0.5">
-          <dd className="order-first text-page-title font-bold text-ink">{value === null ? '—' : format.format(value)}</dd>
+          <dd className="order-first text-card-title font-bold text-ink lg:text-page-title">{value === null ? '—' : format.format(value)}</dd>
           <dt className="text-counter text-ink-muted">{t(`profileHeader.${key}`)}</dt>
         </div>
       ))}
@@ -132,10 +132,19 @@ export function ProfileHeader({ userId }: { userId?: string }) {
   const name = displayNameOf(user)
   const following = follow.isFollowing(user.id)
   return (
-    <section className="flex flex-col gap-6 rounded-lg bg-card p-5 lg:flex-row lg:p-6" aria-label={t('profileHeader.label')}>
-      <div className="flex min-w-0 flex-1 flex-col gap-4 sm:flex-row sm:gap-6">
-        <Avatar src={user.avatarUrl ?? undefined} alt={name} size={112} className="shrink-0" />
-        <div className="flex min-w-0 flex-1 flex-col gap-2">
+    // Mobile: avatar and stats in one row, info and buttons below (the wrappers are `contents` so they join the grid); from lg two columns
+    <section
+      className="grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-4 rounded-lg bg-card p-4 lg:flex lg:flex-row lg:items-stretch lg:gap-6 lg:p-6"
+      aria-label={t('profileHeader.label')}
+    >
+      <div className="contents lg:flex lg:min-w-0 lg:flex-1 lg:gap-6">
+        <div className="lg:hidden">
+          <Avatar src={user.avatarUrl ?? undefined} alt={name} size={80} />
+        </div>
+        <div className="hidden lg:block">
+          <Avatar src={user.avatarUrl ?? undefined} alt={name} size={112} className="shrink-0" />
+        </div>
+        <div className="col-span-2 row-start-2 flex min-w-0 flex-1 flex-col gap-2">
           <div>
             <h1 className="truncate text-page-title font-bold text-ink">{name}</h1>
             <p className="text-body text-ink-muted">@{user.username}</p>
@@ -147,11 +156,12 @@ export function ProfileHeader({ userId }: { userId?: string }) {
             </p>
           )}
           {extra?.bio && <p className="text-body text-ink">{extra.bio}</p>}
-          <div className="mt-1 flex flex-wrap gap-2">
+          <div className="mt-1 flex gap-2 lg:flex-wrap">
             {!isOwn && (
               <Button
                 size="sm"
                 fit="fit"
+                className="flex-1 lg:flex-none"
                 disabled={following || !follow.isReady}
                 variant={following ? 'outline' : 'primary'}
                 onClick={() => follow.follow(user.id)}
@@ -161,17 +171,17 @@ export function ProfileHeader({ userId }: { userId?: string }) {
               </Button>
             )}
             {isOwn && env.useMocks && (
-              <Button variant="outline" size="sm" fit="fit" iconLeft={<Pencil aria-hidden size={16} />}>
+              <Button variant="outline" size="sm" fit="fit" className="flex-1 lg:flex-none" iconLeft={<Pencil aria-hidden size={16} />}>
                 {t('profileHeader.edit')}
               </Button>
             )}
-            <Button variant="outline" size="sm" fit="fit" onClick={share} iconLeft={<Share2 aria-hidden size={16} />}>
+            <Button variant="outline" size="sm" fit="fit" className="flex-1 lg:flex-none" onClick={share} iconLeft={<Share2 aria-hidden size={16} />}>
               {copied ? t('profileHeader.copied') : t('profileHeader.share')}
             </Button>
           </div>
         </div>
       </div>
-      <div className="flex w-full flex-col gap-4 lg:w-90 lg:shrink-0">
+      <div className="contents lg:flex lg:w-90 lg:shrink-0 lg:flex-col lg:gap-4">
         <Stats user={user} />
         <RankCard user={user} />
       </div>
