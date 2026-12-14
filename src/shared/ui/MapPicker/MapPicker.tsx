@@ -49,9 +49,10 @@ export function MapPicker({ points, onPick, onMove, ariaLabel, className = "" }:
         const map = new maplibregl.Map({ container: host.current, style: MAP_STYLE_URL, center: [68, 48], zoom: 3, attributionControl: { compact: true } })
         mapRef.current = map
         map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right")
+        map.on("error", (e) => console.error("[MapPicker]", e.error))
         map.on("click", (e) => handlers.current.onPick(e.lngLat.lat, e.lngLat.lng))
         map.on("load", () => {
-            map.addSource(SOURCE, { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [] } } })
+            map.addSource(SOURCE, { type: "geojson", data: { type: "FeatureCollection", features: [] } })
             map.addLayer({
                 id: SOURCE,
                 type: "line",
@@ -73,11 +74,12 @@ export function MapPicker({ points, onPick, onMove, ariaLabel, className = "" }:
     useEffect(() => {
         const map = mapRef.current
         if (!map || !ready) return
-        ;(map.getSource(SOURCE) as maplibregl.GeoJSONSource).setData({
-            type: "Feature",
-            properties: {},
-            geometry: { type: "LineString", coordinates: toCoords(points) },
-        })
+        // A line needs two points; with fewer the source stays empty
+        ;(map.getSource(SOURCE) as maplibregl.GeoJSONSource).setData(
+            points.length > 1
+                ? { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: toCoords(points) } }
+                : { type: "FeatureCollection", features: [] },
+        )
         for (const marker of markers.current) marker.remove()
         markers.current = points.map((p, i) => {
             const element = document.createElement("div")
