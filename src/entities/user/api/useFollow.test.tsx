@@ -8,16 +8,28 @@ import { setMockSession } from '@/shared/api'
 import { server } from '@/shared/api/mocks/server'
 import { userHandlers } from '@/entities/user/mocks'
 import { followUser } from './follow'
+import type { UserProfile } from './getUser'
 import { useFollow } from './useFollow'
+import { userKeys } from './useUser'
 
-const wrapper = ({ children }: { children: ReactNode }) => (
-  <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>{children}</QueryClientProvider>
-)
+const profile = (id: string, followersCount: number, followingCount: number) =>
+  ({ user: { id }, counts: { followersCount, followingCount, routesCount: 0 } }) as UserProfile
 
-const ready = async () => {
+// Both profiles are cached, as when the signed-in user (u1) looks at someone's page; the mock server remembers who u1 followed, so each test takes a new target
+const setup = async (target: string) => {
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  queryClient.setQueryData(userKeys.detail(target), profile(target, 10, 3))
+  queryClient.setQueryData(userKeys.me, profile('u1', 5, 7))
+  const wrapper = ({ children }: { children: ReactNode }) => (
+    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+  )
   const hook = renderHook(() => useFollow(), { wrapper })
   await waitFor(() => expect(hook.result.current.isReady).toBe(true))
-  return hook
+  const counts = () => ({
+    followers: queryClient.getQueryData<UserProfile>(userKeys.detail(target))?.counts.followersCount,
+    following: queryClient.getQueryData<UserProfile>(userKeys.me)?.counts.followingCount,
+  })
+  return { ...hook, counts }
 }
 
 describe('useFollow', () => {
@@ -26,23 +38,23 @@ describe('useFollow', () => {
     server.use(...userHandlers)
   })
 
-  it('marks the user as followed right away and keeps it after the refetch', async () => {
-    const { result } = await ready()
+  it('marks the user as followed and bumps both counters on the client', async () => {
+    const { result, counts } = await setup('u2')
     act(() => result.current.follow('u2'))
     await waitFor(() => expect(result.current.isFollowing('u2')).toBe(true))
-    await new Promise((resolve) => setTimeout(resolve, 50))
-    expect(result.current.isFollowing('u2')).toBe(true)
+    expect(counts()).toEqual({ followers: 11, following: 8 })
+  })
+
+  it('rolls back the state and the counters when the request fails', async () => {
+    server.use(http.post(`${env.apiRootUrl}/followers`, () => HttpResponse.json({}, { status: 500 })))
+    const { result, counts } = await setup('u3')
+    act(() => result.current.follow('u3'))
+    await waitFor(() => expect(result.current.isFollowing('u3')).toBe(false))
+    expect(counts()).toEqual({ followers: 10, following: 7 })
   })
 
   it('treats 409 (already following) as success', async () => {
     server.use(http.post(`${env.apiRootUrl}/followers`, () => HttpResponse.json({}, { status: 409 })))
     await expect(followUser('u3')).resolves.toBeUndefined()
-  })
-
-  it('rolls back when the request fails', async () => {
-    server.use(http.post(`${env.apiRootUrl}/followers`, () => HttpResponse.json({}, { status: 500 })))
-    const { result } = await ready()
-    act(() => result.current.follow('u4'))
-    await waitFor(() => expect(result.current.isFollowing('u4')).toBe(false))
   })
 })
