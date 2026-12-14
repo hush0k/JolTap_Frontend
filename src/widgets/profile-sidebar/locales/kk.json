@@ -1,0 +1,14 @@
+{
+  "profileSidebar": {
+    "label": "Профиль бөлімдері",
+    "navLabel": "Менің профилім",
+    "rating": "Рейтинг",
+    "place": "{{place}}-орын",
+    "achievements": "Жетістіктер",
+    "achievementsCount": "{{total}} ішінен {{done}}",
+    "archetype": "Архетип",
+    "routes": "Менің маршруттарым",
+    "saved": "Сақталғандар",
+    "settings": "Баптаулар"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "profileSidebar": {
+    "label": "Разделы профиля",
+    "navLabel": "Мой профиль",
+    "rating": "Рейтинг",
+    "place": "{{place}} место",
+    "achievements": "Достижения",
+    "achievementsCount": "{{done}} из {{total}}",
+    "archetype": "Архетип",
+    "routes": "Мои маршруты",
+    "saved": "Сохранённое",
+    "settings": "Настройки"
+  }
+}

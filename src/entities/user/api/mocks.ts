@@ -3,7 +3,7 @@ import { env } from '@/shared/config'
 import { buildRankScale } from '@/shared/lib/rankScale'
 import { rankHandlers, rankResponseFixtures } from '@/shared/api/mocks/rankMocks'
 import { toUserDto } from '../lib/toUserDto'
-import type { UserCounts, UserDto, UserResponse } from '../model/types'
+import type { ProfileExtraDto, UserCounts, UserDto, UserResponse } from '../model/types'
 
 const user = (id: string, nickname: string, firstName: string | null, rankIndex: number | null, exp: number) => ({
   id, nickname, firstName, lastName: null, dateOfBirth: null,
@@ -49,6 +49,16 @@ export const userHandlers = [
     if (!found) return HttpResponse.json({ message: 'User not found' }, { status: 404 })
     return HttpResponse.json(found)
   }),
+  http.get(`${root}/users/:id/profile-extra`, () =>
+    HttpResponse.json({
+      bio: 'Собираю маршруты по горам и озёрам. Люблю походы на выходные и рассветы на перевалах.',
+      ratingPlace: 12,
+      achievementsDone: 9,
+      achievementsTotal: 18,
+      archetype: { name: 'Первопроходец', hint: 'Любит новые маршруты' },
+      savedCount: 48,
+    } satisfies ProfileExtraDto),
+  ),
   http.get(`${root}/followers/:id`, ({ params }) =>
     HttpResponse.json({ followersList: page(counts[params.id as string]?.followersCount ?? 0) }),
   ),

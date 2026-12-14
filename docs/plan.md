@@ -89,6 +89,11 @@ P2 (feed) закрыт (9d7dcad): Feed.test через публичный API, p
 - Фото: форма хранит файлы локально (`entities/media/ImagePicker`), после создания шлёт multipart `files` на `POST /api/post/{id}/images` и `POST /api/routes/{id}/media` (`uploadImages`); сжатие делает бэк. Повторная отправка не дублирует пост/маршрут.
 - Долг: браузерная проверка 375/1440 не сделана (по правилам делает пользователь); точки маршрута вводятся списком lat/lng, без карты; docs/DESIGN.md не дополнен разделом про форму создания; id стран и городов в `register` переведены на UUID (общий entities/location).
 
+## Профиль (ветка `sis`, макеты: 4 скрина от пользователя — Обзор, Достижения, Публикации-сетка, Публикации-список)
+- [x] entities/user `useProfileExtra` (mock-only `GET /users/{id}/profile-extra`: bio, место в рейтинге, достижения N из M, архетип, сохранённое) + `widgets/profile-sidebar` + `widgets/profile-header` + `pages/profile` (`/profile/:tab?`). Правило: чего нет на бэке — только при `env.useMocks` (в проде всегда false), в проде блоки скрыты.
+- [ ] Вкладки: Обзор (Путешествия: карта точек, страны, км/дни/маршруты; Активность по годам; Сообщество), Достижения (лента по месяцам), Публикации (сетка плиток + режим списка PostCard/RouteCard); `Tabs` в page, роут `/profile/:tab`.
+- Долг: в шапке только город (страну не показываем), «Редактировать» без страницы (только с моками), «Поделиться» копирует ссылку; достижения/архетип есть на бэке (UserAchievement, UserArchetype), пока на моках.
+
 ## Следующая задача (передача после /clear): сверка entity с реальным бэкендом (shareRoute)
 Бэкенд: `~/Documents/Projects/TravelApp/shareRoute` (контроллеры `src/main/java/com/hush0k/shareRoute/**`). Пути: auth `/api/v1/auth/*`, остальное `/api/<name>` (baseURL `env.apiRootUrl`), посты `/api/post`. Подход: слайс хранит тип бэка (`*Response`), UI-модель собирается мапперами в `lib/`, компоненты не трогаем; чего нет на бэке, остаётся опциональным.
 Порядок: rank, user, location, media, post, route; один коммит на сущность.

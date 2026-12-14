@@ -1,0 +1,14 @@
+{
+  "profileHeader": {
+    "label": "Профиль",
+    "edit": "Редактировать",
+    "share": "Поделиться",
+    "copied": "Ссылка скопирована",
+    "level": "УР. {{level}} / {{max}}",
+    "progress": "Прогресс ранга",
+    "points": "{{xp}} / {{next}} очков",
+    "untilRank": "До «{{name}}»: {{xp}}",
+    "maxLevel": "Достигнут высший ранг",
+    "archetype": "Архетип"
+  }
+}

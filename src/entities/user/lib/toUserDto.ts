@@ -9,6 +9,7 @@ export function toUserDto(user: UserResponse, counts: UserCounts, scale: RankSca
     username: user.nickname,
     displayName: displayName || null,
     avatarUrl: user.avatar,
+    cityId: user.cityId,
     // The rank name is not taken from the backend: it comes from i18n by level
     rank: level ? { level } : null,
     rankProgress: pointsToNextRank(user.exp, user.rankId, scale),

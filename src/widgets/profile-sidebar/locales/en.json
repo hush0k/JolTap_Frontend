@@ -1,0 +1,14 @@
+{
+  "profileSidebar": {
+    "label": "Profile sections",
+    "navLabel": "My profile",
+    "rating": "Rating",
+    "place": "Place {{place}}",
+    "achievements": "Achievements",
+    "achievementsCount": "{{done}} of {{total}}",
+    "archetype": "Archetype",
+    "routes": "My routes",
+    "saved": "Saved",
+    "settings": "Settings"
+  }
+}

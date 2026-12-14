@@ -19,6 +19,17 @@ export type UserResponse = {
   updatedAt: string
 }
 
+// NOT IN BACKEND YET (profile screen): taken from a mock endpoint, hidden when absent
+export type ProfileExtraDto = {
+  bio: string | null
+  // Place in the global rating
+  ratingPlace: number
+  achievementsDone: number
+  achievementsTotal: number
+  archetype: { name: string; hint: string }
+  savedCount: number
+}
+
 // Counters the backend has no field for: taken from the total of the related lists
 export type UserCounts = { followersCount: number; followingCount: number; routesCount: number }
 
@@ -28,6 +39,7 @@ export type UserDto = {
   username: string
   displayName: string | null
   avatarUrl: string | null
+  cityId?: string | null
   // null until the user earns their first rank
   rank: { level: RankLevel } | null
   followersCount: number

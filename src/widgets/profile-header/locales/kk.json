@@ -1,0 +1,14 @@
+{
+  "profileHeader": {
+    "label": "Профиль",
+    "edit": "Өңдеу",
+    "share": "Бөлісу",
+    "copied": "Сілтеме көшірілді",
+    "level": "ДЕҢГ. {{level}} / {{max}}",
+    "progress": "Дәреже барысы",
+    "points": "{{xp}} / {{next}} ұпай",
+    "untilRank": "«{{name}}» дейін: {{xp}}",
+    "maxLevel": "Ең жоғары дәрежеге жеттіңіз",
+    "archetype": "Архетип"
+  }
+}
