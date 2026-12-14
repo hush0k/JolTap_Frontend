@@ -14,7 +14,10 @@ const csp = [
   "style-src 'self' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data: blob:",
-  "connect-src 'self'",
+  // Карта и поиск мест: MapTiler (стиль, тайлы, шрифты, геокодер); воркер MapLibre — blob
+  "connect-src 'self' https://api.maptiler.com",
+  "worker-src 'self' blob:",
+  "child-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -34,6 +37,10 @@ function contentSecurityPolicy(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(), contentSecurityPolicy()],
+  // Воркер maplibre-gl подключён через new URL(..., import.meta.url): предсборка Vite его ломает
+  optimizeDeps: {
+    exclude: ['maplibre-gl'],
+  },
   server: {
       port: 7777,
       strictPort: true,
