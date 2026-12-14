@@ -148,7 +148,7 @@ function gatePosts(match: (params: URLSearchParams) => boolean) {
     release = resolve
   })
   server.use(
-    http.get(`${env.apiUrl}/posts`, async ({ request }) => {
+    http.get(`${env.apiRootUrl}/post`, async ({ request }) => {
       if (!match(new URL(request.url).searchParams)) return undefined
       await gate
       return undefined
@@ -346,7 +346,7 @@ describe('Feed', () => {
 
   it('shows the empty state for a filter with no posts and recovers on reset', async () => {
     server.use(
-      http.get(`${env.apiUrl}/posts`, ({ request }) =>
+      http.get(`${env.apiRootUrl}/post`, ({ request }) =>
         new URL(request.url).searchParams.get('category') ? emptyPage() : undefined,
       ),
     )
@@ -371,7 +371,7 @@ describe('Feed', () => {
   })
 
   it('shows the empty state', async () => {
-    server.use(http.get(`${env.apiUrl}/posts`, () => emptyPage()))
+    server.use(http.get(`${env.apiRootUrl}/post`, () => emptyPage()))
     renderFeed()
     expect(await screen.findByText('Nothing here yet')).toBeInTheDocument()
     expect(screen.queryByText(/You have seen it all/)).toBeNull()
@@ -379,7 +379,7 @@ describe('Feed', () => {
 
   it('shows an error and recovers on retry', async () => {
     const user = userEvent.setup()
-    server.use(http.get(`${env.apiUrl}/posts`, () => HttpResponse.json({ message: 'boom' }, { status: 500 })))
+    server.use(http.get(`${env.apiRootUrl}/post`, () => HttpResponse.json({ message: 'boom' }, { status: 500 })))
     renderFeed()
     expect(await screen.findByRole('alert')).toHaveTextContent('Could not load the feed')
 
@@ -416,7 +416,7 @@ describe('Feed', () => {
     const pageRequests: string[] = []
     const release = gatePosts((params) => params.get('page') === '1')
     server.use(
-      http.get(`${env.apiUrl}/posts`, ({ request }) => {
+      http.get(`${env.apiRootUrl}/post`, ({ request }) => {
         const page = new URL(request.url).searchParams.get('page')
         if (page === '1') pageRequests.push(page)
         return undefined
@@ -436,7 +436,7 @@ describe('Feed', () => {
   it('keeps the posts when page 2 fails and retries from Load more', async () => {
     let fail = true
     server.use(
-      http.get(`${env.apiUrl}/posts`, ({ request }) => {
+      http.get(`${env.apiRootUrl}/post`, ({ request }) => {
         const page = new URL(request.url).searchParams.get('page')
         return page === '1' && fail ? HttpResponse.json({ message: 'boom' }, { status: 500 }) : undefined
       }),
@@ -460,7 +460,7 @@ describe('Feed', () => {
   it('stops auto-loading after a failed page and leaves Load more as a manual retry', async () => {
     let pageRequests = 0
     server.use(
-      http.get(`${env.apiUrl}/posts`, ({ request }) => {
+      http.get(`${env.apiRootUrl}/post`, ({ request }) => {
         if (new URL(request.url).searchParams.get('page') !== '1') return undefined
         pageRequests += 1
         return HttpResponse.json({ message: 'boom' }, { status: 500 })
@@ -810,7 +810,7 @@ describe('Feed route placement', () => {
   })
 
   it('shows no route card when the post feed is empty, even with routes loaded', async () => {
-    server.use(http.get(`${env.apiUrl}/posts`, () => emptyPage()))
+    server.use(http.get(`${env.apiRootUrl}/post`, () => emptyPage()))
     renderFeed()
     expect(await screen.findByText('Nothing here yet')).toBeInTheDocument()
     await waitFor(() => expect(routePages).toContain('0'))
@@ -818,7 +818,7 @@ describe('Feed route placement', () => {
   })
 
   it('does not request more routes when the post feed is empty', async () => {
-    server.use(http.get(`${env.apiUrl}/posts`, () => emptyPage()))
+    server.use(http.get(`${env.apiRootUrl}/post`, () => emptyPage()))
     renderFeed()
     expect(await screen.findByText('Nothing here yet')).toBeInTheDocument()
     await waitFor(() => expect(routePages).toContain('0'))

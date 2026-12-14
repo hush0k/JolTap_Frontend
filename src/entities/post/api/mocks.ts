@@ -1,8 +1,9 @@
 import { http, HttpResponse } from 'msw'
 import type { PageResponse } from '@/shared/api'
+import { rankHandlers, rankResponseFixtures } from '@/shared/api/mocks/rankMocks'
 import { env } from '@/shared/config'
 import { FEED_CATEGORIES, FEED_TABS } from '../model/types'
-import type { CommentDto, FeedCategory, FeedTab, PostAuthor, PostDto, PostImage } from '../model/types'
+import type { CommentDto, FeedCategory, FeedTab, PostAuthor, PostDto, PostImage, PostResponse } from '../model/types'
 
 const authors: PostAuthor[] = [
   {
@@ -10,14 +11,14 @@ const authors: PostAuthor[] = [
     username: 'aigerim',
     displayName: 'Aigerim Sadykova',
     avatarUrl: null,
-    rank: { level: 4, title: 'Explorer' },
+    rank: { level: 4 },
   },
   {
     id: 'u2',
     username: 'nomad_dan',
     displayName: null,
     avatarUrl: null,
-    rank: { level: 1, title: 'Newcomer' },
+    rank: { level: 1 },
   },
 ]
 
@@ -135,11 +136,42 @@ export function feedFor(tab: FeedTab, filters: readonly FeedCategory[]): PostDto
     .map((item) => item.post)
 }
 
-const base = env.apiUrl
+const root = env.apiRootUrl
+
+const CITY_PREFIX = 'city:'
+
+// Back to what the backend returns: the location becomes a city id that the translation handler resolves
+function toPostResponse(post: PostDto): PostResponse {
+  const [firstName, ...rest] = (post.author.displayName ?? '').split(' ')
+  return {
+    id: post.id,
+    user: {
+      id: post.author.id,
+      nickname: post.author.username,
+      firstName: firstName || null,
+      lastName: rest.join(' ') || null,
+      avatar: post.author.avatarUrl,
+      rankId: rankResponseFixtures[post.author.rank.level - 1].id,
+    },
+    countryId: 'country-mock',
+    cityId: `${CITY_PREFIX}${post.location ?? ''}`,
+    content: post.text,
+    imgUrls: post.images.map((image) => image.url),
+    imgThumbUrls: post.images.map((image) => image.url),
+    sharedCount: 0,
+    exp: 0,
+    createdAt: post.createdAt,
+    updatedAt: post.createdAt,
+    likesCount: post.likesCount,
+    commentsCount: post.commentsCount,
+    likedByMe: post.likedByMe,
+    savedByMe: post.savedByMe,
+  }
+}
 
 const commenters: PostAuthor[] = [
-  { id: 'u3', username: 'madina_k', displayName: 'Мадина К.', avatarUrl: null, rank: { level: 2, title: 'Traveler' } },
-  { id: 'u4', username: 'timur_b', displayName: 'Тимур Б.', avatarUrl: null, rank: { level: 1, title: 'Newcomer' } },
+  { id: 'u3', username: 'madina_k', displayName: 'Мадина К.', avatarUrl: null, rank: { level: 2 } },
+  { id: 'u4', username: 'timur_b', displayName: 'Тимур Б.', avatarUrl: null, rank: { level: 1 } },
 ]
 
 const commentFixtures: CommentDto[] = [
@@ -148,7 +180,15 @@ const commentFixtures: CommentDto[] = [
 ]
 
 export const postHandlers = [
-  http.get(`${base}/posts`, ({ request }) => {
+  // The post mapper needs the rank scale
+  ...rankHandlers,
+  // Posts only know the city id; this serves the name back
+  http.get(`${root}/cities/:cityId/translations/:language`, ({ params }) => {
+    const name = String(params.cityId).slice(CITY_PREFIX.length)
+    if (!name) return HttpResponse.json({ message: 'City not found' }, { status: 404 })
+    return HttpResponse.json({ name })
+  }),
+  http.get(`${root}/post`, ({ request }) => {
     const url = new URL(request.url)
     const page = Number(url.searchParams.get('page') ?? 0)
     const size = Number(url.searchParams.get('size') ?? 10)
@@ -161,8 +201,8 @@ export const postHandlers = [
     // Only unknown categories were requested: nothing can match
     else if (requested.length > 0 && categories.length === 0) source = []
     else source = feedFor(tab ?? 'for-you', categories)
-    const body: PageResponse<PostDto> = {
-      content: source.slice(page * size, page * size + size),
+    const body: PageResponse<PostResponse> = {
+      content: source.slice(page * size, page * size + size).map(toPostResponse),
       page,
       size,
       totalElements: source.length,
@@ -170,14 +210,14 @@ export const postHandlers = [
     }
     return HttpResponse.json(body)
   }),
-  http.get(`${base}/posts/:id/comments`, ({ params }) => {
+  http.get(`${root}/post/:id/comments`, ({ params }) => {
     const post = postFixtures.find((p) => p.id === params.id)
     if (!post) return HttpResponse.json({ message: 'Post not found' }, { status: 404 })
     return HttpResponse.json(post.commentsCount > 0 ? commentFixtures : [])
   }),
-  http.get(`${base}/posts/:id`, ({ params }) => {
+  http.get(`${root}/post/:id`, ({ params }) => {
     const post = postFixtures.find((p) => p.id === params.id)
     if (!post) return HttpResponse.json({ message: 'Post not found' }, { status: 404 })
-    return HttpResponse.json(post)
+    return HttpResponse.json(toPostResponse(post))
   }),
 ]

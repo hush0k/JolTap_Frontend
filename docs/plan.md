@@ -93,7 +93,9 @@ P2 (feed) закрыт (9d7dcad): Feed.test через публичный API, p
 Бэкенд: `~/Documents/Projects/TravelApp/shareRoute` (контроллеры `src/main/java/com/hush0k/shareRoute/**`). Пути: auth `/api/v1/auth/*`, остальное `/api/<name>` (baseURL `env.apiRootUrl`), посты `/api/post`. Подход: слайс хранит тип бэка (`*Response`), UI-модель собирается мапперами в `lib/`, компоненты не трогаем; чего нет на бэке, остаётся опциональным.
 Порядок: rank, user, location, media, post, route; один коммит на сущность.
 - [x] rank + user: `GET /users/me` на бэке нет, id берём из `sub` access-токена (`getCurrentUserId`, `ensureAccessToken` в shared/api). Ранги `GET /api/ranks` (`id`, `exp`, `image`) → шкала `shared/lib/rankScale` (уровень = позиция по `exp`, не больше 5; названия из i18n). Счётчики подписчиков/подписок/маршрутов берутся из `totalElements` списков. В тестах и mock-режиме сессия `setMockSession('u1')`. `UserDto.rank.title` удалён. Steiger: `**/api/mocks.ts` может импортировать shared/api/mocks.
-- [ ] location (вероятно уже сверен), media, post, route.
+- [x] location и media сверены, правок не нужно (`/api/countries|cities/translations`, multipart `files` на `/api/post/{id}/images` и `/api/routes/{id}/media`).
+- [x] post: `GET /api/post`, `/api/post/{id}` (`PostResponseDto`: `user` UserBrief, `content`, `imgUrls`, `imgThumbUrls`, `countryId`, `cityId`); `toPostDto` в `lib/`, название города берём из `/api/cities/{id}/translations/{lang}` (кэш в `api/cityName.ts`), ранг автора по шкале. Нет на бэке: лайки, комментарии, сохранения (поля опциональны, по умолчанию 0/false), вкладки/категории ленты (`tab`/`category` шлём, бэк игнорирует), `/post/{id}/comments`, `/posts/:id/like|save` в features like-post/save-post. `PostAuthor.rank.title` удалён. Язык города не входит в ключ запроса: при смене языка названия обновятся после рефетча.
+- [ ] route.
 Долг: у бэка нет лайков/комментариев/сохранений/бюджета-агрегата/рейтинга; `/followers/{id}` требует `currentUserId`; сколько рангов в БД, неизвестно (сидов нет), уровень считается по порядку.
 
 ## Предыдущая передача: RouteCard round 2 завершён, ждём решения пользователя

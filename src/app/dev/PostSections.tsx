@@ -13,7 +13,7 @@ const make = (id: string, count: number, overrides: Partial<PostDto> = {}): Post
     username: 'aigerim',
     displayName: 'Aigerim S.',
     avatarUrl: null,
-    rank: { level: 3, title: 'Explorer' },
+    rank: { level: 3 },
   },
   text: 'Short caption for the post.',
   images: Array.from({ length: count }, (_, i) => ({

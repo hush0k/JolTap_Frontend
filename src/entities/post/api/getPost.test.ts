@@ -5,9 +5,8 @@ import { server } from '@/shared/api/mocks/server'
 import { feedFor, postFixtures, postHandlers } from './mocks'
 import { getPosts } from './getPost'
 
-const base = env.apiUrl
-// `base` may be a relative URL (VITE_API_URL), so resolve the pathname against the origin
-const postsPathname = new URL(`${base}/posts`, location.origin).pathname
+// The root URL may be relative (VITE_API_ROOT_URL), so resolve the pathname against the origin
+const postsPathname = new URL(`${env.apiRootUrl}/post`, location.origin).pathname
 
 // Records the query string of every /posts request the client sends
 let requestedParams: URLSearchParams[] = []
@@ -81,7 +80,7 @@ describe('getPosts', () => {
   })
 
   it('rejects when the server responds with an error', async () => {
-    server.use(http.get(`${base}/posts`, () => HttpResponse.json({ message: 'boom' }, { status: 500 })))
+    server.use(http.get(`${env.apiRootUrl}/post`, () => HttpResponse.json({ message: 'boom' }, { status: 500 })))
 
     await expect(getPosts({ tab: 'for-you' })).rejects.toMatchObject({ response: { status: 500 } })
   })

@@ -89,7 +89,7 @@ describe('usePostsFeed', () => {
     server.use(...postHandlers)
     let requests = 0
     const listener = ({ request }: { request: Request }) => {
-      if (new URL(request.url).pathname === new URL(`${env.apiUrl}/posts`, location.origin).pathname) requests++
+      if (new URL(request.url).pathname === new URL(`${env.apiRootUrl}/post`, location.origin).pathname) requests++
     }
     server.events.on('request:start', listener)
     try {
@@ -124,7 +124,7 @@ describe('usePostsFeed', () => {
   })
 
   it('reports an error when the feed request fails', async () => {
-    server.use(http.get(`${env.apiUrl}/posts`, () => HttpResponse.json({ message: 'boom' }, { status: 500 })))
+    server.use(http.get(`${env.apiRootUrl}/post`, () => HttpResponse.json({ message: 'boom' }, { status: 500 })), ...postHandlers)
     const { result } = renderHook(() => usePostsFeed({ tab: 'for-you', filters: [] }), { wrapper: createWrapper() })
 
     await waitFor(() => expect(result.current.isError).toBe(true))

@@ -4,7 +4,7 @@ import type { AxiosError } from 'axios'
 import type { ReactNode } from 'react'
 import { describe, expect, it } from 'vitest'
 import { server } from '@/shared/api/mocks/server'
-import { postFixtures, postHandlers } from '../mocks'
+import { postHandlers } from '../mocks'
 import { postKeys, usePost } from './usePost'
 
 const createWrapper = () => {
@@ -20,7 +20,15 @@ describe('usePost', () => {
     const { result } = renderHook(() => usePost('p-one'), { wrapper: createWrapper() })
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
-    expect(result.current.data).toEqual(postFixtures.find((p) => p.id === 'p-one'))
+    // Mapped from the backend shape: author, city name and the optional counters
+    expect(result.current.data).toMatchObject({
+      id: 'p-one',
+      text: 'Sunrise above the clouds.',
+      location: 'Altyn-Emel',
+      author: { username: 'nomad_dan', rank: { level: 1 } },
+      likesCount: 128,
+    })
+    expect(result.current.data?.images).toHaveLength(1)
   })
 
   it('reports 404 for an unknown id', async () => {
