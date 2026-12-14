@@ -1,7 +1,7 @@
 import {Input, PasswordInput} from "@/shared/ui/Input";
 import {useState, type FormEvent} from "react";
 import {useTranslation} from "react-i18next";
-import {useNavigate} from "react-router";
+import {useLocation, useNavigate} from "react-router";
 import {Button} from "@/shared/ui/Button";
 import {login, LoginError, type LoginErrorKind} from "../api/login";
 
@@ -20,6 +20,9 @@ export function LoginForm({ error = null, onErrorChange }: LoginFormProps) {
     const [isSubmitting, setIsSubmitting] = useState(false)
     const { t } = useTranslation('auth');
     const navigate = useNavigate()
+    // PrivateRoute passes the page the visitor asked for; only same-site paths are followed
+    const from = (useLocation().state as { from?: unknown } | null)?.from
+    const target = typeof from === "string" && from.startsWith("/") && !from.startsWith("//") ? from : "/"
 
     // Красная рамка у полей — только когда ошибка в самих данных
     const invalid = error === "invalidCredentials"
@@ -37,7 +40,7 @@ export function LoginForm({ error = null, onErrorChange }: LoginFormProps) {
             await login({ email, password })
             onErrorChange?.(null)
             setPassword("")
-            navigate("/", { replace: true })
+            navigate(target, { replace: true })
         } catch (err) {
             onErrorChange?.(err instanceof LoginError ? err.kind : "unknown")
         } finally {

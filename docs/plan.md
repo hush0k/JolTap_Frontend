@@ -89,6 +89,9 @@ P2 (feed) закрыт (9d7dcad): Feed.test через публичный API, p
 - Фото: форма хранит файлы локально (`entities/media/ImagePicker`), после создания шлёт multipart `files` на `POST /api/post/{id}/images` и `POST /api/routes/{id}/media` (`uploadImages`); сжатие делает бэк. Повторная отправка не дублирует пост/маршрут.
 - Долг: браузерная проверка 375/1440 не сделана (по правилам делает пользователь); точки маршрута вводятся списком lat/lng, без карты; docs/DESIGN.md не дополнен разделом про форму создания; id стран и городов в `register` переведены на UUID (общий entities/location).
 
+## Защита страниц
+- [x] `app/routing/PrivateRoute`: без сессии (`tokenStorage.hasSession()`) все страницы, кроме `/login` и `/register`, ведут на `/login` с `state.from`; после входа `LoginForm` возвращает на запрошенную страницу (только пути на этом же сайте). `/dev/ui` остаётся открытым (dev). Долг: если refresh-токен просрочен, а в sessionStorage он ещё есть, страница откроется и запросы получат 401 (автовыхода на /login нет).
+
 ## Профиль (ветка `sis`, макеты: 4 скрина от пользователя — Обзор, Достижения, Публикации-сетка, Публикации-список)
 - [x] entities/user `useProfileExtra` (mock-only `GET /users/{id}/profile-extra`: bio, место в рейтинге, достижения N из M, архетип, сохранённое) + `widgets/profile-sidebar` + `widgets/profile-header` + `pages/profile` (`/profile/:tab?`). Правило: чего нет на бэке — только при `env.useMocks` (в проде всегда false), в проде блоки скрыты.
 - [x] Вкладка Обзор: `widgets/profile-overview` (TravelCard с точечной картой и странами, ActivityCard с годом, CommunityCard), `pages/profile` с `Tabs`. Данные Путешествий/Активности/лайков — mock-only `GET /users/{id}/overview-extra` (`useProfileOverview`), в проде видны только подписчики и подписки (реальные). Карта — грубая сетка точек `lib/worldDots.ts` (страны KZ/KG/UZ/GE/AM/AZ/TR). Блок под «Сообществом» на макете обрезан, не воспроизведён.

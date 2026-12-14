@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router'
 import { RootLayout } from '@/app/layouts/RootLayout.tsx'
 import { AppLayout } from '@/app/layouts/AppLayout.tsx'
+import { PrivateRoute } from '@/app/routing/PrivateRoute.tsx'
 import { RouteFallback } from '@/app/layouts/RouteFallback.tsx'
 
 // Pages live in src/pages/<name> (public API via index.ts) and are loaded lazily, one chunk per page.
@@ -13,20 +14,26 @@ export const routes: RouteObject[] = [
       { path: 'login', lazy: async () => ({ Component: (await import('@/pages/login')).LoginPage }) },
       { path: 'register', lazy: async () => ({ Component: (await import('@/pages/register')).RegisterPage }) },
       {
-        element: <AppLayout />,
+        // Everything except login and register needs a session
+        element: <PrivateRoute />,
         children: [
-          { index: true, lazy: async () => ({ Component: (await import('@/pages/home')).HomePage }) },
-          { path: 'routes', lazy: async () => ({ Component: (await import('@/pages/routes')).RoutesPage }) },
-          { path: 'create', lazy: async () => ({ Component: (await import('@/pages/create')).CreatePage }) },
-          // Old creation links keep working and open the matching form
-          { path: 'routes/new', element: <Navigate to="/create?type=route" replace /> },
-          { path: 'posts/new', element: <Navigate to="/create?type=post" replace /> },
-          // Stub: companions reuse the friends page until a dedicated screen exists
-          { path: 'companions', lazy: async () => ({ Component: (await import('@/pages/friends')).FriendsPage }) },
-          { path: 'friends', lazy: async () => ({ Component: (await import('@/pages/friends')).FriendsPage }) },
-          { path: 'rating', lazy: async () => ({ Component: (await import('@/pages/rating')).RatingPage }) },
-          { path: 'search', lazy: async () => ({ Component: (await import('@/pages/search')).SearchPage }) },
-          { path: 'profile/:tab?', lazy: async () => ({ Component: (await import('@/pages/profile')).ProfilePage }) },
+          {
+            element: <AppLayout />,
+            children: [
+              { index: true, lazy: async () => ({ Component: (await import('@/pages/home')).HomePage }) },
+              { path: 'routes', lazy: async () => ({ Component: (await import('@/pages/routes')).RoutesPage }) },
+              { path: 'create', lazy: async () => ({ Component: (await import('@/pages/create')).CreatePage }) },
+              // Old creation links keep working and open the matching form
+              { path: 'routes/new', element: <Navigate to="/create?type=route" replace /> },
+              { path: 'posts/new', element: <Navigate to="/create?type=post" replace /> },
+              // Stub: companions reuse the friends page until a dedicated screen exists
+              { path: 'companions', lazy: async () => ({ Component: (await import('@/pages/friends')).FriendsPage }) },
+              { path: 'friends', lazy: async () => ({ Component: (await import('@/pages/friends')).FriendsPage }) },
+              { path: 'rating', lazy: async () => ({ Component: (await import('@/pages/rating')).RatingPage }) },
+              { path: 'search', lazy: async () => ({ Component: (await import('@/pages/search')).SearchPage }) },
+              { path: 'profile/:tab?', lazy: async () => ({ Component: (await import('@/pages/profile')).ProfilePage }) },
+            ],
+          },
         ],
       },
       // TEMPORARY — delete after review

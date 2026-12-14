@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider, type RouteObject } from 'react-router'
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { renderWithI18n } from '@/shared/lib/testing'
 import { homePageLocales } from '@/pages/home'
 import { loginLocales } from '@/pages/login'
@@ -9,6 +9,7 @@ import { friendsPageLocales } from '@/pages/friends'
 import { headerLocales } from '@/widgets/header'
 import { mobileTopBarLocales } from '@/widgets/mobile-top-bar'
 import { userLocales } from '@/entities/user'
+import { tokenStorage } from '@/shared/api'
 import { routes } from './router.tsx'
 
 const namespaces = {
@@ -38,6 +39,9 @@ function allLazyRoutes(list: RouteObject[] = routes): [string, RouteObject][] {
 }
 
 describe('lazy routes', () => {
+  beforeEach(() => tokenStorage.set({ accessToken: 'a', refreshToken: 'r' }))
+  afterEach(() => tokenStorage.clear())
+
   it('loads and renders the page for a lazy route', async () => {
     renderAt('/')
     expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument()
@@ -69,5 +73,25 @@ describe('lazy routes', () => {
     const lazy = route.lazy as () => Promise<{ Component?: unknown }>
     const module = await lazy()
     expect(module.Component).toBeTypeOf('function')
+  })
+})
+
+describe('private routes', () => {
+  afterEach(() => tokenStorage.clear())
+
+  it('sends a visitor without a session to the login page', async () => {
+    tokenStorage.clear()
+    renderAt('/friends')
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: loginLocales.en.welcomeBack }),
+    ).toBeInTheDocument()
+  })
+
+  it('keeps register open without a session', async () => {
+    tokenStorage.clear()
+    renderAt('/register')
+
+    expect(await screen.findByRole('main')).toBeInTheDocument()
   })
 })
