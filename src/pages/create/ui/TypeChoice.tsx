@@ -12,7 +12,6 @@ type TypeChoiceProps = {
   onChoose: (type: CreateType) => void
 }
 
-// First step: two big cards, post or route
 export function TypeChoice({ onChoose }: TypeChoiceProps) {
   const { t } = useTranslation('createPage')
 
@@ -23,7 +22,7 @@ export function TypeChoice({ onChoose }: TypeChoiceProps) {
           <button
             type="button"
             onClick={() => onChoose(type)}
-            className="flex h-full w-full items-center gap-4 rounded-md border border-hairline bg-card p-5 text-left shadow-card transition-transform hover:bg-ink/5 active:scale-[.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring motion-reduce:transition-none md:flex-col md:items-start md:gap-5 md:p-6"
+            className="flex h-full w-full items-center gap-4 rounded-md border border-hairline bg-card p-5 text-left shadow-card transition-transform hover:bg-gray-100 active:scale-[.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring motion-reduce:transition-none md:flex-col md:items-start md:gap-5 md:p-6"
           >
             <span className="flex size-14 shrink-0 items-center justify-center rounded-md bg-active-bg text-active-ink">
               <Icon aria-hidden size={28} strokeWidth={1.8} />
