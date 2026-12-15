@@ -1,16 +1,14 @@
-// Где живут токены:
-// - access-токен — только в памяти. Его нет ни в localStorage, ни в cookie, поэтому
-//   чужой скрипт не найдёт его в хранилище, а после закрытия вкладки он исчезает.
-// - refresh-токен — в sessionStorage, чтобы вход переживал перезагрузку страницы.
-//   Это компромисс: надёжнее всего, когда бэкенд кладёт refresh-токен в httpOnly cookie,
-//   тогда JavaScript его вообще не видит. Когда бэкенд это поддержит — убрать отсюда.
+// Where tokens live:
+// - access token: in memory only, so it never sits in storage and disappears with the tab.
+// - refresh token: in localStorage, so the login survives page reloads and browser restarts.
+//   It is readable by any script on the page; an httpOnly cookie from the backend would be safer.
 const REFRESH_KEY = "jt.refresh"
 
 let accessToken: string | null = null
 
 function readRefresh(): string | null {
     try {
-        return sessionStorage.getItem(REFRESH_KEY)
+        return localStorage.getItem(REFRESH_KEY)
     } catch {
         return null
     }
@@ -23,18 +21,18 @@ export const tokenStorage = {
     set(tokens: { accessToken: string; refreshToken: string }) {
         accessToken = tokens.accessToken
         try {
-            sessionStorage.setItem(REFRESH_KEY, tokens.refreshToken)
+            localStorage.setItem(REFRESH_KEY, tokens.refreshToken)
         } catch {
-            // Хранилище недоступно (приватный режим) — вход проживёт до перезагрузки
+            // Storage is unavailable (private mode): the login lasts until the page is reloaded
         }
     },
 
     clear() {
         accessToken = null
         try {
-            sessionStorage.removeItem(REFRESH_KEY)
+            localStorage.removeItem(REFRESH_KEY)
         } catch {
-            // ничего не делаем
+            // nothing to do
         }
     },
 
