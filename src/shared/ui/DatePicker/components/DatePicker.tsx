@@ -10,6 +10,8 @@ type DatePickerProps = Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "on
     label?: string
     badge?: ReactNode
     error?: string
+    // false: не резервировать строку под подсказку
+    reserveHint?: boolean
     // Значение в формате ДД.ММ.ГГГГ (как видит человек)
     value: string
     onValueChange: (value: string) => void

@@ -27,11 +27,13 @@ export type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "prefix"> &
     labelAside?: ReactNode
     // Слой, привязанный к полю (например, календарь)
     dropdown?: ReactNode
+    // false: не резервировать строку под подсказку (компактные блоки, например фильтры)
+    reserveHint?: boolean
 }
 
 export function Input({
     label, badge, optional, hint, error, success, startIcon: StartIcon, prefix, startAdornment,
-    clearable, onClear, endAdornment, labelAside, dropdown, id, className, disabled, ...props
+    clearable, onClear, endAdornment, labelAside, dropdown, reserveHint = true, id, className, disabled, ...props
 }: InputProps) {
     const { t } = useTranslation("common")
     const autoId = useId()
@@ -94,7 +96,7 @@ export function Input({
                 </div>
                 {dropdown}
             </div>
-            <FieldHint id={hintId} message={message} variant={variant} />
+            <FieldHint id={hintId} message={message} variant={variant} reserve={reserveHint} />
         </div>
     )
 }

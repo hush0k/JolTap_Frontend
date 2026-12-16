@@ -6,6 +6,7 @@ import { Checkbox } from '@/shared/ui/Checkbox'
 import { Chip } from '@/shared/ui/Chip'
 import { DatePicker } from '@/shared/ui/DatePicker'
 import { Input } from '@/shared/ui/Input'
+import { SearchInput } from '@/shared/ui/SearchInput'
 import { Tabs } from '@/shared/ui/Tabs'
 import { countActive, resetFilters } from '../lib/activeFilters'
 import { displayToIso, isoToDisplay } from '../lib/dates'
@@ -19,7 +20,7 @@ const toNumber = (value: string) => (value.trim() === '' ? null : Number(value.r
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="flex flex-col gap-3 border-t border-hairline pt-4 first:border-t-0 first:pt-0">
+    <section className="flex flex-col gap-3 border-t border-hairline pt-5 first:border-t-0 first:pt-0">
       <h3 className="text-button-lg text-ink">{title}</h3>
       {children}
     </section>
@@ -42,7 +43,7 @@ export function FiltersPanel({ filters, onChange }: Props) {
   const active = countActive(filters)
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-5">
       <div className="flex items-center justify-between">
         <h2 className="text-section-title font-semibold text-ink">{t('companionsBoard.filters')}</h2>
         <button
@@ -56,7 +57,13 @@ export function FiltersPanel({ filters, onChange }: Props) {
       </div>
 
       <Section title={t('companionsBoard.direction')}>
-        <Input label={t('companionsBoard.findDirection')} value={search} onChange={(e) => setSearch(e.target.value)} />
+        <SearchInput
+          label={t('companionsBoard.findDirection')}
+          placeholder={t('companionsBoard.findDirection')}
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          onClear={() => setSearch('')}
+        />
         <div className="flex flex-col gap-2">
           {shown.map((country) => (
             <div key={country.id} className="flex items-center justify-between gap-2">
@@ -78,15 +85,15 @@ export function FiltersPanel({ filters, onChange }: Props) {
 
       <Section title={t('companionsBoard.dates')}>
         <div className="grid grid-cols-1 gap-3">
-          <DatePicker label={t('companionsBoard.dateFrom')} value={isoToDisplay(filters.dateFrom)} onValueChange={(v) => set({ dateFrom: displayToIso(v) })} />
-          <DatePicker label={t('companionsBoard.dateTo')} value={isoToDisplay(filters.dateTo)} onValueChange={(v) => set({ dateTo: displayToIso(v) })} />
+          <DatePicker reserveHint={false} label={t('companionsBoard.dateFrom')} value={isoToDisplay(filters.dateFrom)} onValueChange={(v) => set({ dateFrom: displayToIso(v) })} />
+          <DatePicker reserveHint={false} label={t('companionsBoard.dateTo')} value={isoToDisplay(filters.dateTo)} onValueChange={(v) => set({ dateTo: displayToIso(v) })} />
         </div>
       </Section>
 
       <Section title={t('companionsBoard.budget')}>
         <div className="grid grid-cols-2 gap-3">
-          <Input label={t('companionsBoard.budgetFrom')} inputMode="numeric" value={filters.budgetMin ?? ''} onChange={(e) => set({ budgetMin: toNumber(e.target.value) })} />
-          <Input label={t('companionsBoard.budgetTo')} inputMode="numeric" value={filters.budgetMax ?? ''} onChange={(e) => set({ budgetMax: toNumber(e.target.value) })} />
+          <Input reserveHint={false} label={t('companionsBoard.budgetFrom')} inputMode="numeric" value={filters.budgetMin ?? ''} onChange={(e) => set({ budgetMin: toNumber(e.target.value) })} />
+          <Input reserveHint={false} label={t('companionsBoard.budgetTo')} inputMode="numeric" value={filters.budgetMax ?? ''} onChange={(e) => set({ budgetMax: toNumber(e.target.value) })} />
         </div>
       </Section>
 
