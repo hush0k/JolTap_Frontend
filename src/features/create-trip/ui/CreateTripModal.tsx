@@ -48,7 +48,7 @@ export function CreateTripModal({ open, onClose }: CreateTripModalProps) {
 
   return (
     <Modal open={open} onClose={onClose} title={t('createTrip.title')} wide>
-      <form onSubmit={submit} noValidate className="flex max-h-[70dvh] flex-col gap-4 overflow-y-auto">
+      <form onSubmit={submit} noValidate className="flex flex-col gap-4">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <PlaceInput
             label={t('createTrip.originName')}
