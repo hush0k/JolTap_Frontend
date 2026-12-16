@@ -1,12 +1,12 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { RequestStatusTag, useTripRequests } from '@/entities/companion-trip'
+import { RequestStatusTag, useDecideRequest, useTripRequests } from '@/entities/companion-trip'
 import { Alert } from '@/shared/ui/Alert'
 import { Avatar } from '@/shared/ui/Avatar'
 import { Button } from '@/shared/ui/Button'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { Modal } from '@/shared/ui/Modal'
-import { useDecideRequest, useMarkSeen } from '../api/useDecideRequest'
+import { useMarkSeen } from '../api/useDecideRequest'
 
 export type TripRequestsModalProps = { tripId: string | null; onClose: () => void }
 

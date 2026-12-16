@@ -22,6 +22,10 @@
     "noRank": "без ранга",
     "howToGetRank": "Как получить ранг?",
     "menuLabel": "Меню профиля",
-    "logout": "Выйти"
+    "logout": "Выйти",
+    "readAll": "Прочитать все",
+    "tabAll": "Все",
+    "tabUnread": "Непрочитанные",
+    "allNotifications": "Все уведомления"
   }
 }

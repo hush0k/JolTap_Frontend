@@ -1,0 +1,17 @@
+{
+  "notification": {
+    "system": "JolTap",
+    "unread": "Unread",
+    "text": {
+      "FOLLOW": "followed you",
+      "POST_LIKE": "liked your post",
+      "COMMENT_LIKE": "liked your comment",
+      "COMMENT": "commented on your route",
+      "REPLY": "replied to your comment",
+      "JOIN_REQUEST": "wants to travel together",
+      "JOIN_ACCEPTED": "accepted your trip request",
+      "JOIN_REJECTED": "declined your trip request",
+      "ACHIEVEMENT": "New achievement"
+    }
+  }
+}

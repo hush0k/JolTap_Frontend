@@ -1,0 +1,19 @@
+{
+  "notificationsBoard": {
+    "title": "Notifications",
+    "subtitle": "{{count}} new",
+    "readAll": "Mark all as read",
+    "back": "Back",
+    "tabAll": "All",
+    "tabUnread": "Unread",
+    "tabCompanions": "Companions",
+    "show": "Show",
+    "group": {
+      "follows": "Follows",
+      "likes": "Likes",
+      "comments": "Comments",
+      "companions": "Companions",
+      "achievements": "Achievements"
+    }
+  }
+}

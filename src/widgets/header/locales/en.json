@@ -22,6 +22,10 @@
     "noRank": "no rank",
     "howToGetRank": "How to get a rank?",
     "menuLabel": "Profile menu",
-    "logout": "Log out"
+    "logout": "Log out",
+    "readAll": "Mark all as read",
+    "tabAll": "All",
+    "tabUnread": "Unread",
+    "allNotifications": "All notifications"
   }
 }

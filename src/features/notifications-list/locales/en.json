@@ -1,0 +1,19 @@
+{
+  "notificationsList": {
+    "followBack": "Follow back",
+    "following": "Following",
+    "accept": "Accept",
+    "reject": "Decline",
+    "emptyTitle": "All quiet",
+    "emptyText": "Follows, ratings of your routes and companion offers will show up here.",
+    "findCompanions": "Find companions",
+    "failed": "Could not load notifications",
+    "retry": "Retry",
+    "bucket": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "week": "This week",
+      "earlier": "Earlier"
+    }
+  }
+}

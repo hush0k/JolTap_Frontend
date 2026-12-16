@@ -1,10 +1,10 @@
-import { Bell, Plus } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link, useMatch } from 'react-router'
 import { SearchBox } from '@/features/search'
-import { CounterBadge } from '@/shared/ui/CounterBadge'
 import { IconButton } from '@/shared/ui/IconButton'
 import { Logo } from '@/shared/ui/Logo'
+import { NotificationsPopover } from './NotificationsPopover'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { ProfileLink } from './ProfileLink'
 import { ThemeToggle } from './ThemeToggle'
@@ -59,10 +59,7 @@ export function Header() {
         <div className="ml-auto flex items-center gap-1.5">
           <LanguageSwitcher />
           <ThemeToggle />
-          <div className="relative">
-            <IconButton icon={Bell} variant="bordered" size="lg" aria-label={t('header.notifications')} />
-            <CounterBadge count={3} className="absolute -right-1 -top-1 h-4.5! min-w-4.5! ring-surface!" />
-          </div>
+          <NotificationsPopover />
           <IconButton
             icon={Plus}
             variant="accent"

@@ -21,7 +21,9 @@ import { postLocales } from '@/entities/post/locales'
 import { companionTripLocales } from '@/entities/companion-trip/locales'
 import { joinTripLocales } from '@/features/join-trip/locales'
 import { manageTripRequestsLocales } from '@/features/manage-trip-requests/locales'
+import { notificationsListLocales } from '@/features/notifications-list/locales'
 import { createTripLocales } from '@/features/create-trip/locales'
+import { notificationLocales } from '@/entities/notification/locales'
 import { routeLocales } from '@/entities/route/locales'
 import { homePageLocales } from '@/pages/home/locales'
 import { routesPageLocales } from '@/pages/routes/locales'
@@ -31,6 +33,7 @@ import { createPageLocales } from '@/pages/create/locales'
 import { searchPageLocales } from '@/pages/search/locales'
 import { profilePageLocales } from '@/pages/profile/locales'
 import { companionsBoardLocales } from '@/widgets/companions-board/locales'
+import { notificationsBoardLocales } from '@/widgets/notifications-board/locales'
 import { ranksCarouselLocales } from '@/widgets/ranks-carousel/locales'
 import { headerLocales } from '@/widgets/header/locales'
 import { mobileTopBarLocales } from '@/widgets/mobile-top-bar/locales'
@@ -61,7 +64,9 @@ export const namespaces = {
   companionTrip: companionTripLocales,
   joinTrip: joinTripLocales,
   createTrip: createTripLocales,
+  notificationsList: notificationsListLocales,
   manageTripRequests: manageTripRequestsLocales,
+  notification: notificationLocales,
   route: routeLocales,
   createPost: createPostLocales,
   createRoute: createRouteLocales,
@@ -81,6 +86,7 @@ export const namespaces = {
   searchPage: searchPageLocales,
   profilePage: profilePageLocales,
   companionsBoard: companionsBoardLocales,
+  notificationsBoard: notificationsBoardLocales,
   ranksCarousel: ranksCarouselLocales,
   header: headerLocales,
   mobileTopBar: mobileTopBarLocales,

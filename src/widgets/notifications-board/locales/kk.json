@@ -1,0 +1,19 @@
+{
+  "notificationsBoard": {
+    "title": "Хабарландырулар",
+    "subtitle": "Жаңасы: {{count}}",
+    "readAll": "Барлығын оқылды деп белгілеу",
+    "back": "Артқа",
+    "tabAll": "Барлығы",
+    "tabUnread": "Оқылмаған",
+    "tabCompanions": "Серіктестер",
+    "show": "Көрсету",
+    "group": {
+      "follows": "Жазылулар",
+      "likes": "Ұнатулар",
+      "comments": "Пікірлер",
+      "companions": "Серіктестер",
+      "achievements": "Жетістіктер"
+    }
+  }
+}

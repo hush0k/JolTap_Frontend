@@ -22,6 +22,10 @@
     "noRank": "дәрежесіз",
     "howToGetRank": "Дәрежені қалай алуға болады?",
     "menuLabel": "Профиль мәзірі",
-    "logout": "Шығу"
+    "logout": "Шығу",
+    "readAll": "Барлығын оқу",
+    "tabAll": "Барлығы",
+    "tabUnread": "Оқылмаған",
+    "allNotifications": "Барлық хабарландыру"
   }
 }

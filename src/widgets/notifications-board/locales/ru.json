@@ -1,0 +1,19 @@
+{
+  "notificationsBoard": {
+    "title": "Уведомления",
+    "subtitle": "Новых: {{count}}",
+    "readAll": "Прочитать все",
+    "back": "Назад",
+    "tabAll": "Все",
+    "tabUnread": "Непрочитанные",
+    "tabCompanions": "Попутчики",
+    "show": "Показывать",
+    "group": {
+      "follows": "Подписки",
+      "likes": "Оценки",
+      "comments": "Комментарии",
+      "companions": "Попутчики",
+      "achievements": "Достижения"
+    }
+  }
+}
