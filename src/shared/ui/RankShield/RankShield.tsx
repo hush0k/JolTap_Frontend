@@ -1,7 +1,7 @@
 import type { ReactNode, SVGAttributes } from 'react'
 import { Lock } from 'lucide-react'
 
-export type RankShieldLevel = 1 | 2 | 3 | 4 | 5
+export type RankShieldLevel = 1 | 2 | 3 | 4 | 5 | 6
 export type RankShieldState = 'current' | 'open' | 'locked'
 export type RankShieldProps = Omit<SVGAttributes<SVGSVGElement>, 'children'> & {
   level: RankShieldLevel
@@ -12,7 +12,7 @@ export type RankShieldProps = Omit<SVGAttributes<SVGSVGElement>, 'children'> & {
   className?: string
 }
 
-// Glyphs on a 48x48 grid centred in the shield: chevron, compass, magnifier with a star, flag, mountains
+// Glyphs on a 48x48 grid centred in the shield: chevron, compass, magnifier with a star, flag, mountains, crown
 const GLYPHS: Record<RankShieldLevel, ReactNode> = {
   1: <path d="M14 20l10 9 10-9" />,
   2: (
@@ -35,6 +35,7 @@ const GLYPHS: Record<RankShieldLevel, ReactNode> = {
       <path d="M13 12l3-5 3 5" />
     </>
   ),
+  6: <path d="M6 36l-2-20 11 9 9-14 9 14 11-9-2 20z" fill="currentColor" />,
 }
 
 const FILL: Record<RankShieldState, string> = {

@@ -10,7 +10,6 @@
     "open": "Unlocked",
     "locked": "Locked",
     "rankOf": "Rank {{level}} of {{max}}",
-    "start": "Start",
     "points": "{{points}} pts",
     "howTo": "How to get it",
     "youAreHere": "You are here",
@@ -34,20 +33,16 @@
       "achievements": "Achievements and new ranks",
       "achievementsValue": "+50…+200"
     },
-    "names": { "1": "Newcomer", "2": "Traveller", "3": "Explorer", "4": "Guide", "5": "Legend" },
     "descriptions": {
-      "1": "You have just joined JolTap. Look around, save your first places and try other people's routes.",
-      "2": "You already travel with JolTap: you share your first places and find travel mates.",
-      "3": "You know how routes work: you plan stops, count the budget and rate the difficulty. Others save your trips.",
-      "4": "Other people follow your routes: you lead them through places you know best.",
-      "5": "The top JolTap rank. Your name is known in the city and country ratings, and hundreds of travellers save your routes."
+      "1": "You are already on the road: you plan trips and share your first places.",
+      "2": "You know the way: other travellers notice your posts and routes.",
+      "3": "You lead through routes with confidence: you count the budget and rate the difficulty. Others save your trips.",
+      "4": "You open new paths and others follow your routes.",
+      "5": "You have travelled a lot and your experience is trusted: routes get saved and repeated.",
+      "6": "The top JolTap rank. Your name is known in the city and country ratings, and hundreds of travellers save your routes."
     },
-    "how": {
-      "1": "Given when you sign up for JolTap.",
-      "2": "Earn 150 points: publish posts, mark places and get your first likes.",
-      "3": "Earn 300 points: publish routes, get likes and climb the monthly rating.",
-      "4": "Earn 500 points: make routes others repeat and help travel mates.",
-      "5": "Earn 1,000 points: stay at the top of the monthly rating and publish routes people save."
-    }
+    "howToText": "Earn {{points}} points: publish routes, get likes and climb the monthly rating.",
+    "empty": "No ranks yet",
+    "noRank": "No rank yet"
   }
 }
