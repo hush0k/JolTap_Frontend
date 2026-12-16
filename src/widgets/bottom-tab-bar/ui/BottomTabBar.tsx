@@ -1,6 +1,7 @@
 import { House, Search, User, Users, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { NavLink } from 'react-router'
+import { useUnseenRequests } from '@/entities/companion-trip'
 import { CounterBadge } from '@/shared/ui/CounterBadge'
 import { PlusMenu } from './PlusMenu'
 
@@ -11,18 +12,21 @@ const leftTabs: Tab[] = [
   { to: '/search', labelKey: 'tabBar.search', Icon: Search },
 ]
 const rightTabs: Tab[] = [
-  { to: '/friends', labelKey: 'tabBar.friends', Icon: Users, badge: true },
+  { to: '/companions', labelKey: 'tabBar.friends', Icon: Users, badge: true },
   { to: '/profile', labelKey: 'tabBar.profile', Icon: User },
 ]
 
+// Mobile navigation; hidden from lg up where the header takes over
 type BottomTabBarProps = {
-  // Number of new companions shown on the badge; the real source is not wired yet
+  // Overrides the badge number; by default it counts new join requests
   friendsBadge?: number
 }
 
-// Mobile navigation; hidden from lg up where the header takes over
-export function BottomTabBar({ friendsBadge = 0 }: BottomTabBarProps) {
+export function BottomTabBar({ friendsBadge: override }: BottomTabBarProps) {
   const { t } = useTranslation('bottomTabBar')
+  // New join requests to the user's own trips
+  const unseen = useUnseenRequests().data?.length ?? 0
+  const friendsBadge = override ?? unseen
 
   const renderTab = ({ to, labelKey, Icon, end, badge }: Tab) => {
     const count = badge ? friendsBadge : 0
