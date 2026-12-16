@@ -10,7 +10,8 @@ import { defineConfig } from 'vitest/config'
 // Только для сборки: dev-сервер Vite использует инлайн-скрипты для горячей перезагрузки.
 const csp = [
   "default-src 'self'",
-  "script-src 'self'",
+  // blob: — Safari checks the MapLibre blob worker against script-src, not worker-src
+  "script-src 'self' blob:",
   "style-src 'self' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data: blob: https://pub-befb9964252548fbb86a27b3e5aa15a6.r2.dev",
