@@ -22,12 +22,7 @@
     "likes": "Likes",
     "comments": "Comments",
     "viewComments": "View all comments ({{count}})",
-    "hideComments": "Hide comments",
-    "commentsTitle": "Comments",
-    "authorTag": "Author",
-    "emptyTitle": "No comments yet",
-    "emptyText": "Start the discussion — ask a question or share a tip.",
-    "commentsLoading": "Loading comments…",
-    "commentsError": "Could not load comments"
+    "viewCommentsNoCount": "View comments",
+    "hideComments": "Hide comments"
   }
 }

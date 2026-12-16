@@ -54,15 +54,6 @@ export type PostDto = {
   savedByMe: boolean
 }
 
-// NOT IN BACKEND YET: there is no comments endpoint, the shape is an assumption
-export type CommentDto = {
-  id: string
-  author: PostAuthor
-  text: string
-  // ISO 8601 date-time
-  createdAt: string
-}
-
 export const FEED_TABS = ['for-you', 'nearby', 'friends'] as const
 
 export const FEED_CATEGORIES = ['mountains', 'cities', 'lakes', 'hikes', 'auto'] as const

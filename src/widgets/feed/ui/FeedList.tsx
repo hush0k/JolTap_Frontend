@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Compass } from 'lucide-react'
 import { PostCard, PostCardSkeleton } from '@/entities/post'
 import { RouteCard } from '@/entities/route'
+import { Comments } from '@/features/comments'
 import { LikeButton } from '@/features/like-post'
 import { SaveButton } from '@/features/save-post'
 import { Alert } from '@/shared/ui/Alert'
@@ -71,7 +72,16 @@ export function FeedList({
         className={`flex flex-col gap-1 overflow-hidden md:rounded-md transition-opacity motion-reduce:transition-none [&>*]:rounded-none ${isRefreshing ? 'opacity-60' : ''}`}
       >
         {items.map((item) => {
-          if (item.type === 'route') return <RouteCard key={item.key} route={item.route} />
+          if (item.type === 'route') {
+            const { route } = item
+            return (
+              <RouteCard
+                key={item.key}
+                route={route}
+                renderComments={(c) => <Comments target={{ kind: 'route', id: route.id }} ownerId={route.author.id} {...c} />}
+              />
+            )
+          }
           const { post } = item
           return (
             <PostCard
@@ -79,6 +89,9 @@ export function FeedList({
               post={post}
               likeSlot={<LikeButton postId={post.id} liked={post.likedByMe} likesCount={post.likesCount} />}
               saveSlot={<SaveButton postId={post.id} saved={post.savedByMe} />}
+              renderComments={(c) => (
+                <Comments target={{ kind: 'post', id: post.id }} ownerId={post.author.id} className="mx-4 mb-2 mt-1" {...c} />
+              )}
             />
           )
         })}

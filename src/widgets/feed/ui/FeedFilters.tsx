@@ -7,7 +7,7 @@ import { Button } from '@/shared/ui/Button'
 import { Chip } from '@/shared/ui/Chip'
 import { CounterBadge } from '@/shared/ui/CounterBadge'
 import { Modal } from '@/shared/ui/Modal'
-import { useMinWidth } from '../lib/useMinWidth'
+import { useMinWidth } from '@/shared/lib'
 
 type FeedFiltersProps = {
   filters: readonly FeedCategory[]

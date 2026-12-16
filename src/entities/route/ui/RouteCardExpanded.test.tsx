@@ -66,24 +66,23 @@ describe('RouteCard expanded: rating', () => {
 })
 
 describe('RouteCard expanded: comments', () => {
-  it('toggles comments, shows three and loads more', async () => {
+  const slot = () => <p>comments slot</p>
+
+  it('shows the comments slot only while the comments are open', async () => {
     const user = userEvent.setup()
-    renderWithI18n(<RouteCard route={byId('r-full')} defaultOpen />)
-    expect(screen.queryByText('Traveler 1')).not.toBeInTheDocument()
+    renderWithI18n(<RouteCard route={byId('r-full')} renderComments={({ open }) => open && slot()} defaultOpen />)
+    expect(screen.queryByText('comments slot')).not.toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'View all comments (12)' }))
-    expect(screen.getAllByText(/Great route/)).toHaveLength(3)
-    await user.click(screen.getByRole('button', { name: 'Show more comments' }))
-    expect(screen.getAllByText(/Great route/)).toHaveLength(5)
-    expect(screen.queryByRole('button', { name: 'Show more comments' })).not.toBeInTheDocument()
+    expect(screen.getByText('comments slot')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Hide comments' }))
-    expect(screen.queryByText('Traveler 1')).not.toBeInTheDocument()
+    expect(screen.queryByText('comments slot')).not.toBeInTheDocument()
   })
 
   it('the collapsed view comments link expands the card with comments open', async () => {
     const user = userEvent.setup()
-    renderWithI18n(<RouteCard route={byId('r-full')} />)
+    renderWithI18n(<RouteCard route={byId('r-full')} renderComments={({ open }) => open && slot()} />)
     await user.click(screen.getByRole('button', { name: 'Show more comments' }))
-    expect(screen.getByText('Traveler 1')).toBeInTheDocument()
+    expect(screen.getByText('comments slot')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Hide comments' })).toBeInTheDocument()
   })
 })

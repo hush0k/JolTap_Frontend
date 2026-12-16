@@ -25,10 +25,12 @@ export type RouteCardProps = {
   mapSlot?: ReactNode
   // Extra content appended to the expanded block
   moreSlot?: ReactNode
+  // Comments block supplied by a feature; the card only owns the open state
+  renderComments?: (comments: { open: boolean; onClose: () => void }) => ReactNode
   className?: string
 }
 
-export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, className = '' }: RouteCardProps) {
+export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, renderComments, className = '' }: RouteCardProps) {
   const { t, i18n } = useTranslation('route')
   const [open, setOpen] = useState(defaultOpen)
   const [commentsOpen, setCommentsOpen] = useState(false)
@@ -39,7 +41,7 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, class
   const moreId = useId()
 
   const { budget } = useRouteBudget(route, open)
-  const hasMore = route.budget !== null || route.budgetDeferred === true || route.stops.length > 0 || route.commentsCount > 0 || route.comments.length > 0
+  const hasMore = route.budget !== null || route.budgetDeferred === true || route.stops.length > 0 || route.commentsCount > 0 || renderComments !== undefined
   const toggle = () => setOpen((v) => !v)
 
   const points = route.stops.map((s) => ({ id: s.id, label: s.name, lat: s.lat, lng: s.lng, kind: s.type }))
@@ -83,12 +85,9 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, class
             {budget && <RouteBreakdown budget={budget} days={route.durationDays} />}
             <RoutePoints stops={route.stops} distanceKm={route.distanceKm} />
             <RouteRating value={rating} onChange={setRating} />
-            <RouteComments
-              comments={route.comments}
-              count={route.commentsCount}
-              open={commentsOpen}
-              onToggle={() => setCommentsOpen((v) => !v)}
-            />
+            <RouteComments count={route.commentsCount} open={commentsOpen} onToggle={() => setCommentsOpen((v) => !v)}>
+              {renderComments?.({ open: commentsOpen, onClose: () => setCommentsOpen(false) })}
+            </RouteComments>
             {moreSlot}
           </>
         )}

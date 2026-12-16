@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { MapPin } from 'lucide-react'
 import { needsTruncation, truncateText } from '../lib/truncate'
 import type { PostDto } from '../model/types'
-import { PostComments } from './PostComments'
 import { PostActions } from './PostActions'
 import { PostHeader } from './PostHeader'
 import { PostMosaic } from './PostMosaic'
@@ -15,6 +14,8 @@ export type PostCardProps = {
   saveSlot?: ReactNode
   onShare?: () => void
   onCommentsClick?: () => void
+  // Comments block supplied by a feature; the card only owns the open state
+  renderComments?: (comments: { id: string; open: boolean; onClose: () => void }) => ReactNode
   onMoreClick?: () => void
   // Extra content next to the "More" button (e.g. a menu supplied by a feature)
   moreSlot?: ReactNode
@@ -30,6 +31,7 @@ export function PostCard({
   saveSlot,
   onShare,
   onCommentsClick,
+  renderComments,
   onMoreClick,
   moreSlot,
   actions,
@@ -104,11 +106,11 @@ export function PostCard({
           onClick={() => setCommentsOpen((v) => !v)}
           className="inline-flex min-h-11 items-center text-left text-body-sm text-ink-muted focus-visible:outline-2 focus-visible:outline-focus-ring"
         >
-          {commentsOpen ? t('post.hideComments') : t('post.viewComments', { count: post.commentsCount })}
+          {commentsOpen ? t('post.hideComments') : post.commentsCount > 0 ? t('post.viewComments', { count: post.commentsCount }) : t('post.viewCommentsNoCount')}
         </button>
       </div>
 
-      {commentsOpen && <PostComments id={commentsId} postId={post.id} postAuthorId={post.author.id} />}
+      {renderComments?.({ id: commentsId, open: commentsOpen, onClose: () => setCommentsOpen(false) })}
     </article>
   )
 }

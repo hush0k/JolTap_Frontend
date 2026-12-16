@@ -124,7 +124,13 @@ P2 (feed) закрыт (9d7dcad): Feed.test через публичный API, p
 - Счётчики меняются на клиенте сразу (подписчики цели +1, мои подписки +1 в кэше профилей) и не перезапрашиваются: дальше считает бэк; при ошибке откат. Список подписок тоже не рефетчится (`staleTime: Infinity`).
 - Отписки на бэке нет: после подписки кнопка «Вы подписаны» неактивна. Долг: при сбое запроса пользователю ничего не показывается (глобального Toast нет, только откат); список подписок ограничен 100; у `/followers/{id}` обязателен `currentUserId`; когда бэк добавит `DELETE`, добавить отписку в `useFollow`.
 
-## Следующая задача (передача после /clear): сверка entity с реальным бэкендом (shareRoute)
+## Следующая задача (передача после /clear): сверка комментариев с макетом в браузере
+- [x] Комментарии постов и маршрутов, слайс `features/comments` (HASH). Бэк: `/api/post|route/{id}/comments?sort=recent|popular`, `/api/comment/{id}/replies`, `PUT|DELETE /api/comment/{id}/like`, ответы одного уровня.
+- Дальше: проверить глазами 375 и 1440 (светлая и тёмная): bottom sheet до lg, блок внутри карточки с lg, табы, ответы, «ещё», поле ввода.
+- Решения: панель приходит в карточки слотом `renderComments` (entities не импортируют features); `Comments` сам выбирает sheet/inline через `useMinWidth(1024)` (перенесён в `shared/lib`); «Комментарии · N» берёт `totalElements` (только верхний уровень); тег «Автор» = автор поста/маршрута.
+- Долг: бэк не отдаёт `commentsCount` у постов и маршрутов, поэтому в карточках «Комментарии 0» и ссылка без числа; нужен счётчик на бэке. Редактирование и удаление комментариев (PATCH/DELETE) в UI не сделаны. У `RouteSummaryDto` остались мёртвые `comments`/`RouteComment` и фикстуры. Лайки постов/маршрутов всё ещё на `/posts/{id}/like` из заглушки, на бэке `/api/post/{id}/like`.
+
+## Предыдущая передача: сверка entity с реальным бэкендом (shareRoute)
 Бэкенд: `~/Documents/Projects/TravelApp/shareRoute` (контроллеры `src/main/java/com/hush0k/shareRoute/**`). Пути: auth `/api/v1/auth/*`, остальное `/api/<name>` (baseURL `env.apiRootUrl`), посты `/api/post`. Подход: слайс хранит тип бэка (`*Response`), UI-модель собирается мапперами в `lib/`, компоненты не трогаем; чего нет на бэке, остаётся опциональным.
 Порядок: rank, user, location, media, post, route; один коммит на сущность.
 - [x] rank + user: `GET /users/me` на бэке нет, id берём из `sub` access-токена (`getCurrentUserId`, `ensureAccessToken` в shared/api). Ранги `GET /api/ranks` (`id`, `exp`, `image`) → шкала `shared/lib/rankScale` (уровень = позиция по `exp`, не больше 5; названия из i18n). Счётчики подписчиков/подписок/маршрутов берутся из `totalElements` списков. В тестах и mock-режиме сессия `setMockSession('u1')`. `UserDto.rank.title` удалён. Steiger: `**/api/mocks.ts` может импортировать shared/api/mocks.

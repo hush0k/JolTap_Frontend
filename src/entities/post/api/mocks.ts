@@ -3,7 +3,7 @@ import type { PageResponse } from '@/shared/api'
 import { rankHandlers, rankResponseFixtures } from '@/shared/api/mocks/rankMocks'
 import { env } from '@/shared/config'
 import { FEED_CATEGORIES, FEED_TABS } from '../model/types'
-import type { CommentDto, FeedCategory, FeedTab, PostAuthor, PostDto, PostImage, PostResponse } from '../model/types'
+import type { FeedCategory, FeedTab, PostAuthor, PostDto, PostImage, PostResponse } from '../model/types'
 
 const authors: PostAuthor[] = [
   {
@@ -169,16 +169,6 @@ function toPostResponse(post: PostDto): PostResponse {
   }
 }
 
-const commenters: PostAuthor[] = [
-  { id: 'u3', username: 'madina_k', displayName: 'Мадина К.', avatarUrl: null, rank: { level: 2 } },
-  { id: 'u4', username: 'timur_b', displayName: 'Тимур Б.', avatarUrl: null, rank: { level: 1 } },
-]
-
-const commentFixtures: CommentDto[] = [
-  { id: 'c1', author: commenters[0], text: 'Прошли в мае, у моста лучше быть до полудня.', createdAt: hoursAgo(3) },
-  { id: 'c2', author: commenters[1], text: 'Сколько стоит въезд в нацпарк?', createdAt: hoursAgo(1) },
-]
-
 export const postHandlers = [
   // The post mapper needs the rank scale
   ...rankHandlers,
@@ -209,11 +199,6 @@ export const postHandlers = [
       totalPages: Math.ceil(source.length / size),
     }
     return HttpResponse.json(body)
-  }),
-  http.get(`${root}/post/:id/comments`, ({ params }) => {
-    const post = postFixtures.find((p) => p.id === params.id)
-    if (!post) return HttpResponse.json({ message: 'Post not found' }, { status: 404 })
-    return HttpResponse.json(post.commentsCount > 0 ? commentFixtures : [])
   }),
   http.get(`${root}/post/:id`, ({ params }) => {
     const post = postFixtures.find((p) => p.id === params.id)

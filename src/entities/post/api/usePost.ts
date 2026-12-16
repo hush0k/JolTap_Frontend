@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { FEED_TABS } from '../model/types'
 import type { FeedCategory, FeedTab } from '../model/types'
-import { getPost, getPostComments, getUserPosts } from './getPost'
+import { getPost, getUserPosts } from './getPost'
 import { usePostContext } from './usePostContext'
 
 export const postKeys = {
@@ -15,7 +15,6 @@ export const postKeys = {
   feedTab: (queryKey: readonly unknown[]): FeedTab | undefined => FEED_TABS.find((tab) => tab === queryKey[2]),
   detail: (id: string) => [...postKeys.details(), id] as const,
   byUser: (userId: string) => [...postKeys.all, 'user', userId] as const,
-  comments: (id: string) => [...postKeys.all, 'comments', id] as const,
 }
 
 export function usePost(id: string | undefined) {
@@ -24,14 +23,6 @@ export function usePost(id: string | undefined) {
     queryKey: postKeys.detail(id ?? ''),
     queryFn: async () => getPost(id as string, await loadContext()),
     enabled: Boolean(id),
-  })
-}
-
-export function usePostComments(id: string, enabled: boolean) {
-  return useQuery({
-    queryKey: postKeys.comments(id),
-    queryFn: () => getPostComments(id),
-    enabled,
   })
 }
 

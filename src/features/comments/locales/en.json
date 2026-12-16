@@ -1,0 +1,29 @@
+{
+  "comments": {
+    "title": "Comments",
+    "titleCount": "Comments · {{count}}",
+    "sortLabel": "Sort comments",
+    "sortRecent": "Newest first",
+    "sortPopular": "Popular",
+    "loading": "Loading comments…",
+    "error": "Could not load comments",
+    "retry": "Retry",
+    "emptyTitle": "No comments yet",
+    "emptyText": "Start the discussion — ask a question or share a tip.",
+    "authorTag": "Author",
+    "expand": "more",
+    "collapse": "less",
+    "like": "Like, {{count}}",
+    "unlike": "Remove like, {{count}}",
+    "reply": "Reply",
+    "replyingTo": "Replying to {{name}}",
+    "cancelReply": "Cancel reply",
+    "showReplies": "Show replies ({{count}})",
+    "hideReplies": "Hide replies",
+    "moreReplies": "Show more replies",
+    "loadMore": "Show more comments ({{count}})",
+    "placeholder": "Write a comment",
+    "send": "Send",
+    "sendError": "Could not send the comment"
+  }
+}

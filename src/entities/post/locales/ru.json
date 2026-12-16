@@ -22,12 +22,7 @@
     "likes": "Нравится",
     "comments": "Комментарии",
     "viewComments": "Смотреть все комментарии ({{count}})",
-    "hideComments": "Скрыть комментарии",
-    "commentsTitle": "Комментарии",
-    "authorTag": "Автор",
-    "emptyTitle": "Комментариев пока нет",
-    "emptyText": "Начни обсуждение — задай вопрос или поделись советом.",
-    "commentsLoading": "Загрузка комментариев…",
-    "commentsError": "Не удалось загрузить комментарии"
+    "viewCommentsNoCount": "Смотреть комментарии",
+    "hideComments": "Скрыть комментарии"
   }
 }

@@ -10,6 +10,7 @@ import { likePostLocales } from '@/features/like-post/locales'
 import { savePostLocales } from '@/features/save-post/locales'
 import { searchLocales } from '@/features/search/locales'
 import { composePostLocales } from '@/features/compose-post/locales'
+import { commentsLocales } from '@/features/comments/locales'
 import { locationLocales } from '@/entities/location/locales'
 import { mediaLocales } from '@/entities/media/locales'
 import { rankLocales } from '@/entities/rank/locales'
@@ -55,6 +56,7 @@ export const namespaces = {
   likePost: likePostLocales,
   savePost: savePostLocales,
   composePost: composePostLocales,
+  comments: commentsLocales,
   search: searchLocales,
   datePicker: datePickerLocales,
   homePage: homePageLocales,

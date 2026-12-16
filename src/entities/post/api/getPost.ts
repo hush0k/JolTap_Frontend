@@ -3,7 +3,7 @@ import type { PageResponse } from '@/shared/api'
 import { env } from '@/shared/config'
 import type { RankScale } from '@/shared/lib/rankScale'
 import { toPostDto } from '../lib/toPostDto'
-import type { CommentDto, FeedCategory, FeedTab, PostDto, PostResponse } from '../model/types'
+import type { FeedCategory, FeedTab, PostDto, PostResponse } from '../model/types'
 
 // What mapping a response needs besides the response itself
 export type PostContext = { scale: RankScale; language: string }
@@ -18,12 +18,6 @@ async function toDto(post: PostResponse, { scale, language }: PostContext): Prom
 export async function getPost(id: string, context: PostContext = defaultContext): Promise<PostDto> {
   const { data } = await apiClient.get<PostResponse>(`/post/${encodeURIComponent(id)}`, root)
   return toDto(data, context)
-}
-
-// NOT IN BACKEND YET: there is no comments endpoint
-export async function getPostComments(id: string): Promise<CommentDto[]> {
-  const { data } = await apiClient.get<CommentDto[]>(`/post/${encodeURIComponent(id)}/comments`, root)
-  return data
 }
 
 // NOT IN BACKEND YET: GET /api/post has no author filter, so all pages are loaded and filtered here.

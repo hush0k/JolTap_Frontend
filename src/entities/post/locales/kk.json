@@ -20,12 +20,7 @@
     "likes": "Ұнайды",
     "comments": "Пікірлер",
     "viewComments": "Барлық пікірді көру ({{count}})",
-    "hideComments": "Пікірлерді жасыру",
-    "commentsTitle": "Пікірлер",
-    "authorTag": "Автор",
-    "emptyTitle": "Пікір әлі жоқ",
-    "emptyText": "Талқылауды бастаңыз — сұрақ қойыңыз немесе кеңес бөлісіңіз.",
-    "commentsLoading": "Пікірлер жүктелуде…",
-    "commentsError": "Пікірлерді жүктеу мүмкін болмады"
+    "viewCommentsNoCount": "Пікірлерді көру",
+    "hideComments": "Пікірлерді жасыру"
   }
 }

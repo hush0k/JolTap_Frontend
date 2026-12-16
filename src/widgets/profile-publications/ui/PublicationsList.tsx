@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PostCard } from '@/entities/post'
 import { RouteCard } from '@/entities/route'
+import { Comments } from '@/features/comments'
 import { LikeButton } from '@/features/like-post'
 import { SaveButton } from '@/features/save-post'
 import { useProfilePublications } from '../model/useProfilePublications'
@@ -43,12 +44,25 @@ export function ProfilePublicationsList({ focusKey, onBack, userId }: Publicatio
       {items.map((item) => (
         <div key={item.key} id={item.key} className="scroll-mt-36">
           {item.type === 'route' ? (
-            <RouteCard route={item.route} />
+            <RouteCard
+              route={item.route}
+              renderComments={(c) => (
+                <Comments target={{ kind: 'route', id: item.route.id }} ownerId={item.route.author.id} {...c} />
+              )}
+            />
           ) : (
             <PostCard
               post={item.post}
               likeSlot={<LikeButton postId={item.post.id} liked={item.post.likedByMe} likesCount={item.post.likesCount} />}
               saveSlot={<SaveButton postId={item.post.id} saved={item.post.savedByMe} />}
+              renderComments={(c) => (
+                <Comments
+                  target={{ kind: 'post', id: item.post.id }}
+                  ownerId={item.post.author.id}
+                  className="mx-4 mb-2 mt-1"
+                  {...c}
+                />
+              )}
             />
           )}
         </div>
