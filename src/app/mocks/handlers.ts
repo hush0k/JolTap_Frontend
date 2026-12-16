@@ -3,7 +3,7 @@ import { userHandlers } from "@/entities/user/mocks"
 import { achievementHandlers } from "@/entities/achievement/mocks"
 import { locationHandlers } from "@/entities/location/mocks"
 import { postHandlers } from "@/entities/post/mocks"
-import { routeHandlers, userRoutesHandlers } from "@/entities/route/mocks"
+import { routeHandlers, routeRatingHandlers, userRoutesHandlers } from "@/entities/route/mocks"
 import { commentsHandlers } from "@/features/comments/mocks"
 import { createPostHandlers } from "@/features/create-post/mocks"
 import { createRouteHandlers } from "@/features/create-route/mocks"
@@ -24,6 +24,7 @@ export const handlers: RequestHandler[] = [
   ...achievementHandlers,
   ...postHandlers,
   ...routeHandlers,
+  ...routeRatingHandlers,
   ...createPostHandlers,
   ...createRouteHandlers,
   ...likePostHandlers,

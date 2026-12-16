@@ -40,7 +40,7 @@ export function toRouteDto(route: RouteResponse, media: RouteMediaResponse[], co
     title: route.name,
     author: toAuthor(route.user, context.scale),
     createdAt: route.createdAt,
-    rating: route.rating ?? null,
+    rating: route.ratingsCount ? { avg: route.ratingAverage ?? 0, count: route.ratingsCount } : null,
     difficulty: DIFFICULTY[route.difficulty ?? ''] ?? 'medium',
     region: context.region ?? '',
     dates,

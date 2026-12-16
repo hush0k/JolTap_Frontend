@@ -2,7 +2,7 @@ import type { UserBriefDto } from '@/shared/api'
 import type { RankLevel } from '@/shared/ui/RankChip'
 
 // Backend DTOs (RouteResponseDto and the expense / media DTOs of /api/routes/{routeId}/...).
-// NOT IN BACKEND YET: rating, likes, saves, follows and comments, so those fields are optional and absent in real responses.
+// NOT IN BACKEND YET: likes, saves and follows, so those fields are optional and absent in real responses.
 export type Coordinate = { lat: number; lng: number }
 
 export type RouteResponse = {
@@ -21,7 +21,10 @@ export type RouteResponse = {
   description: string | null
   createdAt: string
   updatedAt: string
-  rating?: RouteRatingSummary | null
+  // Average is 0 while nobody has rated the route; myRating is null until the viewer rates it
+  ratingAverage?: number
+  ratingsCount?: number
+  myRating?: number | null
   followersCount?: number
   savesCount?: number
   likesCount?: number
@@ -30,7 +33,6 @@ export type RouteResponse = {
   likedByMe?: boolean
   savedByMe?: boolean
   followedByMe?: boolean
-  myRating?: number | null
 }
 
 export type RouteMediaResponse = { id: string; routeId: string; fullUrl: string; thumbUrl: string; position: number | null }

@@ -2,6 +2,7 @@ import { http, HttpResponse } from 'msw'
 import type { PageResponse } from '@/shared/api'
 import { rankHandlers, rankResponseFixtures } from '@/shared/api/mocks/rankMocks'
 import { env } from '@/shared/config'
+import { applyRating } from '../lib/applyRating'
 import { routeFixtures } from './fixtures'
 import type {
   RouteBudgetCategory, RouteBudgetItem, RouteExpenseKind, RouteParts, RouteResponse, RouteSummaryDto,
@@ -41,7 +42,8 @@ function toRouteResponse(route: RouteSummaryDto): RouteResponse {
     description: route.story,
     createdAt: route.createdAt,
     updatedAt: route.createdAt,
-    rating: route.rating,
+    ratingAverage: route.rating?.avg ?? 0,
+    ratingsCount: route.rating?.count ?? 0,
     followersCount: route.followersCount,
     savesCount: route.savesCount,
     likesCount: route.likesCount,
@@ -135,4 +137,25 @@ export const userRoutesHandlers = [
       totalPages: Math.ceil(routeFixtures.length / size),
     })
   }),
+]
+
+// The fixtures are routes the viewer has not rated yet, so a rating is applied on top of them
+function ratingAnswer(id: string, rating: number | null) {
+  const base = routeFixtures.find((r) => r.id === id)
+  if (!base) return HttpResponse.json({ message: 'Route not found' }, { status: 404 })
+  const route = applyRating({ ...base, myRating: null }, rating)
+  return HttpResponse.json({
+    routeId: id,
+    average: route.rating?.avg ?? 0,
+    ratingsCount: route.rating?.count ?? 0,
+    myRating: rating,
+  })
+}
+
+export const routeRatingHandlers = [
+  http.put(`${root}/routes/:id/rating`, async ({ params, request }) => {
+    const { rating } = (await request.json()) as { rating: number }
+    return ratingAnswer(String(params.id), rating)
+  }),
+  http.delete(`${root}/routes/:id/rating`, ({ params }) => ratingAnswer(String(params.id), null)),
 ]

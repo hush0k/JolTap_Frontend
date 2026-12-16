@@ -26,11 +26,13 @@ export type RouteCardProps = {
   // Extra content appended to the expanded block
   moreSlot?: ReactNode
   // Comments block supplied by a feature; the card only owns the open state
+  // Rating control supplied by a feature; without it the rating lives in local state
+  renderRating?: (myRating: number | null) => ReactNode
   renderComments?: (comments: { open: boolean; onClose: () => void }) => ReactNode
   className?: string
 }
 
-export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, renderComments, className = '' }: RouteCardProps) {
+export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, renderComments, renderRating, className = '' }: RouteCardProps) {
   const { t, i18n } = useTranslation('route')
   const [open, setOpen] = useState(defaultOpen)
   const [commentsOpen, setCommentsOpen] = useState(false)
@@ -84,7 +86,7 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, rende
           <>
             {budget && <RouteBreakdown budget={budget} days={route.durationDays} />}
             <RoutePoints stops={route.stops} distanceKm={route.distanceKm} />
-            <RouteRating value={rating} onChange={setRating} />
+            {renderRating ? renderRating(route.myRating) : <RouteRating value={rating} onChange={setRating} />}
             <RouteComments count={route.commentsCount} open={commentsOpen} onToggle={() => setCommentsOpen((v) => !v)}>
               {renderComments?.({ open: commentsOpen, onClose: () => setCommentsOpen(false) })}
             </RouteComments>

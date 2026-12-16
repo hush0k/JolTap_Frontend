@@ -5,6 +5,7 @@ import { PostCard } from '@/entities/post'
 import { RouteCard } from '@/entities/route'
 import { Comments } from '@/features/comments'
 import { LikeButton } from '@/features/like-post'
+import { RateRoute } from '@/features/rate-route'
 import { SaveButton } from '@/features/save-post'
 import { useProfilePublications } from '../model/useProfilePublications'
 
@@ -46,6 +47,7 @@ export function ProfilePublicationsList({ focusKey, onBack, userId }: Publicatio
           {item.type === 'route' ? (
             <RouteCard
               route={item.route}
+              renderRating={(value) => <RateRoute routeId={item.route.id} value={value} />}
               renderComments={(c) => (
                 <Comments target={{ kind: 'route', id: item.route.id }} ownerId={item.route.author.id} {...c} />
               )}

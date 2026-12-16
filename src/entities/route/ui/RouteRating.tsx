@@ -12,12 +12,12 @@ const WORD_KEYS = [
   "route.ratingWordExcellent",
 ] as const;
 
-type RouteRatingProps = {
+export type RouteRatingProps = {
   value: number | null;
   onChange: (value: number) => void;
 };
 
-// Stub: the value is owned by the parent so it survives collapsing
+// The value is owned by the parent (so it survives collapsing); a feature persists it
 export function RouteRating({ value, onChange: setValue }: RouteRatingProps) {
   const { t } = useTranslation("route");
   const labelId = useId();

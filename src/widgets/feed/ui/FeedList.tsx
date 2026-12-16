@@ -4,6 +4,7 @@ import { PostCard, PostCardSkeleton } from '@/entities/post'
 import { RouteCard } from '@/entities/route'
 import { Comments } from '@/features/comments'
 import { LikeButton } from '@/features/like-post'
+import { RateRoute } from '@/features/rate-route'
 import { SaveButton } from '@/features/save-post'
 import { Alert } from '@/shared/ui/Alert'
 import { Button } from '@/shared/ui/Button'
@@ -78,6 +79,7 @@ export function FeedList({
               <RouteCard
                 key={item.key}
                 route={route}
+                renderRating={(value) => <RateRoute routeId={route.id} value={value} />}
                 renderComments={(c) => <Comments target={{ kind: 'route', id: route.id }} ownerId={route.author.id} {...c} />}
               />
             )

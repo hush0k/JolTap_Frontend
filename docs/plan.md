@@ -130,6 +130,11 @@ P2 (feed) закрыт (9d7dcad): Feed.test через публичный API, p
 - Решения: панель приходит в карточки слотом `renderComments` (entities не импортируют features); `Comments` сам выбирает sheet/inline через `useMinWidth(1024)` (перенесён в `shared/lib`); «Комментарии · N» берёт `totalElements` (только верхний уровень); тег «Автор» = автор поста/маршрута.
 - Долг: бэк не отдаёт `commentsCount` у постов и маршрутов, поэтому в карточках «Комментарии 0» и ссылка без числа; нужен счётчик на бэке. Редактирование и удаление комментариев (PATCH/DELETE) в UI не сделаны. У `RouteSummaryDto` остались мёртвые `comments`/`RouteComment` и фикстуры. Лайки постов/маршрутов всё ещё на `/posts/{id}/like` из заглушки, на бэке `/api/post/{id}/like`.
 
+## Рейтинг маршрута (бэк `PUT|DELETE /api/routes/{id}/rating`)
+- [x] `features/rate-route` (HASH): оптимистичный рейтинг с откатом, повторный клик по выбранной звезде снимает оценку; `RouteResponse` читает `ratingAverage`/`ratingsCount`/`myRating`; в карточку приходит слотом `renderRating`.
+- Осталось: сверить звёзды на 375/1440; лайки постов перевести на `/api/post/{id}/like`; правка и удаление комментариев (PATCH/DELETE `/api/comment/{id}`). Лайков маршрутов не будет, вместо них рейтинг.
+- У маршрутов бэк теперь отдаёт `commentsCount` (с ответами), у постов пока нет.
+
 ## Предыдущая передача: сверка entity с реальным бэкендом (shareRoute)
 Бэкенд: `~/Documents/Projects/TravelApp/shareRoute` (контроллеры `src/main/java/com/hush0k/shareRoute/**`). Пути: auth `/api/v1/auth/*`, остальное `/api/<name>` (baseURL `env.apiRootUrl`), посты `/api/post`. Подход: слайс хранит тип бэка (`*Response`), UI-модель собирается мапперами в `lib/`, компоненты не трогаем; чего нет на бэке, остаётся опциональным.
 Порядок: rank, user, location, media, post, route; один коммит на сущность.
