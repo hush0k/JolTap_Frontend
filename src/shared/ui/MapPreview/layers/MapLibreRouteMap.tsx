@@ -1,8 +1,11 @@
 import { useEffect, useRef } from "react";
 import * as maplibregl from "maplibre-gl";
+import { MAP_WORKER_URL } from "@/shared/config";
 import { MAP_STYLE_URL } from "../helpers/mapKey";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { MapPoint, MapSegment } from "../MapPreview";
+
+maplibregl.setWorkerUrl(MAP_WORKER_URL)
 
 type Props = {
     points: MapPoint[]

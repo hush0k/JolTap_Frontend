@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { MAP_STYLE_URL } from "@/shared/config";
+import { MAP_STYLE_URL, MAP_WORKER_URL } from "@/shared/config";
 
 export type MapPickerPoint = {
     id: string
@@ -21,6 +21,8 @@ export type MapPickerProps = {
     ariaLabel: string
     className?: string
 }
+
+maplibregl.setWorkerUrl(MAP_WORKER_URL)
 
 const SOURCE = "picked-path"
 const FIT_PADDING = 56

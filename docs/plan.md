@@ -153,6 +153,10 @@ P2 (feed) закрыт (9d7dcad): Feed.test через публичный API, p
 - Мобильная кнопка «Выйти»: красная иконка в `MobileTopBar` справа; общая логика в хуке `useSignOut` (`features/auth`). Без подтверждения, как и в десктопном меню.
 - Долг: не проверено в браузере на 375 и 1440px.
 
+## Карта на проде (воркер maplibre-gl)
+- Причина: `maplibre-gl` v6 ищет воркер по `new URL('./maplibre-gl-worker.mjs', import.meta.url)`, продакшн-сборка файл не кладёт, Vercel отдаёт `index.html` («Unexpected token '<'»), тайлы не грузятся. Исправление: `MAP_WORKER_URL` в `shared/config/map.ts` (`...-worker.mjs?worker&url`) и `setWorkerUrl` в `MapPicker` и `MapLibreRouteMap`.
+- Долг: не проверено на проде после деплоя; при обновлении `maplibre-gl` проверить, что путь к воркеру и `setWorkerUrl` по-прежнему нужны.
+
 ## Рейтинг маршрута (бэк `PUT|DELETE /api/routes/{id}/rating`)
 - [x] `features/rate-route` (53525ff): оптимистичный рейтинг с откатом, повторный клик по выбранной звезде снимает оценку; `RouteResponse` читает `ratingAverage`/`ratingsCount`/`myRating`; в карточку приходит слотом `renderRating`.
 - Осталось: сверить звёзды на 375/1440. Лайков маршрутов не будет, вместо них рейтинг.
