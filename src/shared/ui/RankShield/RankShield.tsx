@@ -55,11 +55,12 @@ type Leaf = { x: number; y: number; angle: number; len: number; wide: number }
 function wreathLeaves(count: number): Leaf[] {
   const [cx, cy, rx, ry] = [48, 58, 49, 56]
   const from = 96
-  const to = 166
-  const len = count > 4 ? 11.5 : 15
-  const wide = count > 4 ? 5.2 : 6.4
+  // Same leaf size for every wreath; fewer pairs are spread wider so they still climb the shield
+  const step = count > 4 ? 14 : 20
+  const len = 11.5
+  const wide = 5.2
   return Array.from({ length: count }, (_, i) => {
-    const phi = rad(from + ((to - from) * i) / (count - 1))
+    const phi = rad(from + step * i)
     const tangent = Math.atan2(ry * Math.cos(phi), -rx * Math.sin(phi))
     return {
       x: cx + rx * Math.cos(phi),
@@ -72,18 +73,21 @@ function wreathLeaves(count: number): Leaf[] {
   })
 }
 
-// Left wing: one silhouette with a scalloped feather edge, feather seams and a covert row
+// Left wing: a thick base at the shield, long primaries sweeping up and outwards and a scalloped
+// feather edge; two smaller scaled copies on top read as the rows of covert feathers
 const WING =
-  'M6 52C-4 38-14 12-42-2A9 9 0 0 0-47 17A9 9 0 0 0-43 34A9 9 0 0 0-34 48A9 9 0 0 0-21 59A9 9 0 0 0-5 65C1 63 5 58 6 52Z'
-const WING_COVERT = 'M6 50C-2 40-10 24-30 12A7 7 0 0 0-33 24A7 7 0 0 0-28 35A7 7 0 0 0-20 44A7 7 0 0 0-8 52Z'
-const WING_SEAMS = 'M6 52L-45 10M6 52L-45 26M6 52L-39 41M6 52L-28 53M6 52L-14 62'
+  'M8 32C0 20-14 2-40-14A9 9 0 0 0-50 0A9 9 0 0 0-52 17A9 9 0 0 0-48 33A9 9 0 0 0-40 47A9 9 0 0 0-30 59A9 9 0 0 0-17 69C-8 74 0 75 8 73Z'
+const WING_SEAMS = 'M8 54L-45-7M8 54L-51 8M8 54L-50 24M8 54L-44 39M8 54L-35 52M8 54L-24 63'
+const WING_ROWS = ['translate(8 54) scale(.74) translate(-8 -54)', 'translate(8 54) scale(.48) translate(-8 -54)']
 
 function Wing({ className }: { className: string }) {
   return (
-    <g strokeLinejoin="round" strokeLinecap="round" transform="translate(6 52) scale(1.2) translate(-6 -52)">
+    <g strokeLinejoin="round" strokeLinecap="round">
       <path d={WING} className={className} />
       <path d={WING_SEAMS} fill="none" className="stroke-card" strokeWidth="1.4" strokeOpacity=".7" />
-      <path d={WING_COVERT} className={`${className} stroke-card`} strokeWidth="1.4" />
+      {WING_ROWS.map((transform) => (
+        <path key={transform} d={WING} transform={transform} className={`${className} stroke-card`} strokeWidth="1.6" />
+      ))}
     </g>
   )
 }
