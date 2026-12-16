@@ -25,6 +25,28 @@
       "FERRY": "Паром",
       "WALKING": "Пешком",
       "OTHER": "Другое"
-    }
+    },
+    "tag": {
+      "HIKING": "Поход",
+      "MOUNTAINS": "Горы",
+      "SEA": "Море",
+      "LAKE": "Озеро",
+      "CITY": "Город",
+      "CAMPING": "Кемпинг",
+      "SKIING": "Лыжи",
+      "ROAD_TRIP": "Автопутешествие",
+      "CULTURE": "Культура",
+      "FOOD": "Еда",
+      "ADVENTURE": "Приключения",
+      "RELAX": "Отдых",
+      "BUDGET": "Бюджетно"
+    },
+    "joinPolicy": {
+      "ALL": "все",
+      "FRIENDS": "друзья",
+      "FOLLOWERS": "подписчики"
+    },
+    "perPerson": "на человека",
+    "mutual": "Общие друзья: {{count}}"
   }
 }

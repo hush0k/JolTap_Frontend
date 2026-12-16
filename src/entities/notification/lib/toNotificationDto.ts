@@ -1,4 +1,4 @@
-import type { NotificationDto, NotificationGroup, NotificationResponse, NotificationType } from '../model/types'
+import type { NotificationDto, NotificationResponse } from '../model/types'
 
 export function toNotificationDto(item: NotificationResponse): NotificationDto {
   const user = item.actor
@@ -11,21 +11,9 @@ export function toNotificationDto(item: NotificationResponse): NotificationDto {
     targetId: item.targetId,
     refId: item.refId,
     preview: item.preview,
+    requestStatus: item.requestStatus === 'PENDING' || item.requestStatus === 'ACCEPTED' || item.requestStatus === 'REJECTED' ? item.requestStatus : null,
     read: item.read,
     createdAt: item.createdAt,
   }
 }
 
-const groups: Record<NotificationType, NotificationGroup> = {
-  FOLLOW: 'follows',
-  POST_LIKE: 'likes',
-  COMMENT_LIKE: 'likes',
-  COMMENT: 'comments',
-  REPLY: 'comments',
-  JOIN_REQUEST: 'companions',
-  JOIN_ACCEPTED: 'companions',
-  JOIN_REJECTED: 'companions',
-  ACHIEVEMENT: 'achievements',
-}
-
-export const groupOf = (type: NotificationType): NotificationGroup => groups[type]

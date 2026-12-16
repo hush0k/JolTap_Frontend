@@ -9,3 +9,8 @@ export async function joinTrip(tripId: string, input: JoinTripInput): Promise<vo
     baseURL: env.apiRootUrl,
   })
 }
+
+// Withdraws the current user's own request to the trip
+export async function cancelJoinRequest(tripId: string): Promise<void> {
+  await apiClient.delete(`/companion/trips/${encodeURIComponent(tripId)}/requests/my`, { baseURL: env.apiRootUrl })
+}

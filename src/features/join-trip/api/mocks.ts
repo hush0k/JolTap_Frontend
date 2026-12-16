@@ -10,7 +10,7 @@ export const joinTripHandlers = [
     trip.myRequestStatus = 'PENDING'
     const body = (await request.json()) as { contact: string; message?: string }
     requestFixtures.push({
-      id: `req-${Date.now()}`, tripId: trip.id, tripDestination: trip.destination,
+      id: `req-${Date.now()}`, tripId: trip.id, tripDestination: trip.destination, tripStartDate: trip.startDate, tripEndDate: trip.endDate,
       requester: { id: 'u-me', firstName: 'Акнур', lastName: 'Толымбек', nickname: 'aknur.travels', avatar: null, rankId: null },
       contact: body.contact, message: body.message ?? null, seen: false, status: 'PENDING',
       createdAt: new Date().toISOString(), decidedAt: null,

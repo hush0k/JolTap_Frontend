@@ -23,6 +23,28 @@
       "FERRY": "Паром",
       "WALKING": "Жаяу",
       "OTHER": "Басқа"
-    }
+    },
+    "tag": {
+      "HIKING": "Жорық",
+      "MOUNTAINS": "Тау",
+      "SEA": "Теңіз",
+      "LAKE": "Көл",
+      "CITY": "Қала",
+      "CAMPING": "Кемпинг",
+      "SKIING": "Шаңғы",
+      "ROAD_TRIP": "Авто саяхат",
+      "CULTURE": "Мәдениет",
+      "FOOD": "Тағам",
+      "ADVENTURE": "Шытырман оқиға",
+      "RELAX": "Демалыс",
+      "BUDGET": "Үнемді"
+    },
+    "joinPolicy": {
+      "ALL": "барлығы",
+      "FRIENDS": "достар",
+      "FOLLOWERS": "жазылушылар"
+    },
+    "perPerson": "бір адамға",
+    "mutual": "Ортақ достар: {{count}}"
   }
 }

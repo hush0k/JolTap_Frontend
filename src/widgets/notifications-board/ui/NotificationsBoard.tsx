@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Check, ChevronLeft } from 'lucide-react'
 import { useNavigate } from 'react-router'
 import {
-  NOTIFICATION_GROUPS, groupOf, useMarkAllRead, useNotifications, useUnreadCount,
+  NOTIFICATION_GROUPS, useMarkAllRead, useNotificationCounts, useUnreadCount,
   type NotificationGroup,
 } from '@/entities/notification'
 import { NotificationsList } from '@/features/notifications-list'
@@ -21,9 +21,8 @@ export function NotificationsBoard() {
   const [groups, setGroups] = useState<NotificationGroup[]>([])
   const unread = useUnreadCount().data ?? 0
   const markAll = useMarkAllRead()
-  // Same query as the list below, so counts for the filter come from the cache
-  const all = useNotifications(false, PAGE_SIZE).data?.content ?? []
-  const countOf = (group: NotificationGroup) => all.filter((item) => groupOf(item.type) === group).length
+  const counts = useNotificationCounts().data
+  const countOf = (group: NotificationGroup) => counts?.groups[group]?.total ?? 0
 
   const toggle = (group: NotificationGroup) =>
     setGroups((current) => (current.includes(group) ? current.filter((g) => g !== group) : [...current, group]))
@@ -80,7 +79,7 @@ export function NotificationsBoard() {
               sections
               size={PAGE_SIZE}
               unreadOnly={tab === 'unread'}
-              groups={tab === 'companions' ? ['companions'] : groups}
+              groups={tab === 'companions' ? ['COMPANIONS'] : groups}
             />
           </div>
         </div>

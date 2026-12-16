@@ -9,11 +9,11 @@
     "tabCompanions": "Попутчики",
     "show": "Показывать",
     "group": {
-      "follows": "Подписки",
-      "likes": "Оценки",
-      "comments": "Комментарии",
-      "companions": "Попутчики",
-      "achievements": "Достижения"
+      "FOLLOWS": "Подписки",
+      "LIKES": "Оценки",
+      "COMMENTS": "Комментарии",
+      "COMPANIONS": "Попутчики",
+      "ACHIEVEMENTS": "Достижения"
     }
   }
 }

@@ -27,7 +27,8 @@ export function NotificationActions({ item, onDone }: { item: NotificationDto; o
   }
 
   if (item.type === 'JOIN_REQUEST' && item.refId) {
-    if (decision) return <RequestStatusTag status={decision} />
+    const settled = decision ?? (item.requestStatus && item.requestStatus !== 'PENDING' ? item.requestStatus : null)
+    if (settled) return <RequestStatusTag status={settled} />
     const requestId = item.refId
     const run = (value: 'accept' | 'reject') =>
       decide.mutate(

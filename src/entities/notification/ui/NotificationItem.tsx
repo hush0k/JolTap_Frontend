@@ -16,6 +16,7 @@ const kinds: Record<NotificationType, { Icon: LucideIcon; color: string }> = {
   JOIN_ACCEPTED: { Icon: Users, color: 'bg-success text-on-primary' },
   JOIN_REJECTED: { Icon: Users, color: 'bg-danger text-on-primary' },
   ACHIEVEMENT: { Icon: Trophy, color: 'bg-mustard-400 text-ink' },
+  RANK_UP: { Icon: Trophy, color: 'bg-mustard-400 text-ink' },
 }
 
 export type NotificationItemProps = {
@@ -28,7 +29,7 @@ export type NotificationItemProps = {
 export function NotificationItem({ item, actions, onOpen }: NotificationItemProps) {
   const { t, i18n } = useTranslation('notification')
   const name = item.actor?.name ?? ''
-  const highlight = item.type === 'ACHIEVEMENT'
+  const highlight = item.type === 'ACHIEVEMENT' || item.type === 'RANK_UP'
   const kind = kinds[item.type]
 
   return (

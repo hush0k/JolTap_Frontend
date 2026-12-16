@@ -23,6 +23,28 @@
       "FERRY": "Ferry",
       "WALKING": "On foot",
       "OTHER": "Other"
-    }
+    },
+    "tag": {
+      "HIKING": "Hiking",
+      "MOUNTAINS": "Mountains",
+      "SEA": "Sea",
+      "LAKE": "Lake",
+      "CITY": "City",
+      "CAMPING": "Camping",
+      "SKIING": "Skiing",
+      "ROAD_TRIP": "Road trip",
+      "CULTURE": "Culture",
+      "FOOD": "Food",
+      "ADVENTURE": "Adventure",
+      "RELAX": "Relax",
+      "BUDGET": "Budget"
+    },
+    "joinPolicy": {
+      "ALL": "everyone",
+      "FRIENDS": "friends",
+      "FOLLOWERS": "followers"
+    },
+    "perPerson": "per person",
+    "mutual": "Mutual friends: {{count}}"
   }
 }

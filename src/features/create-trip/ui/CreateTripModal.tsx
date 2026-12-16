@@ -1,6 +1,7 @@
 import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { TRANSPORT_TYPES } from '@/entities/companion-trip'
+import { TRANSPORT_TYPES, TRIP_TAGS, type TransportType, type TripTag } from '@/entities/companion-trip'
+import { useCountries } from '@/entities/location'
 import { hasMapKey } from '@/shared/config'
 import { Alert } from '@/shared/ui/Alert'
 import { Button } from '@/shared/ui/Button'
@@ -10,22 +11,26 @@ import { FieldHint } from '@/shared/ui/Field'
 import { Input } from '@/shared/ui/Input'
 import { MapPicker } from '@/shared/ui/MapPicker'
 import { Modal } from '@/shared/ui/Modal'
+import { Select } from '@/shared/ui/Select'
 import { Stepper } from '@/shared/ui/Stepper'
 import { Textarea } from '@/shared/ui/Textarea'
 import { useCreateTrip } from '../api/useCreateTrip'
 import { buildTripInput, type TripField, type TripFormValues } from '../lib/buildTripInput'
 
-const empty: TripFormValues = { destination: '', originName: '', origin: null, from: '', to: '', peopleCount: 2, transportType: null, description: '' }
+const empty: TripFormValues = { destination: '', originName: '', origin: null, from: '', to: '', peopleCount: 2, transportTypes: [], tags: [], budget: '', countryId: '', description: '' }
 
 export type CreateTripModalProps = { open: boolean; onClose: () => void }
 
 export function CreateTripModal({ open, onClose }: CreateTripModalProps) {
   const { t } = useTranslation('createTrip')
   const { t: tc } = useTranslation('companionTrip')
+  const { i18n } = useTranslation()
   const create = useCreateTrip()
+  const countries = useCountries(i18n.language)
   const [values, setValues] = useState<TripFormValues>(empty)
   const [invalid, setInvalid] = useState<TripField[]>([])
   const set = (patch: Partial<TripFormValues>) => setValues((current) => ({ ...current, ...patch }))
+  const toggle = <T,>(list: T[], item: T) => (list.includes(item) ? list.filter((value) => value !== item) : [...list, item])
   const errorOf = (field: TripField) => (invalid.includes(field) ? t(`createTrip.errors.${field}`) : undefined)
 
   const submit = (event: FormEvent) => {
@@ -84,16 +89,41 @@ export function CreateTripModal({ open, onClose }: CreateTripModalProps) {
           max={10}
           onChange={(peopleCount) => set({ peopleCount })}
         />
+        <Select
+          label={t('createTrip.country')}
+          placeholder={t('createTrip.countryPlaceholder')}
+          options={(countries.data ?? []).map((country) => ({ value: country.id, label: country.name }))}
+          value={values.countryId}
+          onChange={(e) => set({ countryId: e.target.value })}
+        />
+        <Input
+          label={t('createTrip.budget')}
+          optional
+          inputMode="numeric"
+          value={values.budget}
+          error={errorOf('budget')}
+          onChange={(e) => set({ budget: e.target.value })}
+        />
         <div className="flex flex-col gap-2">
           <span id="trip-transport" className="text-body-sm font-semibold text-ink">{t('createTrip.transport')}</span>
           <div role="group" aria-labelledby="trip-transport" className="flex flex-wrap gap-2">
-            {TRANSPORT_TYPES.map((type) => (
-              <Chip key={type} selected={values.transportType === type} onClick={() => set({ transportType: type })}>
+            {TRANSPORT_TYPES.map((type: TransportType) => (
+              <Chip key={type} selected={values.transportTypes.includes(type)} onClick={() => set({ transportTypes: toggle(values.transportTypes, type) })}>
                 {tc(`companionTrip.transport.${type}`)}
               </Chip>
             ))}
           </div>
-          <FieldHint variant="error" message={errorOf('transportType')} />
+          <FieldHint variant="error" message={errorOf('transportTypes')} />
+        </div>
+        <div className="flex flex-col gap-2">
+          <span id="trip-tags" className="text-body-sm font-semibold text-ink">{t('createTrip.tags')}</span>
+          <div role="group" aria-labelledby="trip-tags" className="flex flex-wrap gap-2">
+            {TRIP_TAGS.map((tag: TripTag) => (
+              <Chip key={tag} selected={values.tags.includes(tag)} onClick={() => set({ tags: toggle(values.tags, tag) })}>
+                {tc(`companionTrip.tag.${tag}`)}
+              </Chip>
+            ))}
+          </div>
         </div>
         <Textarea
           label={t('createTrip.description')}

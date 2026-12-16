@@ -9,11 +9,11 @@
     "tabCompanions": "Серіктестер",
     "show": "Көрсету",
     "group": {
-      "follows": "Жазылулар",
-      "likes": "Ұнатулар",
-      "comments": "Пікірлер",
-      "companions": "Серіктестер",
-      "achievements": "Жетістіктер"
+      "FOLLOWS": "Жазылулар",
+      "LIKES": "Ұнатулар",
+      "COMMENTS": "Пікірлер",
+      "COMPANIONS": "Серіктестер",
+      "ACHIEVEMENTS": "Жетістіктер"
     }
   }
 }

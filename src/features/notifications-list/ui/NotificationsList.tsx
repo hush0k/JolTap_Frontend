@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { BellOff } from 'lucide-react'
 import {
-  NotificationItem, groupByDay, groupOf, useMarkRead, useNotifications,
+  NotificationItem, groupByDay, useMarkRead, useNotifications,
   type NotificationDto, type NotificationGroup,
 } from '@/entities/notification'
 import { Button } from '@/shared/ui/Button'
@@ -13,7 +13,7 @@ import { NotificationActions } from './NotificationActions'
 export type NotificationsListProps = {
   unreadOnly?: boolean
   size?: number
-  // Only these groups are shown; empty or missing = all
+  // The backend returns only these groups; empty or missing = all
   groups?: readonly NotificationGroup[]
   // Section headings by day (page) or one flat list (popover)
   sections?: boolean
@@ -30,7 +30,7 @@ function pathOf(item: NotificationDto): string {
 export function NotificationsList({ unreadOnly = false, size = 20, groups, sections = false, onNavigate }: NotificationsListProps) {
   const { t } = useTranslation('notificationsList')
   const navigate = useNavigate()
-  const query = useNotifications(unreadOnly, size)
+  const query = useNotifications(unreadOnly, size, groups)
   const markRead = useMarkRead()
 
   if (query.isPending) return <Skeleton className="h-40 rounded-md" />
@@ -38,7 +38,7 @@ export function NotificationsList({ unreadOnly = false, size = 20, groups, secti
     return <EmptyState title={t('notificationsList.failed')} action={<Button fit="fit" onClick={() => void query.refetch()}>{t('notificationsList.retry')}</Button>} />
   }
 
-  const items = query.data.content.filter((item) => !groups?.length || groups.includes(groupOf(item.type)))
+  const items = query.data.content
   if (items.length === 0) {
     return (
       <EmptyState

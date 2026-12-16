@@ -11,7 +11,8 @@
       "JOIN_REQUEST": "wants to travel together",
       "JOIN_ACCEPTED": "accepted your trip request",
       "JOIN_REJECTED": "declined your trip request",
-      "ACHIEVEMENT": "New achievement"
+      "ACHIEVEMENT": "New achievement",
+      "RANK_UP": "New rank: you reached rank"
     }
   }
 }

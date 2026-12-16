@@ -1,4 +1,4 @@
-import type { TransportType } from '@/entities/companion-trip'
+import type { TransportType, TripTag } from '@/entities/companion-trip'
 
 // Form values → TripCreateDto, or the list of invalid fields. Dates are typed as dd.mm.yyyy.
 export type TripFormValues = {
@@ -8,7 +8,10 @@ export type TripFormValues = {
   from: string
   to: string
   peopleCount: number
-  transportType: TransportType | null
+  transportTypes: TransportType[]
+  tags: TripTag[]
+  budget: string
+  countryId: string
   description: string
 }
 
@@ -20,11 +23,14 @@ export type TripInput = {
   startDate: string
   endDate: string
   peopleCount: number
-  transportType: TransportType
+  transportTypes: TransportType[]
+  tags: TripTag[]
+  budgetPerPerson?: number
+  countryId?: string
   description?: string
 }
 
-export type TripField = 'destination' | 'origin' | 'from' | 'to' | 'transportType'
+export type TripField = 'destination' | 'origin' | 'from' | 'to' | 'transportTypes' | 'budget'
 
 function parse(value: string): Date | null {
   const match = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(value)
@@ -42,8 +48,10 @@ export function buildTripInput(values: TripFormValues): { input: TripInput } | {
   if (!values.origin) invalid.push('origin')
   if (!start) invalid.push('from')
   if (!end || (start && end < start)) invalid.push('to')
-  if (!values.transportType) invalid.push('transportType')
-  if (invalid.length > 0 || !start || !end || !values.origin || !values.transportType) return { invalid }
+  if (values.transportTypes.length === 0) invalid.push('transportTypes')
+  const budget = values.budget.replace(/\s/g, '')
+  if (budget && !/^\d{1,9}$/.test(budget)) invalid.push('budget')
+  if (invalid.length > 0 || !start || !end || !values.origin) return { invalid }
 
   return {
     input: {
@@ -54,7 +62,10 @@ export function buildTripInput(values: TripFormValues): { input: TripInput } | {
       startDate: start.toISOString().slice(0, 10),
       endDate: end.toISOString().slice(0, 10),
       peopleCount: values.peopleCount,
-      transportType: values.transportType,
+      transportTypes: values.transportTypes,
+      tags: values.tags,
+      budgetPerPerson: budget ? Number(budget) : undefined,
+      countryId: values.countryId || undefined,
       description: values.description.trim() || undefined,
     },
   }

@@ -9,11 +9,11 @@
     "tabCompanions": "Companions",
     "show": "Show",
     "group": {
-      "follows": "Follows",
-      "likes": "Likes",
-      "comments": "Comments",
-      "companions": "Companions",
-      "achievements": "Achievements"
+      "FOLLOWS": "Follows",
+      "LIKES": "Likes",
+      "COMMENTS": "Comments",
+      "COMPANIONS": "Companions",
+      "ACHIEVEMENTS": "Achievements"
     }
   }
 }

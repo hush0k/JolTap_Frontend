@@ -19,9 +19,14 @@
       "origin": "Mark the departure point on the map",
       "from": "Enter the start date",
       "to": "The end date cannot be before the start",
-      "transportType": "Choose a transport"
+      "budget": "Enter the budget as a number",
+      "transportTypes": "Choose at least one transport"
     },
     "peopleCount": "How many people are you looking for",
-    "transport": "Transport"
+    "transport": "Transport",
+    "country": "Country",
+    "countryPlaceholder": "Choose a country",
+    "budget": "Budget per person, ₸",
+    "tags": "Tags"
   }
 }
