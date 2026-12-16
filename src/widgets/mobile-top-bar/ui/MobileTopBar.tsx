@@ -1,4 +1,4 @@
-import { Bell, LogOut, Trophy } from 'lucide-react'
+import { Bell, LogOut, ShieldCheck, Trophy } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { useSignOut } from '@/features/auth'
@@ -29,6 +29,9 @@ export function MobileTopBar() {
           <Bell size={24} strokeWidth={1.8} aria-hidden />
           <CounterBadge count={UNREAD_STUB} className="absolute left-6 top-1" />
         </button>
+        <Link to="/ranks" aria-label={t('mobileTopBar.ranks')} className={iconLink}>
+          <ShieldCheck size={24} strokeWidth={1.8} aria-hidden />
+        </Link>
         <Link to="/rating" aria-label={t('mobileTopBar.rating')} className={iconLink}>
           <Trophy size={24} strokeWidth={1.8} aria-hidden />
         </Link>

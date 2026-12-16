@@ -1,9 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
-import { Check, MapPin, Pencil, Plus, Share2, ShieldCheck, Compass } from 'lucide-react'
+import { Check, ChevronRight, MapPin, Pencil, Plus, Share2, ShieldCheck, Compass } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
 import { useUserPosts } from '@/entities/post'
-import { displayNameOf, useFollow, usePendingAvatar, useProfileExtra, useProfileUser, useRetryAvatarUpload } from '@/entities/user'
+import { displayNameOf, useCurrentUserId, useFollow, usePendingAvatar, useProfileExtra, useProfileUser, useRetryAvatarUpload } from '@/entities/user'
 import type { UserDto } from '@/entities/user'
 import { getCityName } from '@/shared/api'
 import { env } from '@/shared/config'
@@ -21,43 +22,57 @@ function RankCard({ user }: { user: UserDto }) {
   const { t } = useTranslation('profileHeader')
   const rankName = useRankName()
   const { data: extra } = useProfileExtra(user.id)
+  const { data: myId } = useCurrentUserId()
   const { rank, rankProgress } = user
   if (!rank && !extra) return null
+
+  const rankRow = rank && (
+    <>
+    <span aria-hidden className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-active-bg text-primary">
+      <ShieldCheck size={24} />
+    </span>
+    <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+      <div className="flex items-baseline justify-between gap-2">
+        <span className="truncate text-card-title font-bold text-ink">{rankName(rank.level)}</span>
+        <span className="font-mono text-caption tracking-wider text-ink-muted">
+          {t('profileHeader.level', { level: rank.level, max: MAX_LEVEL })}
+        </span>
+      </div>
+      {rankProgress ? (
+        <>
+          <ProgressBar value={rankProgress.points} max={rankProgress.nextLevelPoints} aria-label={t('profileHeader.progress')} />
+          <div className="flex items-baseline justify-between gap-2">
+            <span className="font-mono text-caption tracking-wider text-ink">
+              {t('profileHeader.points', { xp: rankProgress.points, next: rankProgress.nextLevelPoints })}
+            </span>
+            <span className="text-counter text-ink-muted">
+              {t('profileHeader.untilRank', {
+                name: rankName(Math.min(MAX_LEVEL, rank.level + 1)),
+                xp: rankProgress.nextLevelPoints - rankProgress.points,
+              })}
+            </span>
+          </div>
+        </>
+      ) : (
+        <span className="text-counter text-ink-muted">{t('profileHeader.maxLevel')}</span>
+      )}
+    </div>
+    </>
+  )
+  // The ranks screen shows the signed-in user's ranks, so only their own rank row links there
+  const rowClass = 'flex items-center gap-4'
 
   return (
     <section className="col-span-2 flex w-full flex-col gap-4 rounded-md border border-hairline p-5">
       {rank && (
-        <div className="flex items-center gap-4">
-          <span aria-hidden className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-active-bg text-primary">
-            <ShieldCheck size={24} />
-          </span>
-          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-            <div className="flex items-baseline justify-between gap-2">
-              <span className="truncate text-card-title font-bold text-ink">{rankName(rank.level)}</span>
-              <span className="font-mono text-caption tracking-wider text-ink-muted">
-                {t('profileHeader.level', { level: rank.level, max: MAX_LEVEL })}
-              </span>
-            </div>
-            {rankProgress ? (
-              <>
-                <ProgressBar value={rankProgress.points} max={rankProgress.nextLevelPoints} aria-label={t('profileHeader.progress')} />
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="font-mono text-caption tracking-wider text-ink">
-                    {t('profileHeader.points', { xp: rankProgress.points, next: rankProgress.nextLevelPoints })}
-                  </span>
-                  <span className="text-counter text-ink-muted">
-                    {t('profileHeader.untilRank', {
-                      name: rankName(Math.min(MAX_LEVEL, rank.level + 1)),
-                      xp: rankProgress.nextLevelPoints - rankProgress.points,
-                    })}
-                  </span>
-                </div>
-              </>
-            ) : (
-              <span className="text-counter text-ink-muted">{t('profileHeader.maxLevel')}</span>
-            )}
-          </div>
-        </div>
+        user.id === myId ? (
+          <Link to="/ranks" className={`${rowClass} rounded-field transition hover:bg-surface-soft motion-reduce:transition-none`}>
+            {rankRow}
+            <ChevronRight aria-hidden size={20} className="shrink-0 text-ink-muted" />
+          </Link>
+        ) : (
+          <div className={rowClass}>{rankRow}</div>
+        )
       )}
       {extra && (
         <div className={`flex items-center gap-4 ${rank ? 'border-t border-hairline pt-4' : ''}`}>
