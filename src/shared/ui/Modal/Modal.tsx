@@ -23,6 +23,14 @@ export type ModalProps = ModalBaseProps & (
 )
 
 // Written out in full: Tailwind only generates classes it finds as complete strings in the source
+// Centered panels keep a gap from the top and bottom of the screen (the bottom sheet on a phone stays flush)
+const rootGaps: Record<ModalVariant, string> = {
+    sheet: "md:py-6",
+    modal: "py-4 md:py-6",
+    drawer: "",
+    fullscreen: "",
+}
+
 const widePanels: Partial<Record<ModalVariant, string>> = {
     sheet: "mt-auto w-full rounded-t-md md:m-auto md:max-w-[560px] md:rounded-md",
     modal: "m-auto w-full max-w-[560px] rounded-md",
@@ -112,7 +120,7 @@ export function Modal({ open, onClose, title, "aria-label": ariaLabel, variant =
 
     // Portal to body; stopPropagation keeps React synthetic events from bubbling into ancestors (e.g. a clickable card)
     return createPortal(
-        <div ref={rootRef} data-modal-root onClick={(e) => e.stopPropagation()} className={`fixed inset-0 z-50 flex ${variant === "drawer" ? "justify-start" : "flex-col"}`}>
+        <div ref={rootRef} data-modal-root onClick={(e) => e.stopPropagation()} className={`fixed inset-0 z-50 flex ${variant === "drawer" ? "justify-start" : "flex-col"} ${rootGaps[variant]}`}>
             <div aria-hidden className={"absolute inset-0 bg-scrim"} onClick={onClose} />
             <div
                 ref={panelRef}
