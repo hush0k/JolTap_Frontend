@@ -12,6 +12,8 @@ type ModalBaseProps = {
     // sheet: bottom sheet on mobile and centered modal from md; drawer: left panel 300px;
     // fullscreen: edge-to-edge dark layer (media viewer), content fills the panel
     variant?: ModalVariant
+    // Wider panel (560px) for long forms; only the sheet and modal variants
+    wide?: boolean
     children: ReactNode
 }
 // Accessible name is required: either a visible title or an aria-label (both already translated)
@@ -37,7 +39,7 @@ const surfaces: Record<ModalVariant, string> = {
 
 const focusable = "a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex='-1'])"
 
-export function Modal({ open, onClose, title, "aria-label": ariaLabel, variant = "sheet", children }: ModalProps) {
+export function Modal({ open, onClose, title, "aria-label": ariaLabel, variant = "sheet", wide = false, children }: ModalProps) {
     const { t } = useTranslation("common")
     const titleId = useId()
     const hasTitle = Boolean(title)
@@ -112,7 +114,7 @@ export function Modal({ open, onClose, title, "aria-label": ariaLabel, variant =
                 aria-modal
                 aria-labelledby={hasTitle ? titleId : undefined}
                 aria-label={hasTitle ? undefined : ariaLabel}
-                className={`relative flex max-h-full flex-col ${variant === "fullscreen" ? "overflow-hidden" : "overflow-y-auto"} ${surfaces[variant]} ${panels[variant]}`}
+                className={`relative flex max-h-full flex-col ${variant === "fullscreen" ? "overflow-hidden" : "overflow-y-auto"} ${surfaces[variant]} ${wide ? panels[variant].replace("max-w-[480px]", "max-w-[560px]") : panels[variant]}`}
             >
                 {variant === "sheet" && <div aria-hidden className={"mx-auto h-1 w-10 rounded-pill bg-border-strong md:hidden"} />}
                 <div className={variant === "fullscreen" ? "absolute right-2 top-2 z-10" : "flex items-center justify-between gap-3"}>

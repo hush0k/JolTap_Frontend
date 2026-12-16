@@ -2,16 +2,14 @@ import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TRANSPORT_TYPES, TRIP_TAGS, type TransportType, type TripTag } from '@/entities/companion-trip'
 import { useCountries } from '@/entities/location'
-import { hasMapKey } from '@/shared/config'
 import { Alert } from '@/shared/ui/Alert'
 import { Button } from '@/shared/ui/Button'
 import { Chip } from '@/shared/ui/Chip'
 import { DatePicker } from '@/shared/ui/DatePicker'
 import { FieldHint } from '@/shared/ui/Field'
 import { Input } from '@/shared/ui/Input'
-import { MapPicker } from '@/shared/ui/MapPicker'
 import { Modal } from '@/shared/ui/Modal'
-import { Select } from '@/shared/ui/Select'
+import { PlaceInput } from '@/shared/ui/PlaceInput'
 import { Stepper } from '@/shared/ui/Stepper'
 import { Textarea } from '@/shared/ui/Textarea'
 import { useCreateTrip } from '../api/useCreateTrip'
@@ -29,6 +27,8 @@ export function CreateTripModal({ open, onClose }: CreateTripModalProps) {
   const countries = useCountries(i18n.language)
   const [values, setValues] = useState<TripFormValues>(empty)
   const [invalid, setInvalid] = useState<TripField[]>([])
+  // The country comes from the picked destination, so the form has no country field
+  const countryOf = (code?: string) => countries.data?.find((country) => code && country.isoCode?.toUpperCase() === code)?.id ?? ''
   const set = (patch: Partial<TripFormValues>) => setValues((current) => ({ ...current, ...patch }))
   const toggle = <T,>(list: T[], item: T) => (list.includes(item) ? list.filter((value) => value !== item) : [...list, item])
   const errorOf = (field: TripField) => (invalid.includes(field) ? t(`createTrip.errors.${field}`) : undefined)
@@ -47,38 +47,28 @@ export function CreateTripModal({ open, onClose }: CreateTripModalProps) {
   }
 
   return (
-    <Modal open={open} onClose={onClose} title={t('createTrip.title')}>
+    <Modal open={open} onClose={onClose} title={t('createTrip.title')} wide>
       <form onSubmit={submit} noValidate className="flex max-h-[70dvh] flex-col gap-4 overflow-y-auto">
-        <Input
-          label={t('createTrip.destination')}
-          placeholder={t('createTrip.destinationPlaceholder')}
-          value={values.destination}
-          maxLength={255}
-          error={errorOf('destination')}
-          onChange={(e) => set({ destination: e.target.value })}
-        />
-        <Input
-          label={t('createTrip.originName')}
-          optional
-          value={values.originName}
-          maxLength={255}
-          onChange={(e) => set({ originName: e.target.value })}
-        />
-        <div className="flex flex-col gap-2">
-          <span className="text-body-sm font-semibold text-ink">{t('createTrip.origin')}</span>
-          {hasMapKey ? (
-            <MapPicker
-              points={values.origin ? [{ id: 'origin', label: t('createTrip.originPoint'), ...values.origin }] : []}
-              onPick={(lat, lng) => set({ origin: { lat, lng } })}
-              onMove={(_id, lat, lng) => set({ origin: { lat, lng } })}
-              ariaLabel={t('createTrip.mapLabel')}
-            />
-          ) : (
-            <p className="text-body-sm text-ink-muted">{t('createTrip.noMap')}</p>
-          )}
-          <FieldHint variant="error" message={errorOf('origin')} />
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <PlaceInput
+            label={t('createTrip.originName')}
+            placeholder={t('createTrip.originPlaceholder')}
+            value={values.originName}
+            error={errorOf('origin')}
+            // Typing again invalidates the picked coordinates until a suggestion is chosen
+            onTextChange={(originName) => set({ originName, origin: null })}
+            onSelect={(place) => set({ originName: place.name, origin: { lat: place.lat, lng: place.lng } })}
+          />
+          <PlaceInput
+            label={t('createTrip.destination')}
+            placeholder={t('createTrip.destinationPlaceholder')}
+            value={values.destination}
+            error={errorOf('destination')}
+            onTextChange={(destination) => set({ destination, countryId: '' })}
+            onSelect={(place) => set({ destination: place.name, countryId: countryOf(place.countryCode) })}
+          />
         </div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <DatePicker label={t('createTrip.from')} value={values.from} onValueChange={(from) => set({ from })} error={errorOf('from')} />
           <DatePicker label={t('createTrip.to')} value={values.to} onValueChange={(to) => set({ to })} error={errorOf('to')} />
         </div>
@@ -88,13 +78,6 @@ export function CreateTripModal({ open, onClose }: CreateTripModalProps) {
           min={1}
           max={10}
           onChange={(peopleCount) => set({ peopleCount })}
-        />
-        <Select
-          label={t('createTrip.country')}
-          placeholder={t('createTrip.countryPlaceholder')}
-          options={(countries.data ?? []).map((country) => ({ value: country.id, label: country.name }))}
-          value={values.countryId}
-          onChange={(e) => set({ countryId: e.target.value })}
         />
         <Input
           label={t('createTrip.budget')}

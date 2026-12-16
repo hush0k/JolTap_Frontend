@@ -3,7 +3,7 @@ import { env } from "@/shared/config";
 import type { City, Country } from "../model/types";
 
 // Only the fields we need from CountryTranslationResponseDto / CityTranslationResponseDto
-type CountryTranslationDto = { countryId: string; name: string }
+type CountryTranslationDto = { countryId: string; name: string; isoCode?: string }
 type CityTranslationDto = { cityId: string; countryId: string; name: string }
 
 const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name)
@@ -14,7 +14,7 @@ export async function getCountries(language: string, signal?: AbortSignal): Prom
         params: { language },
         signal,
     })
-    return items.map(({ countryId, name }) => ({ id: countryId, name })).sort(byName)
+    return items.map(({ countryId, name, isoCode }) => ({ id: countryId, name, isoCode })).sort(byName)
 }
 
 export async function getCities(countryId: string, language: string, signal?: AbortSignal): Promise<City[]> {

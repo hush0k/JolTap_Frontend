@@ -4,10 +4,6 @@
     "destination": "Where to",
     "destinationPlaceholder": "City, place or route",
     "originName": "From",
-    "origin": "Departure point",
-    "originPoint": "Departure",
-    "mapLabel": "Map: click to choose the departure point",
-    "noMap": "The map is unavailable: no map key is set.",
     "from": "From",
     "to": "To",
     "description": "Description",
@@ -16,7 +12,7 @@
     "failed": "Could not publish the listing. Try again.",
     "errors": {
       "destination": "Tell us where you are going",
-      "origin": "Mark the departure point on the map",
+      "origin": "Choose the departure place from the list",
       "from": "Enter the start date",
       "to": "The end date cannot be before the start",
       "budget": "Enter the budget as a number",
@@ -24,9 +20,8 @@
     },
     "peopleCount": "How many people are you looking for",
     "transport": "Transport",
-    "country": "Country",
-    "countryPlaceholder": "Choose a country",
     "budget": "Budget per person, ₸",
-    "tags": "Tags"
+    "tags": "Tags",
+    "originPlaceholder": "City or departure place"
   }
 }

@@ -15,7 +15,14 @@
     "close": "Close",
     "more": "{{count}} more",
     "rankLevel": "LVL {{level}} / 6",
-    "rankNames": { "1": "Explorer", "2": "Wanderer", "3": "Navigator", "4": "Pathfinder", "5": "Voyager", "6": "Legend" },
+    "rankNames": {
+      "1": "Explorer",
+      "2": "Wanderer",
+      "3": "Navigator",
+      "4": "Pathfinder",
+      "5": "Voyager",
+      "6": "Legend"
+    },
     "collapse": "Collapse",
     "moreCount": "+{{count}}",
     "closeNotification": "Close notification",
@@ -34,5 +41,10 @@
     "mapZoomOut": "Zoom out",
     "start": "Start",
     "finish": "Finish"
+  },
+  "place": {
+    "searching": "Searching…",
+    "nothingFound": "Nothing found",
+    "searchError": "Could not search for places"
   }
 }

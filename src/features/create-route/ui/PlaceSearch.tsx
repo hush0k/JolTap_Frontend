@@ -2,8 +2,8 @@ import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MapPin, Search } from "lucide-react";
 import { Input } from "@/shared/ui/Input";
-import { usePlaceSearch } from "../api/usePlaceSearch";
-import type { Place } from "../api/places";
+import { usePlaceSearch } from "@/shared/api";
+import type { Place } from "@/shared/api";
 
 type PlaceSearchProps = {
     onSelect: (place: Place) => void
