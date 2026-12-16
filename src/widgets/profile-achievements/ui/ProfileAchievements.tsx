@@ -24,7 +24,7 @@ function Entry({ item, month }: { item: TimelineItem; month: string }) {
           {t(`profileAchievements.kind.${item.kind}`)}
         </span>
       </p>
-      <div className={`flex gap-4 rounded-md p-4 ${card}`}>
+      <div className={`flex items-center gap-4 rounded-md p-4 ${card}`}>
         {item.achievement && !item.image ? (
           <AchievementBadge achievementId={item.achievement.id} level={item.achievement.level} size={64} />
         ) : (
@@ -33,7 +33,7 @@ function Entry({ item, month }: { item: TimelineItem; month: string }) {
           </span>
         )}
         <div className="flex min-w-0 flex-col items-start gap-1.5">
-          <h3 className="text-card-title text-ink">{item.title}</h3>
+          <h3 className="text-card-title text-ink">{item.title || t(`profileAchievements.kind.${item.kind}`)}</h3>
           {item.text && <p className="text-body-sm text-ink">{item.text}</p>}
           {item.points ? (
             <span className="inline-flex items-center gap-1 rounded-pill border border-border-strong px-3 py-1 text-counter font-semibold text-ink">

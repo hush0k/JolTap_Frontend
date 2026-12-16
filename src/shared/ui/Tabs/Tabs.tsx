@@ -7,11 +7,13 @@ export type TabsProps = {
     onChange: (value: string) => void
     // "underline" is the default tab bar, "segment" is the segmented control
     variant?: "underline" | "segment"
+    // Smaller text on one line, the tabs take only the width of their labels
+    compact?: boolean
     "aria-label"?: string
     className?: string
 }
 
-export function Tabs({ items, value, onChange, variant = "underline", className = "", "aria-label": ariaLabel }: TabsProps) {
+export function Tabs({ items, value, onChange, variant = "underline", compact = false, className = "", "aria-label": ariaLabel }: TabsProps) {
     const refs = useRef<(HTMLButtonElement | null)[]>([])
     const segment = variant === "segment"
 
@@ -45,11 +47,11 @@ export function Tabs({ items, value, onChange, variant = "underline", className 
                         tabIndex={active ? 0 : -1}
                         onClick={() => onChange(item.value)}
                         onKeyDown={(e) => onKeyDown(e, i)}
-                        className={`flex-1 cursor-pointer transition-colors motion-reduce:transition-none ` +
+                        className={`${compact ? "shrink-0" : "flex-1"} cursor-pointer transition-colors motion-reduce:transition-none ` +
                             `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ` +
                             (segment
                                 ? `min-h-11 rounded-sm px-3 text-button ${active ? "bg-card text-ink shadow-card" : "text-ink-muted hover:text-ink"}`
-                                : `flex h-12 items-center justify-center text-body ${active ? "font-semibold text-ink" : "font-normal text-ink-muted hover:text-ink"}`)}
+                                : `flex ${compact ? "h-10 whitespace-nowrap text-body-sm" : "h-12 text-body"} items-center justify-center ${active ? "font-semibold text-ink" : "font-normal text-ink-muted hover:text-ink"}`)}
                     >
                         {segment ? item.label : (
                             <span className={`inline-flex h-full items-center border-b-2 px-0.5 ${active ? "border-primary" : "border-transparent"}`}>{item.label}</span>

@@ -56,6 +56,7 @@ export function CommentsPanel({ target, ownerId, layout, title, sort, onSortChan
         value,
         label: t(value === 'recent' ? 'comments.sortRecent' : 'comments.sortPopular'),
       }))}
+      compact
       className="gap-4"
     />
   )
