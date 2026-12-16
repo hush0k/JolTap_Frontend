@@ -11,6 +11,8 @@ export type PlaceInputProps = {
     optional?: boolean
     // Already translated error text
     error?: string
+    // false: no reserved row for the error message
+    reserveHint?: boolean
     value: string
     // The text changed by typing; a previously picked place no longer matches it
     onTextChange: (text: string) => void
@@ -19,7 +21,7 @@ export type PlaceInputProps = {
 }
 
 // Text field that suggests real places while typing; picking one gives the name and coordinates
-export function PlaceInput({ label, placeholder, optional, error, value, onTextChange, onSelect }: PlaceInputProps) {
+export function PlaceInput({ label, placeholder, optional, error, reserveHint, value, onTextChange, onSelect }: PlaceInputProps) {
     const { t, i18n } = useTranslation("common")
     const listId = useId()
     // Suggestions are shown only for text the user typed, not for the name of a picked place
@@ -41,6 +43,7 @@ export function PlaceInput({ label, placeholder, optional, error, value, onTextC
                 startIcon={MapPin}
                 value={value}
                 error={error}
+                reserveHint={reserveHint}
                 autoComplete={"off"}
                 aria-controls={listId}
                 onChange={(e) => {

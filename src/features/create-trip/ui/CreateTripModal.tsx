@@ -49,9 +49,10 @@ export function CreateTripModal({ open, onClose }: CreateTripModalProps) {
 
   return (
     <Modal open={open} onClose={onClose} title={t('createTrip.title')} wide>
-      <form onSubmit={submit} noValidate className="flex flex-col gap-4">
+      <form onSubmit={submit} noValidate className="flex flex-col gap-5">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <PlaceInput
+            reserveHint={false}
             label={t('createTrip.originName')}
             placeholder={t('createTrip.originPlaceholder')}
             value={values.originName}
@@ -61,6 +62,7 @@ export function CreateTripModal({ open, onClose }: CreateTripModalProps) {
             onSelect={(place) => set({ originName: place.name, origin: { lat: place.lat, lng: place.lng } })}
           />
           <PlaceInput
+            reserveHint={false}
             label={t('createTrip.destination')}
             placeholder={t('createTrip.destinationPlaceholder')}
             value={values.destination}
@@ -70,8 +72,8 @@ export function CreateTripModal({ open, onClose }: CreateTripModalProps) {
           />
         </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <DatePicker label={t('createTrip.from')} value={values.from} onValueChange={(from) => set({ from })} error={errorOf('from')} />
-          <DatePicker label={t('createTrip.to')} value={values.to} onValueChange={(to) => set({ to })} error={errorOf('to')} />
+          <DatePicker reserveHint={false} label={t('createTrip.from')} value={values.from} onValueChange={(from) => set({ from })} error={errorOf('from')} />
+          <DatePicker reserveHint={false} label={t('createTrip.to')} value={values.to} onValueChange={(to) => set({ to })} error={errorOf('to')} />
         </div>
         <Stepper
           label={t('createTrip.peopleCount')}
@@ -81,6 +83,7 @@ export function CreateTripModal({ open, onClose }: CreateTripModalProps) {
           onChange={(peopleCount) => set({ peopleCount })}
         />
         <Input
+          reserveHint={false}
           label={t('createTrip.budget')}
           optional
           inputMode="numeric"
@@ -97,7 +100,7 @@ export function CreateTripModal({ open, onClose }: CreateTripModalProps) {
               </Chip>
             ))}
           </div>
-          <FieldHint variant="error" message={errorOf('transportTypes')} />
+          <FieldHint variant="error" message={errorOf('transportTypes')} reserve={false} />
         </div>
         <div className="flex flex-col gap-2">
           <span id="trip-tags" className="text-body-sm font-semibold text-ink">{t('createTrip.tags')}</span>
