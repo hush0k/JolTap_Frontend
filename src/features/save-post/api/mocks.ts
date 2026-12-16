@@ -1,10 +1,10 @@
 import { http, HttpResponse } from 'msw'
 import { env } from '@/shared/config'
 
-const base = env.apiUrl
+const base = env.apiRootUrl
 
-// ASSUMPTION: endpoints are not verified against OpenAPI
+// The real backend answers with PostSaveStateDto; the client does not read it
 export const savePostHandlers = [
-  http.post(`${base}/posts/:id/save`, () => new HttpResponse(null, { status: 204 })),
-  http.delete(`${base}/posts/:id/save`, () => new HttpResponse(null, { status: 204 })),
+  http.put(`${base}/post/:id/save`, () => new HttpResponse(null, { status: 204 })),
+  http.delete(`${base}/post/:id/save`, () => new HttpResponse(null, { status: 204 })),
 ]

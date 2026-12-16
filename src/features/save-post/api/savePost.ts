@@ -1,9 +1,10 @@
 import { apiClient } from '@/shared/api'
+import { env } from '@/shared/config'
 
-// ASSUMPTION: endpoints are not verified against OpenAPI (backend docs unavailable):
-// POST /posts/{id}/save to save, DELETE /posts/{id}/save to remove the post from saved
+// PUT /api/post/{id}/save saves the post, DELETE removes it from saved; both are idempotent
 export async function setPostSave(postId: string, save: boolean): Promise<void> {
-  const url = `/posts/${encodeURIComponent(postId)}/save`
-  if (save) await apiClient.post(url)
-  else await apiClient.delete(url)
+  const url = `/post/${encodeURIComponent(postId)}/save`
+  const root = { baseURL: env.apiRootUrl }
+  if (save) await apiClient.put(url, undefined, root)
+  else await apiClient.delete(url, root)
 }

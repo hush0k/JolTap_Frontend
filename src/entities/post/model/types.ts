@@ -2,7 +2,6 @@ import type { UserBriefDto } from '@/shared/api'
 import type { RankLevel } from '@/shared/ui/RankChip'
 
 // PostResponseDto from the backend (GET /api/post, /api/post/{id}).
-// NOT IN BACKEND YET: comments count and saves, so those fields are optional and absent in real responses.
 export type PostResponse = {
   id: string
   user: UserBriefDto

@@ -53,7 +53,7 @@ describe('SaveButton', () => {
 
   it('rolls back when the request fails', async () => {
     server.use(
-      http.post(`${env.apiUrl}/posts/:id/save`, async () => {
+      http.put(`${env.apiRootUrl}/post/:id/save`, async () => {
         await delay(100)
         return HttpResponse.json({ message: 'fail' }, { status: 500 })
       }),
@@ -67,11 +67,11 @@ describe('SaveButton', () => {
 
   it('returns to the pre-click state after a fast double click', async () => {
     server.use(
-      http.post(`${env.apiUrl}/posts/:id/save`, async () => {
+      http.put(`${env.apiRootUrl}/post/:id/save`, async () => {
         await delay(100)
         return new HttpResponse(null, { status: 204 })
       }),
-      http.delete(`${env.apiUrl}/posts/:id/save`, () => new HttpResponse(null, { status: 204 })),
+      http.delete(`${env.apiRootUrl}/post/:id/save`, () => new HttpResponse(null, { status: 204 })),
     )
     setup()
     await userEvent.click(await screen.findByRole('button', { name: 'Save' }))
@@ -85,15 +85,15 @@ describe('SaveButton', () => {
 
   it('ends in the state of the second click when the first save fails and the unsave succeeds', async () => {
     server.use(
-      http.post(
-        `${env.apiUrl}/posts/:id/save`,
+      http.put(
+        `${env.apiRootUrl}/post/:id/save`,
         async () => {
           await delay(100)
           return HttpResponse.json({ message: 'fail' }, { status: 500 })
         },
         { once: true },
       ),
-      http.delete(`${env.apiUrl}/posts/:id/save`, async () => {
+      http.delete(`${env.apiRootUrl}/post/:id/save`, async () => {
         await delay(100)
         return new HttpResponse(null, { status: 204 })
       }),
@@ -145,7 +145,7 @@ describe('SaveButton in the feed', () => {
 
   it('rolls back only the target post on page 2 when its save fails', async () => {
     server.use(
-      http.post(`${env.apiUrl}/posts/:id/save`, async () => {
+      http.put(`${env.apiRootUrl}/post/:id/save`, async () => {
         await delay(100)
         return HttpResponse.json({ message: 'fail' }, { status: 500 })
       }),

@@ -47,7 +47,7 @@ const feedPosts = (client: QueryClient, key = FOR_YOU) =>
   (client.getQueryData<InfiniteData<PageResponse<PostDto>, number>>(key)?.pages ?? []).flatMap((p) => p.content)
 
 const delayedSave = (status: number, ms = 150) =>
-  http.post(`${env.apiUrl}/posts/:id/save`, async () => {
+  http.put(`${env.apiRootUrl}/post/:id/save`, async () => {
     await delay(ms)
     return status === 204 ? new HttpResponse(null, { status: 204 }) : HttpResponse.json({ message: 'fail' }, { status })
   })
@@ -87,11 +87,11 @@ describe('useSavePost', () => {
   it('removes the post from saved with DELETE and toggles the state back', async () => {
     const methods: string[] = []
     server.use(
-      http.post(`${env.apiUrl}/posts/:id/save`, () => {
+      http.put(`${env.apiRootUrl}/post/:id/save`, () => {
         methods.push('POST')
         return new HttpResponse(null, { status: 204 })
       }),
-      http.delete(`${env.apiUrl}/posts/:id/save`, () => {
+      http.delete(`${env.apiRootUrl}/post/:id/save`, () => {
         methods.push('DELETE')
         return new HttpResponse(null, { status: 204 })
       }),
@@ -123,7 +123,7 @@ describe('useSavePost', () => {
   it('keeps the saves of other posts when an earlier save fails', async () => {
     server.use(
       // Fast success for p-one must be matched before the generic failing handler
-      http.post(`${env.apiUrl}/posts/p-one/save`, () => new HttpResponse(null, { status: 204 })),
+      http.put(`${env.apiRootUrl}/post/p-one/save`, () => new HttpResponse(null, { status: 204 })),
       delayedSave(500, 150),
     )
     const client = createClient()
@@ -145,8 +145,8 @@ describe('useSavePost', () => {
   it('ends in the state of the last click when the first of three requests fails', async () => {
     server.use(
       // Only the first POST fails, the later one succeeds
-      http.post(
-        `${env.apiUrl}/posts/:id/save`,
+      http.put(
+        `${env.apiRootUrl}/post/:id/save`,
         async () => {
           await delay(100)
           return HttpResponse.json({ message: 'fail' }, { status: 500 })
@@ -171,12 +171,12 @@ describe('useSavePost', () => {
   it('sends requests for one post in click order', async () => {
     const methods: string[] = []
     server.use(
-      http.post(`${env.apiUrl}/posts/:id/save`, async () => {
+      http.put(`${env.apiRootUrl}/post/:id/save`, async () => {
         await delay(100)
         methods.push('POST')
         return new HttpResponse(null, { status: 204 })
       }),
-      http.delete(`${env.apiUrl}/posts/:id/save`, () => {
+      http.delete(`${env.apiRootUrl}/post/:id/save`, () => {
         methods.push('DELETE')
         return new HttpResponse(null, { status: 204 })
       }),
@@ -193,7 +193,7 @@ describe('useSavePost', () => {
   })
 
   it('creates no cache entries when a save fails with nothing cached', async () => {
-    server.use(http.post(`${env.apiUrl}/posts/:id/save`, () => HttpResponse.json({ message: 'fail' }, { status: 500 })))
+    server.use(http.put(`${env.apiRootUrl}/post/:id/save`, () => HttpResponse.json({ message: 'fail' }, { status: 500 })))
     const client = createClient()
 
     const { result } = renderHook(() => useSavePost('p-none'), { wrapper: wrapperFor(client) })
@@ -220,15 +220,15 @@ describe('useSavePost', () => {
   // and the unsave's rollback restores the optimistic "saved" state of the failed save.
   it('restores the server state when an earlier save and a later unsave both fail', async () => {
     server.use(
-      http.post(
-        `${env.apiUrl}/posts/:id/save`,
+      http.put(
+        `${env.apiRootUrl}/post/:id/save`,
         async () => {
           await delay(100)
           return HttpResponse.json({ message: 'fail' }, { status: 500 })
         },
         { once: true },
       ),
-      http.delete(`${env.apiUrl}/posts/:id/save`, async () => {
+      http.delete(`${env.apiRootUrl}/post/:id/save`, async () => {
         await delay(100)
         return HttpResponse.json({ message: 'fail' }, { status: 500 })
       }),
