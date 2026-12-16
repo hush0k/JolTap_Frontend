@@ -22,6 +22,12 @@ export type ModalProps = ModalBaseProps & (
     | { title?: undefined; "aria-label": string }
 )
 
+// Written out in full: Tailwind only generates classes it finds as complete strings in the source
+const widePanels: Partial<Record<ModalVariant, string>> = {
+    sheet: "mt-auto w-full rounded-t-md md:m-auto md:max-w-[560px] md:rounded-md",
+    modal: "m-auto w-full max-w-[560px] rounded-md",
+}
+
 const panels: Record<ModalVariant, string> = {
     sheet: "mt-auto w-full rounded-t-md md:m-auto md:max-w-[480px] md:rounded-md",
     modal: "m-auto w-full max-w-[480px] rounded-md",
@@ -114,7 +120,7 @@ export function Modal({ open, onClose, title, "aria-label": ariaLabel, variant =
                 aria-modal
                 aria-labelledby={hasTitle ? titleId : undefined}
                 aria-label={hasTitle ? undefined : ariaLabel}
-                className={`relative flex max-h-full flex-col ${variant === "fullscreen" ? "overflow-hidden" : "overflow-y-auto"} ${surfaces[variant]} ${wide ? panels[variant].replace("max-w-[480px]", "max-w-[560px]") : panels[variant]}`}
+                className={`relative flex max-h-full flex-col ${variant === "fullscreen" ? "overflow-hidden" : "overflow-y-auto"} ${surfaces[variant]} ${(wide && widePanels[variant]) || panels[variant]}`}
             >
                 {variant === "sheet" && <div aria-hidden className={"mx-auto h-1 w-10 rounded-pill bg-border-strong md:hidden"} />}
                 <div className={variant === "fullscreen" ? "absolute right-2 top-2 z-10" : "flex items-center justify-between gap-3"}>
