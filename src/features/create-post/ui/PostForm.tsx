@@ -1,24 +1,51 @@
 import { type FormEvent, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { ImagePicker } from "@/entities/media";
 import { LocationFields } from "@/entities/location";
 import { Alert } from "@/shared/ui/Alert";
 import { Button } from "@/shared/ui/Button";
+import { SaveStatus } from "@/shared/ui/SaveStatus";
 import { Textarea } from "@/shared/ui/Textarea";
-import { PhotosFailedError } from "../api/createPost";
-import { useCreatePost } from "../api/useCreatePost";
+import { getPostDraft, newPostSession, PhotosFailedError } from "../api/createPost";
+import { usePostDraft } from "../api/usePostDraft";
 import { emptyPostForm, POST_MAX_IMAGES, POST_MAX_LENGTH, type PostFormData } from "../model/types";
 import { type PostFormErrors, validatePost } from "../model/validation";
 
 type PostFormProps = {
     onCreated: () => void
+    // Continue a saved draft instead of starting a new post
+    draftId?: string
 }
 
-export function PostForm({ onCreated }: PostFormProps) {
+export function PostForm({ onCreated, draftId }: PostFormProps) {
     const { t } = useTranslation("createPost")
-    const [data, setData] = useState<PostFormData>(emptyPostForm)
+    const draft = useQuery({
+        queryKey: ["post", "draft", draftId],
+        queryFn: () => getPostDraft(draftId as string),
+        enabled: Boolean(draftId),
+        // The form owns the state from here on
+        staleTime: Infinity,
+        gcTime: 0,
+    })
+    if (!draftId) return <PostEditor onCreated={onCreated} />
+    if (draft.isError) return <Alert title={t("createPost.draftFailedTitle")} text={t("createPost.draftFailedText")} />
+    if (!draft.data) return <p className={"text-body-sm text-ink-muted"}>{t("createPost.draftLoading")}</p>
+    return <PostEditor onCreated={onCreated} draft={draft.data} />
+}
+
+type PostEditorProps = {
+    onCreated: () => void
+    draft?: { id: string; data: PostFormData }
+}
+
+function PostEditor({ onCreated, draft }: PostEditorProps) {
+    const { t } = useTranslation("createPost")
+    const [data, setData] = useState<PostFormData>(draft?.data ?? emptyPostForm)
     const [errors, setErrors] = useState<PostFormErrors>({})
-    const mutation = useCreatePost()
+    // Survives retries of the same form so the post is not created twice
+    const [session] = useState(() => newPostSession(draft?.id))
+    const { status, publish: mutation } = usePostDraft(data, session, Boolean(draft))
 
     const update = (change: Partial<PostFormData>) => {
         setData((prev) => ({ ...prev, ...change }))
@@ -61,6 +88,12 @@ export function PostForm({ onCreated }: PostFormProps) {
                 value={data.images}
                 onChange={(images) => update({ images })}
             />
+
+            <SaveStatus
+                status={status}
+                labels={{ saving: t("createPost.saving"), saved: t("createPost.saved"), error: t("createPost.saveFailed") }}
+            />
+            <p className={"-mt-2 text-body-sm text-ink-muted"}>{t("createPost.draftHint")}</p>
 
             {mutation.isError && (
                 mutation.error instanceof PhotosFailedError

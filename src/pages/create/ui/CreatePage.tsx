@@ -4,24 +4,33 @@ import { Link, useSearchParams } from 'react-router'
 import { ChevronLeft, CircleCheck } from 'lucide-react'
 import { PostForm } from '@/features/create-post'
 import { RouteForm } from '@/features/create-route'
+import { DraftsList, type DraftKind } from '@/features/drafts'
 import { Button } from '@/shared/ui/Button'
-import { TypeChoice, type CreateType } from './TypeChoice'
+import { TypeChoice, type CreateChoice, type CreateType } from './TypeChoice'
 
-const isType = (value: string | null): value is CreateType => value === 'post' || value === 'route'
+const isChoice = (value: string | null): value is CreateChoice =>
+  value === 'post' || value === 'route' || value === 'drafts'
 
 // Creation wizard: choose post or route, fill the form, see the result.
 // The chosen type lives in ?type=, so /create?type=route opens the route form directly.
+// ?type=drafts lists saved drafts, ?draft=<id> continues one of them in its form.
 export function CreatePage() {
   const { t } = useTranslation('createPage')
   const [params, setParams] = useSearchParams()
   const [created, setCreated] = useState<CreateType | null>(null)
 
   const raw = params.get('type')
-  const type = isType(raw) ? raw : null
+  const type = isChoice(raw) ? raw : null
+  const draftId = type === 'post' || type === 'route' ? params.get('draft') ?? undefined : undefined
 
-  const choose = (next: CreateType | null) => {
+  const choose = (next: CreateChoice | null) => {
     setCreated(null)
     setParams(next ? { type: next } : {}, { replace: true })
+    window.scrollTo({ top: 0 })
+  }
+
+  const openDraft = (kind: DraftKind, id: string) => {
+    setParams({ type: kind, draft: id }, { replace: true })
     window.scrollTo({ top: 0 })
   }
 
@@ -50,7 +59,7 @@ export function CreatePage() {
         </div>
       ) : (
         <>
-          {type === 'post' && (
+          {(type === 'post' || type === 'drafts') && (
             <button
               type="button"
               onClick={() => choose(null)}
@@ -71,10 +80,13 @@ export function CreatePage() {
           </header>
 
           {type === null && <TypeChoice onChoose={choose} />}
-          {type !== null && (
+          {type === 'drafts' && <DraftsList onOpen={openDraft} />}
+          {(type === 'post' || type === 'route') && (
             <div className="rounded-md border border-hairline bg-surface p-5 md:p-6">
-              {type === 'post' && <PostForm onCreated={() => finish('post')} />}
-              {type === 'route' && <RouteForm onCreated={() => finish('route')} onExit={() => choose(null)} />}
+              {type === 'post' && <PostForm key={draftId} draftId={draftId} onCreated={() => finish('post')} />}
+              {type === 'route' && (
+                <RouteForm key={draftId} draftId={draftId} onCreated={() => finish('route')} onExit={() => choose(null)} />
+              )}
             </div>
           )}
         </>

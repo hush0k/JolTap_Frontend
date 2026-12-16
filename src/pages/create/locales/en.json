@@ -15,6 +15,10 @@
     "doneTitleRoute": "Route published",
     "doneText": "It is already in the feed.",
     "toFeed": "To the feed",
-    "createMore": "Create more"
+    "createMore": "Create more",
+    "drafts": "Drafts",
+    "draftsText": "Unfinished posts and routes that were saved automatically.",
+    "draftsTitle": "Drafts",
+    "draftsSubtitle": "Pick a draft to continue."
   }
 }

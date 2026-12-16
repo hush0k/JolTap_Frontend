@@ -193,6 +193,13 @@
         "CAPSULE_HOTEL": "Capsule hotel",
         "CRUISE_SHIP": "Cruise ship"
       }
-    }
+    },
+    "saving": "Saving draft…",
+    "saved": "Draft saved",
+    "saveFailed": "Could not save the draft",
+    "draftHint": "The draft saves itself once it has a name. Expenses and photos are added when you publish.",
+    "draftLoading": "Loading draft…",
+    "draftFailedTitle": "Could not open the draft",
+    "draftFailedText": "Check your connection and try again."
   }
 }

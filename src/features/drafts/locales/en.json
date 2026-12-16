@@ -1,0 +1,18 @@
+{
+  "drafts": {
+    "loading": "Loading drafts…",
+    "error": "Could not load drafts",
+    "retry": "Retry",
+    "emptyTitle": "No drafts yet",
+    "emptyText": "Posts and routes you start are saved here automatically.",
+    "untitled": "Untitled",
+    "post": "Post",
+    "route": "Route",
+    "delete": "Delete draft",
+    "deleteTitle": "Delete this draft?",
+    "deleteText": "The draft will be deleted for good.",
+    "deleteConfirm": "Delete",
+    "deleteError": "Could not delete. Try again.",
+    "cancel": "Cancel"
+  }
+}

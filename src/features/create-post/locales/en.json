@@ -11,6 +11,13 @@
       "empty": "Add some text or at least one photo"
     },
     "photosFailedTitle": "Post saved, but the photos were not uploaded",
-    "photosFailedText": "Press Publish again: the post will not be created twice, only the photos are sent."
+    "photosFailedText": "Press Publish again: the post will not be created twice, only the photos are sent.",
+    "saving": "Saving draft…",
+    "saved": "Draft saved",
+    "saveFailed": "Could not save the draft",
+    "draftHint": "The draft saves itself. Photos are added when you publish.",
+    "draftLoading": "Loading draft…",
+    "draftFailedTitle": "Could not open the draft",
+    "draftFailedText": "Check your connection and try again."
   }
 }

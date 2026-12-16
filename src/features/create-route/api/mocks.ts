@@ -11,6 +11,8 @@ const places = [
 
 export const createRouteHandlers = [
   http.post(base, () => HttpResponse.json({ id: crypto.randomUUID() })),
+  http.patch(`${base}/:routeId`, () => new HttpResponse(null, { status: 204 })),
+  http.put(`${base}/:routeId/publish`, () => new HttpResponse(null, { status: 204 })),
   http.post(`${base}/:routeId/:part`, () => HttpResponse.json({ id: crypto.randomUUID() })),
   // Place search: any query returns the fixtures; reverse lookup (lng,lat) returns the first one
   http.get("https://api.maptiler.com/geocoding/:query", () => HttpResponse.json({ features: places })),

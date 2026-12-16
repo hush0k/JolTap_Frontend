@@ -1,9 +1,12 @@
 import { type FormEvent, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Alert } from "@/shared/ui/Alert";
 import { Button } from "@/shared/ui/Button";
 import { ProgressBar } from "@/shared/ui/ProgressBar";
-import { useCreateRoute } from "../api/useCreateRoute";
+import { SaveStatus } from "@/shared/ui/SaveStatus";
+import { getRouteDraft, newSession } from "../api/createRoute";
+import { useRouteDraft } from "../api/useRouteDraft";
 import { emptyRouteForm, type RouteFormData } from "../model/types";
 import { type BasicsErrors, type ExpenseErrors, validateBasics, validateExpenses } from "../model/validation";
 import { BasicsStep } from "./BasicsStep";
@@ -16,15 +19,39 @@ type RouteFormProps = {
     onCreated: () => void
     // Back from the first step leaves the form
     onExit: () => void
+    // Continue a saved draft instead of starting a new route
+    draftId?: string
 }
 
-export function RouteForm({ onCreated, onExit }: RouteFormProps) {
+export function RouteForm({ onCreated, onExit, draftId }: RouteFormProps) {
+    const { t } = useTranslation("createRoute")
+    const draft = useQuery({
+        queryKey: ["route", "draft", draftId],
+        queryFn: () => getRouteDraft(draftId as string),
+        enabled: Boolean(draftId),
+        // The form owns the state from here on
+        staleTime: Infinity,
+        gcTime: 0,
+    })
+    if (!draftId) return <RouteEditor onCreated={onCreated} onExit={onExit} />
+    if (draft.isError) return <Alert title={t("createRoute.draftFailedTitle")} text={t("createRoute.draftFailedText")} />
+    if (!draft.data) return <p className={"text-body-sm text-ink-muted"}>{t("createRoute.draftLoading")}</p>
+    return <RouteEditor onCreated={onCreated} onExit={onExit} draft={draft.data} />
+}
+
+type RouteEditorProps = Omit<RouteFormProps, "draftId"> & {
+    draft?: { id: string; data: RouteFormData }
+}
+
+function RouteEditor({ onCreated, onExit, draft }: RouteEditorProps) {
     const { t } = useTranslation("createRoute")
     const [step, setStep] = useState(0)
-    const [data, setData] = useState<RouteFormData>(emptyRouteForm)
+    const [data, setData] = useState<RouteFormData>(draft?.data ?? emptyRouteForm)
     const [basicsErrors, setBasicsErrors] = useState<BasicsErrors>({})
     const [expenseErrors, setExpenseErrors] = useState<ExpenseErrors>({})
-    const mutation = useCreateRoute()
+    // Survives retries of the same form so the route is not created twice
+    const [session] = useState(() => newSession(draft?.id))
+    const { status, publish: mutation } = useRouteDraft(data, session, Boolean(draft))
 
     const update = (change: Partial<RouteFormData>) => setData((prev) => ({ ...prev, ...change }))
     const goTo = (next: number) => {
@@ -76,6 +103,12 @@ export function RouteForm({ onCreated, onExit }: RouteFormProps) {
                 />
             )}
             {step === 2 && <DetailsStep value={data} onChange={update} />}
+
+            <SaveStatus
+                status={status}
+                labels={{ saving: t("createRoute.saving"), saved: t("createRoute.saved"), error: t("createRoute.saveFailed") }}
+            />
+            <p className={"-mt-3 text-body-sm text-ink-muted"}>{t("createRoute.draftHint")}</p>
 
             {mutation.isError && (
                 <Alert title={t("createRoute.failedTitle")} text={t("createRoute.failedText")} />

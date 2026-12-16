@@ -7,6 +7,7 @@ import { routeHandlers, routeRatingHandlers, userRoutesHandlers } from "@/entiti
 import { commentsHandlers } from "@/features/comments/mocks"
 import { createPostHandlers } from "@/features/create-post/mocks"
 import { createRouteHandlers } from "@/features/create-route/mocks"
+import { draftsHandlers } from "@/features/drafts/mocks"
 import { managePostHandlers } from "@/features/manage-post/mocks"
 import { likePostHandlers } from "@/features/like-post/mocks"
 import { savePostHandlers } from "@/features/save-post/mocks"
@@ -19,6 +20,8 @@ export const handlers: RequestHandler[] = [
   // First match wins: dev data from mockData.js overrides slice fixtures in the browser
   ...devHandlers,
   ...locationHandlers,
+  // Before postHandlers: /post/drafts would otherwise match /post/:id
+  ...draftsHandlers,
   // Before userHandlers: both serve /routes/user/:id, this one with real content
   ...userRoutesHandlers,
   ...userHandlers,
