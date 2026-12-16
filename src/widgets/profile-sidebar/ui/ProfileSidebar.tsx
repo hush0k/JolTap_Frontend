@@ -1,8 +1,9 @@
-import { Award, Bookmark, Compass, Route, Settings, Trophy, type LucideIcon } from 'lucide-react'
+import { Award, Bookmark, Compass, Route, Settings, ShieldCheck, Trophy, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { useAchievements, useAchievementsTotal } from '@/entities/achievement'
 import { displayNameOf, useCurrentUser, useProfileExtra } from '@/entities/user'
+import { useRankName } from '@/shared/lib/rankName'
 import { Avatar } from '@/shared/ui/Avatar'
 import { Skeleton, SkeletonGroup } from '@/shared/ui/Skeleton'
 
@@ -12,6 +13,7 @@ type Item = { id: string; to: string; icon: LucideIcon; label: string; value?: s
 // Items without data on the backend yet (archetype, saved) appear only when the mock data is on.
 export function ProfileSidebar() {
   const { t } = useTranslation('profileSidebar')
+  const rankName = useRankName()
   const { data: user, isPending } = useCurrentUser()
   const { data: extra } = useProfileExtra(user?.id)
   const { data: earned } = useAchievements()
@@ -19,6 +21,7 @@ export function ProfileSidebar() {
 
   const items: Item[] = [
     { id: 'rating', to: '/rating', icon: Trophy, label: t('profileSidebar.rating'), value: extra && t('profileSidebar.place', { place: extra.ratingPlace }) },
+    { id: 'ranks', to: '/ranks', icon: ShieldCheck, label: t('profileSidebar.ranks'), value: user?.rank ? rankName(user.rank.level) : undefined },
     {
       id: 'achievements',
       to: '/profile/achievements',
