@@ -525,7 +525,7 @@ describe('Feed', () => {
     })
     let likeRequests = 0
     server.use(
-      http.post(`${env.apiUrl}/posts/:id/like`, async () => {
+      http.put(`${env.apiRootUrl}/post/:id/like`, async () => {
         likeRequests += 1
         await gate
         return HttpResponse.json({ message: 'boom' }, { status: 500 })

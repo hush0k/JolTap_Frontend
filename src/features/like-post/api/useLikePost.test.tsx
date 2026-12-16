@@ -52,7 +52,7 @@ const feedPosts = (client: QueryClient, key = FOR_YOU) =>
   (client.getQueryData<InfiniteData<PageResponse<PostDto>, number>>(key)?.pages ?? []).flatMap((p) => p.content)
 
 const delayedLike = (status: number, ms = 150) =>
-  http.post(`${env.apiUrl}/posts/:id/like`, async () => {
+  http.put(`${env.apiRootUrl}/post/:id/like`, async () => {
     await delay(ms)
     return status === 204 ? new HttpResponse(null, { status: 204 }) : HttpResponse.json({ message: 'fail' }, { status })
   })
@@ -96,11 +96,11 @@ describe('useLikePost', () => {
   it('removes the like with DELETE and toggles the state back', async () => {
     const methods: string[] = []
     server.use(
-      http.post(`${env.apiUrl}/posts/:id/like`, () => {
+      http.put(`${env.apiRootUrl}/post/:id/like`, () => {
         methods.push('POST')
         return new HttpResponse(null, { status: 204 })
       }),
-      http.delete(`${env.apiUrl}/posts/:id/like`, () => {
+      http.delete(`${env.apiRootUrl}/post/:id/like`, () => {
         methods.push('DELETE')
         return new HttpResponse(null, { status: 204 })
       }),
@@ -132,7 +132,7 @@ describe('useLikePost', () => {
   it('sends the request and creates no cache entries when nothing is cached', async () => {
     const requests: string[] = []
     server.use(
-      http.post(`${env.apiUrl}/posts/:id/like`, ({ params }) => {
+      http.put(`${env.apiRootUrl}/post/:id/like`, ({ params }) => {
         requests.push(String(params.id))
         return new HttpResponse(null, { status: 204 })
       }),
@@ -152,7 +152,7 @@ describe('useLikePost', () => {
   it('keeps the likes of other posts when an earlier like fails', async () => {
     server.use(
       // Handlers are matched in order: the fast success for p-one must come before the generic failing one
-      http.post(`${env.apiUrl}/posts/p-one/like`, () => new HttpResponse(null, { status: 204 })),
+      http.put(`${env.apiRootUrl}/post/p-one/like`, () => new HttpResponse(null, { status: 204 })),
       delayedLike(500, 150),
     )
     const client = createClient()
@@ -190,7 +190,7 @@ describe('useLikePost', () => {
   it('ends in the state of the last click when the first of three requests fails', async () => {
     server.use(
       // Only the first POST fails, the later one succeeds
-      http.post(`${env.apiUrl}/posts/:id/like`, async () => {
+      http.put(`${env.apiRootUrl}/post/:id/like`, async () => {
         await delay(100)
         return HttpResponse.json({ message: 'fail' }, { status: 500 })
       }, { once: true }),
@@ -212,12 +212,12 @@ describe('useLikePost', () => {
   it('sends requests for one post in click order', async () => {
     const methods: string[] = []
     server.use(
-      http.post(`${env.apiUrl}/posts/:id/like`, async () => {
+      http.put(`${env.apiRootUrl}/post/:id/like`, async () => {
         await delay(100)
         methods.push('POST')
         return new HttpResponse(null, { status: 204 })
       }),
-      http.delete(`${env.apiUrl}/posts/:id/like`, () => {
+      http.delete(`${env.apiRootUrl}/post/:id/like`, () => {
         methods.push('DELETE')
         return new HttpResponse(null, { status: 204 })
       }),
@@ -249,12 +249,12 @@ describe('useLikePost', () => {
   it('does not hold a like of one post behind a slow like of another post', async () => {
     const finished: string[] = []
     server.use(
-      http.post(`${env.apiUrl}/posts/p-none/like`, async () => {
+      http.put(`${env.apiRootUrl}/post/p-none/like`, async () => {
         await delay(300)
         finished.push('p-none')
         return new HttpResponse(null, { status: 204 })
       }),
-      http.post(`${env.apiUrl}/posts/p-one/like`, () => {
+      http.put(`${env.apiRootUrl}/post/p-one/like`, () => {
         finished.push('p-one')
         return new HttpResponse(null, { status: 204 })
       }),
@@ -275,15 +275,15 @@ describe('useLikePost', () => {
   // The unlike then fails too, and its rollback restores the optimistic "liked" state of the failed like.
   it('restores the server state when an earlier like and a later unlike both fail', async () => {
     server.use(
-      http.post(
-        `${env.apiUrl}/posts/:id/like`,
+      http.put(
+        `${env.apiRootUrl}/post/:id/like`,
         async () => {
           await delay(100)
           return HttpResponse.json({ message: 'fail' }, { status: 500 })
         },
         { once: true },
       ),
-      http.delete(`${env.apiUrl}/posts/:id/like`, async () => {
+      http.delete(`${env.apiRootUrl}/post/:id/like`, async () => {
         await delay(100)
         return HttpResponse.json({ message: 'fail' }, { status: 500 })
       }),

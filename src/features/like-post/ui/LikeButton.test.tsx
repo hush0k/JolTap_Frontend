@@ -54,7 +54,7 @@ describe('LikeButton', () => {
 
   it('rolls back when the request fails', async () => {
     server.use(
-      http.post(`${env.apiUrl}/posts/:id/like`, async () => {
+      http.put(`${env.apiRootUrl}/post/:id/like`, async () => {
         await delay(100)
         return HttpResponse.json({ message: 'fail' }, { status: 500 })
       }),
@@ -68,11 +68,11 @@ describe('LikeButton', () => {
 
   it('returns to the pre-click state after a fast double click and never shows a negative count', async () => {
     server.use(
-      http.post(`${env.apiUrl}/posts/:id/like`, async () => {
+      http.put(`${env.apiRootUrl}/post/:id/like`, async () => {
         await delay(100)
         return new HttpResponse(null, { status: 204 })
       }),
-      http.delete(`${env.apiUrl}/posts/:id/like`, () => new HttpResponse(null, { status: 204 })),
+      http.delete(`${env.apiRootUrl}/post/:id/like`, () => new HttpResponse(null, { status: 204 })),
     )
     setup()
     await userEvent.click(await screen.findByRole('button', { name: 'Like, 3 likes' }))
@@ -86,15 +86,15 @@ describe('LikeButton', () => {
 
   it('ends in the state of the second click when the first like fails and the unlike succeeds', async () => {
     server.use(
-      http.post(
-        `${env.apiUrl}/posts/:id/like`,
+      http.put(
+        `${env.apiRootUrl}/post/:id/like`,
         async () => {
           await delay(100)
           return HttpResponse.json({ message: 'fail' }, { status: 500 })
         },
         { once: true },
       ),
-      http.delete(`${env.apiUrl}/posts/:id/like`, async () => {
+      http.delete(`${env.apiRootUrl}/post/:id/like`, async () => {
         await delay(100)
         return new HttpResponse(null, { status: 204 })
       }),
@@ -146,7 +146,7 @@ describe('LikeButton in the feed', () => {
 
   it('rolls back only the target post on page 2 when its like fails', async () => {
     server.use(
-      http.post(`${env.apiUrl}/posts/:id/like`, async () => {
+      http.put(`${env.apiRootUrl}/post/:id/like`, async () => {
         await delay(100)
         return HttpResponse.json({ message: 'fail' }, { status: 500 })
       }),

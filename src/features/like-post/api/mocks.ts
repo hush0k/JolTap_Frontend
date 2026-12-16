@@ -1,10 +1,10 @@
 import { http, HttpResponse } from 'msw'
 import { env } from '@/shared/config'
 
-const base = env.apiUrl
+const base = env.apiRootUrl
 
-// ASSUMPTION: endpoints are not verified against OpenAPI
+// The real backend answers with PostLikeStateDto; the client does not read it
 export const likePostHandlers = [
-  http.post(`${base}/posts/:id/like`, () => new HttpResponse(null, { status: 204 })),
-  http.delete(`${base}/posts/:id/like`, () => new HttpResponse(null, { status: 204 })),
+  http.put(`${base}/post/:id/like`, () => new HttpResponse(null, { status: 204 })),
+  http.delete(`${base}/post/:id/like`, () => new HttpResponse(null, { status: 204 })),
 ]
