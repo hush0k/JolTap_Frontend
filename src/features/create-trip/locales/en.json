@@ -1,0 +1,7 @@
+{ "createTrip": {
+  "title": "New listing", "destination": "Where to", "destinationPlaceholder": "City, place or route",
+  "originName": "From", "origin": "Departure point", "originPoint": "Departure", "mapLabel": "Map: click to choose the departure point",
+  "noMap": "The map is unavailable: no map key is set.", "from": "From", "to": "To", "description": "Description",
+  "publish": "Publish", "cancel": "Cancel", "failed": "Could not publish the listing. Try again.",
+  "errors": { "destination": "Tell us where you are going", "origin": "Mark the departure point on the map", "from": "Enter the start date", "to": "The end date cannot be before the start" }
+} }

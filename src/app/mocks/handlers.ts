@@ -4,6 +4,8 @@ import { achievementHandlers } from "@/entities/achievement/mocks"
 import { locationHandlers } from "@/entities/location/mocks"
 import { postHandlers } from "@/entities/post/mocks"
 import { tripHandlers } from "@/entities/companion-trip/mocks"
+import { joinTripHandlers } from "@/features/join-trip/mocks"
+import { createTripHandlers } from "@/features/create-trip/mocks"
 import { routeHandlers, routeRatingHandlers, userRoutesHandlers } from "@/entities/route/mocks"
 import { commentsHandlers } from "@/features/comments/mocks"
 import { createPostHandlers } from "@/features/create-post/mocks"
@@ -29,6 +31,8 @@ export const handlers: RequestHandler[] = [
   ...achievementHandlers,
   ...postHandlers,
   ...tripHandlers,
+  ...joinTripHandlers,
+  ...createTripHandlers,
   ...routeHandlers,
   ...routeRatingHandlers,
   ...createPostHandlers,

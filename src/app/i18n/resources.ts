@@ -19,6 +19,8 @@ import { rankLocales } from '@/entities/rank/locales'
 import { userLocales } from '@/entities/user/locales'
 import { postLocales } from '@/entities/post/locales'
 import { companionTripLocales } from '@/entities/companion-trip/locales'
+import { joinTripLocales } from '@/features/join-trip/locales'
+import { createTripLocales } from '@/features/create-trip/locales'
 import { routeLocales } from '@/entities/route/locales'
 import { homePageLocales } from '@/pages/home/locales'
 import { routesPageLocales } from '@/pages/routes/locales'
@@ -55,6 +57,8 @@ export const namespaces = {
   user: userLocales,
   post: postLocales,
   companionTrip: companionTripLocales,
+  joinTrip: joinTripLocales,
+  createTrip: createTripLocales,
   route: routeLocales,
   createPost: createPostLocales,
   createRoute: createRouteLocales,
