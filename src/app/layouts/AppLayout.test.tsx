@@ -25,7 +25,7 @@ describe('AppLayout', () => {
       </QueryClientProvider>,
       { header: headerLocales.en, mobileTopBar: mobileTopBarLocales.en, bottomTabBar: bottomTabBarLocales.en, homePage: homePageLocales.en },
     )
-    expect(await screen.findByRole('link', { name: /Aigerim Sadykova/ })).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: /Aigerim Sadykova/ })).toBeInTheDocument()
     expect(screen.getAllByRole('banner').length).toBeGreaterThan(0)
     expect(screen.getAllByRole('main')).toHaveLength(1)
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)

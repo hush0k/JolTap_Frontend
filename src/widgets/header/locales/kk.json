@@ -18,8 +18,10 @@
     "create": "Жасау",
     "notifications": "Хабарландырулар",
     "profile": "Профиль",
-    "openProfile": "Профильді ашу",
+    "openProfile": "Профиль мәзірін ашу",
     "noRank": "дәрежесіз",
-    "howToGetRank": "Дәрежені қалай алуға болады?"
+    "howToGetRank": "Дәрежені қалай алуға болады?",
+    "menuLabel": "Профиль мәзірі",
+    "logout": "Шығу"
   }
 }

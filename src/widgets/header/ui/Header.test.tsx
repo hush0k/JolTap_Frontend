@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { MemoryRouter, useLocation } from 'react-router'
 import { describe, expect, it } from 'vitest'
+import { tokenStorage } from '@/shared/api'
 import { server } from '@/shared/api/mocks/server'
 import { renderWithI18n } from '@/shared/lib/testing'
 import { userHandlers } from '@/entities/user/mocks'
@@ -82,29 +83,41 @@ describe('Header', () => {
 
   it('the profile link has an accessible name with the open-profile text', async () => {
     renderHeader()
-    const link = await screen.findByRole('link', { name: /Open profile/ })
+    const link = await screen.findByRole('button', { name: /Open profile menu/ })
     expect(link).toHaveAccessibleName(/Aigerim Sadykova/)
+  })
+
+  it('opens a menu with the profile and log out, and log out ends the session', async () => {
+    server.use(http.post('*/auth/logout', () => new HttpResponse(null, { status: 204 })))
+    tokenStorage.set({ accessToken: 'a', refreshToken: 'r' })
+    renderHeader('/routes')
+    await userEvent.click(await screen.findByRole('button', { name: /Open profile menu/ }))
+    expect(screen.getByRole('menuitem', { name: 'Profile' })).toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Log out' }))
+    expect(tokenStorage.hasSession()).toBe(false)
+    expect(screen.getByTestId('where')).toHaveTextContent('/login')
   })
 
   it('has the language and theme controls and the profile link', async () => {
     renderHeader()
     expect(screen.getByRole('button', { name: 'Language' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /dark theme|light theme/ })).toBeInTheDocument()
-    expect(await screen.findByRole('link', { name: /Aigerim Sadykova/ })).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: /Aigerim Sadykova/ })).toBeInTheDocument()
   })
 
   it('shows a profile skeleton while /users/:id is loading', () => {
     server.use(http.get('*/users/:id', () => new Promise<never>(() => {})), ...userHandlers)
     renderHeader()
     expect(screen.getByRole('status')).toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: /Profile/ })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Profile/ })).not.toBeInTheDocument()
     expect(screen.queryByText('@aigerim')).not.toBeInTheDocument()
   })
 
   it('keeps the navigation and controls usable when /users/:id fails', async () => {
     renderHeader('/routes')
     server.use(http.get('*/users/:id', () => HttpResponse.json({ message: 'Server error' }, { status: 500 })), ...userHandlers)
-    await waitFor(() => expect(screen.getByRole('link', { name: /Profile/ })).toBeInTheDocument())
+    await waitFor(() => expect(screen.getByRole('button', { name: /Profile/ })).toBeInTheDocument())
     expect(screen.getByRole('link', { name: 'Routes' })).toHaveAttribute('aria-current', 'page')
     expect(screen.getByRole('button', { name: 'Language' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Create' })).toBeInTheDocument()

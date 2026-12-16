@@ -48,6 +48,7 @@ describe('lazy routes', () => {
   })
 
   it('loads a standalone auth page outside the app layout', async () => {
+    tokenStorage.clear()
     renderAt('/login')
     expect(
       await screen.findByRole('heading', { level: 1, name: loginLocales.en.welcomeBack }),

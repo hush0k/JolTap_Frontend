@@ -18,8 +18,10 @@
     "create": "Создать",
     "notifications": "Уведомления",
     "profile": "Профиль",
-    "openProfile": "Открыть профиль",
+    "openProfile": "Открыть меню профиля",
     "noRank": "без ранга",
-    "howToGetRank": "Как получить ранг?"
+    "howToGetRank": "Как получить ранг?",
+    "menuLabel": "Меню профиля",
+    "logout": "Выйти"
   }
 }

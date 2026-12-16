@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router'
 import { RootLayout } from '@/app/layouts/RootLayout.tsx'
 import { AppLayout } from '@/app/layouts/AppLayout.tsx'
+import { GuestRoute } from '@/app/routing/GuestRoute.tsx'
 import { PrivateRoute } from '@/app/routing/PrivateRoute.tsx'
 import { RouteFallback } from '@/app/layouts/RouteFallback.tsx'
 
@@ -11,8 +12,14 @@ export const routes: RouteObject[] = [
     element: <RootLayout />,
     hydrateFallbackElement: <RouteFallback />,
     children: [
-      { path: 'login', lazy: async () => ({ Component: (await import('@/pages/login')).LoginPage }) },
-      { path: 'register', lazy: async () => ({ Component: (await import('@/pages/register')).RegisterPage }) },
+      {
+        // Signed-in visitors are sent to the home page
+        element: <GuestRoute />,
+        children: [
+          { path: 'login', lazy: async () => ({ Component: (await import('@/pages/login')).LoginPage }) },
+          { path: 'register', lazy: async () => ({ Component: (await import('@/pages/register')).RegisterPage }) },
+        ],
+      },
       {
         // Everything except login and register needs a session
         element: <PrivateRoute />,

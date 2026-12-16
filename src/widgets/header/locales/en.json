@@ -18,8 +18,10 @@
     "create": "Create",
     "notifications": "Notifications",
     "profile": "Profile",
-    "openProfile": "Open profile",
+    "openProfile": "Open profile menu",
     "noRank": "no rank",
-    "howToGetRank": "How to get a rank?"
+    "howToGetRank": "How to get a rank?",
+    "menuLabel": "Profile menu",
+    "logout": "Log out"
   }
 }
