@@ -278,3 +278,9 @@ N+1 закрыт на фронте (ленивая загрузка): списо
 - Не проверено: классы `aria-disabled:` в собранном CSS, мутационные проверки, браузер 375/1440.
 
 Старые передачи и замечания ревью: docs/plan-archive.md (не читать без необходимости).
+
+## Попутчики (companions)
+- [x] entities/companion-trip (fe2b6a5), features/join-trip и create-trip (2fe97cb), widgets/companions-board + pages/companions.
+- Сделано только по полям OpenAPI: откуда/куда, даты (startDate + durationDays), описание, requestedByMe, статус OPEN/CLOSED; отклик = contact + message.
+- Не сделано (нет в бэке): бюджет, места, транспорт/теги, фильтры слева, «Мои заявки» со статусами, принять/отклонить заявку. Есть `GET /companion/trips/{id}/requests` и `/requests/incoming` — входящие заявки автора; эндпоинта решения (accept/reject) в OpenAPI нет.
+- Проверка в браузере на 375/1440 не сделана.

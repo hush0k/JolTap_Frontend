@@ -33,8 +33,7 @@ export const routes: RouteObject[] = [
               // Old creation links keep working and open the matching form
               { path: 'routes/new', element: <Navigate to="/create?type=route" replace /> },
               { path: 'posts/new', element: <Navigate to="/create?type=post" replace /> },
-              // Stub: companions reuse the friends page until a dedicated screen exists
-              { path: 'companions', lazy: async () => ({ Component: (await import('@/pages/friends')).FriendsPage }) },
+              { path: 'companions', lazy: async () => ({ Component: (await import('@/pages/companions')).CompanionsPage }) },
               { path: 'friends', lazy: async () => ({ Component: (await import('@/pages/friends')).FriendsPage }) },
               { path: 'rating', lazy: async () => ({ Component: (await import('@/pages/rating')).RatingPage }) },
               { path: 'ranks', lazy: async () => ({ Component: (await import('@/pages/ranks')).RanksPage }) },

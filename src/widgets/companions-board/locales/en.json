@@ -1,0 +1,7 @@
+{ "companionsBoard": {
+  "title": "Companions", "subtitle": "Find company for your next trip or post your own listing", "create": "Create listing",
+  "search": "Where to?", "tabAll": "All listings", "tabMine": "Mine", "mine": "Your listing",
+  "emptyTitle": "No listings yet", "emptyText": "Create your own or change the search.", "failed": "Could not load the listings", "retry": "Retry",
+  "pages": "Pages", "prev": "Back", "next": "Next", "details": "Listing", "from": "From {{place}}",
+  "days_one": "{{count}} day", "days_other": "{{count}} days"
+} }
