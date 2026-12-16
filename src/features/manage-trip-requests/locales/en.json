@@ -1,0 +1,11 @@
+{
+  "manageTripRequests": {
+    "title": "Trip requests",
+    "loading": "Loading…",
+    "empty": "No requests yet",
+    "contact": "Contact",
+    "accept": "Accept",
+    "reject": "Decline",
+    "failed": "Could not process the request. Try again."
+  }
+}

@@ -1,1 +1,28 @@
-{ "companionTrip": { "from": "from {{place}}", "days_one": "{{count}} day", "days_other": "{{count}} days" } }
+{
+  "companionTrip": {
+    "from": "from {{place}}",
+    "seeking": "Looking for companions:",
+    "of": "of",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "status": {
+      "PENDING": "Pending",
+      "ACCEPTED": "Accepted",
+      "REJECTED": "Declined"
+    },
+    "transport": {
+      "PERSONAL_CAR": "Car",
+      "CARPOOL": "Carpool",
+      "CAR_RENTAL": "Car rental",
+      "PLANE": "Plane",
+      "TRAIN": "Train",
+      "INTERCITY_BUS": "Bus",
+      "MOTORCYCLE": "Motorcycle",
+      "BICYCLE": "Bicycle",
+      "BOAT": "Boat",
+      "FERRY": "Ferry",
+      "WALKING": "On foot",
+      "OTHER": "Other"
+    }
+  }
+}

@@ -1,23 +1,27 @@
 import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { TRANSPORT_TYPES } from '@/entities/companion-trip'
 import { hasMapKey } from '@/shared/config'
 import { Alert } from '@/shared/ui/Alert'
 import { Button } from '@/shared/ui/Button'
+import { Chip } from '@/shared/ui/Chip'
 import { DatePicker } from '@/shared/ui/DatePicker'
 import { FieldHint } from '@/shared/ui/Field'
 import { Input } from '@/shared/ui/Input'
 import { MapPicker } from '@/shared/ui/MapPicker'
 import { Modal } from '@/shared/ui/Modal'
+import { Stepper } from '@/shared/ui/Stepper'
 import { Textarea } from '@/shared/ui/Textarea'
 import { useCreateTrip } from '../api/useCreateTrip'
 import { buildTripInput, type TripField, type TripFormValues } from '../lib/buildTripInput'
 
-const empty: TripFormValues = { destination: '', originName: '', origin: null, from: '', to: '', description: '' }
+const empty: TripFormValues = { destination: '', originName: '', origin: null, from: '', to: '', peopleCount: 2, transportType: null, description: '' }
 
 export type CreateTripModalProps = { open: boolean; onClose: () => void }
 
 export function CreateTripModal({ open, onClose }: CreateTripModalProps) {
   const { t } = useTranslation('createTrip')
+  const { t: tc } = useTranslation('companionTrip')
   const create = useCreateTrip()
   const [values, setValues] = useState<TripFormValues>(empty)
   const [invalid, setInvalid] = useState<TripField[]>([])
@@ -72,6 +76,24 @@ export function CreateTripModal({ open, onClose }: CreateTripModalProps) {
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <DatePicker label={t('createTrip.from')} value={values.from} onValueChange={(from) => set({ from })} error={errorOf('from')} />
           <DatePicker label={t('createTrip.to')} value={values.to} onValueChange={(to) => set({ to })} error={errorOf('to')} />
+        </div>
+        <Stepper
+          label={t('createTrip.peopleCount')}
+          value={values.peopleCount}
+          min={1}
+          max={10}
+          onChange={(peopleCount) => set({ peopleCount })}
+        />
+        <div className="flex flex-col gap-2">
+          <span id="trip-transport" className="text-body-sm font-semibold text-ink">{t('createTrip.transport')}</span>
+          <div role="group" aria-labelledby="trip-transport" className="flex flex-wrap gap-2">
+            {TRANSPORT_TYPES.map((type) => (
+              <Chip key={type} selected={values.transportType === type} onClick={() => set({ transportType: type })}>
+                {tc(`companionTrip.transport.${type}`)}
+              </Chip>
+            ))}
+          </div>
+          <FieldHint variant="error" message={errorOf('transportType')} />
         </div>
         <Textarea
           label={t('createTrip.description')}

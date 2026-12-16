@@ -1,1 +1,28 @@
-{ "companionTrip": { "from": "{{place}} қаласынан", "days_one": "{{count}} күн", "days_other": "{{count}} күн" } }
+{
+  "companionTrip": {
+    "from": "{{place}} қаласынан",
+    "seeking": "Серіктес іздейді:",
+    "of": "/",
+    "days_one": "{{count}} күн",
+    "days_other": "{{count}} күн",
+    "status": {
+      "PENDING": "Жауап күтуде",
+      "ACCEPTED": "Қабылданды",
+      "REJECTED": "Қабылданбады"
+    },
+    "transport": {
+      "PERSONAL_CAR": "Көлік",
+      "CARPOOL": "Бірге бару",
+      "CAR_RENTAL": "Көлік жалдау",
+      "PLANE": "Ұшақ",
+      "TRAIN": "Пойыз",
+      "INTERCITY_BUS": "Автобус",
+      "MOTORCYCLE": "Мотоцикл",
+      "BICYCLE": "Велосипед",
+      "BOAT": "Қайық",
+      "FERRY": "Паром",
+      "WALKING": "Жаяу",
+      "OTHER": "Басқа"
+    }
+  }
+}

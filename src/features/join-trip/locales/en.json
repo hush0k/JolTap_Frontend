@@ -1,7 +1,19 @@
-{ "joinTrip": {
-  "join": "Join the trip", "sent": "Request sent", "closed": "Closed",
-  "title": "Join the trip", "hint": "The author will see your contact and decide whether to accept the request.",
-  "contactLabel": "How to reach you", "contactPlaceholder": "WhatsApp +7 700 000 00 00 or @telegram",
-  "contactRequired": "Tell us how to reach you", "messageLabel": "Message to the author",
-  "send": "Send request", "cancel": "Cancel", "failed": "Could not send the request. Try again."
-} }
+{
+  "joinTrip": {
+    "join": "Join the trip",
+    "sent": "Request sent",
+    "closed": "Closed",
+    "title": "Join the trip",
+    "hint": "The author will see your contact and decide whether to accept the request.",
+    "contactLabel": "How to reach you",
+    "contactPlaceholder": "WhatsApp +7 700 000 00 00 or @telegram",
+    "contactRequired": "Tell us how to reach you",
+    "messageLabel": "Message to the author",
+    "send": "Send request",
+    "cancel": "Cancel",
+    "failed": "Could not send the request. Try again.",
+    "accepted": "You are in",
+    "rejected": "Request declined",
+    "full": "No seats left"
+  }
+}

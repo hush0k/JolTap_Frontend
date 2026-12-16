@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Avatar } from '@/shared/ui/Avatar'
+import { Tag } from '@/shared/ui/Tag'
 import { formatTripDates } from '../lib/formatTripDates'
 import type { TripDto } from '../model/types'
 
@@ -8,12 +9,13 @@ export type TripCardProps = {
   trip: TripDto
   // Join / manage buttons supplied by features
   actions?: ReactNode
-  // Opens the details; the whole card stays a plain article, only the title is the control
+  // Opens the details; only the title is the control
   onOpen?: () => void
 }
 
 export function TripCard({ trip, actions, onOpen }: TripCardProps) {
   const { t, i18n } = useTranslation('companionTrip')
+  const left = Math.max(0, trip.peopleCount - trip.acceptedCount)
   const title = (
     <>
       {trip.destination}
@@ -40,8 +42,15 @@ export function TripCard({ trip, actions, onOpen }: TripCardProps) {
         {formatTripDates(trip.startDate, trip.endDate, i18n.language)} ·{' '}
         {t('companionTrip.days', { count: trip.durationDays })}
       </p>
+      <p className="text-body-sm text-ink">
+        {t('companionTrip.seeking')} <span className="font-mono font-semibold">{left}</span> {t('companionTrip.of')}{' '}
+        <span className="font-mono font-semibold">{trip.peopleCount}</span>
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <Tag>{t(`companionTrip.transport.${trip.transportType}`)}</Tag>
+      </div>
       {trip.description && <p className="line-clamp-2 text-body-sm text-ink">{trip.description}</p>}
-      {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
+      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </article>
   )
 }

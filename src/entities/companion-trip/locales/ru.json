@@ -1,1 +1,30 @@
-{ "companionTrip": { "from": "из {{place}}", "days_one": "{{count}} день", "days_few": "{{count}} дня", "days_many": "{{count}} дней", "days_other": "{{count}} дня" } }
+{
+  "companionTrip": {
+    "from": "из {{place}}",
+    "seeking": "Ищет попутчиков:",
+    "of": "из",
+    "days_one": "{{count}} день",
+    "days_few": "{{count}} дня",
+    "days_many": "{{count}} дней",
+    "days_other": "{{count}} дня",
+    "status": {
+      "PENDING": "Ждёт ответа",
+      "ACCEPTED": "Принята",
+      "REJECTED": "Отклонена"
+    },
+    "transport": {
+      "PERSONAL_CAR": "Авто",
+      "CARPOOL": "Совместная поездка",
+      "CAR_RENTAL": "Аренда авто",
+      "PLANE": "Самолёт",
+      "TRAIN": "Поезд",
+      "INTERCITY_BUS": "Автобус",
+      "MOTORCYCLE": "Мотоцикл",
+      "BICYCLE": "Велосипед",
+      "BOAT": "Лодка",
+      "FERRY": "Паром",
+      "WALKING": "Пешком",
+      "OTHER": "Другое"
+    }
+  }
+}

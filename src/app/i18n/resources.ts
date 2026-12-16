@@ -20,6 +20,7 @@ import { userLocales } from '@/entities/user/locales'
 import { postLocales } from '@/entities/post/locales'
 import { companionTripLocales } from '@/entities/companion-trip/locales'
 import { joinTripLocales } from '@/features/join-trip/locales'
+import { manageTripRequestsLocales } from '@/features/manage-trip-requests/locales'
 import { createTripLocales } from '@/features/create-trip/locales'
 import { routeLocales } from '@/entities/route/locales'
 import { homePageLocales } from '@/pages/home/locales'
@@ -60,6 +61,7 @@ export const namespaces = {
   companionTrip: companionTripLocales,
   joinTrip: joinTripLocales,
   createTrip: createTripLocales,
+  manageTripRequests: manageTripRequestsLocales,
   route: routeLocales,
   createPost: createPostLocales,
   createRoute: createRouteLocales,

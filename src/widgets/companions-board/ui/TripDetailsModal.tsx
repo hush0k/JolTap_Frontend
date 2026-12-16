@@ -8,6 +8,7 @@ export type TripDetailsModalProps = { trip: TripDto | null; onClose: () => void;
 
 export function TripDetailsModal({ trip, onClose, actions }: TripDetailsModalProps) {
   const { t, i18n } = useTranslation('companionsBoard')
+  const { t: tc } = useTranslation('companionTrip')
   return (
     <Modal open={trip !== null} onClose={onClose} title={t('companionsBoard.details')}>
       {trip && (
@@ -20,6 +21,9 @@ export function TripDetailsModal({ trip, onClose, actions }: TripDetailsModalPro
           {trip.originName && <p className="text-body-sm text-ink-muted">{t('companionsBoard.from', { place: trip.originName })}</p>}
           <p className="font-mono text-body-sm text-ink">
             {formatTripDates(trip.startDate, trip.endDate, i18n.language)} · {t('companionsBoard.days', { count: trip.durationDays })}
+          </p>
+          <p className="text-body-sm text-ink">
+            {tc(`companionTrip.transport.${trip.transportType}`)} · {t('companionsBoard.seats', { left: Math.max(0, trip.peopleCount - trip.acceptedCount), total: trip.peopleCount })}
           </p>
           {trip.description && <p className="whitespace-pre-line text-body text-ink">{trip.description}</p>}
           <div className="flex gap-2">{actions}</div>

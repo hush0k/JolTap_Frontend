@@ -1,7 +1,7 @@
 import { http, HttpResponse } from 'msw'
 import type { PageResponse } from '@/shared/api'
 import { env } from '@/shared/config'
-import type { TripResponse } from '../model/types'
+import type { JoinRequestResponse, TripResponse } from '../model/types'
 
 const author = (id: string, firstName: string, lastName: string, nickname: string) => ({
   id,
@@ -25,6 +25,10 @@ export const tripFixtures: TripResponse[] = [
     startDate: '2026-12-12',
     endDate: '2026-12-16',
     durationDays: 5,
+    peopleCount: 4,
+    acceptedCount: 2,
+    transportType: 'PERSONAL_CAR',
+    myRequestStatus: null,
     description: 'Едем на машине из Алматы через Кеген, три ночи в гестхаусе у озера, один день на лыжах и горячие источники Алтын-Арашан.',
     status: 'OPEN',
     requestedByMe: false,
@@ -41,6 +45,10 @@ export const tripFixtures: TripResponse[] = [
     startDate: '2026-12-20',
     endDate: '2026-12-21',
     durationDays: 2,
+    peopleCount: 3,
+    acceptedCount: 2,
+    transportType: 'PERSONAL_CAR',
+    myRequestStatus: 'PENDING',
     description: 'Выходные в каньоне: Долина замков, ночёвка в палатках, закат на смотровой. Выезд из Алматы в субботу утром.',
     status: 'OPEN',
     requestedByMe: true,
@@ -57,6 +65,10 @@ export const tripFixtures: TripResponse[] = [
     startDate: '2027-01-15',
     endDate: '2027-01-19',
     durationDays: 5,
+    peopleCount: 3,
+    acceptedCount: 0,
+    transportType: 'PLANE',
+    myRequestStatus: null,
     description: null,
     status: 'OPEN',
     requestedByMe: false,
@@ -65,9 +77,24 @@ export const tripFixtures: TripResponse[] = [
   },
 ]
 
+export const requestFixtures: JoinRequestResponse[] = [
+  {
+    id: 'req-1', tripId: 'trip-3', tripDestination: 'Бозжыра',
+    requester: author('u-bota', 'Бота', 'Р.', 'bota'),
+    contact: '@bota_r', message: 'Давно хотела туда поехать', seen: false, status: 'PENDING',
+    createdAt: daysAgo(1), decidedAt: null,
+  },
+  {
+    id: 'req-2', tripId: 'trip-2', tripDestination: 'Чарын',
+    requester: author('u-me', 'Акнур', 'Толымбек', 'aknur.travels'),
+    contact: '+7 700 000 00 00', message: null, seen: true, status: 'PENDING',
+    createdAt: daysAgo(1), decidedAt: null,
+  },
+]
+
 const root = env.apiRootUrl
 
-function page(content: TripResponse[], url: string): PageResponse<TripResponse> {
+function pageOf<T>(content: T[], url: string): PageResponse<T> {
   const params = new URL(url).searchParams
   const index = Number(params.get('page') ?? 0)
   const size = Number(params.get('size') ?? 10)
@@ -81,16 +108,32 @@ function page(content: TripResponse[], url: string): PageResponse<TripResponse> 
 }
 
 export const tripHandlers = [
+  http.get(`${root}/companion/requests/my`, ({ request }) =>
+    HttpResponse.json(pageOf(requestFixtures.filter((r) => r.requester.id === 'u-me'), request.url)),
+  ),
+  http.get(`${root}/companion/trips/:tripId/requests`, ({ params, request }) =>
+    HttpResponse.json(pageOf(requestFixtures.filter((r) => r.tripId === params.tripId), request.url)),
+  ),
+  http.post(`${root}/companion/requests/:requestId/:decision`, ({ params }) => {
+    const found = requestFixtures.find((r) => r.id === params.requestId)
+    if (!found || (params.decision !== 'accept' && params.decision !== 'reject')) {
+      return HttpResponse.json({ message: 'Request not found' }, { status: 404 })
+    }
+    found.status = params.decision === 'accept' ? 'ACCEPTED' : 'REJECTED'
+    const trip = tripFixtures.find((t) => t.id === found.tripId)
+    if (trip && found.status === 'ACCEPTED') trip.acceptedCount += 1
+    return new HttpResponse(null, { status: 200 })
+  }),
   // Before :tripId, otherwise "my" would be read as an id
   http.get(`${root}/companion/trips/my`, ({ request }) =>
-    HttpResponse.json(page(tripFixtures.filter((trip) => trip.user.id === 'u-me'), request.url)),
+    HttpResponse.json(pageOf(tripFixtures.filter((trip) => trip.user.id === 'u-me'), request.url)),
   ),
   http.get(`${root}/companion/trips`, ({ request }) => {
     const destination = new URL(request.url).searchParams.get('destination')?.toLowerCase()
     const found = destination
       ? tripFixtures.filter((trip) => trip.destination.toLowerCase().includes(destination))
       : tripFixtures
-    return HttpResponse.json(page(found, request.url))
+    return HttpResponse.json(pageOf(found, request.url))
   }),
   http.get(`${root}/companion/trips/:tripId`, ({ params }) => {
     const trip = tripFixtures.find((item) => item.id === params.tripId)

@@ -5,15 +5,17 @@ import { TripCard, useMyTrips, useTrips, type TripDto } from '@/entities/compani
 import { useCurrentUserId } from '@/entities/user'
 import { CreateTripModal } from '@/features/create-trip'
 import { JoinTripButton } from '@/features/join-trip'
+import { TripRequestsModal } from '@/features/manage-trip-requests'
 import { useDebounce } from '@/shared/lib/useDebounce'
 import { Button } from '@/shared/ui/Button'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { SearchInput } from '@/shared/ui/SearchInput'
 import { Skeleton } from '@/shared/ui/Skeleton'
 import { Tabs } from '@/shared/ui/Tabs'
+import { MyRequestsList } from './MyRequestsList'
 import { TripDetailsModal } from './TripDetailsModal'
 
-type Tab = 'all' | 'mine'
+type Tab = 'all' | 'mine' | 'requests'
 
 export function CompanionsBoard() {
   const { t } = useTranslation('companionsBoard')
@@ -22,22 +24,25 @@ export function CompanionsBoard() {
   const [page, setPage] = useState(0)
   const [creating, setCreating] = useState(false)
   const [opened, setOpened] = useState<TripDto | null>(null)
+  const [managing, setManaging] = useState<string | null>(null)
   const destination = useDebounce(query.trim(), 300)
 
   const all = useTrips(destination, page)
   const mine = useMyTrips(page)
-  const current = tab === 'all' ? all : mine
+  const current = tab === 'mine' ? mine : all
   const me = useCurrentUserId().data
 
   const actionsFor = (trip: TripDto) =>
     trip.author.id === me ? (
-      <span className="text-body-sm font-semibold text-ink-muted">{t('companionsBoard.mine')}</span>
+      <Button size="sm" variant="outline" fit="fit" onClick={() => setManaging(trip.id)}>
+        {t('companionsBoard.manage')}
+      </Button>
     ) : (
       <JoinTripButton trip={trip} />
     )
 
   const changeTab = (value: string) => {
-    setTab(value === 'mine' ? 'mine' : 'all')
+    setTab(value === 'mine' || value === 'requests' ? value : 'all')
     setPage(0)
   }
 
@@ -77,10 +82,13 @@ export function CompanionsBoard() {
         items={[
           { value: 'all', label: t('companionsBoard.tabAll') },
           { value: 'mine', label: t('companionsBoard.tabMine') },
+          { value: 'requests', label: t('companionsBoard.tabRequests') },
         ]}
       />
 
-      {current.isPending ? (
+      {tab === 'requests' ? (
+        <MyRequestsList page={page} />
+      ) : current.isPending ? (
         <div className="flex flex-col gap-3" aria-busy>
           <Skeleton className="h-44 rounded-md" />
           <Skeleton className="h-44 rounded-md" />
@@ -99,7 +107,7 @@ export function CompanionsBoard() {
         </ul>
       )}
 
-      {totalPages > 1 && (
+      {tab !== 'requests' && totalPages > 1 && (
         <nav className="flex items-center justify-between" aria-label={t('companionsBoard.pages')}>
           <Button variant="outline" size="sm" fit="fit" disabled={page === 0} onClick={() => setPage(page - 1)}>
             {t('companionsBoard.prev')}
@@ -111,6 +119,7 @@ export function CompanionsBoard() {
         </nav>
       )}
 
+      <TripRequestsModal tripId={managing} onClose={() => setManaging(null)} />
       <CreateTripModal open={creating} onClose={() => setCreating(false)} />
       <TripDetailsModal trip={opened} onClose={() => setOpened(null)} actions={opened ? actionsFor(opened) : null} />
     </section>

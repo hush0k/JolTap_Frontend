@@ -1,3 +1,5 @@
+import type { TransportType } from '@/entities/companion-trip'
+
 // Form values → TripCreateDto, or the list of invalid fields. Dates are typed as dd.mm.yyyy.
 export type TripFormValues = {
   destination: string
@@ -5,6 +7,8 @@ export type TripFormValues = {
   origin: { lat: number; lng: number } | null
   from: string
   to: string
+  peopleCount: number
+  transportType: TransportType | null
   description: string
 }
 
@@ -14,13 +18,13 @@ export type TripInput = {
   originLat: number
   originLng: number
   startDate: string
-  durationDays: number
+  endDate: string
+  peopleCount: number
+  transportType: TransportType
   description?: string
 }
 
-export type TripField = 'destination' | 'origin' | 'from' | 'to'
-
-const DAY = 86_400_000
+export type TripField = 'destination' | 'origin' | 'from' | 'to' | 'transportType'
 
 function parse(value: string): Date | null {
   const match = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(value)
@@ -38,7 +42,8 @@ export function buildTripInput(values: TripFormValues): { input: TripInput } | {
   if (!values.origin) invalid.push('origin')
   if (!start) invalid.push('from')
   if (!end || (start && end < start)) invalid.push('to')
-  if (invalid.length > 0 || !start || !end || !values.origin) return { invalid }
+  if (!values.transportType) invalid.push('transportType')
+  if (invalid.length > 0 || !start || !end || !values.origin || !values.transportType) return { invalid }
 
   return {
     input: {
@@ -47,7 +52,9 @@ export function buildTripInput(values: TripFormValues): { input: TripInput } | {
       originLat: values.origin.lat,
       originLng: values.origin.lng,
       startDate: start.toISOString().slice(0, 10),
-      durationDays: Math.round((end.getTime() - start.getTime()) / DAY) + 1,
+      endDate: end.toISOString().slice(0, 10),
+      peopleCount: values.peopleCount,
+      transportType: values.transportType,
       description: values.description.trim() || undefined,
     },
   }

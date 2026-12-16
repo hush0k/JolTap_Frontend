@@ -5,30 +5,29 @@ import type { TripDto } from '@/entities/companion-trip'
 import { Button } from '@/shared/ui/Button'
 import { JoinTripModal } from './JoinTripModal'
 
-// "Become a companion" → contact popup → "Request sent". Closed trips cannot be joined.
-export function JoinTripButton({ trip }: { trip: Pick<TripDto, 'id' | 'status' | 'requestedByMe'> }) {
+type JoinableTrip = Pick<TripDto, 'id' | 'status' | 'peopleCount' | 'acceptedCount' | 'myRequestStatus' | 'requestedByMe'>
+
+// "Become a companion" → contact popup → "Request sent" → "You are in" / "Declined"
+export function JoinTripButton({ trip }: { trip: JoinableTrip }) {
   const { t } = useTranslation('joinTrip')
   const [open, setOpen] = useState(false)
+  const check = <Check aria-hidden size={16} />
 
-  if (trip.requestedByMe) {
-    return (
-      <Button variant="outline" size="sm" fit="fit" disabled iconLeft={<Check aria-hidden size={16} />}>
-        {t('joinTrip.sent')}
-      </Button>
-    )
+  if (trip.myRequestStatus === 'ACCEPTED') {
+    return <Button variant="outline" size="sm" fit="fit" disabled iconLeft={check}>{t('joinTrip.accepted')}</Button>
   }
-  if (trip.status === 'CLOSED') {
-    return (
-      <Button size="sm" fit="fit" disabled>
-        {t('joinTrip.closed')}
-      </Button>
-    )
+  if (trip.myRequestStatus === 'REJECTED') {
+    return <Button variant="outline" size="sm" fit="fit" disabled>{t('joinTrip.rejected')}</Button>
+  }
+  if (trip.requestedByMe) {
+    return <Button variant="outline" size="sm" fit="fit" disabled iconLeft={check}>{t('joinTrip.sent')}</Button>
+  }
+  if (trip.status === 'CLOSED' || trip.acceptedCount >= trip.peopleCount) {
+    return <Button size="sm" fit="fit" disabled>{trip.status === 'CLOSED' ? t('joinTrip.closed') : t('joinTrip.full')}</Button>
   }
   return (
     <>
-      <Button size="sm" fit="fit" onClick={() => setOpen(true)}>
-        {t('joinTrip.join')}
-      </Button>
+      <Button size="sm" fit="fit" onClick={() => setOpen(true)}>{t('joinTrip.join')}</Button>
       <JoinTripModal tripId={trip.id} open={open} onClose={() => setOpen(false)} />
     </>
   )
