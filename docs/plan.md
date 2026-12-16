@@ -131,7 +131,7 @@ P2 (feed) закрыт (9d7dcad): Feed.test через публичный API, p
 - Долг: бэк не отдаёт `commentsCount` у постов и маршрутов, поэтому в карточках «Комментарии 0» и ссылка без числа; нужен счётчик на бэке. Редактирование и удаление комментариев (PATCH/DELETE) в UI не сделаны. У `RouteSummaryDto` остались мёртвые `comments`/`RouteComment` и фикстуры. Лайки постов/маршрутов всё ещё на `/posts/{id}/like` из заглушки, на бэке `/api/post/{id}/like`.
 
 ## Рейтинг маршрута (бэк `PUT|DELETE /api/routes/{id}/rating`)
-- [x] `features/rate-route` (HASH): оптимистичный рейтинг с откатом, повторный клик по выбранной звезде снимает оценку; `RouteResponse` читает `ratingAverage`/`ratingsCount`/`myRating`; в карточку приходит слотом `renderRating`.
+- [x] `features/rate-route` (53525ff): оптимистичный рейтинг с откатом, повторный клик по выбранной звезде снимает оценку; `RouteResponse` читает `ratingAverage`/`ratingsCount`/`myRating`; в карточку приходит слотом `renderRating`.
 - Осталось: сверить звёзды на 375/1440; лайки постов перевести на `/api/post/{id}/like`; правка и удаление комментариев (PATCH/DELETE `/api/comment/{id}`). Лайков маршрутов не будет, вместо них рейтинг.
 - У маршрутов бэк теперь отдаёт `commentsCount` (с ответами), у постов пока нет.
 
