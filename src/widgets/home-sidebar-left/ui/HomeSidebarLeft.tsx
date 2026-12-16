@@ -94,15 +94,6 @@ function MenuItem({
   )
 }
 
-function Stat({ value, label }: { value: number; label: string }) {
-  return (
-    <div className="flex min-w-0 flex-col">
-      <span className="text-card-title font-bold text-ink">{value}</span>
-      <span className="text-caption font-normal text-ink-muted [overflow-wrap:anywhere]">{label}</span>
-    </div>
-  )
-}
-
 // Left column of the home screen (desktop): profile summary + section menu
 export function HomeSidebarLeft({ badges }: HomeSidebarLeftProps) {
   const { t } = useTranslation('homeSidebarLeft')
@@ -177,11 +168,6 @@ export function HomeSidebarLeft({ badges }: HomeSidebarLeftProps) {
               </p>
             </div>
           )}
-          <div className="grid grid-cols-3 gap-2">
-            <Stat value={user.routesCount ?? 0} label={t('homeSidebarLeft.routes')} />
-            <Stat value={user.followersCount} label={t('homeSidebarLeft.followers')} />
-            <Stat value={user.followingCount} label={t('homeSidebarLeft.following')} />
-          </div>
           <Link
             to="/profile"
             className="inline-flex items-center gap-1 text-button font-bold text-ink hover:text-primary"
