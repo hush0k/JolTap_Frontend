@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TRANSPORT_TYPES, TRIP_TAGS, useFacets, type TripFilters } from '@/entities/companion-trip'
 import { useCountries } from '@/entities/location'
+import { groupDigits, parseDigits } from '@/shared/lib'
 import { Checkbox } from '@/shared/ui/Checkbox'
 import { Chip } from '@/shared/ui/Chip'
 import { DatePicker } from '@/shared/ui/DatePicker'
@@ -16,7 +17,6 @@ const COUNTRIES_SHOWN = 5
 type Props = { filters: TripFilters; onChange: (filters: TripFilters) => void }
 
 const toggle = <T,>(list: T[], item: T) => (list.includes(item) ? list.filter((value) => value !== item) : [...list, item])
-const toNumber = (value: string) => (value.trim() === '' ? null : Number(value.replace(/\s/g, '')))
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -92,8 +92,8 @@ export function FiltersPanel({ filters, onChange }: Props) {
 
       <Section title={t('companionsBoard.budget')}>
         <div className="grid grid-cols-2 gap-3">
-          <Input reserveHint={false} label={t('companionsBoard.budgetFrom')} inputMode="numeric" value={filters.budgetMin ?? ''} onChange={(e) => set({ budgetMin: toNumber(e.target.value) })} />
-          <Input reserveHint={false} label={t('companionsBoard.budgetTo')} inputMode="numeric" value={filters.budgetMax ?? ''} onChange={(e) => set({ budgetMax: toNumber(e.target.value) })} />
+          <Input reserveHint={false} label={t('companionsBoard.budgetFrom')} inputMode="numeric" value={groupDigits(String(filters.budgetMin ?? ''))} onChange={(e) => set({ budgetMin: parseDigits(e.target.value) })} />
+          <Input reserveHint={false} label={t('companionsBoard.budgetTo')} inputMode="numeric" value={groupDigits(String(filters.budgetMax ?? ''))} onChange={(e) => set({ budgetMax: parseDigits(e.target.value) })} />
         </div>
       </Section>
 

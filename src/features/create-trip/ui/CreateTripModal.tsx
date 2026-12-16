@@ -2,6 +2,7 @@ import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TRANSPORT_TYPES, TRIP_TAGS, type TransportType, type TripTag } from '@/entities/companion-trip'
 import { useCountries } from '@/entities/location'
+import { groupDigits } from '@/shared/lib'
 import { Alert } from '@/shared/ui/Alert'
 import { Button } from '@/shared/ui/Button'
 import { Chip } from '@/shared/ui/Chip'
@@ -85,7 +86,7 @@ export function CreateTripModal({ open, onClose }: CreateTripModalProps) {
           inputMode="numeric"
           value={values.budget}
           error={errorOf('budget')}
-          onChange={(e) => set({ budget: e.target.value })}
+          onChange={(e) => set({ budget: groupDigits(e.target.value) })}
         />
         <div className="flex flex-col gap-2">
           <span id="trip-transport" className="text-body-sm font-semibold text-ink">{t('createTrip.transport')}</span>
