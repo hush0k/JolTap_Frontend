@@ -51,52 +51,46 @@ const rad = (deg: number) => (deg * Math.PI) / 180
 
 type Leaf = { x: number; y: number; angle: number; len: number; wide: number }
 
-// Left half of the wreath: leaves along an arc that hugs the shield from the bottom tip upwards
+// Left half of the wreath: overlapping leaves along an arc that hugs the shield from the tip upwards
 function wreathLeaves(count: number): Leaf[] {
-  const [cx, cy, rx, ry] = [48, 58, 54, 60]
-  const from = 98
-  const to = 168
+  const [cx, cy, rx, ry] = [48, 58, 49, 56]
+  const from = 96
+  const to = 166
+  const len = count > 4 ? 11.5 : 15
+  const wide = count > 4 ? 5.2 : 6.4
   return Array.from({ length: count }, (_, i) => {
-    const phi = rad(count === 1 ? from : from + ((to - from) * i) / (count - 1))
+    const phi = rad(from + ((to - from) * i) / (count - 1))
     const tangent = Math.atan2(ry * Math.cos(phi), -rx * Math.sin(phi))
     return {
       x: cx + rx * Math.cos(phi),
       y: cy + ry * Math.sin(phi),
-      // leaf follows the arc and leans outwards
-      angle: (tangent * 180) / Math.PI - 28,
-      len: 11,
-      wide: 4.6,
+      // leaf follows the arc and leans slightly outwards
+      angle: (tangent * 180) / Math.PI - 16,
+      len,
+      wide,
     }
   })
 }
 
-// Left wing: two layers of feathers fanning out from the shoulder
-function wingFeathers(): Leaf[] {
-  const pivot = { x: 8, y: 52 }
-  const layers = [
-    { n: 6, from: 56, to: -22, len: [78, 46], wide: 6 },
-    { n: 5, from: 44, to: -12, len: [52, 34], wide: 5.5 },
-    { n: 4, from: 32, to: -2, len: [30, 20], wide: 4.5 },
-  ]
-  return layers.flatMap(({ n, from, to, len, wide }) =>
-    Array.from({ length: n }, (_, i) => {
-      const t = n === 1 ? 0 : i / (n - 1)
-      const theta = rad(180 + from + (to - from) * t)
-      const l = len[0] + (len[1] - len[0]) * t
-      return {
-        x: pivot.x + (Math.cos(theta) * l) / 2,
-        y: pivot.y + (Math.sin(theta) * l) / 2,
-        angle: (theta * 180) / Math.PI,
-        len: l / 2,
-        wide,
-      }
-    }),
+// Left wing: one silhouette with a scalloped feather edge, feather seams and a covert row
+const WING =
+  'M6 52C-4 38-14 12-42-2A9 9 0 0 0-47 17A9 9 0 0 0-43 34A9 9 0 0 0-34 48A9 9 0 0 0-21 59A9 9 0 0 0-5 65C1 63 5 58 6 52Z'
+const WING_COVERT = 'M6 50C-2 40-10 24-30 12A7 7 0 0 0-33 24A7 7 0 0 0-28 35A7 7 0 0 0-20 44A7 7 0 0 0-8 52Z'
+const WING_SEAMS = 'M6 52L-45 10M6 52L-45 26M6 52L-39 41M6 52L-28 53M6 52L-14 62'
+
+function Wing({ className }: { className: string }) {
+  return (
+    <g strokeLinejoin="round" strokeLinecap="round" transform="translate(6 52) scale(1.2) translate(-6 -52)">
+      <path d={WING} className={className} />
+      <path d={WING_SEAMS} fill="none" className="stroke-card" strokeWidth="1.4" strokeOpacity=".7" />
+      <path d={WING_COVERT} className={`${className} stroke-card`} strokeWidth="1.4" />
+    </g>
   )
 }
 
 function Leaves({ leaves, className }: { leaves: Leaf[]; className: string }) {
   return (
-    <g className={className} strokeWidth="1" strokeLinejoin="round">
+    <g className={className} strokeWidth="1.2" strokeLinejoin="round">
       {leaves.map((l, i) => (
         <ellipse
           key={i}
@@ -120,15 +114,14 @@ export function RankShield({ level, state, size, className = '', ...props }: Ran
   const locked = state === 'locked'
   const pairs = WREATH_PAIRS[level]
   const wreath = pairs ? wreathLeaves(pairs) : null
-  const wings = level === 6 ? wingFeathers() : null
   return (
     <span className={`relative inline-block aspect-[96/112] shrink-0 ${className}`} style={size ? { width: size } : undefined}>
       <svg {...props} viewBox="0 0 96 112" width="100%" height="100%" aria-hidden focusable="false" className="overflow-visible">
-        {wings ? (
+        {level === 6 ? (
           <>
-            <Leaves leaves={wings} className={FILL[state]} />
+            <Wing className={FILL[state]} />
             <g transform={MIRROR}>
-              <Leaves leaves={wings} className={FILL[state]} />
+              <Wing className={FILL[state]} />
             </g>
           </>
         ) : null}
