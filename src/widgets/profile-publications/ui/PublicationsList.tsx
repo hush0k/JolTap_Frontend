@@ -5,6 +5,7 @@ import { PostCard } from '@/entities/post'
 import { RouteCard } from '@/entities/route'
 import { Comments } from '@/features/comments'
 import { LikeButton } from '@/features/like-post'
+import { PostMenu } from '@/features/manage-post'
 import { RateRoute } from '@/features/rate-route'
 import { SaveButton } from '@/features/save-post'
 import { useProfilePublications } from '../model/useProfilePublications'
@@ -57,6 +58,7 @@ export function ProfilePublicationsList({ focusKey, onBack, userId }: Publicatio
               post={item.post}
               likeSlot={<LikeButton postId={item.post.id} liked={item.post.likedByMe} likesCount={item.post.likesCount} />}
               saveSlot={<SaveButton postId={item.post.id} saved={item.post.savedByMe} />}
+              moreSlot={<PostMenu postId={item.post.id} authorId={item.post.author.id} text={item.post.text} />}
               renderComments={(c) => (
                 <Comments
                   target={{ kind: 'post', id: item.post.id }}

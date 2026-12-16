@@ -27,3 +27,12 @@ export function findPostInCache(queryClient: QueryClient, postId: string): PostD
   }
   return undefined
 }
+
+// Drops the post from every cached feed page, user list and post detail
+export function removePostFromCache(queryClient: QueryClient, postId: string): void {
+  queryClient.setQueriesData<FeedData>({ queryKey: postKeys.feeds() }, (data) =>
+    data && { ...data, pages: data.pages.map((page) => ({ ...page, content: page.content.filter((post) => post.id !== postId) })) },
+  )
+  queryClient.setQueriesData<PostDto[]>({ queryKey: [...postKeys.all, 'user'] }, (data) => data?.filter((post) => post.id !== postId))
+  queryClient.removeQueries({ queryKey: postKeys.detail(postId) })
+}

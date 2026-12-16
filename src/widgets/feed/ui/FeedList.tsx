@@ -4,6 +4,7 @@ import { PostCard, PostCardSkeleton } from '@/entities/post'
 import { RouteCard } from '@/entities/route'
 import { Comments } from '@/features/comments'
 import { LikeButton } from '@/features/like-post'
+import { PostMenu } from '@/features/manage-post'
 import { RateRoute } from '@/features/rate-route'
 import { SaveButton } from '@/features/save-post'
 import { Alert } from '@/shared/ui/Alert'
@@ -91,6 +92,7 @@ export function FeedList({
               post={post}
               likeSlot={<LikeButton postId={post.id} liked={post.likedByMe} likesCount={post.likesCount} />}
               saveSlot={<SaveButton postId={post.id} saved={post.savedByMe} />}
+              moreSlot={<PostMenu postId={post.id} authorId={post.author.id} text={post.text} />}
               renderComments={(c) => (
                 <Comments target={{ kind: 'post', id: post.id }} ownerId={post.author.id} className="mx-4 mb-2 mt-1" {...c} />
               )}

@@ -1,0 +1,15 @@
+{
+  "managePost": {
+    "menu": "Post actions",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "editTitle": "Edit post",
+    "editLabel": "Post text",
+    "editError": "Could not save the changes",
+    "deleteTitle": "Delete this post?",
+    "deleteText": "The post will be deleted together with its comments for good.",
+    "deleteError": "Could not delete the post"
+  }
+}

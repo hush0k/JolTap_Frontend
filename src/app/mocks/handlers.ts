@@ -7,6 +7,7 @@ import { routeHandlers, routeRatingHandlers, userRoutesHandlers } from "@/entiti
 import { commentsHandlers } from "@/features/comments/mocks"
 import { createPostHandlers } from "@/features/create-post/mocks"
 import { createRouteHandlers } from "@/features/create-route/mocks"
+import { managePostHandlers } from "@/features/manage-post/mocks"
 import { likePostHandlers } from "@/features/like-post/mocks"
 import { savePostHandlers } from "@/features/save-post/mocks"
 import { homeSidebarRightHandlers } from "@/widgets/home-sidebar-right/mocks"
@@ -28,6 +29,7 @@ export const handlers: RequestHandler[] = [
   ...createPostHandlers,
   ...createRouteHandlers,
   ...likePostHandlers,
+  ...managePostHandlers,
   ...commentsHandlers,
   ...savePostHandlers,
   ...homeSidebarRightHandlers,
