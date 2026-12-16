@@ -125,7 +125,9 @@ export function HomeSidebarLeft({ badges }: HomeSidebarLeftProps) {
           {user.rank ? (
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between">
-                <RankChip level={user.rank.level} label={rankName(user.rank.level)} size="md" />
+                <Link to="/ranks" className="rounded-pill">
+                  <RankChip level={user.rank.level} label={rankName(user.rank.level)} size="md" />
+                </Link>
                 <span className="font-mono text-caption tracking-wider text-ink-muted">
                   {t('homeSidebarLeft.level', { level: user.rank.level, max: MAX_RANK_LEVEL })}
                 </span>

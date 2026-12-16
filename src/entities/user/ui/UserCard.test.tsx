@@ -30,6 +30,7 @@ const aigerim: UserDto = {
   displayName: 'Aigerim Sadykova',
   avatarUrl: null,
   rank: { level: 4 },
+  points: 0,
   followersCount: 1280,
   followingCount: 143,
   routesCount: 36,

@@ -52,6 +52,8 @@ export type UserDto = {
   cityId?: string | null
   // null until the user earns their first rank
   rank: { level: RankLevel } | null
+  // Total points (UserResponse.exp)
+  points: number
   followersCount: number
   followingCount: number
   routesCount?: number

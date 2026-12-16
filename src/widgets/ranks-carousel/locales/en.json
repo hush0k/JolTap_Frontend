@@ -1,0 +1,53 @@
+{
+  "ranksCarousel": {
+    "title": "Ranks",
+    "back": "Back",
+    "info": "How points are earned",
+    "prev": "Previous rank",
+    "next": "Next rank",
+    "goTo": "Rank {{name}}",
+    "current": "Your rank",
+    "open": "Unlocked",
+    "locked": "Locked",
+    "rankOf": "Rank {{level}} of {{max}}",
+    "start": "Start",
+    "points": "{{points}} pts",
+    "howTo": "How to get it",
+    "youAreHere": "You are here",
+    "untilRank": "{{points}} points left until \"{{name}}\"",
+    "topReached": "Top rank reached",
+    "passed": "Completed",
+    "pointsTotal": "{{points}} points",
+    "passedHint": "Rank completed, the bar is full",
+    "leftUntil": "{{points}} points left until the \"{{name}}\" rank",
+    "progressLabel": "Progress to the \"{{name}}\" rank",
+    "infoTitle": "How points are earned",
+    "earn": {
+      "route": "Publishing a route",
+      "routeValue": "+50",
+      "photoPost": "Post with a photo",
+      "photoPostValue": "+10",
+      "like": "A like on your post",
+      "likeValue": "+1",
+      "monthTop": "Place in the monthly rating",
+      "monthTopValue": "up to +1,000",
+      "achievements": "Achievements and new ranks",
+      "achievementsValue": "+50…+200"
+    },
+    "names": { "1": "Newcomer", "2": "Traveller", "3": "Explorer", "4": "Guide", "5": "Legend" },
+    "descriptions": {
+      "1": "You have just joined JolTap. Look around, save your first places and try other people's routes.",
+      "2": "You already travel with JolTap: you share your first places and find travel mates.",
+      "3": "You know how routes work: you plan stops, count the budget and rate the difficulty. Others save your trips.",
+      "4": "Other people follow your routes: you lead them through places you know best.",
+      "5": "The top JolTap rank. Your name is known in the city and country ratings, and hundreds of travellers save your routes."
+    },
+    "how": {
+      "1": "Given when you sign up for JolTap.",
+      "2": "Earn 150 points: publish posts, mark places and get your first likes.",
+      "3": "Earn 300 points: publish routes, get likes and climb the monthly rating.",
+      "4": "Earn 500 points: make routes others repeat and help travel mates.",
+      "5": "Earn 1,000 points: stay at the top of the monthly rating and publish routes people save."
+    }
+  }
+}

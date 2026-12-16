@@ -26,6 +26,7 @@ import { ratingPageLocales } from '@/pages/rating/locales'
 import { createPageLocales } from '@/pages/create/locales'
 import { searchPageLocales } from '@/pages/search/locales'
 import { profilePageLocales } from '@/pages/profile/locales'
+import { ranksCarouselLocales } from '@/widgets/ranks-carousel/locales'
 import { headerLocales } from '@/widgets/header/locales'
 import { mobileTopBarLocales } from '@/widgets/mobile-top-bar/locales'
 import { feedLocales } from '@/widgets/feed/locales'
@@ -70,6 +71,7 @@ export const namespaces = {
   createPage: createPageLocales,
   searchPage: searchPageLocales,
   profilePage: profilePageLocales,
+  ranksCarousel: ranksCarouselLocales,
   header: headerLocales,
   mobileTopBar: mobileTopBarLocales,
   feed: feedLocales,

@@ -5,8 +5,9 @@ import { MobileTopBar } from '@/widgets/mobile-top-bar'
 
 // Layout for the signed-in app screens: header on top (desktop), tab bar at the bottom (mobile)
 export function AppLayout() {
-  // The search screen has its own field at the top instead of the logo bar
-  const hideTopBar = useLocation().pathname === '/search'
+  // Search and ranks have their own top row instead of the logo bar
+  const { pathname } = useLocation()
+  const hideTopBar = pathname === '/search' || pathname === '/ranks'
   return (
     <>
       <Header />
