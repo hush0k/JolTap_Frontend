@@ -62,7 +62,7 @@ export function PostCard({
         likeSlot={likeSlot}
         saveSlot={saveSlot}
         onShare={onShare}
-        onCommentsClick={onCommentsClick}
+        onCommentsClick={onCommentsClick ?? (renderComments ? () => setCommentsOpen(true) : undefined)}
         actions={actions}
       />
 
