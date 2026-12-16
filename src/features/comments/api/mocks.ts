@@ -92,7 +92,7 @@ const create = (kind: 'postId' | 'routeId') =>
 const list = (path: string) =>
   http.get(`${root}/${path}/:id/comments`, ({ request }) => {
     const url = new URL(request.url)
-    return HttpResponse.json(page(sorted(url.searchParams.get('sort') === 'popular' ? 'popular' : 'recent'), url))
+    return HttpResponse.json(page(sorted(url.searchParams.get('sort') === 'POPULAR' ? 'popular' : 'recent'), url))
   })
 
 // PUT likes, DELETE removes the like; both are idempotent and answer with the new state

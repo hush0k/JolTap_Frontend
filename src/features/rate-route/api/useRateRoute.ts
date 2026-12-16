@@ -18,7 +18,8 @@ export function useRateRoute(routeId: string) {
       return { previous }
     },
     onSuccess: (state) => {
-      if (!isLast()) return
+      // The optimistic value stays if the server sent no state back
+      if (!isLast() || !state) return
       patchRouteCache(queryClient, routeId, (route) => ({
         ...route,
         myRating: state.myRating,

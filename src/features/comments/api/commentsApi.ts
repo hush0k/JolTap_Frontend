@@ -1,3 +1,4 @@
+import { isAxiosError } from 'axios'
 import { apiClient } from '@/shared/api'
 import type { PageResponse } from '@/shared/api'
 import { env } from '@/shared/config'
@@ -8,14 +9,23 @@ export const COMMENTS_PAGE_SIZE = 10
 const root = { baseURL: env.apiRootUrl }
 const listUrl = ({ kind, id }: CommentTarget) => `/${kind}/${encodeURIComponent(id)}/comments`
 
-// Top-level comments of a post or a route; `sort` is applied by the server (the paging sort is ignored)
+// Top-level comments of a post or a route; `sort` is applied by the server (the paging sort is ignored).
+// The backend accepts RECENT and POPULAR only, lowercase ends with a 500.
 export async function getComments(target: CommentTarget, sort: CommentSort, page: number) {
-  const { data } = await apiClient.get<PageResponse<CommentResponse>>(listUrl(target), {
-    ...root,
-    params: { sort, page, size: COMMENTS_PAGE_SIZE },
-  })
-  return data
+  try {
+    const { data } = await apiClient.get<PageResponse<CommentResponse>>(listUrl(target), {
+      ...root,
+      params: { sort: sort.toUpperCase(), page, size: COMMENTS_PAGE_SIZE },
+    })
+    return data
+  } catch (error) {
+    // Nothing to show is not a failure: the panel says there are no comments yet
+    if (isAxiosError(error) && error.response?.status === 404) return emptyPage<CommentResponse>(page)
+    throw error
+  }
 }
+
+const emptyPage = <T,>(page: number): PageResponse<T> => ({ content: [], page, size: COMMENTS_PAGE_SIZE, totalElements: 0, totalPages: 0 })
 
 // Replies are always oldest first
 export async function getReplies(commentId: string, page: number) {
