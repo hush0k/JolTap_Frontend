@@ -107,6 +107,30 @@ const like = http.all(`${root}/comment/:id/like`, ({ params, request }) => {
   return HttpResponse.json({ commentId: found.id, liked, likesCount: found.likesCount })
 })
 
+const edit = http.patch(`${root}/comment/:id`, async ({ params, request }) => {
+  const found = [...comments, ...replies].find((c) => c.id === params.id)
+  if (!found) return HttpResponse.json({ message: 'Comment not found' }, { status: 404 })
+  const { content } = (await request.json()) as { content: string }
+  found.content = content
+  found.updatedAt = new Date().toISOString()
+  return HttpResponse.json(found)
+})
+
+const remove = http.delete(`${root}/comment/:id`, ({ params }) => {
+  const id = String(params.id)
+  const drop = (list: CommentResponse[], keep: (c: CommentResponse) => boolean) => {
+    const kept = list.filter(keep)
+    list.splice(0, list.length, ...kept)
+  }
+  const reply = replies.find((r) => r.id === id)
+  const owner = comments.find((c) => c.id === reply?.parentId)
+  if (owner) owner.repliesCount -= 1
+  // A comment goes with its replies
+  drop(comments, (c) => c.id !== id)
+  drop(replies, (r) => r.id !== id && r.parentId !== id)
+  return new HttpResponse(null, { status: 204 })
+})
+
 export const commentsHandlers = [
   list('post'),
   list('route'),
@@ -116,4 +140,6 @@ export const commentsHandlers = [
     HttpResponse.json(page(replies.filter((r) => r.parentId === params.id), new URL(request.url))),
   ),
   like,
+  edit,
+  remove,
 ]

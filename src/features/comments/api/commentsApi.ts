@@ -45,3 +45,17 @@ export async function setCommentLike(commentId: string, like: boolean) {
     : await apiClient.delete<CommentLikeState>(url, root)
   return data
 }
+
+export async function updateComment(commentId: string, text: string) {
+  const { data } = await apiClient.patch<CommentResponse>(
+    `/comment/${encodeURIComponent(commentId)}`,
+    { content: text },
+    root,
+  )
+  return data
+}
+
+// Also deletes the replies of the comment
+export async function deleteComment(commentId: string) {
+  await apiClient.delete(`/comment/${encodeURIComponent(commentId)}`, root)
+}

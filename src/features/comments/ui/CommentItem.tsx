@@ -3,9 +3,12 @@ import { useTranslation } from 'react-i18next'
 import { Heart } from 'lucide-react'
 import { useRankName } from '@/shared/lib/rankName'
 import { Avatar } from '@/shared/ui/Avatar'
+import { useCurrentUserId } from '@/entities/user'
 import { useLikeComment } from '../api/useComments'
 import { formatCommentDate } from '../lib/formatCommentDate'
-import type { CommentDto } from '../model/types'
+import type { CommentDto, CommentTarget } from '../model/types'
+import { CommentEditForm } from './CommentEditForm'
+import { DeleteCommentDialog } from './DeleteCommentDialog'
 
 // Longer comments are cut with a "more" button
 const PREVIEW_LENGTH = 180
@@ -13,6 +16,7 @@ const PREVIEW_LENGTH = 180
 export type ReplyTarget = { id: string; name: string; threadId: string }
 
 type CommentItemProps = {
+  target: CommentTarget
   comment: CommentDto
   // Author of the post or route: gets the "Author" tag
   ownerId: string
@@ -25,14 +29,20 @@ type CommentItemProps = {
 
 const action = 'inline-flex h-9 items-center gap-1.5 rounded-field text-body-sm font-semibold focus-visible:outline-2 focus-visible:outline-focus-ring'
 
-export function CommentItem({ comment, ownerId, threadId, onReply, replies }: CommentItemProps) {
+export function CommentItem({ target, comment, ownerId, threadId, onReply, replies }: CommentItemProps) {
   const { t, i18n } = useTranslation('comments')
   const rankName = useRankName()
   const like = useLikeComment(comment.id)
+  const { data: myId } = useCurrentUserId()
   const [expanded, setExpanded] = useState(false)
+  const [editing, setEditing] = useState(false)
+  const [deleting, setDeleting] = useState(false)
   const isReply = threadId !== undefined
   const long = comment.text.length > PREVIEW_LENGTH
   const { author } = comment
+  const isMine = myId !== undefined && author.id === myId
+  // The author of the post or route may delete any comment under it
+  const canDelete = isMine || (myId !== undefined && ownerId === myId)
   const label = t(comment.likedByMe ? 'comments.unlike' : 'comments.like', { count: comment.likesCount })
 
   return (
@@ -49,19 +59,23 @@ export function CommentItem({ comment, ownerId, threadId, onReply, replies }: Co
               {rankName(author.rankLevel)} · {formatCommentDate(comment.createdAt, i18n.language)}
             </span>
           </p>
-          <p className="whitespace-pre-line break-words text-body text-ink">
-            {long && !expanded ? `${comment.text.slice(0, PREVIEW_LENGTH).trimEnd()}… ` : comment.text}
-            {long && (
-              <button
-                type="button"
-                aria-expanded={expanded}
-                onClick={() => setExpanded((v) => !v)}
-                className="text-ink-muted focus-visible:outline-2 focus-visible:outline-focus-ring"
-              >
-                {expanded ? t('comments.collapse') : t('comments.expand')}
-              </button>
-            )}
-          </p>
+          {editing ? (
+            <CommentEditForm commentId={comment.id} initialText={comment.text} onDone={() => setEditing(false)} />
+          ) : (
+            <p className="whitespace-pre-line break-words text-body text-ink">
+              {long && !expanded ? `${comment.text.slice(0, PREVIEW_LENGTH).trimEnd()}… ` : comment.text}
+              {long && (
+                <button
+                  type="button"
+                  aria-expanded={expanded}
+                  onClick={() => setExpanded((v) => !v)}
+                  className="text-ink-muted focus-visible:outline-2 focus-visible:outline-focus-ring"
+                >
+                  {expanded ? t('comments.collapse') : t('comments.expand')}
+                </button>
+              )}
+            </p>
+          )}
           <div className="flex items-center gap-5 text-ink-muted">
             <button
               type="button"
@@ -80,10 +94,29 @@ export function CommentItem({ comment, ownerId, threadId, onReply, replies }: Co
             >
               {t('comments.reply')}
             </button>
+            {isMine && !editing && (
+              <button type="button" onClick={() => setEditing(true)} className={action}>
+                {t('comments.edit')}
+              </button>
+            )}
+            {canDelete && (
+              <button type="button" onClick={() => setDeleting(true)} className={action}>
+                {t('comments.delete')}
+              </button>
+            )}
           </div>
         </div>
       </div>
       {replies && <div className="ml-13">{replies}</div>}
+      {canDelete && (
+        <DeleteCommentDialog
+          target={target}
+          commentId={comment.id}
+          hasReplies={comment.repliesCount > 0}
+          open={deleting}
+          onClose={() => setDeleting(false)}
+        />
+      )}
     </li>
   )
 }

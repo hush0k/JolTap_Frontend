@@ -24,6 +24,16 @@
     "loadMore": "Show more comments ({{count}})",
     "placeholder": "Write a comment",
     "send": "Send",
-    "sendError": "Could not send the comment"
+    "sendError": "Could not send the comment",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "editLabel": "Comment text",
+    "editError": "Could not save the changes",
+    "deleteTitle": "Delete this comment?",
+    "deleteText": "The comment will be deleted for good.",
+    "deleteWithReplies": "The comment will be deleted together with all its replies.",
+    "deleteError": "Could not delete the comment"
   }
 }

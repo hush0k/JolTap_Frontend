@@ -8,7 +8,7 @@ import { rankHandlers } from '@/shared/api/mocks/rankMocks'
 import { env } from '@/shared/config'
 import type { CommentTarget } from '../model/types'
 import { commentsHandlers } from './mocks'
-import { useComments, useCreateComment, useLikeComment } from './useComments'
+import { useComments, useCreateComment, useDeleteComment, useEditComment, useLikeComment } from './useComments'
 
 const target: CommentTarget = { kind: 'post', id: 'p-1' }
 const like = `${env.apiRootUrl}/comment/:id/like`
@@ -66,5 +66,24 @@ describe('comments', () => {
     await waitFor(() =>
       expect(result.current.list.data?.comments.some((c) => c.text === 'Brand new comment')).toBe(true),
     )
+  })
+
+  it('shows the edited text and drops a deleted comment from the list', async () => {
+    server.use(...rankHandlers, ...commentsHandlers)
+    const { result } = renderHook(
+      () => ({
+        list: useComments(target, 'recent', true),
+        edit: useEditComment('c-3'),
+        remove: useDeleteComment(target, 'c-1'),
+      }),
+      { wrapper },
+    )
+    await waitFor(() => expect(result.current.list.data).toBeDefined())
+
+    await act(() => result.current.edit.mutateAsync('Edited text'))
+    await waitFor(() => expect(likesOf(result, 'c-3')?.text).toBe('Edited text'))
+
+    await act(() => result.current.remove.mutateAsync())
+    await waitFor(() => expect(likesOf(result, 'c-1')).toBeUndefined())
   })
 })

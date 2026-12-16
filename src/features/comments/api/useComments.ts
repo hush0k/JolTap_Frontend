@@ -4,7 +4,7 @@ import type { PageResponse } from '@/shared/api'
 import { useRankScale } from '@/shared/lib/rankScale'
 import { toComment } from '../lib/toComment'
 import type { CommentResponse, CommentSort, CommentTarget } from '../model/types'
-import { createComment, getComments, getReplies, setCommentLike } from './commentsApi'
+import { createComment, deleteComment, getComments, getReplies, setCommentLike, updateComment } from './commentsApi'
 import type { NewComment } from './commentsApi'
 
 type Pages = InfiniteData<PageResponse<CommentResponse>, number>
@@ -65,13 +65,13 @@ export function useCreateComment(target: CommentTarget) {
 
 type LikeState = Pick<CommentResponse, 'likedByMe' | 'likesCount'>
 
-// Patches one comment in every cached list and thread; returns its state before the patch
+// Patches one comment in every cached list and thread; returns it as it was before
 function patchComment(
   queryClient: ReturnType<typeof useQueryClient>,
   id: string,
-  patch: (state: LikeState) => LikeState,
-): LikeState | undefined {
-  let before: LikeState | undefined
+  patch: (comment: CommentResponse) => Partial<CommentResponse>,
+): CommentResponse | undefined {
+  let before: CommentResponse | undefined
   queryClient.setQueriesData<Pages>({ queryKey: commentKeys.all }, (data) => {
     if (!data) return data
     return {
@@ -80,7 +80,7 @@ function patchComment(
         ...page,
         content: page.content.map((c) => {
           if (c.id !== id) return c
-          before ??= { likedByMe: c.likedByMe, likesCount: c.likesCount }
+          before ??= c
           return { ...c, ...patch(c) }
         }),
       })),
@@ -102,10 +102,11 @@ export function useLikeComment(commentId: string) {
     mutationFn: ({ like }: { like: boolean }) => setCommentLike(commentId, like),
     onMutate: async ({ like }) => {
       await queryClient.cancelQueries({ queryKey: commentKeys.all })
-      const previous = patchComment(queryClient, commentId, (c) => ({
+      const before = patchComment(queryClient, commentId, (c) => ({
         likedByMe: like,
         likesCount: Math.max(0, c.likesCount + (like ? 1 : -1)),
       }))
+      const previous: LikeState | undefined = before && { likedByMe: before.likedByMe, likesCount: before.likesCount }
       return { previous }
     },
     onSuccess: (state) => {
@@ -113,6 +114,31 @@ export function useLikeComment(commentId: string) {
     },
     onError: (_error, _vars, context) => {
       if (isLast() && context?.previous) patchComment(queryClient, commentId, () => context.previous as LikeState)
+    },
+  })
+}
+
+// The server returns the saved comment, its text replaces the cached one
+export function useEditComment(commentId: string) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (text: string) => updateComment(commentId, text),
+    onSuccess: (saved) => {
+      patchComment(queryClient, commentId, () => ({ content: saved.content, updatedAt: saved.updatedAt }))
+    },
+  })
+}
+
+// Replies of the comment go with it, so lists and threads are refetched
+export function useDeleteComment(target: CommentTarget, commentId: string) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: () => deleteComment(commentId),
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: commentKeys.lists(target) }),
+        queryClient.invalidateQueries({ queryKey: commentKeys.allReplies() }),
+      ])
     },
   })
 }

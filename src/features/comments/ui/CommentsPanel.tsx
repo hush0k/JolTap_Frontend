@@ -80,6 +80,7 @@ export function CommentsPanel({ target, ownerId, layout, title, sort, onSortChan
           return (
             <CommentItem
               key={comment.id}
+              target={target}
               comment={comment}
               ownerId={ownerId}
               onReply={setReplyTo}
@@ -90,7 +91,7 @@ export function CommentsPanel({ target, ownerId, layout, title, sort, onSortChan
                       <span aria-hidden className="h-px w-5 bg-current" />
                       {open ? t('comments.hideReplies') : t('comments.showReplies', { count: comment.repliesCount })}
                     </button>
-                    {open && <CommentReplies parentId={comment.id} ownerId={ownerId} onReply={setReplyTo} />}
+                    {open && <CommentReplies target={target} parentId={comment.id} ownerId={ownerId} onReply={setReplyTo} />}
                   </>
                 ) : undefined
               }
