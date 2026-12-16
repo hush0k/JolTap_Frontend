@@ -18,6 +18,7 @@ import { mediaLocales } from '@/entities/media/locales'
 import { rankLocales } from '@/entities/rank/locales'
 import { userLocales } from '@/entities/user/locales'
 import { postLocales } from '@/entities/post/locales'
+import { companionTripLocales } from '@/entities/companion-trip/locales'
 import { routeLocales } from '@/entities/route/locales'
 import { homePageLocales } from '@/pages/home/locales'
 import { routesPageLocales } from '@/pages/routes/locales'
@@ -53,6 +54,7 @@ export const namespaces = {
   rank: rankLocales,
   user: userLocales,
   post: postLocales,
+  companionTrip: companionTripLocales,
   route: routeLocales,
   createPost: createPostLocales,
   createRoute: createRouteLocales,
