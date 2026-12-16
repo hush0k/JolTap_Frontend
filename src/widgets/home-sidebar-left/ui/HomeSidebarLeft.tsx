@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useMatch } from 'react-router'
 import { displayNameOf, useCurrentUser } from '@/entities/user'
 import { useRankName } from '@/shared/lib/rankName'
+import { MAX_RANK_LEVEL } from '@/shared/lib/rankScale'
 import { Avatar } from '@/shared/ui/Avatar'
 import { RankChip } from '@/shared/ui/RankChip'
 import { ProgressBar } from '@/shared/ui/ProgressBar'
@@ -135,7 +136,7 @@ export function HomeSidebarLeft({ badges }: HomeSidebarLeftProps) {
               <div className="flex items-center justify-between">
                 <RankChip level={user.rank.level} label={rankName(user.rank.level)} size="md" />
                 <span className="font-mono text-caption tracking-wider text-ink-muted">
-                  {t('homeSidebarLeft.level', { level: user.rank.level, max: 5 })}
+                  {t('homeSidebarLeft.level', { level: user.rank.level, max: MAX_RANK_LEVEL })}
                 </span>
               </div>
               {user.rankProgress ? (
@@ -154,7 +155,7 @@ export function HomeSidebarLeft({ badges }: HomeSidebarLeftProps) {
                     </span>
                     <span className="text-counter text-ink-muted">
                       {t('homeSidebarLeft.untilRank', {
-                        name: rankName(Math.min(5, user.rank.level + 1)),
+                        name: rankName(Math.min(MAX_RANK_LEVEL, user.rank.level + 1)),
                         xp: user.rankProgress.nextLevelPoints - user.rankProgress.points,
                       })}
                     </span>

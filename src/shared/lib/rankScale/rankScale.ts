@@ -12,7 +12,8 @@ export type RankResponse = {
 // Ranks ordered by the points they require; level = position in this list.
 export type RankScale = { id: string; exp: number }[]
 
-const MAX_LEVEL = 5
+// The backend has 6 ranks (V23__seed_ranks)
+export const MAX_RANK_LEVEL = 6
 
 export function buildRankScale(ranks: RankResponse[]): RankScale {
   return ranks
@@ -23,7 +24,7 @@ export function buildRankScale(ranks: RankResponse[]): RankScale {
 // null when the user has no rank yet or the id is unknown
 export function levelOfRank(rankId: string | null | undefined, scale: RankScale): RankLevel | null {
   const index = scale.findIndex((r) => r.id === rankId)
-  return index < 0 ? null : (Math.min(index + 1, MAX_LEVEL) as RankLevel)
+  return index < 0 ? null : (Math.min(index + 1, MAX_RANK_LEVEL) as RankLevel)
 }
 
 // Points toward the next rank; undefined at the top rank or without a rank

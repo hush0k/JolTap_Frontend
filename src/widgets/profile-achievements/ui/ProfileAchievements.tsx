@@ -1,6 +1,6 @@
 import { ArrowUp, Award, ShieldCheck, Trophy, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { useAchievements } from '@/entities/achievement'
+import { AchievementBadge, useAchievements } from '@/entities/achievement'
 import { useCurrentUser, useProfileEvents } from '@/entities/user'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { Skeleton, SkeletonGroup } from '@/shared/ui/Skeleton'
@@ -25,9 +25,13 @@ function Entry({ item, month }: { item: TimelineItem; month: string }) {
         </span>
       </p>
       <div className={`flex gap-4 rounded-md p-4 ${card}`}>
-        <span aria-hidden className={`inline-flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full ${icon}`}>
-          {item.image ? <img src={item.image} alt="" className="size-full object-cover" /> : <Icon size={24} />}
-        </span>
+        {item.achievement && !item.image ? (
+          <AchievementBadge achievementId={item.achievement.id} level={item.achievement.level} size={64} />
+        ) : (
+          <span aria-hidden className={`inline-flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full ${icon}`}>
+            {item.image ? <img src={item.image} alt="" className="size-full object-cover" /> : <Icon size={24} />}
+          </span>
+        )}
         <div className="flex min-w-0 flex-col items-start gap-1.5">
           <h3 className="text-card-title text-ink">{item.title}</h3>
           {item.text && <p className="text-body-sm text-ink">{item.text}</p>}

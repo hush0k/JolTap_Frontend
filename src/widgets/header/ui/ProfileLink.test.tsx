@@ -28,7 +28,7 @@ describe('ProfileLink', () => {
     const link = await screen.findByRole('link', { name: /Aigerim Sadykova/ })
     expect(link).toHaveAttribute('href', '/profile')
     expect(screen.getByText('@aigerim')).toBeInTheDocument()
-    expect(screen.getByText('Guide')).toBeInTheDocument()
+    expect(screen.getByText('Pathfinder')).toBeInTheDocument()
     expect(screen.queryByText(/no rank/)).not.toBeInTheDocument()
   })
 
@@ -57,7 +57,7 @@ describe('ProfileLink', () => {
     renderLink()
     expect(await screen.findByText(/no rank/)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'How to get a rank?' })).toBeInTheDocument()
-    expect(screen.queryByText('Guide')).not.toBeInTheDocument()
+    expect(screen.queryByText('Pathfinder')).not.toBeInTheDocument()
   })
 
   it('falls back to the username when there is no display name', async () => {
@@ -79,7 +79,7 @@ describe('ProfileLink', () => {
     server.use(http.get('*/users/:id', () => HttpResponse.json({ message: 'Server error' }, { status: 500 })), ...userHandlers)
     renderLink()
     await waitFor(() => expect(screen.getByRole('link', { name: /Profile/ })).toBeInTheDocument())
-    expect(screen.queryByText('Guide')).not.toBeInTheDocument()
+    expect(screen.queryByText('Pathfinder')).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'How to get a rank?' })).not.toBeInTheDocument()
   })
 

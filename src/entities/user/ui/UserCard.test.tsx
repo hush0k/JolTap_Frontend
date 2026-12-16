@@ -48,7 +48,7 @@ describe('UserCard', () => {
     it.each(['compact', 'full'] as const)('%s variant shows no rank chip', (variant) => {
       renderCard({ variant, user: withUser({ rank: null }) })
       expect(screen.getByText('Aigerim Sadykova')).toBeInTheDocument()
-      expect(screen.queryByText('Guide')).not.toBeInTheDocument()
+      expect(screen.queryByText('Pathfinder')).not.toBeInTheDocument()
     })
   })
 
@@ -56,7 +56,7 @@ describe('UserCard', () => {
     it('shows the display name and the rank level', () => {
       renderCard({ variant: 'compact' })
       expect(screen.getByText('Aigerim Sadykova')).toBeInTheDocument()
-      expect(screen.getByText('Guide')).toBeInTheDocument()
+      expect(screen.getByText('Pathfinder')).toBeInTheDocument()
     })
 
     it('does not show the stats or the @username', () => {
@@ -94,8 +94,8 @@ describe('UserCard', () => {
 
     it('shows the rank chip with the rank title', () => {
       renderCard({ variant: 'full' })
-      expect(screen.getByText('Guide')).toBeInTheDocument()
-      expect(screen.getByText('Guide')).toBeInTheDocument()
+      expect(screen.getByText('Pathfinder')).toBeInTheDocument()
+      expect(screen.getByText('Pathfinder')).toBeInTheDocument()
     })
 
     it('renders the rank slot below the rank chip', () => {

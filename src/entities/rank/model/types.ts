@@ -1,4 +1,6 @@
-export type RankLevel = 1 | 2 | 3 | 4 | 5
+import type { RankLevel } from '@/shared/ui/RankChip'
+
+export type { RankLevel }
 
 // UI model (not a backend DTO)
 export type RankDto = {

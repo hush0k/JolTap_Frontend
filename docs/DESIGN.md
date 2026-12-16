@@ -99,7 +99,7 @@ Button, Chip (с тегами и ранг-чипом), Tabs (вкладки-по
 
 ### Tag, Badge, CounterBadge, RankChip
 
-Название ранга везде берётся из перевода по уровню (`useRankName` из `shared/lib/rankName`, ключи `common` `ui.rankNames.1–5`), а не из `rank.title` API.
+Название ранга везде берётся из перевода по уровню (`useRankName` из `shared/lib/rankName`, ключи `common` `ui.rankNames.1–6`), а не из `rank.title` API.
 
 Теги (не кликабельные): высота 28, padding 10, радиус 8, gap 6, 13px/600, иконка 14. Тона: neutral/soft, nature, mint, food, beach, mountains, city, active, line (рамка `hairline`), danger, ok, mono (DM Mono). Вариант `small` удалён.
 
@@ -108,6 +108,10 @@ Button, Chip (с тегами и ранг-чипом), Tabs (вкладки-по
 CounterBadge: min-width 20, высота 20, padding 6, пилюля, 12px/600, кольцо 2px цвета `card`; больше 99 — «99+»; вариант `dot` 12×12; тон default — `primary`/`on-primary`, error — `danger`/`on-primary`.
 
 RankChip: высота 32, padding `0 14 0 12`, пилюля; пропсы `level` (1–5) и `label`; 5 точек 6px (gap 3, заполненные opacity 1, остальные .3) и подпись «УР. i / 5» DM Mono 12px (`ui.rankLevel`). Цвета уровней: 1 `surface-soft`/`ink`, 2 `card`/`ink` + рамка, 3 `active-bg`/`active-ink` + рамка `primary`, 4 `primary`/`on-primary`, 5 `ink`/`canvas`.
+
+Эмблемы (утверждены по превью, 2026-12-16). Рангов 6 (бэк V23: 250 / 700 / 1500 / 2300 / 3100 / 4000 очков, ниже 250 ранга нет): Исследователь, Странник, Навигатор, Первопроходец, Путешественник, Легенда. `RankEmblem` (`shared/ui`): круг с градиентом своего цвета (токены `--jt-rank-N-a/b`) и крупным значком: метка, горы, компас, флаг, самолёт; 6-й ранг — золотая зубчатая печать с короной. RankChip показывает эмблему слева от названия (кроме `amber`): 24 / 16 / 14 px для md / sm / xs.
+
+Ачивки (20 в бэке V26, 5 категорий × уровни 1–4): `AchievementBadge` (`entities/achievement`), медаль 96×104. Ободок = уровень (бронза / серебро / золото / бриллиант, токены `--jt-medal-N-a/b`; у уровней 2+ ленточки, у 4 блёстки), диск = категория (`--jt-ach-{post,route,comment,like,exp}-a/b`), значок у каждой ачивки свой. Соответствие id → значок в `entities/achievement/lib/achievementArt.ts` (id `…b000-0000000000NN`); неизвестный id получает нейтральную медаль «награда». Закрытая ачивка: серая медаль (`locked`). Картинок на бэке нет (`image = NULL`); если придёт `image`, выводится она.
 
 ### Avatar, AvatarGroup
 

@@ -21,9 +21,11 @@ describe('RankChip', () => {
     expect(container).not.toHaveTextContent(/LVL/)
   })
 
-  it('renders no level dots', () => {
-    const { container } = renderUi(<RankChip level={2} label="Explorer" />)
-    expect(container.querySelector('[aria-hidden="true"]')).not.toBeInTheDocument()
+  it('shows the rank emblem, except in the amber variant', () => {
+    const { container, rerender } = renderUi(<RankChip level={2} label="Explorer" />)
+    expect(container.querySelector('svg[aria-hidden="true"]')).toBeInTheDocument()
+    rerender(<I18nextProvider i18n={i18n}><RankChip level={2} label="Explorer" amber /></I18nextProvider>)
+    expect(container.querySelector('svg')).not.toBeInTheDocument()
   })
 
   it('is h-8 by default and h-5 with size="sm"', () => {

@@ -23,6 +23,8 @@ export type AchievementDto = {
   name: string
   description: string | null
   exp: number
+  // 1..4, drives the medal metal
+  level: number | null
   image: string | null
   achievedAt: string
 }

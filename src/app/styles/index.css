@@ -84,6 +84,33 @@
   --jt-shadow-fab: 0 2px 6px rgba(0, 0, 0, 0.4), 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 
+/* Emblem art: rank hues, medal metals and achievement categories (same in both themes) */
+:root {
+  --jt-rank-1-a: #8fc3a4; --jt-rank-1-b: #4f8f6b;
+  --jt-rank-2-a: #4fc0c9; --jt-rank-2-b: #1f7f8c;
+  --jt-rank-3-a: #6c9bff; --jt-rank-3-b: #2e55c9;
+  --jt-rank-4-a: #a98bff; --jt-rank-4-b: #6236c9;
+  --jt-rank-5-a: #ff9a6a; --jt-rank-5-b: #d9462a;
+  --jt-rank-6-a: #ffe27a; --jt-rank-6-b: #e29a16;
+  --jt-rank-6-edge: #b9780c;
+  --jt-rank-6-ink: #5a3600;
+  --jt-rank-6-shine: #fff6cf;
+
+  --jt-medal-1-a: #e0a070; --jt-medal-1-b: #8a4f28;
+  --jt-medal-2-a: #f1f4f7; --jt-medal-2-b: #8d96a0;
+  --jt-medal-3-a: #ffe08a; --jt-medal-3-b: #c78a14;
+  --jt-medal-4-a: #c8f3ff; --jt-medal-4-b: #5f7bff;
+  --jt-medal-locked-a: #d9d6d1; --jt-medal-locked-b: #a29d96;
+  --jt-medal-locked-in-a: #bdb8b1; --jt-medal-locked-in-b: #8a857e;
+
+  --jt-ach-post-a: #4f86e8; --jt-ach-post-b: #25448f;
+  --jt-ach-route-a: #35a37c; --jt-ach-route-b: #16604a;
+  --jt-ach-comment-a: #9a63e0; --jt-ach-comment-b: #552b9c;
+  --jt-ach-like-a: #ec5f76; --jt-ach-like-b: #a02a42;
+  --jt-ach-exp-a: #eda233; --jt-ach-exp-b: #a8620a;
+  --jt-ach-other-a: #8a96a3; --jt-ach-other-b: #4b5662;
+}
+
 /* ===== Семантические токены (меняются вместе с темой) ===== */
 @theme inline {
   --color-canvas: var(--jt-canvas);

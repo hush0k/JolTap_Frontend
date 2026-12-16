@@ -14,6 +14,7 @@ export function toAchievements(list: UserAchievementResponse[]): AchievementDto[
             name: achievement.name,
             description: achievement.description,
             exp: achievement.exp ?? 0,
+            level: achievement.level,
             image: achievement.image,
             achievedAt,
           }]

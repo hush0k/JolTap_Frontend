@@ -8,12 +8,13 @@ import type { UserDto } from '@/entities/user'
 import { getCityName } from '@/shared/api'
 import { env } from '@/shared/config'
 import { useRankName } from '@/shared/lib/rankName'
+import { MAX_RANK_LEVEL } from '@/shared/lib/rankScale'
 import { Avatar } from '@/shared/ui/Avatar'
 import { Button } from '@/shared/ui/Button'
 import { ProgressBar } from '@/shared/ui/ProgressBar'
 import { Skeleton, SkeletonGroup } from '@/shared/ui/Skeleton'
 
-const MAX_LEVEL = 5
+const MAX_LEVEL = MAX_RANK_LEVEL
 
 function RankCard({ user }: { user: UserDto }) {
   const { t } = useTranslation('profileHeader')
