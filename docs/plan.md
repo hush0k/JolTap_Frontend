@@ -125,7 +125,7 @@ P2 (feed) закрыт (9d7dcad): Feed.test через публичный API, p
 - Отписки на бэке нет: после подписки кнопка «Вы подписаны» неактивна. Долг: при сбое запроса пользователю ничего не показывается (глобального Toast нет, только откат); список подписок ограничен 100; у `/followers/{id}` обязателен `currentUserId`; когда бэк добавит `DELETE`, добавить отписку в `useFollow`.
 
 ## Следующая задача (передача после /clear): сверка комментариев с макетом в браузере
-- [x] Комментарии постов и маршрутов, слайс `features/comments` (HASH). Бэк: `/api/post|route/{id}/comments?sort=recent|popular`, `/api/comment/{id}/replies`, `PUT|DELETE /api/comment/{id}/like`, ответы одного уровня.
+- [x] Комментарии постов и маршрутов, слайс `features/comments` (b0596e7). Бэк: `/api/post|route/{id}/comments?sort=recent|popular`, `/api/comment/{id}/replies`, `PUT|DELETE /api/comment/{id}/like`, ответы одного уровня.
 - Дальше: проверить глазами 375 и 1440 (светлая и тёмная): bottom sheet до lg, блок внутри карточки с lg, табы, ответы, «ещё», поле ввода.
 - Решения: панель приходит в карточки слотом `renderComments` (entities не импортируют features); `Comments` сам выбирает sheet/inline через `useMinWidth(1024)` (перенесён в `shared/lib`); «Комментарии · N» берёт `totalElements` (только верхний уровень); тег «Автор» = автор поста/маршрута.
 - Долг: бэк не отдаёт `commentsCount` у постов и маршрутов, поэтому в карточках «Комментарии 0» и ссылка без числа; нужен счётчик на бэке. Редактирование и удаление комментариев (PATCH/DELETE) в UI не сделаны. У `RouteSummaryDto` остались мёртвые `comments`/`RouteComment` и фикстуры. Лайки постов/маршрутов всё ещё на `/posts/{id}/like` из заглушки, на бэке `/api/post/{id}/like`.
