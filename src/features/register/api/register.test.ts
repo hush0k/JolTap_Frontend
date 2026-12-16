@@ -1,6 +1,7 @@
 import { http, HttpResponse } from 'msw'
 import { describe, expect, it } from 'vitest'
 import { server } from '@/shared/api/mocks/server'
+import { pendingAvatar } from '@/entities/user'
 import { emptyProfile } from '../model/types'
 import { register } from './register'
 
@@ -25,13 +26,27 @@ describe('register', () => {
 
     const result = await register(data(new File(['x'], 'me.png', { type: 'image/png' })))
 
-    expect(result.signedIn).toBe(true)
+    expect(result).toEqual({ signedIn: true, avatar: 'uploaded' })
     expect(uploadedAs).toContain('multipart/form-data')
   })
 
   it('does not sign in without a photo', async () => {
     server.use(http.post('*/auth/register', () => new HttpResponse(null, { status: 201 })))
 
-    expect((await register(data(null))).signedIn).toBe(false)
+    expect(await register(data(null))).toEqual({ signedIn: false, avatar: 'none' })
+  })
+
+  it('still succeeds when the avatar upload fails and keeps the file for a retry', async () => {
+    const photo = new File(['x'], 'me.png', { type: 'image/png' })
+    server.use(
+      http.post('*/auth/register', () => new HttpResponse(null, { status: 201 })),
+      http.post('*/auth/login', () => HttpResponse.json({ accessToken: 'a', refreshToken: 'r' })),
+      http.put('*/users/me/avatar', () => new HttpResponse(null, { status: 500 })),
+    )
+
+    const result = await register(data(photo))
+
+    expect(result).toEqual({ signedIn: true, avatar: 'failed' })
+    expect(pendingAvatar.get()).toBe(photo)
   })
 })

@@ -13,13 +13,14 @@ type PhotoStepProps = {
     onNext: () => void
 }
 
-const ACCEPT = "image/jpeg,image/png,image/heic,image/heif,.heic,.heif"
+// Formats the backend accepts: JPEG, PNG, HEIC, AVIF, WebP
+const ACCEPT = "image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.heic,.heif,.avif,.webp"
 const MAX_SIZE = 10 * 1024 * 1024
 
 type PhotoError = "type" | "size"
 
 function getPhotoError(file: File): PhotoError | null {
-    const isImage = file.type.startsWith("image/") || /\.(heic|heif)$/i.test(file.name)
+    const isImage = file.type.startsWith("image/") || /\.(heic|heif|avif|webp)$/i.test(file.name)
     if (!isImage) return "type"
     if (file.size > MAX_SIZE) return "size"
     return null

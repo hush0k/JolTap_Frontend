@@ -1,5 +1,9 @@
 {
   "profileHeader": {
+    "avatarFailedTitle": "Photo was not uploaded",
+    "avatarFailedText": "You are registered, but the avatar could not be uploaded. Try again.",
+    "avatarRetry": "Retry upload",
+    "avatarRetrying": "Uploading…",
     "label": "Profile",
     "edit": "Edit",
     "share": "Share",

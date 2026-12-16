@@ -1,6 +1,6 @@
 import axios from "axios";
+import { pendingAvatar, uploadAvatar } from "@/entities/user";
 import { apiClient, tokenStorage, type ApiErrorResponse, type TokenResponse } from "@/shared/api";
-import { env } from "@/shared/config";
 import type { RegisterData } from "../model/types";
 
 // Тело запроса POST /auth/register (RegisterDataDto в OpenAPI)
@@ -42,33 +42,34 @@ function toIsoDate(value: string) {
     return value ? `${year}-${month}-${day}` : undefined
 }
 
+export type AvatarStatus = "none" | "uploaded" | "failed"
+
 export type RegisterResult = {
-    // Вход выполнен (нужен, чтобы загрузить аватар): дальше можно сразу на главную
+    // Вход выполнен: дальше можно сразу в приложение
     signedIn: boolean
+    // Фото не отправляется в /register: грузим его отдельным запросом после входа
+    avatar: AvatarStatus
 }
 
 // PUT /api/users/me/avatar требует вход, а регистрация токенов не выдаёт:
-// входим теми же данными и загружаем файл. Сбой не отменяет регистрацию, фото можно добавить позже.
-async function uploadAvatar(file: File, email: string, password: string): Promise<boolean> {
+// входим теми же данными и загружаем файл. Сбой не отменяет регистрацию:
+// файл остаётся в памяти, повторить загрузку можно из профиля.
+async function uploadChosenAvatar(file: File, email: string, password: string): Promise<RegisterResult> {
     try {
         const { data } = await apiClient.post<TokenResponse>("/auth/login", { username: email, password })
         tokenStorage.set(data)
     } catch {
-        return false
+        pendingAvatar.set(file)
+        return { signedIn: false, avatar: "failed" }
     }
     try {
-        const body = new FormData()
-        body.append("file", file)
-        await apiClient.put("/users/me/avatar", body, {
-            baseURL: env.apiRootUrl,
-            // Let the browser set the multipart boundary
-            headers: { "Content-Type": undefined },
-            timeout: 120_000,
-        })
+        await uploadAvatar(file)
+        pendingAvatar.set(null)
+        return { signedIn: true, avatar: "uploaded" }
     } catch {
-        // аватар не загрузился, но вход уже выполнен
+        pendingAvatar.set(file)
+        return { signedIn: true, avatar: "failed" }
     }
-    return true
 }
 
 export async function register(data: RegisterData): Promise<RegisterResult> {
@@ -89,8 +90,7 @@ export async function register(data: RegisterData): Promise<RegisterResult> {
     } catch (error) {
         throw toRegisterError(error)
     }
-    const signedIn = data.photo ? await uploadAvatar(data.photo.file, body.email, data.password) : false
-    return { signedIn }
+    return data.photo ? uploadChosenAvatar(data.photo.file, body.email, data.password) : { signedIn: false, avatar: "none" }
 }
 
 // Бэкенд отвечает 400 и на занятые email/ник — отличаем их по коду, а не по статусу

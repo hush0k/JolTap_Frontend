@@ -1,5 +1,9 @@
 {
   "profileHeader": {
+    "avatarFailedTitle": "Фото жүктелмеді",
+    "avatarFailedText": "Тіркелу сәтті өтті, бірақ аватарды жүктеу мүмкін болмады. Қайталап көріңіз.",
+    "avatarRetry": "Қайта жүктеу",
+    "avatarRetrying": "Жүктелуде…",
     "label": "Профиль",
     "edit": "Өңдеу",
     "share": "Бөлісу",

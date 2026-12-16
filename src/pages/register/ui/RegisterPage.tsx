@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
@@ -10,9 +11,11 @@ import {
     RegisterError,
     type PhotoData,
     type RegisterErrorKind,
+    type RegisterResult,
     type ProfileData,
     type TakenField,
 } from "@/features/register";
+import { userKeys } from "@/entities/user";
 import { AuthIllustration } from "@/shared/ui/AuthIllustration";
 import { LoginPrompt } from "./LoginPrompt";
 import { StepHeader } from "./StepHeader";
@@ -29,6 +32,7 @@ const takenFields: Partial<Record<RegisterErrorKind, TakenField>> = {
 export function RegisterPage() {
     const { t } = useTranslation("registerPage")
     const navigate = useNavigate()
+    const queryClient = useQueryClient()
     const [step, setStep] = useState<Step>(1)
     const [profile, setProfile] = useState<ProfileData>(emptyProfile)
     const [photo, setPhoto] = useState<PhotoData | null>(null)
@@ -43,9 +47,9 @@ export function RegisterPage() {
     const handleBack = () => (step === 1 ? navigate("/login") : goTo((step - 1) as Step))
 
     const handleSubmit = async (password: string) => {
-        let signedIn: boolean
+        let result: RegisterResult
         try {
-            signedIn = (await register({ ...profile, photo, password })).signedIn
+            result = await register({ ...profile, photo, password })
         } catch (error) {
             // Занятые email и ник исправляются на первом шаге — туда и возвращаем
             const taken = error instanceof RegisterError ? takenFields[error.kind] : undefined
@@ -56,8 +60,11 @@ export function RegisterPage() {
             }
             throw error
         }
-        // Фото загружается под входом: раз вход уже есть, ведём в приложение
-        navigate(signedIn ? "/" : "/login", { replace: true })
+        // Фото загружается под входом: раз вход уже есть, ведём в приложение.
+        // Если фото не загрузилось, ведём в профиль: там сообщение и кнопка «Повторить».
+        if (result.avatar === "uploaded") await queryClient.invalidateQueries({ queryKey: userKeys.all })
+        const home = result.avatar === "failed" ? "/profile" : "/"
+        navigate(result.signedIn ? home : "/login", { replace: true })
     }
 
     const handleProfileNext = () => {

@@ -3,12 +3,13 @@ import { Check, MapPin, Pencil, Plus, Share2, ShieldCheck, Compass } from 'lucid
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useUserPosts } from '@/entities/post'
-import { displayNameOf, useFollow, useProfileExtra, useProfileUser } from '@/entities/user'
+import { displayNameOf, useFollow, usePendingAvatar, useProfileExtra, useProfileUser, useRetryAvatarUpload } from '@/entities/user'
 import type { UserDto } from '@/entities/user'
 import { getCityName } from '@/shared/api'
 import { env } from '@/shared/config'
 import { useRankName } from '@/shared/lib/rankName'
 import { MAX_RANK_LEVEL } from '@/shared/lib/rankScale'
+import { Alert } from '@/shared/ui/Alert'
 import { Avatar } from '@/shared/ui/Avatar'
 import { Button } from '@/shared/ui/Button'
 import { ProgressBar } from '@/shared/ui/ProgressBar'
@@ -111,6 +112,8 @@ export function ProfileHeader({ userId }: { userId?: string }) {
   })
   const [copied, setCopied] = useState(false)
   const follow = useFollow()
+  const pendingAvatar = usePendingAvatar()
+  const retryAvatar = useRetryAvatarUpload()
 
   const share = async () => {
     await navigator.clipboard.writeText(window.location.href)
@@ -132,8 +135,25 @@ export function ProfileHeader({ userId }: { userId?: string }) {
 
   const name = displayNameOf(user)
   const following = follow.isFollowing(user.id)
+  const avatarFailed = isOwn && pendingAvatar !== null
   return (
-    // Mobile: avatar and stats in one row, info and buttons below (the wrappers are `contents` so they join the grid); from lg two columns
+    <>
+    {avatarFailed && (
+      <div className="mb-3 flex flex-col gap-3">
+        <Alert title={t('profileHeader.avatarFailedTitle')} text={t('profileHeader.avatarFailedText')} />
+        <Button
+          variant="outline"
+          size="sm"
+          fit="fit"
+          className="self-start"
+          disabled={retryAvatar.isPending}
+          onClick={() => retryAvatar.mutate()}
+        >
+          {retryAvatar.isPending ? t('profileHeader.avatarRetrying') : t('profileHeader.avatarRetry')}
+        </Button>
+      </div>
+    )}
+    {/* Mobile: avatar and stats in one row, info and buttons below (the wrappers are `contents` so they join the grid); from lg two columns */}
     <section
       className="grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-4 rounded-lg bg-card p-4 lg:flex lg:flex-row lg:items-stretch lg:gap-6 lg:p-6"
       aria-label={t('profileHeader.label')}
@@ -187,5 +207,6 @@ export function ProfileHeader({ userId }: { userId?: string }) {
         <RankCard user={user} />
       </div>
     </section>
+    </>
   )
 }
