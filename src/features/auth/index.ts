@@ -1,5 +1,6 @@
 export { LoginForm } from "./ui/LoginForm"
 export { LoginErrorAlert } from "./ui/LoginErrorAlert"
 export { logout } from "./api/logout"
+export { useSignOut } from "./api/useSignOut"
 export type { LoginErrorKind } from "./api/login"
 export { authLocales } from "./locales"

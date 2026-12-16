@@ -2,6 +2,7 @@
   "mobileTopBar": {
     "logo": "JolTap",
     "notifications": "Уведомления",
-    "rating": "Рейтинг"
+    "rating": "Рейтинг",
+    "logout": "Выйти"
   }
 }
