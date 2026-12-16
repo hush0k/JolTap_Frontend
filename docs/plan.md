@@ -133,7 +133,7 @@ P2 (feed) закрыт (9d7dcad): Feed.test через публичный API, p
 ## Рейтинг маршрута (бэк `PUT|DELETE /api/routes/{id}/rating`)
 - [x] `features/rate-route` (53525ff): оптимистичный рейтинг с откатом, повторный клик по выбранной звезде снимает оценку; `RouteResponse` читает `ratingAverage`/`ratingsCount`/`myRating`; в карточку приходит слотом `renderRating`.
 - Осталось: сверить звёзды на 375/1440; правка и удаление комментариев (PATCH/DELETE `/api/comment/{id}`). Лайков маршрутов не будет, вместо них рейтинг.
-- [x] Лайки постов переведены на `PUT|DELETE /api/post/{id}/like` (HASH2).
+- [x] Лайки постов переведены на `PUT|DELETE /api/post/{id}/like` (e8870d1).
 - У маршрутов бэк теперь отдаёт `commentsCount` (с ответами), у постов пока нет.
 
 ## Предыдущая передача: сверка entity с реальным бэкендом (shareRoute)
