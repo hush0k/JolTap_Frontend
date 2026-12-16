@@ -173,28 +173,30 @@ export function RanksCarousel() {
           <div className="hidden w-[120px] justify-center pt-6 md:flex">
             {prevStep ? <Neighbor step={prevStep} current={current} onSelect={() => go(-1)} /> : null}
           </div>
-          <RankShield level={step.level} state={state} className="mt-6 w-[106px] md:w-[140px]" />
+          <RankShield level={step.level} state={state} className="mx-10 mt-6 w-[106px] md:mx-20 md:w-[140px]" />
           <div className="hidden w-[120px] justify-center pt-6 md:flex">
             {nextStep ? <Neighbor step={nextStep} current={current} onSelect={() => go(1)} /> : null}
           </div>
-          <IconButton
-            icon={ChevronLeft}
-            variant="bordered"
-            shape="round"
-            aria-label={t('ranksCarousel.prev')}
-            disabled={!prevStep}
-            onClick={() => go(-1)}
-            className="absolute left-0 top-16 hidden md:inline-flex"
-          />
-          <IconButton
-            icon={ChevronRight}
-            variant="bordered"
-            shape="round"
-            aria-label={t('ranksCarousel.next')}
-            disabled={!nextStep}
-            onClick={() => go(1)}
-            className="absolute right-0 top-16 hidden md:inline-flex"
-          />
+          <span className="absolute left-0 top-16 hidden md:block">
+            <IconButton
+              icon={ChevronLeft}
+              variant="bordered"
+              shape="round"
+              aria-label={t('ranksCarousel.prev')}
+              disabled={!prevStep}
+              onClick={() => go(-1)}
+            />
+          </span>
+          <span className="absolute right-0 top-16 hidden md:block">
+            <IconButton
+              icon={ChevronRight}
+              variant="bordered"
+              shape="round"
+              aria-label={t('ranksCarousel.next')}
+              disabled={!nextStep}
+              onClick={() => go(1)}
+            />
+          </span>
         </div>
 
         <div className="relative flex max-w-[500px] flex-col items-center gap-2 text-center">
