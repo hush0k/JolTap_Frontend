@@ -73,6 +73,7 @@ export type JoinRequestDto = {
   requester: Person
   contact: string
   message: string | null
+  seen: boolean
   status: RequestStatus
   createdAt: string
 }

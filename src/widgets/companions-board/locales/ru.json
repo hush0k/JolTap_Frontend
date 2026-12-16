@@ -24,6 +24,7 @@
     "tabRequests": "Мои заявки",
     "noRequests": "Вы ещё не откликались на объявления",
     "yourContact": "Ваш контакт",
-    "seats": "свободно мест: {{left}} из {{total}}"
+    "seats": "свободно мест: {{left}} из {{total}}",
+    "newRequests": "Новых заявок: {{count}}"
   }
 }

@@ -22,6 +22,7 @@
     "tabRequests": "My requests",
     "noRequests": "You have not requested to join yet",
     "yourContact": "Your contact",
-    "seats": "seats left: {{left}} of {{total}}"
+    "seats": "seats left: {{left}} of {{total}}",
+    "newRequests": "New requests: {{count}}"
   }
 }

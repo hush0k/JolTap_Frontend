@@ -1,7 +1,7 @@
 export { TripCard } from './ui/TripCard'
 export type { TripCardProps } from './ui/TripCard'
 export { RequestStatusTag } from './ui/RequestStatusTag'
-export { useTrips, useMyTrips, useTrip, useMyRequests, useTripRequests, tripKeys } from './api/useTrips'
+export { useTrips, useMyTrips, useTrip, useMyRequests, useTripRequests, useUnseenRequests, tripKeys } from './api/useTrips'
 export { formatTripDates } from './lib/formatTripDates'
 export { TRANSPORT_TYPES } from './model/types'
 export type { TripDto, TripResponse, TripStatus, TransportType, RequestStatus, JoinRequestDto } from './model/types'

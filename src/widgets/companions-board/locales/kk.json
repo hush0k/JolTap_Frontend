@@ -22,6 +22,7 @@
     "tabRequests": "Менің өтінімдерім",
     "noRequests": "Сіз әлі өтінім жібермедіңіз",
     "yourContact": "Сіздің байланысыңыз",
-    "seats": "бос орын: {{left}} / {{total}}"
+    "seats": "бос орын: {{left}} / {{total}}",
+    "newRequests": "Жаңа өтінім: {{count}}"
   }
 }

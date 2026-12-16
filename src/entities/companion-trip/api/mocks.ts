@@ -108,6 +108,20 @@ function pageOf<T>(content: T[], url: string): PageResponse<T> {
 }
 
 export const tripHandlers = [
+  http.get(`${root}/companion/requests/unseen`, () =>
+    HttpResponse.json(requestFixtures.filter((r) => !r.seen && r.requester.id !== 'u-me')),
+  ),
+  http.post(`${root}/companion/requests/seen`, async ({ request }) => {
+    const ids = (await request.json()) as string[]
+    requestFixtures.forEach((r) => { if (ids.includes(r.id)) r.seen = true })
+    return new HttpResponse(null, { status: 200 })
+  }),
+  http.post(`${root}/companion/trips/:tripId/close`, ({ params }) => {
+    const trip = tripFixtures.find((t) => t.id === params.tripId)
+    if (!trip) return HttpResponse.json({ message: 'Trip not found' }, { status: 404 })
+    trip.status = 'CLOSED'
+    return new HttpResponse(null, { status: 200 })
+  }),
   http.get(`${root}/companion/requests/my`, ({ request }) =>
     HttpResponse.json(pageOf(requestFixtures.filter((r) => r.requester.id === 'u-me'), request.url)),
   ),

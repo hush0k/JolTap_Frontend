@@ -6,6 +6,7 @@
     "contact": "Contact",
     "accept": "Accept",
     "reject": "Decline",
-    "failed": "Could not process the request. Try again."
+    "failed": "Could not process the request. Try again.",
+    "close": "Close recruiting"
   }
 }

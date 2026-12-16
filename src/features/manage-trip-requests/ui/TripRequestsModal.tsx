@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RequestStatusTag, useTripRequests } from '@/entities/companion-trip'
 import { Alert } from '@/shared/ui/Alert'
@@ -5,7 +6,7 @@ import { Avatar } from '@/shared/ui/Avatar'
 import { Button } from '@/shared/ui/Button'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { Modal } from '@/shared/ui/Modal'
-import { useDecideRequest } from '../api/useDecideRequest'
+import { useDecideRequest, useMarkSeen } from '../api/useDecideRequest'
 
 export type TripRequestsModalProps = { tripId: string | null; onClose: () => void }
 
@@ -14,7 +15,15 @@ export function TripRequestsModal({ tripId, onClose }: TripRequestsModalProps) {
   const { t } = useTranslation('manageTripRequests')
   const requests = useTripRequests(tripId ?? undefined)
   const decide = useDecideRequest()
+  const markSeen = useMarkSeen()
   const items = requests.data?.content ?? []
+  const unseenIds = items.filter((request) => !request.seen).map((request) => request.id).join(',')
+
+  // Opening the list counts as reading the new requests
+  useEffect(() => {
+    if (unseenIds) markSeen.mutate(unseenIds.split(','))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [unseenIds])
 
   return (
     <Modal open={tripId !== null} onClose={onClose} title={t('manageTripRequests.title')}>

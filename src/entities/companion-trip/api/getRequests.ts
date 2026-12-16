@@ -18,3 +18,9 @@ export const getMyRequests = (page = 0) => load('/companion/requests/my', page)
 // Requests to one trip of the current user
 export const getTripRequests = (tripId: string, page = 0) =>
   load(`/companion/trips/${encodeURIComponent(tripId)}/requests`, page)
+
+// New requests to the current user's trips that were not opened yet
+export async function getUnseenRequests(): Promise<JoinRequestDto[]> {
+  const { data } = await apiClient.get<JoinRequestResponse[]>('/companion/requests/unseen', { baseURL: env.apiRootUrl })
+  return data.map(toJoinRequestDto)
+}

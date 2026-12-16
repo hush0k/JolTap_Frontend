@@ -34,6 +34,7 @@ export function toJoinRequestDto(request: JoinRequestResponse): JoinRequestDto {
     requester: personOf(request.requester),
     contact: request.contact,
     message: request.message,
+    seen: request.seen,
     status: request.status,
     createdAt: request.createdAt,
   }

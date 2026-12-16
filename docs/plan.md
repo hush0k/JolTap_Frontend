@@ -282,5 +282,6 @@ N+1 закрыт на фронте (ленивая загрузка): списо
 ## Попутчики (companions)
 - [x] entities/companion-trip, features/join-trip, create-trip, manage-trip-requests, widgets/companions-board, pages/companions. Типы по актуальному OpenAPI: endDate, peopleCount, acceptedCount, transportType, myRequestStatus; accept/reject, /requests/my.
 - Табы: Все / Мои (кнопка «Заявки» открывает принять/отклонить) / Мои заявки (статусы).
-- Не сделано: левые фильтры, бюджет/теги (нет в API), «Популярные направления», `/trips/nearby`, `/requests/stream` и unseen (уведомления), закрытие объявления (`/trips/{id}/close`).
+- [x] Уведомления: `/requests/unseen` (опрос раз в минуту, бейдж на «Заявки»), `/requests/seen` при открытии списка; закрытие набора `/trips/{id}/close`.
+- Не сделано: левые фильтры, бюджет/теги (нет в API), «Популярные направления», `/trips/nearby`, SSE `/requests/stream`.
 - Проверка в браузере на 375/1440 не сделана; origin-карта требует VITE_MAPTILER_KEY.

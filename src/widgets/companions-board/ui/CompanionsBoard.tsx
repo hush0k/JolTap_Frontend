@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Plus, Users } from 'lucide-react'
-import { TripCard, useMyTrips, useTrips, type TripDto } from '@/entities/companion-trip'
+import { TripCard, useMyTrips, useTrips, useUnseenRequests, type TripDto } from '@/entities/companion-trip'
 import { useCurrentUserId } from '@/entities/user'
 import { CreateTripModal } from '@/features/create-trip'
 import { JoinTripButton } from '@/features/join-trip'
-import { TripRequestsModal } from '@/features/manage-trip-requests'
+import { CloseTripButton, TripRequestsModal } from '@/features/manage-trip-requests'
 import { useDebounce } from '@/shared/lib/useDebounce'
 import { Button } from '@/shared/ui/Button'
+import { CounterBadge } from '@/shared/ui/CounterBadge'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { SearchInput } from '@/shared/ui/SearchInput'
 import { Skeleton } from '@/shared/ui/Skeleton'
@@ -31,15 +32,21 @@ export function CompanionsBoard() {
   const mine = useMyTrips(page)
   const current = tab === 'mine' ? mine : all
   const me = useCurrentUserId().data
+  const unseen = useUnseenRequests().data ?? []
 
-  const actionsFor = (trip: TripDto) =>
-    trip.author.id === me ? (
-      <Button size="sm" variant="outline" fit="fit" onClick={() => setManaging(trip.id)}>
-        {t('companionsBoard.manage')}
-      </Button>
-    ) : (
-      <JoinTripButton trip={trip} />
+  const actionsFor = (trip: TripDto) => {
+    if (trip.author.id !== me) return <JoinTripButton trip={trip} />
+    const fresh = unseen.filter((request) => request.tripId === trip.id).length
+    return (
+      <>
+        <Button size="sm" variant="outline" fit="fit" onClick={() => setManaging(trip.id)}>
+          {t('companionsBoard.manage')}
+          <CounterBadge count={fresh} aria-label={t('companionsBoard.newRequests', { count: fresh })} />
+        </Button>
+        {trip.status === 'OPEN' && <CloseTripButton tripId={trip.id} />}
+      </>
     )
+  }
 
   const changeTab = (value: string) => {
     setTab(value === 'mine' || value === 'requests' ? value : 'all')
