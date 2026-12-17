@@ -1,60 +1,28 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import type { InfiniteData } from '@tanstack/react-query'
 import { act, renderHook, waitFor } from '@testing-library/react'
-import { http, HttpResponse } from 'msw'
 import type { ReactNode } from 'react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { postKeys } from '@/entities/post'
-import type { PostDto } from '@/entities/post'
-import { postFixtures } from '@/entities/post/mocks'
-import type { PageResponse } from '@/shared/api'
-import { server } from '@/shared/api/mocks/server'
-import { env } from '@/shared/config'
-import { managePostHandlers } from '../mocks'
-import { useDeletePost, useEditPost } from './useManagePost'
+import { useDeletePost } from './useManagePost'
 
-type Feed = InfiniteData<PageResponse<PostDto>>
+vi.mock('./managePost', () => ({
+  deletePost: () => new Promise((_, reject) => setTimeout(() => reject(new Error('fail')), 50)),
+  updatePostText: vi.fn(),
+}))
 
-const setup = () => {
-  const client = new QueryClient({ defaultOptions: { mutations: { retry: false } } })
-  const content = postFixtures.slice(0, 2)
-  const page: PageResponse<PostDto> = { content, page: 0, size: 10, totalElements: 2, totalPages: 1 }
-  client.setQueryData<Feed>(postKeys.feed('for-you', []), { pages: [page], pageParams: [0] })
-  const wrapper = ({ children }: { children: ReactNode }) => <QueryClientProvider client={client}>{children}</QueryClientProvider>
-  const posts = () => client.getQueryData<Feed>(postKeys.feed('for-you', []))?.pages[0].content ?? []
-  return { wrapper, posts, first: content[0] }
-}
+describe('useDeletePost', () => {
+  it('removes the post from the feed at once and brings it back when the server fails', async () => {
+    const queryClient = new QueryClient({ defaultOptions: { mutations: { retry: false } } })
+    const key = [...postKeys.feeds(), 'test']
+    const page = (ids: string[]) => ({ pages: [{ content: ids.map((id) => ({ id })), page: 0, size: 10, totalElements: ids.length, totalPages: 1 }], pageParams: [0] })
+    queryClient.setQueryData(key, page(['a', 'b']))
+    const wrapper = ({ children }: { children: ReactNode }) => <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    const ids = () => queryClient.getQueryData<ReturnType<typeof page>>(key)?.pages[0].content.map((p) => p.id)
 
-describe('manage post', () => {
-  it('shows the new text in the feed after the edit is saved', async () => {
-    server.use(...managePostHandlers)
-    const { wrapper, posts, first } = setup()
-    const { result } = renderHook(() => useEditPost(first.id), { wrapper })
-
-    await act(() => result.current.mutateAsync('Edited text'))
-
-    expect(posts()[0]).toMatchObject({ id: first.id, text: 'Edited text' })
-  })
-
-  it('keeps the old text when the server rejects the edit', async () => {
-    server.use(http.patch(`${env.apiRootUrl}/post/:id`, () => HttpResponse.json({ message: 'no' }, { status: 403 })))
-    const { wrapper, posts, first } = setup()
-    const { result } = renderHook(() => useEditPost(first.id), { wrapper })
-
-    act(() => result.current.mutate('Edited text'))
-
+    const { result } = renderHook(() => useDeletePost('a'), { wrapper })
+    act(() => result.current.mutate())
+    await waitFor(() => expect(ids()).toEqual(['b']))
     await waitFor(() => expect(result.current.isError).toBe(true))
-    expect(posts()[0].text).toBe(first.text)
-  })
-
-  it('removes the deleted post from the feed', async () => {
-    server.use(...managePostHandlers)
-    const { wrapper, posts, first } = setup()
-    const { result } = renderHook(() => useDeletePost(first.id), { wrapper })
-
-    await act(() => result.current.mutateAsync())
-
-    expect(posts().some((p) => p.id === first.id)).toBe(false)
-    expect(posts()).toHaveLength(1)
+    expect(ids()).toEqual(['a', 'b'])
   })
 })

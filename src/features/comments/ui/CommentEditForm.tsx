@@ -22,7 +22,8 @@ export function CommentEditForm({ commentId, initialText, onDone }: CommentEditF
     event.preventDefault()
     // Nothing changed: just close the form
     if (trimmed === initialText) return onDone()
-    edit.mutate(trimmed, { onSuccess: onDone })
+    edit.mutate(trimmed)
+    onDone()
   }
 
   return (
@@ -33,11 +34,10 @@ export function CommentEditForm({ commentId, initialText, onDone }: CommentEditF
         value={text}
         maxLength={MAX_LENGTH}
         showCounter={false}
-        error={edit.isError ? t('comments.editError') : undefined}
         onChange={(e) => setText(e.target.value)}
       />
       <div className="flex gap-2">
-        <Button type="submit" size="sm" disabled={!trimmed} loading={edit.isPending}>
+        <Button type="submit" size="sm" disabled={!trimmed}>
           {t('comments.save')}
         </Button>
         <Button type="button" size="sm" variant="outline" onClick={onDone}>

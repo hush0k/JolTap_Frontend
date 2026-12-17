@@ -31,6 +31,14 @@ export function useDeleteDraft() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: deleteDraft,
-    onSuccess: (_data, { kind }) => queryClient.invalidateQueries({ queryKey: draftsKey(kind) }),
+    // The draft leaves the list at once; a failure brings it back
+    onMutate: async ({ kind, id }) => {
+      await queryClient.cancelQueries({ queryKey: draftsKey(kind) })
+      const previous = queryClient.getQueryData<Draft[]>(draftsKey(kind))
+      queryClient.setQueryData<Draft[]>(draftsKey(kind), (drafts) => drafts?.filter((draft) => draft.id !== id))
+      return { previous }
+    },
+    onError: (_error, { kind }, context) => queryClient.setQueryData(draftsKey(kind), context?.previous),
+    onSettled: (_data, _error, { kind }) => queryClient.invalidateQueries({ queryKey: draftsKey(kind) }),
   })
 }

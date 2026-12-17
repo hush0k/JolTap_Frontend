@@ -1,5 +1,6 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import type { NotificationGroup } from '../model/types'
+import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query'
+import type { PageResponse } from '@/shared/api'
+import type { NotificationDto, NotificationGroup } from '../model/types'
 import { getCounts, getNotifications, getUnreadCount, markAllRead, markRead } from './notificationsApi'
 
 export const notificationKeys = {
@@ -24,11 +25,43 @@ export function useUnreadCount() {
   return useQuery({ queryKey: notificationKeys.unread(), queryFn: getUnreadCount, refetchInterval: POLL_MS })
 }
 
+type NotificationSnapshot = ReturnType<QueryClient['getQueriesData']>
+
+// Marks notifications as read in the cached lists and counters at once; returns the old cache to roll back to
+function markReadInCache(queryClient: QueryClient, ids: ReadonlySet<string> | 'all'): NotificationSnapshot {
+  const snapshot = queryClient.getQueriesData({ queryKey: notificationKeys.all })
+  let marked = 0
+  queryClient.setQueriesData<PageResponse<NotificationDto>>({ queryKey: [...notificationKeys.all, 'list'] }, (data) => {
+    if (!data) return data
+    return {
+      ...data,
+      content: data.content.map((item) => {
+        if (item.read || (ids !== 'all' && !ids.has(item.id))) return item
+        marked += 1
+        return { ...item, read: true }
+      }),
+    }
+  })
+  queryClient.setQueryData<number>(notificationKeys.unread(), (count) =>
+    count === undefined ? count : ids === 'all' ? 0 : Math.max(0, count - marked),
+  )
+  // Per-group counters are not guessed: they are refetched
+  return snapshot
+}
+
+const restore = (queryClient: QueryClient, snapshot: NotificationSnapshot | undefined) =>
+  snapshot?.forEach(([key, data]) => queryClient.setQueryData(key, data))
+
 export function useMarkRead() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: markRead,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: notificationKeys.all }),
+    onMutate: async (id: string) => {
+      await queryClient.cancelQueries({ queryKey: notificationKeys.all })
+      return { snapshot: markReadInCache(queryClient, new Set([id])) }
+    },
+    onError: (_error, _id, context) => restore(queryClient, context?.snapshot),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: notificationKeys.all }),
   })
 }
 
@@ -36,7 +69,12 @@ export function useMarkAllRead() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: markAllRead,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: notificationKeys.all }),
+    onMutate: async () => {
+      await queryClient.cancelQueries({ queryKey: notificationKeys.all })
+      return { snapshot: markReadInCache(queryClient, 'all') }
+    },
+    onError: (_error, _vars, context) => restore(queryClient, context?.snapshot),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: notificationKeys.all }),
   })
 }
 

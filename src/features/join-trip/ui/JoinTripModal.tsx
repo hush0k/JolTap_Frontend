@@ -1,6 +1,5 @@
 import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Alert } from '@/shared/ui/Alert'
 import { Button } from '@/shared/ui/Button'
 import { Input } from '@/shared/ui/Input'
 import { Modal } from '@/shared/ui/Modal'
@@ -31,18 +30,13 @@ export function JoinTripModal({ tripId, open, onClose, onSent }: JoinTripModalPr
     event.preventDefault()
     setTouched(true)
     if (!trimmed) return
-    join.mutate(
-      { contact: trimmed, message: message.trim() || undefined },
-      {
-        onSuccess: () => {
-          setContact('')
-          setMessage('')
-          setTouched(false)
-          onSent?.()
-          onClose()
-        },
-      },
-    )
+    join.mutate({ contact: trimmed, message: message.trim() || undefined })
+    // The button already shows "sent"; a failure flips it back
+    setContact('')
+    setMessage('')
+    setTouched(false)
+    onSent?.()
+    onClose()
   }
 
   return (
@@ -66,9 +60,8 @@ export function JoinTripModal({ tripId, open, onClose, onSent }: JoinTripModalPr
           maxLength={MESSAGE_MAX}
           onChange={(e) => setMessage(e.target.value)}
         />
-        {join.isError && <Alert title={t('joinTrip.failed')} />}
         <div className="flex gap-2">
-          <Button type="submit" loading={join.isPending} className="flex-1">
+          <Button type="submit" className="flex-1">
             {t('joinTrip.send')}
           </Button>
           <Button type="button" variant="outline" onClick={onClose} fit="fit">

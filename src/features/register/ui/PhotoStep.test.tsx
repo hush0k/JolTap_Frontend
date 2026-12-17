@@ -8,6 +8,12 @@ import { registerLocales } from '../locales'
 import type { PhotoData } from '../model/types'
 import { PhotoStep } from './PhotoStep'
 
+// jsdom cannot decode or draw images: the browser-side conversion is covered by prepareImage.test
+vi.mock('@/shared/lib', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/shared/lib')>()),
+  prepareImage: async (file: File) => file,
+}))
+
 const i18n = createInstance()
 void i18n.use(initReactI18next).init({
   lng: 'ru',

@@ -68,11 +68,13 @@ export function DraftsList({ onOpen }: DraftsListProps) {
 
       <Modal open={toDelete !== null} onClose={() => setToDelete(null)} variant="modal" title={t('drafts.deleteTitle')}>
         <p className="text-body text-ink-muted">{t('drafts.deleteText')}</p>
-        {remove.isError && <p role="alert" className="text-body-sm text-ink-muted">{t('drafts.deleteError')}</p>}
         <div className="flex gap-2">
           <Button
-            loading={remove.isPending}
-            onClick={() => toDelete && remove.mutate(toDelete, { onSuccess: () => setToDelete(null) })}
+            onClick={() => {
+              if (!toDelete) return
+              remove.mutate(toDelete)
+              setToDelete(null)
+            }}
           >
             {t('drafts.deleteConfirm')}
           </Button>

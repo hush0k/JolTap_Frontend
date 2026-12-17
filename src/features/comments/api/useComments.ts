@@ -183,8 +183,17 @@ export function useEditComment(commentId: string) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (text: string) => updateComment(commentId, text),
+    // The new text shows at once; a failure puts the old one back
+    onMutate: async (text) => {
+      await queryClient.cancelQueries({ queryKey: commentKeys.all })
+      const before = patchComment(queryClient, commentId, () => ({ content: text }))
+      return { previous: before?.content }
+    },
     onSuccess: (saved) => {
       patchComment(queryClient, commentId, () => ({ content: saved.content, updatedAt: saved.updatedAt }))
+    },
+    onError: (_error, _text, context) => {
+      if (context?.previous !== undefined) patchComment(queryClient, commentId, () => ({ content: context.previous }))
     },
   })
 }

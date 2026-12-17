@@ -25,7 +25,7 @@ export function JoinTripButton({ trip }: { trip: JoinableTrip }) {
     return (
       <>
         <Button variant="outline" size="sm" fit="fit" disabled iconLeft={check}>{t('joinTrip.sent')}</Button>
-        <Button variant="outline" size="sm" fit="fit" loading={cancel.isPending} onClick={() => cancel.mutate()}>{t('joinTrip.cancelRequest')}</Button>
+        <Button variant="outline" size="sm" fit="fit" onClick={() => cancel.mutate()}>{t('joinTrip.cancelRequest')}</Button>
       </>
     )
   }

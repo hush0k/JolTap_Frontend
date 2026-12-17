@@ -30,15 +30,15 @@ export function NotificationActions({ item, onDone }: { item: NotificationDto; o
     const settled = decision ?? (item.requestStatus && item.requestStatus !== 'PENDING' ? item.requestStatus : null)
     if (settled) return <RequestStatusTag status={settled} />
     const requestId = item.refId
-    const run = (value: 'accept' | 'reject') =>
-      decide.mutate(
-        { requestId, decision: value },
-        { onSuccess: () => { setDecision(value === 'accept' ? 'ACCEPTED' : 'REJECTED'); onDone() } },
-      )
+    // The result shows at once and goes back if the server refuses
+    const run = (value: 'accept' | 'reject') => {
+      setDecision(value === 'accept' ? 'ACCEPTED' : 'REJECTED')
+      decide.mutate({ requestId, decision: value }, { onError: () => setDecision(null), onSuccess: onDone })
+    }
     return (
       <div className="flex gap-2">
-        <Button size="sm" fit="fit" disabled={decide.isPending} onClick={() => run('accept')}>{t('notificationsList.accept')}</Button>
-        <Button size="sm" fit="fit" variant="outline" disabled={decide.isPending} onClick={() => run('reject')}>{t('notificationsList.reject')}</Button>
+        <Button size="sm" fit="fit" onClick={() => run('accept')}>{t('notificationsList.accept')}</Button>
+        <Button size="sm" fit="fit" variant="outline" onClick={() => run('reject')}>{t('notificationsList.reject')}</Button>
       </div>
     )
   }

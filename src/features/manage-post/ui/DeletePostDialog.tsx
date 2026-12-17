@@ -12,12 +12,17 @@ export function DeletePostDialog({ postId, onClose }: DeletePostDialogProps) {
   const { t } = useTranslation('managePost')
   const remove = useDeletePost(postId)
 
+  // The post disappears at once, the dialog does not wait for the server
+  const confirm = () => {
+    remove.mutate()
+    onClose()
+  }
+
   return (
     <Modal open onClose={onClose} variant="modal" title={t('managePost.deleteTitle')}>
       <p className="text-body text-ink-muted">{t('managePost.deleteText')}</p>
-      {remove.isError && <p role="alert" className="text-body-sm text-ink-muted">{t('managePost.deleteError')}</p>}
       <div className="flex gap-2">
-        <Button loading={remove.isPending} onClick={() => remove.mutate(undefined, { onSuccess: onClose })}>
+        <Button onClick={confirm}>
           {t('managePost.delete')}
         </Button>
         <Button variant="outline" onClick={onClose}>{t('managePost.cancel')}</Button>
