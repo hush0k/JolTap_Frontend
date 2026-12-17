@@ -96,6 +96,14 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, rende
       </div>
       <RouteActions
         route={route}
+        onCommentClick={
+          renderComments
+            ? () => {
+                setOpen(true)
+                setCommentsOpen(open ? !commentsOpen : true)
+              }
+            : undefined
+        }
         onViewComments={
           open
             ? undefined

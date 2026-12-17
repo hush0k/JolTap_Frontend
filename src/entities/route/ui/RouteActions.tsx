@@ -13,9 +13,11 @@ type RouteActionsProps = {
   route: RouteSummaryDto
   // Shown only while the card is collapsed; expands the card with comments open
   onViewComments?: () => void
+  // The comment icon: opens the comments of the card (or closes them)
+  onCommentClick?: () => void
 }
 
-export function RouteActions({ route, onViewComments }: RouteActionsProps) {
+export function RouteActions({ route, onViewComments, onCommentClick }: RouteActionsProps) {
   const { t } = useTranslation('route')
   const [followed, setFollowed] = useState(route.followedByMe)
   const [liked, setLiked] = useState(route.likedByMe)
@@ -54,7 +56,7 @@ export function RouteActions({ route, onViewComments }: RouteActionsProps) {
         >
           <Heart aria-hidden className={`size-5 ${liked ? 'fill-current' : ''}`} />
         </button>
-        <IconButton icon={MessageCircle} aria-label={t('route.comment')} className="rounded-pill text-ink-muted" />
+        <IconButton icon={MessageCircle} aria-label={t('route.comment')} onClick={onCommentClick} className="rounded-pill text-ink-muted" />
         <IconButton icon={Share} aria-label={t('route.share')} className="rounded-pill text-ink-muted" />
         <span className="flex-1" />
         <button
