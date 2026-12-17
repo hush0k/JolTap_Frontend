@@ -1,4 +1,6 @@
 import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import type { QueryClient } from '@tanstack/react-query'
+import { useCurrentUser } from '@/entities/user'
 import type { InfiniteData } from '@tanstack/react-query'
 import type { PageResponse } from '@/shared/api'
 import { useRankScale } from '@/shared/lib/rankScale'
@@ -49,11 +51,69 @@ export function useReplies(commentId: string, enabled: boolean) {
   return useCommentPages(commentKeys.replies(commentId), (page) => getReplies(commentId, page), enabled)
 }
 
+// Queries of the comments cache as they were before an optimistic change: restored if the request fails
+type Snapshot = ReturnType<QueryClient['getQueriesData']>
+
+const restore = (queryClient: QueryClient, snapshot: Snapshot | undefined) =>
+  snapshot?.forEach(([key, data]) => queryClient.setQueryData(key, data))
+
+// Optimistic send: the comment is in the list at once (marked by a temporary id), the server answer
+// refetches the lists, a failure removes it. `threadId` is the top-level comment a reply belongs to.
+export type NewCommentVars = NewComment & { threadId?: string }
+
 export function useCreateComment(target: CommentTarget) {
   const queryClient = useQueryClient()
+  const { data: me } = useCurrentUser()
   return useMutation({
-    mutationFn: (comment: NewComment) => createComment(target, comment, crypto.randomUUID()),
-    onSuccess: async () => {
+    mutationFn: ({ text, parentId }: NewCommentVars) => createComment(target, { text, parentId }, crypto.randomUUID()),
+    onMutate: async ({ text, parentId, threadId }) => {
+      await queryClient.cancelQueries({ queryKey: commentKeys.all })
+      const snapshot = queryClient.getQueriesData({ queryKey: commentKeys.all })
+      const now = new Date().toISOString()
+      const name = me?.displayName ?? ''
+      const temporary: CommentResponse = {
+        id: `pending-${crypto.randomUUID()}`,
+        clientId: null,
+        postId: target.kind === 'post' ? target.id : null,
+        routeId: target.kind === 'route' ? target.id : null,
+        parentId: parentId ? (threadId ?? parentId) : null,
+        user: { id: me?.id ?? '', firstName: name, lastName: null, nickname: name, avatar: me?.avatarUrl ?? null, rankId: null },
+        content: text,
+        repliesCount: 0,
+        likesCount: 0,
+        likedByMe: false,
+        createdAt: now,
+        updatedAt: now,
+      }
+      if (!parentId) {
+        // The newest comment goes first on the first page of every sort order
+        queryClient.setQueriesData<Pages>({ queryKey: commentKeys.lists(target) }, (data) =>
+          data && {
+            ...data,
+            pages: data.pages.map((page, index) =>
+              index === 0
+                ? { ...page, content: [temporary, ...page.content], totalElements: page.totalElements + 1 }
+                : page,
+            ),
+          },
+        )
+      } else {
+        const thread = threadId ?? parentId
+        patchComment(queryClient, thread, (c) => ({ repliesCount: c.repliesCount + 1 }))
+        // Replies are oldest first: it goes to the end of the thread
+        queryClient.setQueriesData<Pages>({ queryKey: commentKeys.replies(thread) }, (data) =>
+          data && {
+            ...data,
+            pages: data.pages.map((page, index) =>
+              index === data.pages.length - 1 ? { ...page, content: [...page.content, temporary] } : page,
+            ),
+          },
+        )
+      }
+      return { snapshot }
+    },
+    onError: (_error, _vars, context) => restore(queryClient, context?.snapshot),
+    onSettled: async () => {
       // A reply can attach to its top-level comment, so every thread is refreshed
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: commentKeys.lists(target) }),
@@ -129,12 +189,29 @@ export function useEditComment(commentId: string) {
   })
 }
 
-// Replies of the comment go with it, so lists and threads are refetched
+// The comment (and its replies) leave the lists at once; a failure puts them back
 export function useDeleteComment(target: CommentTarget, commentId: string) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: () => deleteComment(commentId),
-    onSuccess: async () => {
+    onMutate: async () => {
+      await queryClient.cancelQueries({ queryKey: commentKeys.all })
+      const snapshot = queryClient.getQueriesData({ queryKey: commentKeys.all })
+      queryClient.setQueriesData<Pages>({ queryKey: commentKeys.all }, (data) => {
+        if (!data) return data
+        return {
+          ...data,
+          pages: data.pages.map((page) => {
+            const content = page.content.filter((c) => c.id !== commentId)
+            const removed = page.content.length - content.length
+            return removed > 0 ? { ...page, content, totalElements: Math.max(0, page.totalElements - removed) } : page
+          }),
+        }
+      })
+      return { snapshot }
+    },
+    onError: (_error, _vars, context) => restore(queryClient, context?.snapshot),
+    onSettled: async () => {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: commentKeys.lists(target) }),
         queryClient.invalidateQueries({ queryKey: commentKeys.allReplies() }),

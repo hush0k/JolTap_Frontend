@@ -41,8 +41,15 @@ export function CommentsPanel({ target, ownerId, layout, title, sort, onSortChan
       return next
     })
 
-  const submit = async (text: string) => {
-    await create.mutateAsync({ text, parentId: replyTo?.id })
+  // Not sent: the text goes back to the field
+  const [failed, setFailed] = useState<{ text: string } | null>(null)
+
+  // The comment shows up at once; the field is free while the server answers
+  const submit = (text: string) => {
+    create.mutate(
+      { text, parentId: replyTo?.id, threadId: replyTo?.threadId },
+      { onError: () => setFailed({ text }) },
+    )
     if (replyTo) setThread(replyTo.threadId, true)
     setReplyTo(null)
   }
@@ -109,7 +116,7 @@ export function CommentsPanel({ target, ownerId, layout, title, sort, onSortChan
   )
 
   const composer = (
-    <CommentComposer replyTo={replyTo} onCancelReply={() => setReplyTo(null)} onSubmit={submit} error={create.isError} />
+    <CommentComposer replyTo={replyTo} onCancelReply={() => setReplyTo(null)} onSubmit={submit} error={create.isError} restore={failed} />
   )
 
   if (sheet) {

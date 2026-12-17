@@ -11,30 +11,31 @@ const MAX_LENGTH = 2000
 type CommentComposerProps = {
   replyTo: ReplyTarget | null
   onCancelReply: () => void
-  // Rejects when the comment was not sent: the text stays in the field
-  onSubmit: (text: string) => Promise<void>
+  // The field is cleared at once; the panel hands the text back through `restoreText` if sending failed
+  onSubmit: (text: string) => void
   error: boolean
+  // A new object each time sending fails
+  restore: { text: string } | null
 }
 
-export function CommentComposer({ replyTo, onCancelReply, onSubmit, error }: CommentComposerProps) {
+export function CommentComposer({ replyTo, onCancelReply, onSubmit, error, restore }: CommentComposerProps) {
   const { t } = useTranslation('comments')
   const { data: me } = useCurrentUser()
   const [text, setText] = useState('')
-  const [sending, setSending] = useState(false)
   const trimmed = text.trim()
 
-  const submit = async (event: FormEvent) => {
+  const [restored, setRestored] = useState(restore)
+  if (restore !== restored) {
+    setRestored(restore)
+    // Keep what the user has typed since, otherwise bring the failed text back
+    if (restore) setText((current) => current || restore.text)
+  }
+
+  const submit = (event: FormEvent) => {
     event.preventDefault()
-    if (!trimmed || sending) return
-    setSending(true)
-    try {
-      await onSubmit(trimmed)
-      setText('')
-    } catch {
-      // The failure is shown through the `error` prop
-    } finally {
-      setSending(false)
-    }
+    if (!trimmed) return
+    onSubmit(trimmed)
+    setText('')
   }
 
   return (
@@ -65,7 +66,7 @@ export function CommentComposer({ replyTo, onCancelReply, onSubmit, error }: Com
         <button
           type="submit"
           aria-label={t('comments.send')}
-          disabled={!trimmed || sending}
+          disabled={!trimmed}
           className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-field bg-primary text-on-primary hover:bg-primary/90 disabled:cursor-not-allowed disabled:bg-disabled-bg disabled:text-disabled-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
         >
           <ArrowUp aria-hidden className="size-4" />

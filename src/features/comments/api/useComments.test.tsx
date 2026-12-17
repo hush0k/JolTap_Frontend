@@ -68,6 +68,28 @@ describe('comments', () => {
     )
   })
 
+  it('shows a new comment at once and removes it when the server fails', async () => {
+    server.use(
+      http.post(`${env.apiRootUrl}/post/:id/comments`, async () => {
+        await delay(300)
+        return HttpResponse.json({ message: 'fail' }, { status: 500 })
+      }),
+      ...rankHandlers,
+      ...commentsHandlers,
+    )
+    const { result } = renderHook(
+      () => ({ list: useComments(target, 'recent', true), create: useCreateComment(target) }),
+      { wrapper },
+    )
+    await waitFor(() => expect(result.current.list.data).toBeDefined())
+    const has = () => result.current.list.data?.comments.some((c) => c.text === 'Typed now')
+
+    act(() => result.current.create.mutate({ text: 'Typed now' }))
+    await waitFor(() => expect(has()).toBe(true))
+    await waitFor(() => expect(result.current.create.isError).toBe(true))
+    await waitFor(() => expect(has()).toBe(false))
+  })
+
   it('shows the edited text and drops a deleted comment from the list', async () => {
     server.use(...rankHandlers, ...commentsHandlers)
     const { result } = renderHook(
