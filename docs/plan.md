@@ -286,6 +286,13 @@ N+1 закрыт на фронте (ленивая загрузка): списо
 - Не сделано: левые фильтры, бюджет/теги (нет в API), «Популярные направления», `/trips/nearby`, SSE `/requests/stream`.
 - Проверка в браузере на 375/1440 не сделана; origin-карта требует VITE_MAPTILER_KEY.
 
+## Фото: конвертация и сжатие в браузере
+- [x] `shared/lib/image/prepareImage` (HEIC → JPEG через `heic-to`, сжатие через `browser-image-compression`, длинная сторона 1920px, аватар 1024px, выход всегда JPEG); подключено в `entities/media` ImagePicker (посты, маршруты) и в аватар регистрации (`features/register` PhotoStep). Коммит 4250fac.
+- Библиотеки грузятся лениво (`heic-to` ≈ 3 МБ отдельным чанком, только для HEIC). Фото обрабатываются по одному.
+- Сетка профиля показывает полные фото (`url`), а не `thumbUrl`.
+- Бэк (TravelApp/shareRoute, не закоммичен): убраны imageio-heif/webp и libheif/libwebp, HEIC/AVIF/WebP отклоняются. Нужно закоммитить и задеплоить.
+- Не проверено в браузере (HEIC с iPhone, 375/1440); лимит входного файла остаётся 10 МБ.
+
 ## Уведомления
 - [x] entities/notification, features/notifications-list, widgets/notifications-board, pages/notifications (`/notifications`); попап колокольчика в Header (наведение/фокус — превью, клик — страница); мобильный колокольчик ведёт на страницу, счётчик настоящий.
 - Опрос раз в 30 с; SSE `/notifications/stream` не подключён. Принять/отклонить прямо в уведомлении (`refId` = id заявки; статус заявки в уведомлении не приходит, поэтому кнопки показываются всегда для JOIN_REQUEST).
