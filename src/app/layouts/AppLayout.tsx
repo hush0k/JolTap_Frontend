@@ -2,6 +2,7 @@ import { Outlet, useLocation } from 'react-router'
 import { BottomTabBar } from '@/widgets/bottom-tab-bar'
 import { Header } from '@/widgets/header'
 import { MobileTopBar } from '@/widgets/mobile-top-bar'
+import { UploadToasts } from '@/widgets/upload-status'
 
 // Layout for the signed-in app screens: header on top (desktop), tab bar at the bottom (mobile)
 export function AppLayout() {
@@ -16,6 +17,7 @@ export function AppLayout() {
         <Outlet />
       </div>
       <BottomTabBar />
+      <UploadToasts />
     </>
   )
 }

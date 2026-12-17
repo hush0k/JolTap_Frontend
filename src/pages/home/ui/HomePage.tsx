@@ -4,6 +4,7 @@ import { ComposePost } from '@/features/compose-post'
 import { Feed } from '@/widgets/feed'
 import { HomeSidebarLeft } from '@/widgets/home-sidebar-left'
 import { HomeSidebarRight } from '@/widgets/home-sidebar-right'
+import { UploadBar } from '@/widgets/upload-status'
 
 export function HomePage() {
   const { t } = useTranslation('homePage')
@@ -16,7 +17,7 @@ export function HomePage() {
       </div>
       <div className="flex min-w-0 flex-col gap-3 lg:py-6">
         <ComposePost />
-        <Feed />
+        <Feed notice={<UploadBar />} />
       </div>
       <div className="sticky top-18 hidden max-h-[calc(100vh-4.5rem)] self-start overflow-y-auto overscroll-contain lg:block">
         <HomeSidebarRight />

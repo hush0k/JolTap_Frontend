@@ -38,6 +38,7 @@ import { ranksCarouselLocales } from '@/widgets/ranks-carousel/locales'
 import { headerLocales } from '@/widgets/header/locales'
 import { mobileTopBarLocales } from '@/widgets/mobile-top-bar/locales'
 import { feedLocales } from '@/widgets/feed/locales'
+import { uploadStatusLocales } from '@/widgets/upload-status/locales'
 import { profileHeaderLocales } from '@/widgets/profile-header/locales'
 import { profileAchievementsLocales } from '@/widgets/profile-achievements/locales'
 import { profilePublicationsLocales } from '@/widgets/profile-publications/locales'
@@ -91,6 +92,7 @@ export const namespaces = {
   header: headerLocales,
   mobileTopBar: mobileTopBarLocales,
   feed: feedLocales,
+  uploadStatus: uploadStatusLocales,
   homeSidebarLeft: homeSidebarLeftLocales,
   profileHeader: profileHeaderLocales,
   profileSidebar: profileSidebarLocales,

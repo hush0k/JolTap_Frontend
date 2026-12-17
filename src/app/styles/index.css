@@ -238,10 +238,21 @@
   --animate-shimmer: shimmer 1.5s infinite;
   --animate-toast-progress: toast-progress linear forwards;
   --animate-drawer-in: drawer-in 0.22s ease-out;
+  --animate-upload-run: upload-run 1.2s ease-in-out infinite;
+  --animate-check-pop: check-pop 0.35s ease-out;
 
   @keyframes drawer-in {
     from { transform: translateX(-100%); }
     to { transform: translateX(0); }
+  }
+
+  @keyframes upload-run {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(250%); }
+  }
+  @keyframes check-pop {
+    from { transform: scale(0.4); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
   }
 
   @keyframes shimmer {

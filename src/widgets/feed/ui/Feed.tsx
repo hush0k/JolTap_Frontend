@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { type ReactNode, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { usePostsFeed } from '@/entities/post'
 import { useRoutesFeed } from '@/entities/route'
@@ -10,7 +10,12 @@ import { FeedFilters } from './FeedFilters'
 import { FeedList } from './FeedList'
 import { FeedTabs } from './FeedTabs'
 
-export function Feed() {
+type FeedProps = {
+  // Shown right under the tabs, e.g. the background upload strip
+  notice?: ReactNode
+}
+
+export function Feed({ notice }: FeedProps) {
   const { t } = useTranslation('feed')
   const { tab, filters, setTab, setFilters } = useFeedParams()
   const query = usePostsFeed({ tab, filters, keepPreviousOnFilterChange: true })
@@ -51,6 +56,7 @@ export function Feed() {
   return (
     <section className="flex flex-col gap-3">
       <FeedTabs tab={tab} onTabChange={setTab} trailing={<FeedFilters filters={filters} onChange={setFilters} />} />
+      {notice}
       <div className="flex flex-col gap-4">
         <ActiveFiltersBar filters={filters} onReset={() => setFilters([])} />
         <FeedList

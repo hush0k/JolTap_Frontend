@@ -7,7 +7,7 @@ import { Alert } from "@/shared/ui/Alert";
 import { Button } from "@/shared/ui/Button";
 import { SaveStatus } from "@/shared/ui/SaveStatus";
 import { Textarea } from "@/shared/ui/Textarea";
-import { getPostDraft, newPostSession, PhotosFailedError } from "../api/createPost";
+import { getPostDraft, newPostSession } from "../api/createPost";
 import { usePostDraft } from "../api/usePostDraft";
 import { emptyPostForm, POST_MAX_IMAGES, POST_MAX_LENGTH, type PostFormData } from "../model/types";
 import { type PostFormErrors, validatePost } from "../model/validation";
@@ -45,7 +45,7 @@ function PostEditor({ onCreated, draft }: PostEditorProps) {
     const [errors, setErrors] = useState<PostFormErrors>({})
     // Survives retries of the same form so the post is not created twice
     const [session] = useState(() => newPostSession(draft?.id))
-    const { status, publish: mutation } = usePostDraft(data, session, Boolean(draft))
+    const { status, publish } = usePostDraft(data, session, Boolean(draft))
 
     const update = (change: Partial<PostFormData>) => {
         setData((prev) => ({ ...prev, ...change }))
@@ -57,7 +57,9 @@ function PostEditor({ onCreated, draft }: PostEditorProps) {
         const next = validatePost(data)
         setErrors(next)
         if (Object.keys(next).length > 0) return
-        mutation.mutate(data, { onSuccess: onCreated })
+        // Publishing goes on in the background: the caller moves the user on at once
+        publish(data)
+        onCreated()
     }
 
     const errorText = (key?: "required" | "empty") => (key ? t(`createPost.errors.${key}`) : undefined)
@@ -95,15 +97,9 @@ function PostEditor({ onCreated, draft }: PostEditorProps) {
             />
             <p className={"-mt-2 text-body-sm text-ink-muted"}>{t("createPost.draftHint")}</p>
 
-            {mutation.isError && (
-                mutation.error instanceof PhotosFailedError
-                    ? <Alert title={t("createPost.photosFailedTitle")} text={t("createPost.photosFailedText")} />
-                    : <Alert title={t("createPost.failedTitle")} text={t("createPost.failedText")} />
-            )}
-
             {/* On mobile the button sticks to the screen bottom so it stays visible without scrolling */}
             <div className={"sticky bottom-0 -mx-5 bg-surface px-5 pt-2 pb-4 md:static md:mx-0 md:px-0 md:pb-0"}>
-                <Button type={"submit"} fit={"full"} size={"lg"} loading={mutation.isPending}>
+                <Button type={"submit"} fit={"full"} size={"lg"}>
                     {t("createPost.submit")}
                 </Button>
             </div>

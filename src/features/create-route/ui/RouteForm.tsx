@@ -51,7 +51,7 @@ function RouteEditor({ onCreated, onExit, draft }: RouteEditorProps) {
     const [expenseErrors, setExpenseErrors] = useState<ExpenseErrors>({})
     // Survives retries of the same form so the route is not created twice
     const [session] = useState(() => newSession(draft?.id))
-    const { status, publish: mutation } = useRouteDraft(data, session, Boolean(draft))
+    const { status, publish } = useRouteDraft(data, session, Boolean(draft))
 
     const update = (change: Partial<RouteFormData>) => setData((prev) => ({ ...prev, ...change }))
     const goTo = (next: number) => {
@@ -75,7 +75,9 @@ function RouteEditor({ onCreated, onExit, draft }: RouteEditorProps) {
             if (Object.keys(errors).length === 0) goTo(2)
             return
         }
-        mutation.mutate(data, { onSuccess: onCreated })
+        // Publishing goes on in the background: the caller moves the user on at once
+        publish(data)
+        onCreated()
     }
 
     const last = step === STEPS.length - 1
@@ -110,16 +112,12 @@ function RouteEditor({ onCreated, onExit, draft }: RouteEditorProps) {
             />
             <p className={"-mt-3 text-body-sm text-ink-muted"}>{t("createRoute.draftHint")}</p>
 
-            {mutation.isError && (
-                <Alert title={t("createRoute.failedTitle")} text={t("createRoute.failedText")} />
-            )}
-
             {/* On mobile the buttons stick to the screen bottom so they stay visible without scrolling */}
             <div className={"sticky bottom-0 -mx-5 flex flex-col gap-2 bg-surface px-5 pt-2 pb-4 md:static md:mx-0 md:px-0 md:pb-0"}>
-                <Button type={"submit"} fit={"full"} size={"lg"} loading={mutation.isPending}>
+                <Button type={"submit"} fit={"full"} size={"lg"}>
                     {last ? t("createRoute.submit") : t("createRoute.next")}
                 </Button>
-                <Button fit={"full"} size={"lg"} variant={"text"} onClick={handleBack} disabled={mutation.isPending}>
+                <Button fit={"full"} size={"lg"} variant={"text"} onClick={handleBack}>
                     {t("createRoute.back")}
                 </Button>
             </div>

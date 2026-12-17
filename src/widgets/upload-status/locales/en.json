@@ -1,0 +1,16 @@
+{
+  "uploadStatus": {
+    "postUploading": "Uploading your post…",
+    "routeUploading": "Uploading your route…",
+    "postDone": "Post uploaded",
+    "routeDone": "Route uploaded",
+    "postDoneToast": "Your post was uploaded",
+    "routeDoneToast": "Your route was uploaded",
+    "open": "Open",
+    "postFailedDraft": "Something went wrong and the post was not uploaded. The text is saved in drafts.",
+    "routeFailedDraft": "Something went wrong and the route was not uploaded. It is saved in drafts.",
+    "postFailed": "Something went wrong and the post was not uploaded.",
+    "routeFailed": "Something went wrong and the route was not uploaded.",
+    "drafts": "Drafts"
+  }
+}
