@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react"
 
-export type UploadKind = "post" | "route"
+export type UploadKind = "post" | "route" | "trip"
 
 export type UploadTask = {
     id: string
@@ -40,19 +40,46 @@ function setTasks(next: UploadTask[]) {
 const patch = (id: string, change: Partial<UploadTask>) =>
     setTasks(tasks.map((task) => (task.id === id ? { ...task, ...change } : task)))
 
-export function startUpload({ kind, run, hasDraft }: StartOptions): string {
-    const id = crypto.randomUUID()
-    setTasks([...tasks, { id, kind, status: "uploading" }])
+// What a failed task needs to run again
+const options = new Map<string, StartOptions>()
+
+function execute(id: string) {
+    const { run, hasDraft } = options.get(id) as StartOptions
     run().then(
-        (resultId) => patch(id, { status: "done", resultId, finishedAt: Date.now() }),
+        (resultId) => {
+            options.delete(id)
+            patch(id, { status: "done", resultId, finishedAt: Date.now() })
+        },
         () => patch(id, { status: "failed", draftSaved: hasDraft?.() ?? false, finishedAt: Date.now() }),
     )
+}
+
+export function startUpload(start: StartOptions): string {
+    const id = crypto.randomUUID()
+    options.set(id, start)
+    setTasks([...tasks, { id, kind: start.kind, status: "uploading" }])
+    execute(id)
     return id
 }
 
-export const dismissUpload = (id: string) => setTasks(tasks.filter((task) => task.id !== id))
+// Runs a failed task again; what was already sent is not sent twice (the callers keep their own session)
+export function retryUpload(id: string) {
+    if (!options.has(id)) return
+    patch(id, { status: "uploading", draftSaved: undefined, finishedAt: undefined })
+    execute(id)
+}
 
-export const resetUploads = () => setTasks([])
+// A task that is uploading (e.g. just retried) stays
+export const dismissUpload = (id: string) => {
+    if (tasks.find((task) => task.id === id)?.status === "uploading") return
+    options.delete(id)
+    setTasks(tasks.filter((task) => task.id !== id))
+}
+
+export const resetUploads = () => {
+    options.clear()
+    setTasks([])
+}
 
 const subscribe = (listener: () => void) => {
     listeners.add(listener)

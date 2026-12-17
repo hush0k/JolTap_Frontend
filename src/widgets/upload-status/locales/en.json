@@ -11,6 +11,10 @@
     "routeFailedDraft": "Something went wrong and the route was not uploaded. It is saved in drafts.",
     "postFailed": "Something went wrong and the post was not uploaded.",
     "routeFailed": "Something went wrong and the route was not uploaded.",
-    "drafts": "Drafts"
+    "tripUploading": "Publishing your trip…",
+    "tripDone": "Trip published",
+    "tripDoneToast": "Your trip was published",
+    "tripFailed": "Something went wrong and the trip was not published.",
+    "retry": "Retry"
   }
 }

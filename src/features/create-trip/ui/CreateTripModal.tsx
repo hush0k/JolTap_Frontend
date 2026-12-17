@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { TRANSPORT_TYPES, TRIP_TAGS, type TransportType, type TripTag } from '@/entities/companion-trip'
 import { useCountries } from '@/entities/location'
 import { groupDigits } from '@/shared/lib'
-import { Alert } from '@/shared/ui/Alert'
 import { Button } from '@/shared/ui/Button'
 import { Chip } from '@/shared/ui/Chip'
 import { DatePicker } from '@/shared/ui/DatePicker'
@@ -39,12 +38,9 @@ export function CreateTripModal({ open, onClose }: CreateTripModalProps) {
     const result = buildTripInput(values)
     if ('invalid' in result) return setInvalid(result.invalid)
     setInvalid([])
-    create.mutate(result.input, {
-      onSuccess: () => {
-        setValues(empty)
-        onClose()
-      },
-    })
+    create(result.input)
+    setValues(empty)
+    onClose()
   }
 
   return (
@@ -119,9 +115,8 @@ export function CreateTripModal({ open, onClose }: CreateTripModalProps) {
           value={values.description}
           onChange={(e) => set({ description: e.target.value })}
         />
-        {create.isError && <Alert title={t('createTrip.failed')} />}
         <div className="flex gap-2">
-          <Button type="submit" loading={create.isPending} className="flex-1">
+          <Button type="submit" className="flex-1">
             {t('createTrip.publish')}
           </Button>
           <Button type="button" variant="outline" fit="fit" onClick={onClose}>

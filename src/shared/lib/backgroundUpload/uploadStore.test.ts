@@ -1,6 +1,6 @@
 import { act, renderHook, waitFor } from "@testing-library/react"
 import { afterEach, describe, expect, it } from "vitest"
-import { resetUploads, startUpload, useUploads } from "./uploadStore"
+import { resetUploads, retryUpload, startUpload, useUploads } from "./uploadStore"
 
 afterEach(() => act(() => resetUploads()))
 
@@ -16,5 +16,14 @@ describe("background upload queue", () => {
         const { result } = renderHook(() => useUploads())
         act(() => void startUpload({ kind: "route", run: () => Promise.reject(new Error("x")), hasDraft: () => true }))
         await waitFor(() => expect(result.current[0]).toMatchObject({ status: "failed", draftSaved: true }))
+    })
+
+    it("runs a failed upload again on retry", async () => {
+        const { result } = renderHook(() => useUploads())
+        let attempts = 0
+        act(() => void startUpload({ kind: "trip", run: async () => { if (++attempts === 1) throw new Error("x"); return "trip-1" } }))
+        await waitFor(() => expect(result.current[0].status).toBe("failed"))
+        act(() => retryUpload(result.current[0].id))
+        await waitFor(() => expect(result.current[0]).toMatchObject({ status: "done", resultId: "trip-1" }))
     })
 })
