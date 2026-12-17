@@ -27,13 +27,15 @@
     "dropTitle": "Drop your photo here",
     "dropActive": "Let go — we'll upload it",
     "dropText": "or click the circle to choose a file. JPG, PNG or HEIC, square works best.",
+    "processing": "Processing the photo…",
     "added": "Photo added",
     "upload": "Upload photo",
     "skip": "Skip",
     "chooseAnother": "Choose another photo",
     "errors": {
       "type": "That's not a photo — choose JPG, PNG or HEIC",
-      "size": "The photo is over 10 MB — choose a smaller one"
+      "size": "The photo is over 10 MB — choose a smaller one",
+      "convert": "Could not process the photo — try another one"
     }
   },
   "password": {

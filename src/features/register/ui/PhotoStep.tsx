@@ -1,5 +1,6 @@
 import { type ChangeEvent, type DragEvent, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { AVATAR_MAX_SIDE, prepareImage } from "@/shared/lib";
 import { Button } from "@/shared/ui/Button";
 import { FieldError } from "@/shared/ui/Field";
 import type { PhotoData } from "../model/types";
@@ -13,11 +14,11 @@ type PhotoStepProps = {
     onNext: () => void
 }
 
-// Formats the backend accepts: JPEG, PNG, HEIC, AVIF, WebP
+// The browser turns any of these into a light JPEG before upload (see prepareImage)
 const ACCEPT = "image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.heic,.heif,.avif,.webp"
 const MAX_SIZE = 10 * 1024 * 1024
 
-type PhotoError = "type" | "size"
+type PhotoError = "type" | "size" | "convert"
 
 function getPhotoError(file: File): PhotoError | null {
     const isImage = file.type.startsWith("image/") || /\.(heic|heif|avif|webp)$/i.test(file.name)
@@ -40,6 +41,7 @@ export function PhotoStep({ value, onChange, onNext }: PhotoStepProps) {
     const inputRef = useRef<HTMLInputElement>(null)
     const [error, setError] = useState<PhotoError | null>(null)
     const [isDragging, setIsDragging] = useState(false)
+    const [isProcessing, setIsProcessing] = useState(false)
 
     const openPicker = () => inputRef.current?.click()
 
@@ -48,10 +50,14 @@ export function PhotoStep({ value, onChange, onNext }: PhotoStepProps) {
         const nextError = getPhotoError(file)
         setError(nextError)
         if (nextError) return
+        setIsProcessing(true)
         try {
-            onChange({ file, preview: await readAsDataUrl(file) })
+            const ready = await prepareImage(file, AVATAR_MAX_SIDE)
+            onChange({ file: ready, preview: await readAsDataUrl(ready) })
         } catch {
-            setError("type")
+            setError("convert")
+        } finally {
+            setIsProcessing(false)
         }
     }
 
@@ -98,7 +104,8 @@ export function PhotoStep({ value, onChange, onNext }: PhotoStepProps) {
                     </p>
                     <p className={"hidden text-ink-muted lg:block"}>{t("photo.dropText")}</p>
                     <p className={"text-body-sm text-ink-muted lg:hidden"}>{t("photo.hint")}</p>
-                    {value && !error && <PhotoStatus text={t("photo.added")} />}
+                    {isProcessing && <PhotoStatus text={t("photo.processing")} />}
+                    {value && !error && !isProcessing && <PhotoStatus text={t("photo.added")} />}
                     <FieldError message={error ? t(`photo.errors.${error}`) : undefined} />
                 </div>
             </div>
@@ -106,7 +113,7 @@ export function PhotoStep({ value, onChange, onNext }: PhotoStepProps) {
             <div className={"flex flex-col gap-2"}>
                 {value ? (
                     <>
-                        <Button fit={"full"} size={"lg"} onClick={onNext}>{t("next")}</Button>
+                        <Button fit={"full"} size={"lg"} disabled={isProcessing} onClick={onNext}>{t("next")}</Button>
                         <Button fit={"full"} size={"lg"} variant={"text"} onClick={openPicker}>
                             {t("photo.chooseAnother")}
                         </Button>

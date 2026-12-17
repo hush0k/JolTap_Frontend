@@ -1,12 +1,14 @@
 {
   "media": {
     "add": "Add",
+    "processing": "Processing photos…",
     "remove": "Remove photo",
     "hint": "Up to {{max}} photos, 10 MB each",
     "errors": {
       "type": "Only images can be uploaded",
       "size": "File is larger than 10 MB",
-      "limit": "You can add at most {{max}} photos"
+      "limit": "You can add at most {{max}} photos",
+      "convert": "Could not process the photo"
     }
   }
 }

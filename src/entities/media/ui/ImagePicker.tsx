@@ -1,6 +1,7 @@
 import { type ChangeEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ImagePlus, X } from "lucide-react";
+import { prepareImage } from "@/shared/lib";
 import { FieldError } from "@/shared/ui/Field";
 import { type PickError, pickImages } from "../lib/validateImages";
 
@@ -24,14 +25,26 @@ function Preview({ file }: { file: File }) {
 export function ImagePicker({ label, max, value, onChange }: ImagePickerProps) {
     const { t } = useTranslation("media")
     const inputRef = useRef<HTMLInputElement>(null)
-    const [error, setError] = useState<PickError | null>(null)
+    const [error, setError] = useState<PickError | "convert" | null>(null)
+    const [isProcessing, setIsProcessing] = useState(false)
 
-    const handleInput = (e: ChangeEvent<HTMLInputElement>) => {
+    const handleInput = async (e: ChangeEvent<HTMLInputElement>) => {
         const { accepted, error: problem } = pickImages(Array.from(e.target.files ?? []), max - value.length)
-        setError(problem)
-        if (accepted.length > 0) onChange([...value, ...accepted])
         // Reset so picking the same file again still fires
         e.target.value = ""
+        setError(problem)
+        if (accepted.length === 0) return
+        setIsProcessing(true)
+        try {
+            // One by one: decoding several big photos at once can exhaust memory on phones
+            const ready: File[] = []
+            for (const file of accepted) ready.push(await prepareImage(file))
+            onChange([...value, ...ready])
+        } catch {
+            setError("convert")
+        } finally {
+            setIsProcessing(false)
+        }
     }
 
     return (
@@ -59,7 +72,12 @@ export function ImagePicker({ label, max, value, onChange }: ImagePickerProps) {
                         </button>
                     </li>
                 ))}
-                {value.length < max && (
+                {isProcessing && (
+                    <li className={"flex aspect-square items-center justify-center rounded-sm bg-surface-soft p-2 text-center text-caption text-ink-muted"}>
+                        {t("media.processing")}
+                    </li>
+                )}
+                {value.length < max && !isProcessing && (
                     <li>
                         <button
                             type={"button"}
