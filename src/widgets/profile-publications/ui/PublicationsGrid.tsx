@@ -10,7 +10,7 @@ function Tile({ item, big }: { item: Publication; big: boolean }) {
   const { t } = useTranslation('profilePublications')
   const isRoute = item.type === 'route'
   const photo = isRoute ? item.route.photos[0] : item.post.images[0]
-  const src = photo ? (photo.thumbUrl ?? photo.url) : null
+  const src = photo?.url ?? null
   const multi = !isRoute && item.post.images.length > 1
   const label = isRoute ? item.route.title : (item.post.text ?? t('profilePublications.post'))
 
