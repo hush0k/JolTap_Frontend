@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Bookmark, Heart, MessageCircle, Share, Users } from 'lucide-react'
+import { Bookmark, MessageCircle, Share, Users } from 'lucide-react'
 import { Button } from '@/shared/ui/Button'
 import { IconButton } from '@/shared/ui/IconButton'
 import type { RouteSummaryDto } from '../model/types'
@@ -20,10 +20,8 @@ type RouteActionsProps = {
 export function RouteActions({ route, onViewComments, onCommentClick }: RouteActionsProps) {
   const { t } = useTranslation('route')
   const [followed, setFollowed] = useState(route.followedByMe)
-  const [liked, setLiked] = useState(route.likedByMe)
   const [saved, setSaved] = useState(route.savedByMe)
   const followers = route.followersCount + (followed && !route.followedByMe ? 1 : 0) - (!followed && route.followedByMe ? 1 : 0)
-  const likes = route.likesCount + (liked ? 1 : 0) - (route.likedByMe ? 1 : 0)
   const saves = route.savesCount + (saved ? 1 : 0) - (route.savedByMe ? 1 : 0)
 
   return (
@@ -47,15 +45,6 @@ export function RouteActions({ route, onViewComments, onCommentClick }: RouteAct
         </span>
       </p>
       <div className="-mx-2 flex items-center gap-0.5">
-        <button
-          type="button"
-          aria-pressed={liked}
-          aria-label={liked ? t('route.unlike') : t('route.like')}
-          onClick={() => setLiked((v) => !v)}
-          className={`${pill} ${liked ? 'text-like' : 'text-ink-muted'}`}
-        >
-          <Heart aria-hidden className={`size-5 ${liked ? 'fill-current' : ''}`} />
-        </button>
         <IconButton icon={MessageCircle} aria-label={t('route.comment')} onClick={onCommentClick} className="rounded-pill text-ink-muted" />
         <IconButton icon={Share} aria-label={t('route.share')} className="rounded-pill text-ink-muted" />
         <span className="flex-1" />
@@ -71,8 +60,6 @@ export function RouteActions({ route, onViewComments, onCommentClick }: RouteAct
         </button>
       </div>
       <p className="text-badge font-normal text-ink-muted">
-        {t('route.likesTitle')} <b className="font-mono font-semibold text-ink">{likes}</b>
-        {' · '}
         {t('route.commentsTitle')} <b className="font-mono font-semibold text-ink">{route.commentsCount}</b>
       </p>
       {route.commentsCount > 0 && onViewComments && (

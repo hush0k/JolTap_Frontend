@@ -92,8 +92,6 @@ describe('RouteCard', () => {
     await user.click(screen.getByRole('button', { name: 'Follow route' }))
     expect(screen.getByText((_, el) => el?.tagName === 'P' && el.textContent?.includes(`Followed: ${route.followersCount + 1}`) === true)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Following' })).toHaveAttribute('aria-pressed', 'true')
-    await user.click(screen.getByRole('button', { name: 'Like' }))
-    expect(screen.getByText((_, el) => el?.tagName === 'P' && el.textContent?.includes(`Likes ${route.likesCount + 1}`) === true)).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Save' }))
     expect(screen.getByText((_, el) => el?.tagName === 'P' && el.textContent?.includes(`Saved: ${route.savesCount + 1}`) === true)).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Share' }))
