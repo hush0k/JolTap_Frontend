@@ -14,10 +14,11 @@ type CellProps = {
   total: number
   className?: string
   overlay?: number
+  onLoadSize?: (width: number, height: number) => void
   onOpen: (index: number) => void
 }
 
-function MosaicCell({ image, index, total, className = '', overlay, onOpen }: CellProps) {
+function MosaicCell({ image, index, total, className = '', overlay, onLoadSize, onOpen }: CellProps) {
   const { t } = useTranslation('post')
   const [failed, setFailed] = useState(false)
   return (
@@ -43,6 +44,7 @@ function MosaicCell({ image, index, total, className = '', overlay, onOpen }: Ce
           src={image.url}
           alt={image.alt ?? t('post.photoAlt', { index: index + 1, total })}
           loading="lazy"
+          onLoad={(e) => onLoadSize?.(e.currentTarget.naturalWidth, e.currentTarget.naturalHeight)}
           onError={() => setFailed(true)}
           className="size-full object-cover"
         />
@@ -58,17 +60,32 @@ function MosaicCell({ image, index, total, className = '', overlay, onOpen }: Ce
 
 export function PostMosaic({ images }: PostMosaicProps) {
   const [openAt, setOpenAt] = useState<number | null>(null)
+  const [size, setSize] = useState<{ w: number; h: number } | null>(null)
   const total = images.length
   if (total === 0) return null
 
   const open = (index: number) => setOpenAt(index)
   const extra = total > 3 ? total - 3 : 0
 
+  // Single photo: landscape keeps its own ratio, portrait is shown as 4:3
+  const w = size?.w ?? images[0].width
+  const h = size?.h ?? images[0].height
+  const singleRatio = w && h && w >= h ? w / h : 4 / 3
+
   return (
     <>
-      <div className="h-[380px] overflow-hidden">
+      <div
+        className={total === 1 ? 'max-h-[520px] overflow-hidden' : 'h-[380px] overflow-hidden'}
+        style={total === 1 ? { aspectRatio: singleRatio } : undefined}
+      >
         {total === 1 ? (
-          <MosaicCell image={images[0]} index={0} total={total} onOpen={open} />
+          <MosaicCell
+            image={images[0]}
+            index={0}
+            total={total}
+            onLoadSize={(width, height) => setSize({ w: width, h: height })}
+            onOpen={open}
+          />
         ) : (
           <div className="grid size-full grid-cols-[2fr_1fr] grid-rows-2 gap-1">
             <MosaicCell image={images[0]} index={0} total={total} className="row-span-2" onOpen={open} />
