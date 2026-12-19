@@ -171,7 +171,7 @@ export function CompanionsBoard() {
             ) : trips.length === 0 ? (
               <EmptyState icon={Users} title={t('companionsBoard.emptyTitle')} text={t('companionsBoard.emptyText')} />
             ) : (
-              <ul className="flex flex-col gap-3">
+              <ul className="-mx-4 flex flex-col gap-3 lg:mx-0">
                 {trips.map((trip) => (
                   <li key={trip.id}>
                     <TripCard trip={trip} onOpen={() => setOpened(trip)} actions={actionsFor(trip)} />

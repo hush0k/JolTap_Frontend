@@ -25,7 +25,7 @@ export function TripCard({ trip, actions, onOpen }: TripCardProps) {
   )
 
   return (
-    <article className="flex flex-col gap-3 rounded-md bg-card p-4 shadow-card md:p-5">
+    <article className="flex flex-col gap-3 rounded-none bg-card p-4 md:p-5 lg:rounded-md lg:shadow-card">
       <header className="flex items-center gap-2.5">
         <Avatar src={trip.author.avatarUrl ?? undefined} alt={trip.author.name} size={40} />
         <span className="flex min-w-0 flex-col">

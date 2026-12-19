@@ -11,9 +11,9 @@ export function MyRequestsList({ page }: { page: number }) {
   const items = requests.data?.content ?? []
   if (items.length === 0) return <EmptyState title={t('companionsBoard.noRequests')} />
   return (
-    <ul className="flex flex-col gap-3">
+    <ul className="-mx-4 flex flex-col gap-3 lg:mx-0">
       {items.map((request) => (
-        <li key={request.id} className="flex flex-col gap-2 rounded-md bg-card p-4 shadow-card">
+        <li key={request.id} className="flex flex-col gap-2 rounded-none bg-card p-4 lg:rounded-md lg:shadow-card">
           <div className="flex items-center justify-between gap-2">
             <h3 className="min-w-0 truncate text-section-title font-semibold text-ink">{request.destination}</h3>
             <RequestStatusTag status={request.status} />

@@ -17,14 +17,14 @@ export function TypeChoice({ onChoose }: TypeChoiceProps) {
   const { t } = useTranslation('createPage')
 
   return (
-    <div className="flex flex-col gap-3 md:gap-4">
+    <div className="-mx-5 flex flex-col gap-3 md:mx-0 md:gap-4">
     <ul className="grid gap-3 md:grid-cols-2 md:gap-4">
       {options.map(({ type, Icon }) => (
         <li key={type}>
           <button
             type="button"
             onClick={() => onChoose(type)}
-            className="flex h-full w-full items-center gap-4 rounded-md border border-hairline bg-card p-5 text-left shadow-card transition-transform hover:bg-gray-50 active:scale-[.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring motion-reduce:transition-none md:flex-col md:items-start md:gap-5 md:p-6"
+            className="flex h-full w-full items-center gap-4 rounded-none border-y border-hairline bg-card p-5 text-left md:rounded-md md:border md:shadow-card transition-transform hover:bg-gray-50 active:scale-[.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring motion-reduce:transition-none md:flex-col md:items-start md:gap-5 md:p-6"
           >
             <span className="flex size-14 shrink-0 items-center justify-center rounded-md bg-active-bg text-active-ink">
               <Icon aria-hidden size={28} strokeWidth={1.8} />
@@ -41,7 +41,7 @@ export function TypeChoice({ onChoose }: TypeChoiceProps) {
     <button
       type="button"
       onClick={() => onChoose('drafts')}
-      className="flex w-full items-center gap-4 rounded-md border border-hairline bg-card p-5 text-left shadow-card transition-transform hover:bg-gray-50 active:scale-[.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring motion-reduce:transition-none"
+      className="flex w-full items-center gap-4 rounded-none border-y border-hairline bg-card p-5 text-left md:rounded-md md:border md:shadow-card transition-transform hover:bg-gray-50 active:scale-[.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring motion-reduce:transition-none"
     >
       <span className="flex size-14 shrink-0 items-center justify-center rounded-md bg-active-bg text-active-ink">
         <FileClock aria-hidden size={28} strokeWidth={1.8} />
