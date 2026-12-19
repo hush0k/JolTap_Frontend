@@ -1,4 +1,4 @@
-import { FileText, Plus, Route, UserSearch } from 'lucide-react'
+import { FileClock, FileText, Plus, Route, UserSearch } from 'lucide-react'
 import { type KeyboardEvent, useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
@@ -6,6 +6,7 @@ import { Link } from 'react-router'
 const items = [
   { to: '/routes/new', labelKey: 'tabBar.createRoute', Icon: Route },
   { to: '/posts/new', labelKey: 'tabBar.createPost', Icon: FileText },
+  { to: '/create?type=drafts', labelKey: 'tabBar.drafts', Icon: FileClock },
   { to: '/friends', labelKey: 'tabBar.findCompanions', Icon: UserSearch },
 ] as const
 

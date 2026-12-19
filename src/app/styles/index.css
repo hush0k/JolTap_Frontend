@@ -315,6 +315,8 @@
   /* Global UI scale: matches the mockup at 90% browser zoom (text tokens are px, spacing is rem) */
   html {
     zoom: 0.9;
+    /* No pinch or double-tap zoom on touch screens (iOS ignores user-scalable=no) */
+    touch-action: pan-x pan-y;
   }
 
   body {

@@ -10,6 +10,7 @@
     "friendsWithBadge": "Попутчики, новых: {{count}}",
     "profile": "Профиль",
     "createRoute": "Маршрут",
+    "drafts": "Черновики",
     "createPost": "Пост",
     "findCompanions": "Найти попутчиков"
   }
