@@ -34,11 +34,11 @@ export function DraftsList({ onOpen }: DraftsListProps) {
 
   return (
     <>
-      <ul className="flex flex-col gap-3">
+      <ul className="-mx-5 flex flex-col gap-3 md:mx-0">
         {drafts.map((draft) => {
           const Icon = draft.kind === 'post' ? FileText : Route
           return (
-            <li key={`${draft.kind}:${draft.id}`} className="flex items-center gap-2 rounded-md border border-hairline bg-card shadow-card">
+            <li key={`${draft.kind}:${draft.id}`} className="flex items-center gap-2 rounded-none border-y border-hairline bg-card md:rounded-md md:border md:shadow-card">
               <button
                 type="button"
                 onClick={() => onOpen(draft.kind, draft.id)}

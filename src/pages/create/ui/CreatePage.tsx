@@ -59,7 +59,7 @@ export function CreatePage() {
       {type === null && <TypeChoice onChoose={choose} />}
       {type === 'drafts' && <DraftsList onOpen={openDraft} />}
       {(type === 'post' || type === 'route') && (
-        <div className="rounded-md border border-hairline bg-surface p-5 md:p-6">
+        <div className="-mx-5 rounded-none border-y border-hairline bg-surface p-5 md:mx-0 md:rounded-md md:border md:p-6">
           {type === 'post' && <PostForm key={draftId} draftId={draftId} onCreated={toFeed} />}
           {type === 'route' && (
             <RouteForm key={draftId} draftId={draftId} onCreated={toFeed} onExit={() => choose(null)} />
