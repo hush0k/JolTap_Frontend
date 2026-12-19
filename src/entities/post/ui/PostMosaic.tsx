@@ -67,15 +67,20 @@ export function PostMosaic({ images }: PostMosaicProps) {
   const open = (index: number) => setOpenAt(index)
   const extra = total > 3 ? total - 3 : 0
 
-  // Single photo: landscape keeps its own ratio, portrait is shown as 4:3
+  // Single photo: landscape keeps its own ratio, portrait is shown 3:4 and centered
   const w = size?.w ?? images[0].width
   const h = size?.h ?? images[0].height
-  const singleRatio = w && h && w >= h ? w / h : 4 / 3
+  const isPortrait = !!w && !!h && w < h
+  const singleRatio = w && h && !isPortrait ? w / h : 3 / 4
 
   return (
     <>
       <div
-        className={total === 1 ? 'max-h-[520px] overflow-hidden' : 'h-[380px] overflow-hidden'}
+        className={
+          total === 1
+            ? `mx-auto overflow-hidden ${isPortrait || !w ? 'w-full max-w-[390px]' : 'max-h-[520px]'}`
+            : 'h-[380px] overflow-hidden'
+        }
         style={total === 1 ? { aspectRatio: singleRatio } : undefined}
       >
         {total === 1 ? (
