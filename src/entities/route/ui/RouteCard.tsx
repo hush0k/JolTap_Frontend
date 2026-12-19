@@ -39,12 +39,15 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, rende
   const [commentsOpen, setCommentsOpen] = useState(false)
   const [rating, setRating] = useState<number | null>(route.myRating)
   const [zoom, setZoom] = useState(1)
+  const [portraitSingle, setPortraitSingle] = useState(false)
   const [photoIndex, setPhotoIndex] = useState<number | null>(null)
   const headingId = useId()
   const moreId = useId()
 
   const { budget } = useRouteBudget(route, open)
   const hasMore = route.budget !== null || route.budgetDeferred === true || route.stops.length > 0 || route.commentsCount > 0 || renderComments !== undefined
+  // One portrait photo sits next to the map (70/30); everything else stacks
+  const sideBySide = portraitSingle && route.photos.length === 1
   const toggle = () => setOpen((v) => !v)
 
   const points = route.stops.map((s) => ({ id: s.id, label: s.name, lat: s.lat, lng: s.lng, kind: s.type }))
@@ -61,17 +64,23 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, rende
     >
       <RouteHeader route={route} onAuthorClick={onAuthorClick} />
       <RouteMetrics route={route} headingId={headingId} />
-      {mapSlot ?? (
-        <MapPreview
-          points={points}
-          segments={segments}
-          zoom={open ? zoom : 1}
-          onZoomChange={open ? setZoom : undefined}
-          ariaLabel={t('route.mapLabel', { title: route.title })}
-          onOpen={() => {}}
-        />
-      )}
-      <RouteGallery photos={route.photos} onOpen={setPhotoIndex} />
+      <div className={sideBySide ? 'flex items-stretch gap-3' : 'contents'}>
+        <div className={sideBySide ? 'w-[70%] min-w-0' : 'contents'}>
+          {mapSlot ?? (
+            <MapPreview
+              points={points}
+              segments={segments}
+              zoom={open ? zoom : 1}
+              onZoomChange={open ? setZoom : undefined}
+              ariaLabel={t('route.mapLabel', { title: route.title })}
+              onOpen={() => {}}
+            />
+          )}
+        </div>
+        <div className={sideBySide ? 'flex w-[30%] min-w-0' : 'contents'}>
+          <RouteGallery photos={route.photos} onOpen={setPhotoIndex} side={sideBySide} onPortraitChange={setPortraitSingle} />
+        </div>
+      </div>
       {route.story && <RouteStory story={route.story} />}
       {route.budget || route.budgetDeferred ? (
         <RouteBudget budget={budget} open={open} onToggle={toggle} controlsId={moreId} />
