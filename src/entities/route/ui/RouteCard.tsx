@@ -29,10 +29,11 @@ export type RouteCardProps = {
   // Rating control supplied by a feature; without it the rating lives in local state
   renderRating?: (myRating: number | null) => ReactNode
   renderComments?: (comments: { open: boolean; onClose: () => void }) => ReactNode
+  onAuthorClick?: () => void
   className?: string
 }
 
-export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, renderComments, renderRating, className = '' }: RouteCardProps) {
+export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, renderComments, renderRating, onAuthorClick, className = '' }: RouteCardProps) {
   const { t, i18n } = useTranslation('route')
   const [open, setOpen] = useState(defaultOpen)
   const [commentsOpen, setCommentsOpen] = useState(false)
@@ -58,7 +59,7 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, rende
       aria-labelledby={headingId}
       className={`flex flex-col gap-3 rounded-lg bg-card px-4 pb-4 pt-4 ${className}`}
     >
-      <RouteHeader route={route} />
+      <RouteHeader route={route} onAuthorClick={onAuthorClick} />
       <RouteMetrics route={route} headingId={headingId} />
       {mapSlot ?? (
         <MapPreview

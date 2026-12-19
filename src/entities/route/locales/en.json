@@ -1,6 +1,7 @@
 {
   "route": {
     "guide": "Guide",
+    "authorProfile": "{{name}} profile",
     "more": "More: route actions",
     "ratingCount_one": "{{count}} rating",
     "ratingCount_other": "{{count}} ratings",

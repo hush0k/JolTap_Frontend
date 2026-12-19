@@ -1,6 +1,7 @@
 {
   "route": {
     "guide": "Гид",
+    "authorProfile": "Профиль {{name}}",
     "more": "Ещё: действия с маршрутом",
     "ratingCount_one": "{{count}} оценка",
     "ratingCount_few": "{{count}} оценки",

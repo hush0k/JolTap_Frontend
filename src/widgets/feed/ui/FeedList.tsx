@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router'
 import { Compass } from 'lucide-react'
 import { PostCard, PostCardSkeleton } from '@/entities/post'
 import { RouteCard } from '@/entities/route'
@@ -35,6 +36,8 @@ export function FeedList({
   onLoadMore,
 }: FeedListProps) {
   const { t } = useTranslation('feed')
+  const navigate = useNavigate()
+  const openAuthor = (id: string) => () => void navigate(`/users/${encodeURIComponent(id)}`)
   const sentinel = useInfiniteSentinel<HTMLDivElement>({
     // After a failed load auto-loading stops; the Load more button stays as a manual retry
     enabled: hasNextPage && !isFetchingNextPage && !isError,
@@ -80,6 +83,7 @@ export function FeedList({
               <RouteCard
                 key={item.key}
                 route={route}
+                onAuthorClick={openAuthor(route.author.id)}
                 renderRating={(value) => <RateRoute routeId={route.id} value={value} />}
                 renderComments={(c) => <Comments target={{ kind: 'route', id: route.id }} ownerId={route.author.id} {...c} />}
               />
@@ -90,6 +94,7 @@ export function FeedList({
             <PostCard
               key={item.key}
               post={post}
+              onAuthorClick={openAuthor(post.author.id)}
               likeSlot={<LikeButton postId={post.id} liked={post.likedByMe} likesCount={post.likesCount} />}
               saveSlot={<SaveButton postId={post.id} saved={post.savedByMe} />}
               moreSlot={<PostMenu postId={post.id} authorId={post.author.id} text={post.text} />}

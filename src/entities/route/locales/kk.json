@@ -1,6 +1,7 @@
 {
   "route": {
     "guide": "Гид",
+    "authorProfile": "{{name}} профилі",
     "more": "Тағы: маршрут әрекеттері",
     "ratingCount_one": "{{count}} баға",
     "ratingCount_other": "{{count}} баға",

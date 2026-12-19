@@ -9,16 +9,17 @@ import type { RouteSummaryDto } from '../model/types'
 
 type RouteHeaderProps = {
   route: RouteSummaryDto
+  onAuthorClick?: () => void
   onMoreClick?: () => void
 }
 
-export function RouteHeader({ route, onMoreClick }: RouteHeaderProps) {
+export function RouteHeader({ route, onAuthorClick, onMoreClick }: RouteHeaderProps) {
   const { t, i18n } = useTranslation('route')
   const { author, rating } = route
   const name = author.displayName || author.username
 
-  return (
-    <header className="flex items-center gap-2.5">
+  const identity = (
+    <>
       <Avatar src={author.avatarUrl ?? undefined} alt={name} size={40} />
       <div className="flex min-w-0 flex-1 flex-col items-start gap-[3px]">
         <div className="flex max-w-full items-center gap-2">
@@ -36,6 +37,24 @@ export function RouteHeader({ route, onMoreClick }: RouteHeaderProps) {
           )}
         </div>
       </div>
+    </>
+  )
+  const identityClass = 'flex min-w-0 flex-1 items-center gap-2.5 text-left'
+
+  return (
+    <header className="flex items-center gap-2.5">
+      {onAuthorClick ? (
+        <button
+          type="button"
+          onClick={onAuthorClick}
+          aria-label={t('route.authorProfile', { name })}
+          className={`${identityClass} rounded-md`}
+        >
+          {identity}
+        </button>
+      ) : (
+        <div className={identityClass}>{identity}</div>
+      )}
       <IconButton
         icon={MoreHorizontal}
         aria-label={t('route.more')}
