@@ -1,14 +1,18 @@
+import { useEffect } from 'react'
 import { useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { BellOff } from 'lucide-react'
 import {
-  NotificationItem, groupByDay, useMarkRead, useNotifications,
+  NotificationItem, groupByDay, useMarkRead, useMarkViewed, useNotifications,
   type NotificationDto, type NotificationGroup,
 } from '@/entities/notification'
 import { Button } from '@/shared/ui/Button'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { Skeleton } from '@/shared/ui/Skeleton'
 import { NotificationActions } from './NotificationActions'
+
+// Notifications on screen are marked as read after the user has had a moment to see them
+const SEEN_DELAY_MS = 2000
 
 export type NotificationsListProps = {
   unreadOnly?: boolean
@@ -32,6 +36,15 @@ export function NotificationsList({ unreadOnly = false, size = 20, groups, secti
   const navigate = useNavigate()
   const query = useNotifications(unreadOnly, size, groups)
   const markRead = useMarkRead()
+  const markViewed = useMarkViewed()
+
+  const unreadIds = query.data?.content.filter((item) => !item.read).map((item) => item.id).join(',') ?? ''
+  useEffect(() => {
+    if (!unreadIds) return
+    const timer = setTimeout(() => markViewed.mutate(unreadIds.split(',')), SEEN_DELAY_MS)
+    return () => clearTimeout(timer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- mutate is stable enough; only the set of unread ids matters
+  }, [unreadIds])
 
   if (query.isPending) return <Skeleton className="h-40 rounded-md" />
   if (query.isError) {

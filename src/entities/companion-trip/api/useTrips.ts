@@ -1,4 +1,5 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { tokenStorage } from '@/shared/api'
 import { getMyRequests, getTripRequests, getUnseenRequests } from './getRequests'
 import { getFacets, getMyTrips, getPopularDestinations, getTrip, getTrips } from './getTrips'
 import type { TripFilters, TripSort } from '../model/types'
@@ -54,5 +55,5 @@ export function useTripRequests(tripId: string | undefined) {
 
 // Refreshed every minute: the stream endpoint is not used yet
 export function useUnseenRequests() {
-  return useQuery({ queryKey: tripKeys.unseen(), queryFn: getUnseenRequests, refetchInterval: 60_000 })
+  return useQuery({ queryKey: tripKeys.unseen(), queryFn: getUnseenRequests, refetchInterval: 60_000, enabled: tokenStorage.hasSession() })
 }

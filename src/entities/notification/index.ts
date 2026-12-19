@@ -1,6 +1,6 @@
 export { NotificationItem } from './ui/NotificationItem'
 export type { NotificationItemProps } from './ui/NotificationItem'
-export { useNotifications, useNotificationCounts, useUnreadCount, useMarkRead, useMarkAllRead, notificationKeys } from './api/useNotifications'
+export { useNotifications, useNotificationCounts, useUnreadCount, useMarkRead, useMarkViewed, useMarkAllRead, notificationKeys } from './api/useNotifications'
 export { groupByDay } from './lib/groupByDay'
 export type { DayBucket } from './lib/groupByDay'
 export { NOTIFICATION_GROUPS } from './model/types'

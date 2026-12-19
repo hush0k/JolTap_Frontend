@@ -15,8 +15,9 @@ export const apiClient = axios.create({
 const PUBLIC_PATHS = ["/auth/login", "/auth/register", "/auth/refresh"]
 const isPublic = (url = "") => PUBLIC_PATHS.some((path) => url.endsWith(path))
 
-apiClient.interceptors.request.use((config) => {
-    const token = tokenStorage.getAccess()
+apiClient.interceptors.request.use(async (config) => {
+    // After a reload the access token is empty: refresh it first instead of sending a request that is sure to get 401
+    const token = isPublic(config.url) ? null : await ensureAccessToken()
     if (token && !isPublic(config.url)) {
         config.headers.Authorization = `Bearer ${token}`
     }

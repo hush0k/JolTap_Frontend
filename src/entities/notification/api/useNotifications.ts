@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query'
-import type { PageResponse } from '@/shared/api'
+import { tokenStorage, type PageResponse } from '@/shared/api'
 import type { NotificationDto, NotificationGroup } from '../model/types'
 import { getCounts, getNotifications, getUnreadCount, markAllRead, markRead } from './notificationsApi'
 
@@ -18,11 +18,12 @@ export function useNotifications(unreadOnly = false, size = 20, groups: readonly
     queryKey: notificationKeys.list(unreadOnly, size, groups),
     queryFn: () => getNotifications({ unreadOnly, size, groups }),
     refetchInterval: POLL_MS,
+    enabled: tokenStorage.hasSession(),
   })
 }
 
 export function useUnreadCount() {
-  return useQuery({ queryKey: notificationKeys.unread(), queryFn: getUnreadCount, refetchInterval: POLL_MS })
+  return useQuery({ queryKey: notificationKeys.unread(), queryFn: getUnreadCount, refetchInterval: POLL_MS, enabled: tokenStorage.hasSession() })
 }
 
 type NotificationSnapshot = ReturnType<QueryClient['getQueriesData']>
@@ -65,6 +66,20 @@ export function useMarkRead() {
   })
 }
 
+// Marks the notifications the user has just looked at as read: one cache update and one refetch for the whole batch
+export function useMarkViewed() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (ids: readonly string[]) => Promise.all(ids.map(markRead)).then(() => undefined),
+    onMutate: async (ids: readonly string[]) => {
+      await queryClient.cancelQueries({ queryKey: notificationKeys.all })
+      return { snapshot: markReadInCache(queryClient, new Set(ids)) }
+    },
+    onError: (_error, _ids, context) => restore(queryClient, context?.snapshot),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: notificationKeys.all }),
+  })
+}
+
 export function useMarkAllRead() {
   const queryClient = useQueryClient()
   return useMutation({
@@ -79,5 +94,5 @@ export function useMarkAllRead() {
 }
 
 export function useNotificationCounts() {
-  return useQuery({ queryKey: notificationKeys.counts(), queryFn: getCounts, refetchInterval: POLL_MS })
+  return useQuery({ queryKey: notificationKeys.counts(), queryFn: getCounts, refetchInterval: POLL_MS, enabled: tokenStorage.hasSession() })
 }
