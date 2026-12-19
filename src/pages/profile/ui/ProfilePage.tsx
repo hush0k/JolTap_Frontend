@@ -27,7 +27,7 @@ export function ProfilePage() {
   const base = id ? `/users/${encodeURIComponent(id)}` : '/profile'
   return (
     <main
-      className={`mx-auto grid w-full max-w-app grid-cols-1 gap-3 px-3 py-3 lg:gap-6 lg:px-6 lg:py-6 ${
+      className={`mx-auto grid w-full max-w-app grid-cols-1 gap-3 px-0 py-3 lg:gap-6 lg:px-6 lg:py-6 ${
         id ? '' : 'lg:grid-cols-[280px_minmax(0,1fr)]'
       }`}
     >
@@ -42,7 +42,7 @@ export function ProfilePage() {
         ) : (
           <>
             <ProfileHeader userId={id} />
-            <div className="rounded-lg bg-card px-2">
+            <div className="rounded-none bg-card lg:rounded-lg px-2">
               <Tabs
                 aria-label={t('profilePage.tabsLabel')}
                 items={TABS.map((value) => ({ value, label: t(`profilePage.tabs.${value}`) }))}

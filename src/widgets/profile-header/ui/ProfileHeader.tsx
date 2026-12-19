@@ -138,7 +138,7 @@ export function ProfileHeader({ userId }: { userId?: string }) {
 
   if (isPending || !user) {
     return (
-      <SkeletonGroup className="flex gap-6 rounded-lg bg-card p-6">
+      <SkeletonGroup className="flex gap-6 rounded-none bg-card lg:rounded-lg p-6">
         <Skeleton variant="circle" className="size-24 lg:size-38" />
         <div className="flex flex-col gap-3">
           <Skeleton className="h-8 w-56" />
@@ -170,7 +170,7 @@ export function ProfileHeader({ userId }: { userId?: string }) {
     )}
     {/* Mobile: avatar and stats in one row, info and buttons below (the wrappers are `contents` so they join the grid); from lg two columns */}
     <section
-      className="grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-4 rounded-lg bg-card p-4 lg:flex lg:flex-row lg:items-stretch lg:gap-6 lg:p-6"
+      className="grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-4 rounded-none bg-card lg:rounded-lg p-4 lg:flex lg:flex-row lg:items-stretch lg:gap-6 lg:p-6"
       aria-label={t('profileHeader.label')}
     >
       <div className="contents lg:flex lg:min-w-0 lg:flex-1 lg:gap-6">

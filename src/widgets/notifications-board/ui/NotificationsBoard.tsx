@@ -40,9 +40,9 @@ export function NotificationsBoard() {
   )
 
   return (
-    <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-6 px-4 py-3 lg:grid-cols-[minmax(0,1fr)_240px] lg:py-6">
+    <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-6 px-0 py-3 lg:grid-cols-[minmax(0,1fr)_240px] lg:py-6">
       <section className="flex min-w-0 flex-col gap-3">
-        <header className="flex items-start justify-between gap-3">
+        <header className="flex items-start justify-between gap-3 px-4 lg:px-0">
           <div className="flex min-w-0 items-center gap-2">
             <button type="button" aria-label={t('notificationsBoard.back')} onClick={() => void navigate(-1)} className="-ml-2 inline-flex size-11 items-center justify-center rounded-full active:bg-surface-soft lg:hidden">
               <ChevronLeft aria-hidden size={24} />
@@ -55,7 +55,7 @@ export function NotificationsBoard() {
           {readAll}
         </header>
 
-        <div className="rounded-md bg-card p-2 shadow-card lg:p-3">
+        <div className="rounded-none bg-card p-2 lg:rounded-md lg:p-3 lg:shadow-card">
           <Tabs
             aria-label={t('notificationsBoard.title')}
             value={tab}

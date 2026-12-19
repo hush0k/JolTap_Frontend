@@ -56,19 +56,19 @@ function OwnAchievements() {
 
   if (isPending) {
     return (
-      <SkeletonGroup className="flex flex-col gap-4 rounded-lg bg-card p-6">
+      <SkeletonGroup className="flex flex-col gap-4 rounded-none bg-card lg:rounded-lg p-6">
         <Skeleton className="h-5 w-48" />
         <Skeleton className="h-24 w-full" />
         <Skeleton className="h-24 w-full" />
       </SkeletonGroup>
     )
   }
-  if (isError) return <p className="rounded-lg bg-card p-6 text-body-sm text-ink-muted">{t('profileAchievements.error')}</p>
+  if (isError) return <p className="rounded-none bg-card lg:rounded-lg p-6 text-body-sm text-ink-muted">{t('profileAchievements.error')}</p>
 
   const items = buildTimeline(achievements, events ?? [])
   if (items.length === 0) {
     return (
-      <div className="rounded-lg bg-card p-6">
+      <div className="rounded-none bg-card lg:rounded-lg p-6">
         <EmptyState title={t('profileAchievements.emptyTitle')} text={t('profileAchievements.emptyText')} />
       </div>
     )
@@ -76,7 +76,7 @@ function OwnAchievements() {
 
   const format = new Intl.DateTimeFormat(i18n.language, { month: 'long', year: 'numeric' })
   return (
-    <section aria-label={t('profileAchievements.label')} className="rounded-lg bg-card p-5 lg:p-6">
+    <section aria-label={t('profileAchievements.label')} className="rounded-none bg-card lg:rounded-lg p-5 lg:p-6">
       <ol className="relative flex flex-col gap-6 before:absolute before:bottom-0 before:left-3 before:top-3 before:w-0.5 before:bg-border-strong before:content-['']">
         {items.map((item) => {
           const month = format.format(new Date(item.date))
@@ -92,7 +92,7 @@ export function ProfileAchievements({ userId }: { userId?: string }) {
   const { t } = useTranslation('profileAchievements')
   if (!userId) return <OwnAchievements />
   return (
-    <div className="rounded-lg bg-card p-6">
+    <div className="rounded-none bg-card lg:rounded-lg p-6">
       <EmptyState title={t('profileAchievements.emptyTitle')} text={t('profileAchievements.emptyText')} />
     </div>
   )

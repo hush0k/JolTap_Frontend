@@ -58,10 +58,10 @@ export function ProfilePublications({ userId }: { userId?: string }) {
       </SkeletonGroup>
     )
   }
-  if (isError) return <p className="rounded-lg bg-card p-6 text-body-sm text-ink-muted">{t('profilePublications.error')}</p>
+  if (isError) return <p className="rounded-none bg-card lg:rounded-lg p-6 text-body-sm text-ink-muted">{t('profilePublications.error')}</p>
   if (items.length === 0) {
     return (
-      <div className="rounded-lg bg-card p-6">
+      <div className="rounded-none bg-card lg:rounded-lg p-6">
         <EmptyState title={t('profilePublications.emptyTitle')} text={t('profilePublications.emptyText')} />
       </div>
     )

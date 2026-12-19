@@ -29,7 +29,7 @@ export function ProfilePublicationsList({ focusKey, onBack, userId }: Publicatio
 
   return (
     <div className="flex flex-col gap-3">
-      <header className="sticky top-14 z-10 flex items-center gap-4 rounded-lg bg-card px-4 py-3 lg:top-18">
+      <header className="sticky top-14 z-10 flex items-center gap-4 rounded-none bg-card lg:rounded-lg px-4 py-3 lg:top-18">
         <button
           type="button"
           onClick={onBack}
