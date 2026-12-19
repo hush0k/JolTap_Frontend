@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router'
 import { ChevronDown, Plus, SlidersHorizontal, Users } from 'lucide-react'
 import {
   TripCard, emptyFilters, useMyRequests, useMyTrips, useTrips, useUnseenRequests,
@@ -32,6 +33,8 @@ const sortKeys: Record<TripSort, 'sortNewest' | 'sortSoonest' | 'sortCheapest'> 
 
 export function CompanionsBoard() {
   const { t } = useTranslation('companionsBoard')
+  const navigate = useNavigate()
+  const openAuthor = (id: string) => void navigate(`/users/${encodeURIComponent(id)}`)
   const [tab, setTab] = useState<Tab>('all')
   const [filters, setFilters] = useState<TripFilters>(emptyFilters)
   const [query, setQuery] = useState('')
@@ -174,7 +177,7 @@ export function CompanionsBoard() {
               <ul className="-mx-4 flex flex-col gap-3 lg:mx-0">
                 {trips.map((trip) => (
                   <li key={trip.id}>
-                    <TripCard trip={trip} onOpen={() => setOpened(trip)} actions={actionsFor(trip)} />
+                    <TripCard trip={trip} onAuthorClick={() => openAuthor(trip.author.id)} onOpen={() => setOpened(trip)} actions={actionsFor(trip)} />
                   </li>
                 ))}
               </ul>
@@ -207,7 +210,7 @@ export function CompanionsBoard() {
       </Modal>
       <TripRequestsModal tripId={managing} onClose={() => setManaging(null)} />
       <CreateTripModal open={creating} onClose={() => setCreating(false)} />
-      <TripDetailsModal trip={opened} onClose={() => setOpened(null)} actions={opened ? actionsFor(opened) : null} />
+      <TripDetailsModal trip={opened} onClose={() => setOpened(null)} actions={opened ? actionsFor(opened) : null} onAuthorClick={openAuthor} />
     </div>
   )
 }

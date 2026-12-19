@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { companionTripLocales } from '@/entities/companion-trip'
 import { tripHandlers } from '@/entities/companion-trip/mocks'
 import { server } from '@/shared/api/mocks/server'
+import { MemoryRouter } from 'react-router'
 import { renderWithI18n } from '@/shared/lib/testing'
 import { manageTripRequestsLocales } from '../locales'
 import { TripRequestsModal } from './TripRequestsModal'
@@ -17,7 +18,7 @@ describe('TripRequestsModal', () => {
       declined = String(params.id)
       return new HttpResponse(null, { status: 200 })
     }))
-    renderWithI18n(<TripRequestsModal tripId="trip-3" onClose={() => {}} />, {
+    renderWithI18n(<MemoryRouter><TripRequestsModal tripId="trip-3" onClose={() => {}} /></MemoryRouter>, {
       manageTripRequests: manageTripRequestsLocales.en,
       companionTrip: companionTripLocales.en,
     })

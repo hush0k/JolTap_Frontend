@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
 import { RequestStatusTag, useDecideRequest, useTripRequests } from '@/entities/companion-trip'
 import { Alert } from '@/shared/ui/Alert'
 import { Avatar } from '@/shared/ui/Avatar'
@@ -37,8 +38,14 @@ export function TripRequestsModal({ tripId, onClose }: TripRequestsModalProps) {
             {items.map((request) => (
               <li key={request.id} className="flex flex-col gap-2 rounded-md border border-hairline p-3">
                 <div className="flex items-center gap-2.5">
-                  <Avatar src={request.requester.avatarUrl ?? undefined} alt={request.requester.name} size={40} />
-                  <span className="min-w-0 flex-1 truncate text-body-sm font-semibold text-ink">{request.requester.name}</span>
+                  <Link
+                    to={`/users/${encodeURIComponent(request.requester.id)}`}
+                    onClick={onClose}
+                    className="flex min-w-0 flex-1 items-center gap-2.5 rounded-md"
+                  >
+                    <Avatar src={request.requester.avatarUrl ?? undefined} alt={request.requester.name} size={40} />
+                    <span className="min-w-0 flex-1 truncate text-body-sm font-semibold text-ink">{request.requester.name}</span>
+                  </Link>
                   <RequestStatusTag status={request.status} />
                 </div>
                 <p className="text-body-sm text-ink">

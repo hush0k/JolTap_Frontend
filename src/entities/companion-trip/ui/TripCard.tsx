@@ -13,9 +13,11 @@ export type TripCardProps = {
   actions?: ReactNode
   // Opens the details; only the title is the control
   onOpen?: () => void
+  // Opens the author's profile
+  onAuthorClick?: () => void
 }
 
-export function TripCard({ trip, actions, onOpen }: TripCardProps) {
+export function TripCard({ trip, actions, onOpen, onAuthorClick }: TripCardProps) {
   const { t, i18n } = useTranslation('companionTrip')
   const title = (
     <>
@@ -24,16 +26,34 @@ export function TripCard({ trip, actions, onOpen }: TripCardProps) {
     </>
   )
 
+  const identity = (
+    <>
+      <Avatar src={trip.author.avatarUrl ?? undefined} alt={trip.author.name} size={40} />
+      <span className="flex min-w-0 flex-col items-start">
+        <span className="max-w-full truncate text-body-sm font-semibold text-ink">{trip.author.name}</span>
+        {trip.mutualFriendsCount > 0 && (
+          <span className="text-counter text-ink-muted">{t('companionTrip.mutual', { count: trip.mutualFriendsCount })}</span>
+        )}
+      </span>
+    </>
+  )
+  const identityClass = 'flex min-w-0 items-center gap-2.5 text-left'
+
   return (
     <article className="flex flex-col gap-3 rounded-none bg-card p-4 md:p-5 lg:rounded-md lg:shadow-card">
       <header className="flex items-center gap-2.5">
-        <Avatar src={trip.author.avatarUrl ?? undefined} alt={trip.author.name} size={40} />
-        <span className="flex min-w-0 flex-col">
-          <span className="truncate text-body-sm font-semibold text-ink">{trip.author.name}</span>
-          {trip.mutualFriendsCount > 0 && (
-            <span className="text-counter text-ink-muted">{t('companionTrip.mutual', { count: trip.mutualFriendsCount })}</span>
-          )}
-        </span>
+        {onAuthorClick ? (
+          <button
+            type="button"
+            onClick={onAuthorClick}
+            aria-label={t('companionTrip.authorProfile', { name: trip.author.name })}
+            className={`${identityClass} rounded-md`}
+          >
+            {identity}
+          </button>
+        ) : (
+          <div className={identityClass}>{identity}</div>
+        )}
       </header>
       <h3 className="text-section-title font-semibold text-ink">
         {onOpen ? (

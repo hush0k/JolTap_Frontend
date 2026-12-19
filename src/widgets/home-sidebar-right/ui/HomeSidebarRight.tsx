@@ -76,8 +76,10 @@ export function HomeSidebarRight() {
               return (
                 <li key={user.id} className="flex min-h-11 items-center gap-2.5">
                   <span className="w-3.5 font-mono text-body-sm text-ink-muted">{i + 1}</span>
-                  <Avatar src={user.avatarUrl ?? undefined} alt={name} size={32} />
-                  <span className="min-w-0 flex-1 truncate text-button text-ink">{name}</span>
+                  <Link to={`/users/${encodeURIComponent(user.id)}`} className="flex min-w-0 flex-1 items-center gap-2.5 rounded-md">
+                    <Avatar src={user.avatarUrl ?? undefined} alt={name} size={32} />
+                    <span className="min-w-0 flex-1 truncate text-button text-ink">{name}</span>
+                  </Link>
                   {user.rank && <RankChip level={user.rank.level} label={rankName(user.rank.level)} size="xs" />}
                   <span className="sr-only">{t('homeSidebarRight.points', { count: points })}</span>
                 </li>
@@ -95,10 +97,10 @@ export function HomeSidebarRight() {
               const on = follow.isFollowing(user.id)
               return (
                 <li key={user.id} className="flex min-h-12 items-center gap-2.5">
-                  <Avatar src={user.avatarUrl ?? undefined} alt={name} size={32} />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-button text-ink">{name}</p>
-                  </div>
+                  <Link to={`/users/${encodeURIComponent(user.id)}`} className="flex min-w-0 flex-1 items-center gap-2.5 rounded-md">
+                    <Avatar src={user.avatarUrl ?? undefined} alt={name} size={32} />
+                    <span className="min-w-0 flex-1 truncate text-button text-ink">{name}</span>
+                  </Link>
                   <button
                     type="button"
                     disabled={on || !follow.isReady}

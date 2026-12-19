@@ -45,6 +45,7 @@
       "FOLLOWERS": "followers"
     },
     "perPerson": "per person",
+    "authorProfile": "{{name}} profile",
     "mutual": "Mutual friends: {{count}}"
   }
 }

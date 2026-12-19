@@ -45,6 +45,7 @@
       "FOLLOWERS": "жазылушылар"
     },
     "perPerson": "бір адамға",
+    "authorProfile": "{{name}} профилі",
     "mutual": "Ортақ достар: {{count}}"
   }
 }

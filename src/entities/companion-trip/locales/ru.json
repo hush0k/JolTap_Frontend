@@ -47,6 +47,7 @@
       "FOLLOWERS": "подписчики"
     },
     "perPerson": "на человека",
+    "authorProfile": "Профиль {{name}}",
     "mutual": "Общие друзья: {{count}}"
   }
 }

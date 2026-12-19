@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
 import { Heart } from 'lucide-react'
 import { useRankName } from '@/shared/lib/rankName'
 import { Avatar } from '@/shared/ui/Avatar'
@@ -40,6 +41,7 @@ export function CommentItem({ target, comment, ownerId, threadId, onReply, repli
   const isReply = threadId !== undefined
   const long = comment.text.length > PREVIEW_LENGTH
   const { author } = comment
+  const profilePath = `/users/${encodeURIComponent(author.id)}`
   const isMine = myId !== undefined && author.id === myId
   // The author of the post or route may delete any comment under it
   const canDelete = isMine || (myId !== undefined && ownerId === myId)
@@ -48,10 +50,14 @@ export function CommentItem({ target, comment, ownerId, threadId, onReply, repli
   return (
     <li className="flex flex-col gap-1">
       <div className="flex gap-3">
-        <Avatar src={author.avatarUrl ?? undefined} alt={author.displayName} size={isReply ? 32 : 40} />
+        <Link to={profilePath} aria-hidden tabIndex={-1} className="shrink-0 self-start rounded-full">
+          <Avatar src={author.avatarUrl ?? undefined} alt={author.displayName} size={isReply ? 32 : 40} />
+        </Link>
         <div className="min-w-0 flex-1">
           <p className="flex flex-wrap items-center gap-x-1.5 text-body-sm">
-            <span className="font-bold text-ink">{author.displayName}</span>
+            <Link to={profilePath} className="rounded-xs font-bold text-ink focus-visible:outline-2 focus-visible:outline-focus-ring">
+              {author.displayName}
+            </Link>
             {author.id === ownerId && (
               <span className="rounded-xs bg-active-bg px-1.5 text-badge text-active-ink">{t('comments.authorTag')}</span>
             )}
