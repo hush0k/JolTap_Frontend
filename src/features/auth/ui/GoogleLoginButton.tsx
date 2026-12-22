@@ -90,7 +90,7 @@ export function GoogleLoginButton({ onErrorChange }: GoogleLoginButtonProps) {
         <div ref={wrapper} className="group relative h-12 w-full">
             <span
                 aria-hidden
-                className={`pointer-events-none flex h-full w-full items-center justify-center gap-3 rounded-field border border-border-strong bg-card text-button text-ink transition group-hover:bg-surface-soft group-focus-within:outline-2 group-focus-within:outline-offset-2 group-focus-within:outline-focus-ring motion-reduce:transition-none ${ready ? "" : "opacity-60"}`}
+                className={`pointer-events-none flex h-full w-full items-center justify-center gap-3 rounded-field border border-border-strong bg-card text-button text-ink transition group-hover:bg-grey-50 group-has-[:focus-visible]:outline-2 group-has-[:focus-visible]:outline-offset-2 group-has-[:focus-visible]:outline-focus-ring motion-reduce:transition-none ${ready ? "" : "opacity-60"}`}
             >
                 <img src="/google-g.svg" alt="" className="size-5" />
                 {t("googleContinue")}
