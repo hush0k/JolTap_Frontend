@@ -50,7 +50,7 @@ export function ProfilePublicationsList({ focusKey, onBack, userId }: Publicatio
           {item.type === 'route' ? (
             <RouteCard
               route={item.route}
-              shareSlot={<ShareButton kind="route" id={item.route.id} className="rounded-pill text-ink-muted" />}
+              shareSlot={<ShareButton kind="route" id={item.route.id} authorId={item.route.author.id} className="rounded-pill text-ink-muted" />}
               menuSlot={<RouteMenu routeId={item.route.id} authorId={item.route.author.id} story={item.route.story} />}
               renderRating={(value) => <RateRoute routeId={item.route.id} value={value} />}
               renderComments={(c) => (
@@ -62,7 +62,7 @@ export function ProfilePublicationsList({ focusKey, onBack, userId }: Publicatio
               post={item.post}
               likeSlot={<LikeButton postId={item.post.id} liked={item.post.likedByMe} likesCount={item.post.likesCount} />}
               saveSlot={<SaveButton postId={item.post.id} saved={item.post.savedByMe} />}
-              actions={<ShareButton kind="post" id={item.post.id} />}
+              actions={<ShareButton kind="post" id={item.post.id} authorId={item.post.author.id} />}
               moreSlot={<PostMenu postId={item.post.id} authorId={item.post.author.id} text={item.post.text} />}
               renderComments={(c) => (
                 <Comments

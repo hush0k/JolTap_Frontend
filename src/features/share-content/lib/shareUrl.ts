@@ -1,8 +1,16 @@
 export type ShareKind = 'post' | 'route'
 
-// A shared link opens the home feed with this publication pinned on top: /?post=<id> or /?route=<id>
-export function buildShareUrl(kind: ShareKind, id: string, origin: string = window.location.origin): string {
-  return `${origin}/?${kind}=${encodeURIComponent(id)}`
+type ShareUrlOptions = {
+  // Link to the author's profile instead of the home feed
+  authorId?: string
+  origin?: string
+}
+
+// A shared link opens the home feed with this publication pinned on top: /?post=<id> or /?route=<id>;
+// with an author it opens that profile on the publication: /users/<author>?post=<id>
+export function buildShareUrl(kind: ShareKind, id: string, { authorId, origin = window.location.origin }: ShareUrlOptions = {}): string {
+  const path = authorId ? `/users/${encodeURIComponent(authorId)}` : '/'
+  return `${origin}${path}?${kind}=${encodeURIComponent(id)}`
 }
 
 // Reads the pinned publication back from the query string

@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
-import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router'
+import { Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { useCurrentUserId } from '@/entities/user'
+import { parseSharedParams } from '@/features/share-content'
 import { Tabs } from '@/shared/ui/Tabs'
 import { ProfileAchievements } from '@/widgets/profile-achievements'
 import { ProfileHeader } from '@/widgets/profile-header'
@@ -16,13 +17,15 @@ export function ProfilePage() {
   const navigate = useNavigate()
   const { id, tab } = useParams()
   const me = useCurrentUserId()
+  const { search } = useLocation()
   const [params, setParams] = useSearchParams()
   const active: Tab = TABS.find((value) => value === tab) ?? 'publications'
-  // A tile of the publications grid opens the list of full cards
-  const openedItem = active === 'publications' ? params.get('item') : null
+  // A tile of the publications grid, or a shared link (?post=<id> / ?route=<id>), opens the list of full cards
+  const shared = parseSharedParams(params)
+  const openedItem = active === 'publications' ? (params.get('item') ?? (shared && `${shared.kind}-${shared.id}`)) : null
 
   // Your own id in the URL leads to your profile
-  if (id && id === me.data) return <Navigate to={tab ? `/profile/${tab}` : '/profile'} replace />
+  if (id && id === me.data) return <Navigate to={`${tab ? `/profile/${tab}` : '/profile'}${search}`} replace />
 
   const base = id ? `/users/${encodeURIComponent(id)}` : '/profile'
   return (

@@ -9,16 +9,18 @@ import { buildShareUrl, type ShareKind } from '../lib/shareUrl'
 type ShareButtonProps = {
   kind: ShareKind
   id: string
+  // Set in a profile: the link then opens the author's profile on this publication
+  authorId?: string
   className?: string
 }
 
 // Copies the link to the publication and tells about it with a toast at the bottom
-export function ShareButton({ kind, id, className = '' }: ShareButtonProps) {
+export function ShareButton({ kind, id, authorId, className = '' }: ShareButtonProps) {
   const { t } = useTranslation('shareContent')
   const [toast, setToast] = useState<{ n: number; result: 'ok' | 'bad' } | null>(null)
 
   const share = async () => {
-    const ok = await copyText(buildShareUrl(kind, id))
+    const ok = await copyText(buildShareUrl(kind, id, { authorId }))
     setToast((prev) => ({ n: (prev?.n ?? 0) + 1, result: ok ? 'ok' : 'bad' }))
   }
 
