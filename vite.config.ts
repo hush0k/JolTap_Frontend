@@ -12,9 +12,11 @@ const csp = [
   "default-src 'self'",
   // blob: — Safari checks the MapLibre blob worker against script-src, not worker-src
   "script-src 'self' blob: https://accounts.google.com/gsi/client",
-  "style-src 'self' https://fonts.googleapis.com https://accounts.google.com/gsi/style",
+  "style-src 'self' https://fonts.googleapis.com https://accounts.google.com/gsi/",
+  // The Google button is drawn in the page and sets inline style attributes; without this it shows unstyled
+  "style-src-attr 'unsafe-inline'",
   "font-src 'self' https://fonts.gstatic.com",
-  "img-src 'self' data: blob: https://pub-befb9964252548fbb86a27b3e5aa15a6.r2.dev",
+  "img-src 'self' data: blob: https://pub-befb9964252548fbb86a27b3e5aa15a6.r2.dev https://accounts.google.com/gsi/",
   // Карта и поиск мест: MapTiler (стиль, тайлы, шрифты, геокодер); воркер MapLibre — blob
   // accounts.google.com/gsi: the Google sign-in button (script, frame and its requests)
   "connect-src 'self' https://api.maptiler.com https://accounts.google.com/gsi/",
