@@ -12,6 +12,8 @@ export const routes: RouteObject[] = [
     element: <RootLayout />,
     hydrateFallbackElement: <RouteFallback />,
     children: [
+      // The Google sign-in popup lands here; it hands the token to the opener and closes itself
+      { path: 'auth/google/callback', lazy: async () => ({ Component: (await import('@/pages/google-callback')).GoogleCallbackPage }) },
       {
         // Signed-in visitors are sent to the home page
         element: <GuestRoute />,

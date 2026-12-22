@@ -11,16 +11,12 @@ import { defineConfig } from 'vitest/config'
 const csp = [
   "default-src 'self'",
   // blob: — Safari checks the MapLibre blob worker against script-src, not worker-src
-  "script-src 'self' blob: https://accounts.google.com/gsi/client",
-  "style-src 'self' https://fonts.googleapis.com https://accounts.google.com/gsi/",
-  // The Google button is drawn in the page and sets inline style attributes; without this it shows unstyled
-  "style-src-attr 'unsafe-inline'",
+  "script-src 'self' blob:",
+  "style-src 'self' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
-  "img-src 'self' data: blob: https://pub-befb9964252548fbb86a27b3e5aa15a6.r2.dev https://accounts.google.com/gsi/",
+  "img-src 'self' data: blob: https://pub-befb9964252548fbb86a27b3e5aa15a6.r2.dev",
   // Карта и поиск мест: MapTiler (стиль, тайлы, шрифты, геокодер); воркер MapLibre — blob
-  // accounts.google.com/gsi: the Google sign-in button (script, frame and its requests)
-  "connect-src 'self' https://api.maptiler.com https://accounts.google.com/gsi/",
-  "frame-src https://accounts.google.com/gsi/",
+  "connect-src 'self' https://api.maptiler.com",
   "worker-src 'self' blob:",
   "child-src 'self' blob:",
   "object-src 'none'",

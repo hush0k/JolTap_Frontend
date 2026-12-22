@@ -16,6 +16,14 @@
     "unknown": {
       "title": "Couldn't sign in",
       "text": "Something went wrong. Try again in a bit."
+    },
+    "google": {
+      "title": "Could not sign in with Google",
+      "text": "Try again or sign in with email and password."
+    },
+    "popupBlocked": {
+      "title": "The sign-in window was blocked",
+      "text": "Allow pop-ups for this site and try again."
     }
   },
   "logout": {
@@ -24,5 +32,6 @@
     "cancel": "Cancel",
     "confirm": "Sign out"
   },
-  "googleContinue": "Continue with Google"
+  "googleContinue": "Continue with Google",
+  "googleCallback": "Signing in with Google…"
 }
