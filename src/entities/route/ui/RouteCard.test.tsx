@@ -17,8 +17,8 @@ describe('RouteCard', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Charyn Canyon weekend' })).toBeInTheDocument()
     expect(screen.getByText('Aigerim Sadykova')).toBeInTheDocument()
     expect(screen.getByText('Guide')).toBeInTheDocument()
-    expect(screen.getByText('4.6')).toBeInTheDocument()
-    expect(screen.getByText('86 ratings')).toBeInTheDocument()
+    expect(screen.getAllByText('4.6')).toHaveLength(2)
+    expect(screen.getAllByText('86 ratings')).toHaveLength(2)
     expect(screen.getByText('Difficulty: Medium')).toBeInTheDocument()
     expect(screen.getByText('25–27 September 2026')).toBeInTheDocument()
     expect(screen.getByText('3 days')).toBeInTheDocument()
@@ -29,7 +29,8 @@ describe('RouteCard', () => {
 
   it('hides rating, budget and dates when they are null', () => {
     renderWithI18n(<RouteCard route={{ ...byId('r-full'), rating: null, budget: null, dates: null, story: null }} />)
-    expect(screen.queryByText(/ratings/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/\d ratings/)).not.toBeInTheDocument()
+    expect(screen.getByText('No ratings yet')).toBeInTheDocument()
     expect(screen.queryByText('Trip budget')).not.toBeInTheDocument()
     expect(screen.queryByText(/September/)).not.toBeInTheDocument()
     expect(screen.queryByText("Author's story")).not.toBeInTheDocument()

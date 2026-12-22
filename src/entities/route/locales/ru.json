@@ -73,6 +73,7 @@
     "stopFood": "Еда",
     "stopSight": "Достопримечательность",
     "stopFinish": "Финиш",
+    "ratingNone": "Пока нет оценок",
     "ratingMine": "Оцените маршрут",
     "ratingPrompt": "Вы ещё не оценили маршрут",
     "ratingStar": "{{value}} из 5",

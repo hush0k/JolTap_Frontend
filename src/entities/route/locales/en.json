@@ -61,6 +61,7 @@
     "stopFood": "Food",
     "stopSight": "Sight",
     "stopFinish": "Finish",
+    "ratingNone": "No ratings yet",
     "ratingMine": "Rate this route",
     "ratingPrompt": "You haven't rated this route yet",
     "ratingStar": "{{value}} of 5",

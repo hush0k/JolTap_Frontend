@@ -61,6 +61,7 @@
     "stopFood": "Тамақ",
     "stopSight": "Көрікті жер",
     "stopFinish": "Финиш",
+    "ratingNone": "Әзірге баға жоқ",
     "ratingMine": "Маршрутты бағалаңыз",
     "ratingPrompt": "Сіз маршрутты әлі бағаламадыңыз",
     "ratingStar": "5-тен {{value}}",

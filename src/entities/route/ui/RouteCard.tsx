@@ -1,9 +1,10 @@
 import { useId, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Star } from 'lucide-react'
 import { MapPreview } from '@/shared/ui/MapPreview'
 import { useRouteBudget } from '../api/useRouteBudget'
-import { formatKm } from '../lib/formatRoute'
+import { formatKm, formatRating } from '../lib/formatRoute'
 import type { RouteSummaryDto } from '../model/types'
 import { RouteActions } from './RouteActions'
 import { RouteBreakdown } from './RouteBreakdown'
@@ -103,6 +104,17 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, rende
           </>
         )}
       </div>
+      <p className="flex items-center gap-1.5 text-body-sm text-ink-muted">
+        <Star aria-hidden className="size-4 fill-current text-accent" />
+        {route.rating ? (
+          <>
+            <span className="font-mono text-num font-semibold text-ink">{formatRating(route.rating.avg, i18n.language)}</span>
+            <span>{t('route.ratingCount', { count: route.rating.count })}</span>
+          </>
+        ) : (
+          <span>{t('route.ratingNone')}</span>
+        )}
+      </p>
       {renderRating ? renderRating(route.myRating) : <RouteRating value={rating} onChange={setRating} />}
       <RouteActions
         route={route}
