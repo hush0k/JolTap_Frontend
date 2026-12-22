@@ -1,4 +1,5 @@
 export { LoginForm } from "./ui/LoginForm"
+export { GoogleLoginButton } from "./ui/GoogleLoginButton"
 export { LoginErrorAlert } from "./ui/LoginErrorAlert"
 export { logout } from "./api/logout"
 export { useSignOut } from "./api/useSignOut"

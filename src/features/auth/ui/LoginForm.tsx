@@ -4,6 +4,7 @@ import {useTranslation} from "react-i18next";
 import {useLocation, useNavigate} from "react-router";
 import {Button} from "@/shared/ui/Button";
 import {login, LoginError, type LoginErrorKind} from "../api/login";
+import {redirectTarget} from "../lib/redirectTarget";
 
 // Ограничения длины: email по RFC 5321, пароль — как в правилах бэкенда (8–72)
 const EMAIL_MAX_LENGTH = 254
@@ -20,9 +21,7 @@ export function LoginForm({ error = null, onErrorChange }: LoginFormProps) {
     const [isSubmitting, setIsSubmitting] = useState(false)
     const { t } = useTranslation('auth');
     const navigate = useNavigate()
-    // PrivateRoute passes the page the visitor asked for; only same-site paths are followed
-    const from = (useLocation().state as { from?: unknown } | null)?.from
-    const target = typeof from === "string" && from.startsWith("/") && !from.startsWith("//") ? from : "/"
+    const target = redirectTarget(useLocation().state)
 
     // Красная рамка у полей — только когда ошибка в самих данных
     const invalid = error === "invalidCredentials"

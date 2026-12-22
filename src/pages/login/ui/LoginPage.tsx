@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from "react-router";
 import { useState } from "react";
-import { LoginErrorAlert, LoginForm, type LoginErrorKind } from "@/features/auth";
+import { GoogleLoginButton, LoginErrorAlert, LoginForm, type LoginErrorKind } from "@/features/auth";
+import { env } from "@/shared/config";
 import { AuthIllustration } from "@/shared/ui/AuthIllustration";
 
 export function LoginPage() {
@@ -52,6 +53,14 @@ export function LoginPage() {
 
                     <div className="mt-10">
                         <LoginForm error={error} onErrorChange={handleErrorChange} />
+                        {env.googleClientId && (
+                            <>
+                                <p className="my-6 flex items-center gap-3 text-body-sm text-ink-muted before:h-px before:flex-1 before:bg-hairline after:h-px after:flex-1 after:bg-hairline">
+                                    {t('or')}
+                                </p>
+                                <GoogleLoginButton onErrorChange={handleErrorChange} />
+                            </>
+                        )}
                     </div>
 
                     <p className="mt-auto pt-10 text-center md:mt-8 md:pt-0">

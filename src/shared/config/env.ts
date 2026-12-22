@@ -11,6 +11,8 @@ if (import.meta.env.PROD && [apiUrl, apiRootUrl].some((url) => url.startsWith("h
 export const env = {
     // MapTiler key for maps and place search; empty means the real map is unavailable
     mapTilerKey: import.meta.env.VITE_MAPTILER_KEY?.trim() ?? "",
+    // OAuth client id of the web app for Google sign-in; empty hides the button
+    googleClientId: import.meta.env.VITE_GOOGLE_CLIENT_ID?.trim() ?? "",
     apiUrl,
     apiRootUrl,
     // true: requests are served by MSW mocks instead of the real backend.

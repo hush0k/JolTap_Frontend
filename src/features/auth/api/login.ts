@@ -34,7 +34,7 @@ export async function login({ email, password }: LoginCredentials): Promise<void
     }
 }
 
-function toLoginError(error: unknown): LoginError {
+export function toLoginError(error: unknown): LoginError {
     if (!axios.isAxiosError(error)) return new LoginError("unknown")
     if (!error.response) return new LoginError("network")
     if (INVALID_CREDENTIALS_STATUSES.includes(error.response.status)) {
