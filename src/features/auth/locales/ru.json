@@ -20,10 +20,6 @@
     "google": {
       "title": "Не получилось войти через Google",
       "text": "Попробуй ещё раз или войди по email и паролю."
-    },
-    "popupBlocked": {
-      "title": "Окно входа заблокировано",
-      "text": "Разреши всплывающие окна для этого сайта и повтори."
     }
   },
   "logout": {
@@ -33,5 +29,6 @@
     "confirm": "Выйти"
   },
   "googleContinue": "Продолжить с Google",
-  "googleCallback": "Входим через Google…"
+  "googleCallback": "Входим через Google…",
+  "backToLogin": "Вернуться ко входу"
 }

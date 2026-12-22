@@ -6,8 +6,8 @@ export type LoginCredentials = {
     password: string
 }
 
-// "google" and "popupBlocked" belong to the Google sign-in popup
-export type LoginErrorKind = "invalidCredentials" | "network" | "unknown" | "google" | "popupBlocked"
+// "google": the Google sign-in did not work
+export type LoginErrorKind = "invalidCredentials" | "network" | "unknown" | "google"
 
 export class LoginError extends Error {
     readonly kind: LoginErrorKind

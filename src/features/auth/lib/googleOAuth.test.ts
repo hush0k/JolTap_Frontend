@@ -1,56 +1,46 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
-import { GoogleSignInError, parseCallbackHash, signInWithGoogle } from './googleOAuth'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { GoogleSignInError, readGoogleResult, startGoogleSignIn } from './googleOAuth'
 
 const jwt = (nonce: string) => `h.${btoa(JSON.stringify({ nonce }))}.s`
 
-// Opens the popup and returns what the app asked Google for
-function open() {
-  const popup = { closed: false }
-  const spy = vi.spyOn(window, 'open').mockReturnValue(popup as Window)
-  const result = signInWithGoogle('client-1', 'ru')
-  const query = new URL(spy.mock.calls[0][0] as string).searchParams
-  const send = (data: object, source: unknown = popup) =>
-    window.dispatchEvent(new MessageEvent('message', { data: { type: 'joltap:google-id-token', ...data }, origin: window.location.origin, source: source as Window }))
-  return { result, query, send }
+// Starts the sign-in and returns what the app asked Google for
+function start() {
+  const assign = vi.fn()
+  vi.stubGlobal('location', { ...window.location, origin: 'https://site.test', assign })
+  startGoogleSignIn('client-1', 'ru', '/routes')
+  const query = new URL(assign.mock.calls[0][0] as string).searchParams
+  return { state: query.get('state')!, nonce: query.get('nonce')! }
 }
 
-afterEach(() => vi.restoreAllMocks())
-
-describe('signInWithGoogle', () => {
-  it('resolves with the ID token when state and nonce match', async () => {
-    const { result, query, send } = open()
-    const token = jwt(query.get('nonce')!)
-    send({ idToken: token, state: query.get('state'), error: null })
-    await expect(result).resolves.toBe(token)
-  })
-
-  it('rejects a token that answers a different state or nonce', async () => {
-    const wrongState = open()
-    wrongState.send({ idToken: jwt(wrongState.query.get('nonce')!), state: 'other', error: null })
-    await expect(wrongState.result).rejects.toMatchObject({ kind: 'failed' })
-
-    const wrongNonce = open()
-    wrongNonce.send({ idToken: jwt('other'), state: wrongNonce.query.get('state'), error: null })
-    await expect(wrongNonce.result).rejects.toMatchObject({ kind: 'failed' })
-  })
-
-  it('ignores messages that do not come from our popup', async () => {
-    const { result, query, send } = open()
-    send({ idToken: jwt(query.get('nonce')!), state: query.get('state'), error: null }, {})
-    const settled = vi.fn()
-    void result.then(settled, settled)
-    await Promise.resolve()
-    expect(settled).not.toHaveBeenCalled()
-  })
-
-  it('reports a blocked popup', async () => {
-    vi.spyOn(window, 'open').mockReturnValue(null)
-    await expect(signInWithGoogle('client-1', 'ru')).rejects.toEqual(new GoogleSignInError('popupBlocked'))
-  })
+beforeEach(() => {
+  sessionStorage.clear()
+  vi.unstubAllGlobals()
 })
 
-describe('parseCallbackHash', () => {
-  it('reads the token and state from the URL fragment', () => {
-    expect(parseCallbackHash('#id_token=abc&state=s1')).toEqual({ idToken: 'abc', state: 's1', error: null })
+describe('Google sign-in round trip', () => {
+  it('returns the ID token and the page to open when state and nonce match', () => {
+    const { state, nonce } = start()
+    const token = jwt(nonce)
+    expect(readGoogleResult(`#id_token=${token}&state=${state}`)).toEqual({ idToken: token, returnTo: '/routes' })
+  })
+
+  it('rejects a token that answers a different state or nonce', () => {
+    const first = start()
+    expect(() => readGoogleResult(`#id_token=${jwt(first.nonce)}&state=other`)).toThrow(GoogleSignInError)
+    const second = start()
+    expect(() => readGoogleResult(`#id_token=${jwt('other')}&state=${second.state}`)).toThrow(GoogleSignInError)
+  })
+
+  it('rejects a result nobody asked for and allows it only once', () => {
+    expect(() => readGoogleResult('#id_token=x&state=y')).toThrow(GoogleSignInError)
+    const { state, nonce } = start()
+    const hash = `#id_token=${jwt(nonce)}&state=${state}`
+    readGoogleResult(hash)
+    expect(() => readGoogleResult(hash)).toThrow(GoogleSignInError)
+  })
+
+  it('treats access_denied as the visitor cancelling', () => {
+    start()
+    expect(() => readGoogleResult('#error=access_denied')).toThrowError(expect.objectContaining({ kind: 'cancelled' }))
   })
 })

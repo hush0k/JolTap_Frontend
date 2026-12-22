@@ -2,7 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
-import { GoogleLoginButton, LoginErrorAlert, type LoginErrorKind } from "@/features/auth";
+import { GoogleLoginButton } from "@/features/auth";
 import {
     PasswordStep,
     PhotoStep,
@@ -39,7 +39,6 @@ export function RegisterPage() {
     const [profile, setProfile] = useState<ProfileData>(emptyProfile)
     const [photo, setPhoto] = useState<PhotoData | null>(null)
     const [takenField, setTakenField] = useState<TakenField | null>(null)
-    const [googleError, setGoogleError] = useState<LoginErrorKind | null>(null)
 
     const goTo = (next: Step) => {
         setStep(next)
@@ -115,8 +114,7 @@ export function RegisterPage() {
                             <p className="mb-6 flex items-center gap-3 text-body-sm text-ink-muted before:h-px before:flex-1 before:bg-hairline after:h-px after:flex-1 after:bg-hairline">
                                 {t("or")}
                             </p>
-                            {googleError && <LoginErrorAlert kind={googleError} className={"mb-4"} />}
-                            <GoogleLoginButton onErrorChange={setGoogleError} />
+                            <GoogleLoginButton />
                         </div>
                     )}
 

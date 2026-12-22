@@ -58,7 +58,7 @@ export function LoginPage() {
                                 <p className="my-6 flex items-center gap-3 text-body-sm text-ink-muted before:h-px before:flex-1 before:bg-hairline after:h-px after:flex-1 after:bg-hairline">
                                     {t('or')}
                                 </p>
-                                <GoogleLoginButton onErrorChange={handleErrorChange} />
+                                <GoogleLoginButton />
                             </>
                         )}
                     </div>
