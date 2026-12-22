@@ -88,7 +88,7 @@ export function SettingsBoard({ section }: SettingsBoardProps) {
 
         {/* Phone: the picked section with a back arrow. Desktop: always the active section. */}
         <section className={`${section ? 'flex' : 'hidden lg:flex'} min-w-0 flex-col gap-4`}>
-          <header className="flex items-center gap-2">
+          <header className={`flex items-center gap-2 ${active === 'account' ? 'lg:hidden' : ''}`}>
             <Link
               to="/settings"
               aria-label={t('settingsBoard.back')}
@@ -104,8 +104,20 @@ export function SettingsBoard({ section }: SettingsBoardProps) {
 
           {active === 'account' ? (
             <>
-              <PersonalDataForm />
-              <div className="hidden lg:block"><DeleteAccountButton /></div>
+              <PersonalDataForm
+                header={
+                  // Desktop only: inside the white card; a phone keeps the header with the back arrow above
+                  <div className="mb-3 hidden lg:block">
+                    <h2 className="text-page-title text-ink">{titles.account}</h2>
+                    <p className="text-body text-ink-muted">{hints.account}</p>
+                  </div>
+                }
+                footer={
+                  <div className="mt-3 hidden border-t border-hairline pt-4 lg:block">
+                    <DeleteAccountButton />
+                  </div>
+                }
+              />
             </>
           ) : (
             <>
