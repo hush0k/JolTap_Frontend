@@ -6,6 +6,7 @@ import { useRoute, useRoutesFeed } from '@/entities/route'
 import { parseSharedParams } from '@/features/share-content'
 import { interleaveFeed } from '../lib/interleaveFeed'
 import { pinFeedItem } from '../lib/pinFeedItem'
+import { shufflePages } from '../lib/shufflePages'
 import { createSeededRng, hashString } from '../lib/seededRng'
 import { useFeedParams } from '../model/useFeedParams'
 import { ActiveFiltersBar } from './ActiveFiltersBar'
@@ -29,20 +30,18 @@ export function Feed({ notice }: FeedProps) {
   const [sessionSeed] = useState(() => Math.random().toString(36).slice(2))
 
   const requestKey = `${tab}|${filters.join(',')}`
-  const posts = useMemo(() => query.data?.pages.flatMap((page) => page.content) ?? [], [query.data])
-  const routes = useMemo(() => routesQuery.data?.pages.flatMap((page) => page.content) ?? [], [routesQuery.data])
   const routesComplete = routesQuery.isError || (!routesQuery.isPending && !routesQuery.hasNextPage)
   const settled = !query.isPending && !query.isPlaceholderData
   // Seed from the key of the data on screen: while placeholder data is shown the layout must not reshuffle
   const [displayedKey, setDisplayedKey] = useState(requestKey)
   if (settled && displayedKey !== requestKey) setDisplayedKey(requestKey)
+  // Posts and routes are mixed anew on every visit; what is loaded keeps its order while scrolling
+  const seed = `${sessionSeed}|${displayedKey}`
+  const posts = useMemo(() => shufflePages(query.data?.pages.map((page) => page.content) ?? [], seed), [query.data, seed])
+  const routes = useMemo(() => shufflePages(routesQuery.data?.pages.map((page) => page.content) ?? [], seed), [routesQuery.data, seed])
   const { items, needsMoreRoutes } = useMemo(
-    () =>
-      interleaveFeed(posts, routes, {
-        rng: createSeededRng(hashString(`${sessionSeed}|${displayedKey}`)),
-        routesComplete,
-      }),
-    [posts, routes, routesComplete, sessionSeed, displayedKey],
+    () => interleaveFeed(posts, routes, { rng: createSeededRng(hashString(seed)), routesComplete }),
+    [posts, routes, routesComplete, seed],
   )
 
   // The list was cut at a route slot: load more routes to fill it

@@ -20,6 +20,9 @@ import { renderWithI18n } from '@/shared/lib/testing'
 import { feedLocales } from '../locales'
 import { Feed } from './Feed'
 
+// The tests below rely on the order of the server; mixing is covered in shufflePages.test.ts
+vi.mock('../lib/shufflePages', () => ({ shufflePages: <T,>(pages: T[][]) => pages.flat() }))
+
 function Where() {
   const { search } = useLocation()
   const navigationType = useNavigationType()
