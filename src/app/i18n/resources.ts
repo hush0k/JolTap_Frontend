@@ -50,6 +50,9 @@ import { profileSidebarLocales } from '@/widgets/profile-sidebar/locales'
 import { homeSidebarLeftLocales } from '@/widgets/home-sidebar-left/locales'
 import { homeSidebarRightLocales } from '@/widgets/home-sidebar-right/locales'
 import { bottomTabBarLocales } from '@/widgets/bottom-tab-bar/locales'
+import { accountSettingsLocales } from '@/features/account-settings/locales'
+import { appearanceSettingsLocales } from '@/features/appearance-settings/locales'
+import { settingsBoardLocales } from '@/widgets/settings-board/locales'
 import { datePickerLocales } from '@/shared/ui/DatePicker/locales'
 
 // Реестр неймспейсов: каждый слайс держит переводы у себя в locales/,
@@ -106,6 +109,9 @@ export const namespaces = {
   searchExplore: searchExploreLocales,
   homeSidebarRight: homeSidebarRightLocales,
   bottomTabBar: bottomTabBarLocales,
+  accountSettings: accountSettingsLocales,
+  appearanceSettings: appearanceSettingsLocales,
+  settingsBoard: settingsBoardLocales,
   common: commonLocales,
 }
 

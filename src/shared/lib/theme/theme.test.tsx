@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { applyTheme, getTheme, setTheme, useTheme } from './theme'
+import { applyTheme, getTheme, getThemeChoice, setTheme, setThemeChoice, useTheme } from './theme'
 
 const mockSystemDark = (dark: boolean) => {
   vi.stubGlobal('matchMedia', (query: string) => ({ matches: dark && query.includes('dark'), media: query }))
@@ -102,5 +102,15 @@ describe('theme', () => {
       window.dispatchEvent(new StorageEvent('storage', { key: 'theme', newValue: 'dark' }))
     })
     expect(result.current[0]).toBe('dark')
+  })
+
+  it('"system" drops the saved choice so the OS preference decides again', () => {
+    mockSystemDark(true)
+    setTheme('light')
+    expect(getThemeChoice()).toBe('light')
+    setThemeChoice('system')
+    expect(getThemeChoice()).toBe('system')
+    expect(localStorage.getItem('theme')).toBeNull()
+    expect(document.documentElement.dataset.theme).toBe('dark')
   })
 })

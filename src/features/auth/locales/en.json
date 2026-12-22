@@ -17,5 +17,11 @@
       "title": "Couldn't sign in",
       "text": "Something went wrong. Try again in a bit."
     }
+  },
+  "logout": {
+    "title": "Sign out?",
+    "text": "You will need to sign in again to see your feed and routes. Your data is saved.",
+    "cancel": "Cancel",
+    "confirm": "Sign out"
   }
 }

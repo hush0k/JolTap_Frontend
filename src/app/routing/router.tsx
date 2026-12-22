@@ -36,6 +36,7 @@ export const routes: RouteObject[] = [
               { path: 'companions', lazy: async () => ({ Component: (await import('@/pages/companions')).CompanionsPage }) },
               { path: 'friends', lazy: async () => ({ Component: (await import('@/pages/friends')).FriendsPage }) },
               { path: 'rating', lazy: async () => ({ Component: (await import('@/pages/rating')).RatingPage }) },
+              { path: 'settings/:section?', lazy: async () => ({ Component: (await import('@/pages/settings')).SettingsPage }) },
               { path: 'notifications', lazy: async () => ({ Component: (await import('@/pages/notifications')).NotificationsPage }) },
               { path: 'ranks', lazy: async () => ({ Component: (await import('@/pages/ranks')).RanksPage }) },
               { path: 'search', lazy: async () => ({ Component: (await import('@/pages/search')).SearchPage }) },

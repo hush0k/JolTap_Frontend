@@ -1,4 +1,4 @@
-import { LogOut, User } from 'lucide-react'
+import { LogOut, Settings, User } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { useSignOut } from '@/features/auth'
@@ -36,6 +36,18 @@ export function ProfileMenu({ id, onClose }: ProfileMenuProps) {
       >
         <User aria-hidden className="size-4" />
         {t('header.profile')}
+      </button>
+      <button
+        type="button"
+        role="menuitem"
+        onClick={() => {
+          onClose()
+          void navigate('/settings')
+        }}
+        className={`${item} text-ink`}
+      >
+        <Settings aria-hidden className="size-4" />
+        {t('header.settings')}
       </button>
       <button
         type="button"

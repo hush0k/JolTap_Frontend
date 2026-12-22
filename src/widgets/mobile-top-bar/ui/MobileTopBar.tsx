@@ -1,8 +1,7 @@
-import { Bell, LogOut, ShieldCheck, Trophy } from 'lucide-react'
+import { Bell, Settings, ShieldCheck, Trophy } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { useUnreadCount } from '@/entities/notification'
-import { useSignOut } from '@/features/auth'
 import { Logo } from '@/shared/ui/Logo'
 import { CounterBadge } from '@/shared/ui/CounterBadge'
 
@@ -12,7 +11,6 @@ const iconLink =
 // Mobile top bar; from lg the desktop Header takes over
 export function MobileTopBar() {
   const { t } = useTranslation('mobileTopBar')
-  const signOut = useSignOut()
   const unread = useUnreadCount().data ?? 0
   return (
     <header className="sticky top-0 z-20 flex h-14 items-center justify-between bg-surface pl-4 pr-1 lg:hidden">
@@ -34,9 +32,9 @@ export function MobileTopBar() {
         <Link to="/rating" aria-label={t('mobileTopBar.rating')} className={iconLink}>
           <Trophy size={24} strokeWidth={1.8} aria-hidden />
         </Link>
-        <button type="button" aria-label={t('mobileTopBar.logout')} onClick={signOut} className={`${iconLink} text-danger`}>
-          <LogOut size={24} strokeWidth={1.8} aria-hidden />
-        </button>
+        <Link to="/settings" aria-label={t('mobileTopBar.settings')} className={iconLink}>
+          <Settings size={24} strokeWidth={1.8} aria-hidden />
+        </Link>
       </div>
     </header>
   )

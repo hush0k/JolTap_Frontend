@@ -17,6 +17,7 @@ import { manageRouteHandlers } from "@/features/manage-route/mocks"
 import { likePostHandlers } from "@/features/like-post/mocks"
 import { savePostHandlers } from "@/features/save-post/mocks"
 import { homeSidebarRightHandlers } from "@/widgets/home-sidebar-right/mocks"
+import { accountSettingsHandlers } from "@/features/account-settings/mocks"
 import { devHandlers } from "./devHandlers"
 
 // Single registry of MSW handlers. Extension point: when a slice gets mocks,
@@ -46,4 +47,5 @@ export const handlers: RequestHandler[] = [
   ...commentsHandlers,
   ...savePostHandlers,
   ...homeSidebarRightHandlers,
+  ...accountSettingsHandlers,
 ]

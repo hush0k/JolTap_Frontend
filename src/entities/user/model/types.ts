@@ -48,6 +48,8 @@ export type UserDto = {
   id: string
   username: string
   displayName: string | null
+  firstName?: string | null
+  lastName?: string | null
   avatarUrl: string | null
   cityId?: string | null
   // null until the user earns their first rank

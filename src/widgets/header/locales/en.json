@@ -26,6 +26,7 @@
     "readAll": "Mark all as read",
     "tabAll": "All",
     "tabUnread": "Unread",
-    "allNotifications": "All notifications"
+    "allNotifications": "All notifications",
+    "settings": "Settings"
   }
 }

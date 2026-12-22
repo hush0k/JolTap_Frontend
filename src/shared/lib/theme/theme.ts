@@ -61,3 +61,26 @@ export function useTheme(): [Theme, (theme: Theme) => void] {
     const theme = useSyncExternalStore(subscribe, getTheme, () => "light" as Theme)
     return [theme, setTheme]
 }
+
+export type ThemeChoice = Theme | "system"
+
+// What the user picked; "system" means nothing is saved and the OS preference decides
+export function getThemeChoice(): ThemeChoice {
+    return readStored() ?? "system"
+}
+
+export function setThemeChoice(choice: ThemeChoice) {
+    if (choice !== "system") return setTheme(choice)
+    try {
+        localStorage.removeItem(THEME_STORAGE_KEY)
+    } catch {
+        // Storage can be unavailable (private mode); the theme still applies for this session
+    }
+    applyTheme()
+    listeners.forEach((listener) => listener())
+}
+
+export function useThemeChoice(): [ThemeChoice, (choice: ThemeChoice) => void] {
+    const choice = useSyncExternalStore(subscribe, getThemeChoice, () => "system" as ThemeChoice)
+    return [choice, setThemeChoice]
+}
