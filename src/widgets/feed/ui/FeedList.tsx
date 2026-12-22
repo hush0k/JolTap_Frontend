@@ -16,6 +16,9 @@ import { EmptyState } from '@/shared/ui/EmptyState'
 import { useInfiniteSentinel } from '../lib/useInfiniteSentinel'
 import type { FeedItem } from '../model/types'
 
+// Start loading the next page when the user reaches this many items before the end of the loaded list
+const PREFETCH_OFFSET = 5
+
 type FeedListProps = {
   items: readonly FeedItem[]
   isPending: boolean
@@ -45,7 +48,41 @@ export function FeedList({
     enabled: hasNextPage && !isFetchingNextPage && !isError,
     onReach: onLoadMore,
     resetKey: items.length,
+    rootMargin: '0px',
   })
+  const triggerIndex = Math.max(0, items.length - PREFETCH_OFFSET)
+
+  const renderItem = (item: FeedItem) => {
+    if (item.type === 'route') {
+      const { route } = item
+      return (
+        <RouteCard
+          key={item.key}
+          route={route}
+          onAuthorClick={openAuthor(route.author.id)}
+          shareSlot={<ShareButton kind="route" id={route.id} className="rounded-pill text-ink-muted" />}
+          menuSlot={<RouteMenu routeId={route.id} authorId={route.author.id} story={route.story} />}
+          renderRating={(value) => <RateRoute routeId={route.id} value={value} />}
+          renderComments={(c) => <Comments target={{ kind: 'route', id: route.id }} ownerId={route.author.id} {...c} />}
+        />
+      )
+    }
+    const { post } = item
+    return (
+      <PostCard
+        key={item.key}
+        post={post}
+        onAuthorClick={openAuthor(post.author.id)}
+        likeSlot={<LikeButton postId={post.id} liked={post.likedByMe} likesCount={post.likesCount} />}
+        saveSlot={<SaveButton postId={post.id} saved={post.savedByMe} />}
+        actions={<ShareButton kind="post" id={post.id} />}
+        moreSlot={<PostMenu postId={post.id} authorId={post.author.id} text={post.text} />}
+        renderComments={(c) => (
+          <Comments target={{ kind: 'post', id: post.id }} ownerId={post.author.id} className="mx-4 mb-2 mt-1" {...c} />
+        )}
+      />
+    )
+  }
 
   if (isPending) {
     return (
@@ -78,41 +115,19 @@ export function FeedList({
         aria-busy={isRefreshing}
         className={`flex flex-col gap-1 overflow-hidden md:rounded-md transition-opacity motion-reduce:transition-none [&>*]:rounded-none ${isRefreshing ? 'opacity-60' : ''}`}
       >
-        {items.map((item) => {
-          if (item.type === 'route') {
-            const { route } = item
-            return (
-              <RouteCard
-                key={item.key}
-                route={route}
-                onAuthorClick={openAuthor(route.author.id)}
-                shareSlot={<ShareButton kind="route" id={route.id} className="rounded-pill text-ink-muted" />}
-                menuSlot={<RouteMenu routeId={route.id} authorId={route.author.id} story={route.story} />}
-                renderRating={(value) => <RateRoute routeId={route.id} value={value} />}
-                renderComments={(c) => <Comments target={{ kind: 'route', id: route.id }} ownerId={route.author.id} {...c} />}
-              />
-            )
-          }
-          const { post } = item
+        {items.map((item, index) => {
+          const card = renderItem(item)
+          if (index !== triggerIndex) return card
           return (
-            <PostCard
-              key={item.key}
-              post={post}
-              onAuthorClick={openAuthor(post.author.id)}
-              likeSlot={<LikeButton postId={post.id} liked={post.likedByMe} likesCount={post.likesCount} />}
-              saveSlot={<SaveButton postId={post.id} saved={post.savedByMe} />}
-              actions={<ShareButton kind="post" id={post.id} />}
-              moreSlot={<PostMenu postId={post.id} authorId={post.author.id} text={post.text} />}
-              renderComments={(c) => (
-                <Comments target={{ kind: 'post', id: post.id }} ownerId={post.author.id} className="mx-4 mb-2 mt-1" {...c} />
-              )}
-            />
+            <div key={item.key} ref={sentinel} className="[&>*]:rounded-none">
+              {card}
+            </div>
           )
         })}
       </div>
 
       {hasNextPage && (
-        <div ref={sentinel} className="flex justify-center">
+        <div className="flex justify-center">
           <Button variant="outline" loading={isFetchingNextPage} onClick={onLoadMore}>
             {t('feed.loadMore')}
           </Button>
