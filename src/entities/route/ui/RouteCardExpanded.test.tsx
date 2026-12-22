@@ -93,7 +93,7 @@ describe('RouteCard expanded: collapse and map', () => {
     renderWithI18n(<RouteCard route={byId('r-full')} defaultOpen />)
     const buttons = screen.getAllByRole('button', { name: 'Collapse' })
     await user.click(buttons[buttons.length - 1])
-    expect(screen.queryByRole('radiogroup')).not.toBeInTheDocument()
+    expect(screen.getByRole('radiogroup')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Show all' })).toHaveAttribute('aria-expanded', 'false')
   })
 

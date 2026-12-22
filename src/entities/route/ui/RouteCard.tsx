@@ -96,7 +96,6 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, rende
           <>
             {budget && <RouteBreakdown budget={budget} days={route.durationDays} />}
             <RoutePoints stops={route.stops} distanceKm={route.distanceKm} />
-            {renderRating ? renderRating(route.myRating) : <RouteRating value={rating} onChange={setRating} />}
             <RouteComments count={route.commentsCount} open={commentsOpen} onToggle={() => setCommentsOpen((v) => !v)}>
               {renderComments?.({ open: commentsOpen, onClose: () => setCommentsOpen(false) })}
             </RouteComments>
@@ -104,6 +103,7 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, rende
           </>
         )}
       </div>
+      {renderRating ? renderRating(route.myRating) : <RouteRating value={rating} onChange={setRating} />}
       <RouteActions
         route={route}
         onCommentClick={
