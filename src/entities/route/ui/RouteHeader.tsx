@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MoreHorizontal, Star } from 'lucide-react'
 import { Avatar } from '@/shared/ui/Avatar'
@@ -11,9 +12,11 @@ type RouteHeaderProps = {
   route: RouteSummaryDto
   onAuthorClick?: () => void
   onMoreClick?: () => void
+  // Menu supplied by a feature, drawn in place of the plain More button
+  moreSlot?: ReactNode
 }
 
-export function RouteHeader({ route, onAuthorClick, onMoreClick }: RouteHeaderProps) {
+export function RouteHeader({ route, onAuthorClick, onMoreClick, moreSlot }: RouteHeaderProps) {
   const { t, i18n } = useTranslation('route')
   const { author, rating } = route
   const name = author.displayName || author.username
@@ -55,12 +58,16 @@ export function RouteHeader({ route, onAuthorClick, onMoreClick }: RouteHeaderPr
       ) : (
         <div className={identityClass}>{identity}</div>
       )}
-      <IconButton
-        icon={MoreHorizontal}
-        aria-label={t('route.more')}
-        onClick={onMoreClick}
-        className="-mr-2 shrink-0 text-ink-muted"
-      />
+      {moreSlot ? (
+        <div className="relative -mr-2 shrink-0">{moreSlot}</div>
+      ) : (
+        <IconButton
+          icon={MoreHorizontal}
+          aria-label={t('route.more')}
+          onClick={onMoreClick}
+          className="-mr-2 shrink-0 text-ink-muted"
+        />
+      )}
     </header>
   )
 }

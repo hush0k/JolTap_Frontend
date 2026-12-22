@@ -13,6 +13,7 @@ import { createPostHandlers } from "@/features/create-post/mocks"
 import { createRouteHandlers } from "@/features/create-route/mocks"
 import { draftsHandlers } from "@/features/drafts/mocks"
 import { managePostHandlers } from "@/features/manage-post/mocks"
+import { manageRouteHandlers } from "@/features/manage-route/mocks"
 import { likePostHandlers } from "@/features/like-post/mocks"
 import { savePostHandlers } from "@/features/save-post/mocks"
 import { homeSidebarRightHandlers } from "@/widgets/home-sidebar-right/mocks"
@@ -41,6 +42,7 @@ export const handlers: RequestHandler[] = [
   ...createRouteHandlers,
   ...likePostHandlers,
   ...managePostHandlers,
+  ...manageRouteHandlers,
   ...commentsHandlers,
   ...savePostHandlers,
   ...homeSidebarRightHandlers,

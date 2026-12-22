@@ -11,6 +11,7 @@ import { likePostLocales } from '@/features/like-post/locales'
 import { savePostLocales } from '@/features/save-post/locales'
 import { searchLocales } from '@/features/search/locales'
 import { managePostLocales } from '@/features/manage-post/locales'
+import { manageRouteLocales } from '@/features/manage-route/locales'
 import { composePostLocales } from '@/features/compose-post/locales'
 import { commentsLocales } from '@/features/comments/locales'
 import { locationLocales } from '@/entities/location/locales'
@@ -76,6 +77,7 @@ export const namespaces = {
   savePost: savePostLocales,
   composePost: composePostLocales,
   managePost: managePostLocales,
+  manageRoute: manageRouteLocales,
   comments: commentsLocales,
   search: searchLocales,
   datePicker: datePickerLocales,

@@ -6,6 +6,7 @@ import { RouteCard } from '@/entities/route'
 import { Comments } from '@/features/comments'
 import { LikeButton } from '@/features/like-post'
 import { PostMenu } from '@/features/manage-post'
+import { RouteMenu } from '@/features/manage-route'
 import { RateRoute } from '@/features/rate-route'
 import { SaveButton } from '@/features/save-post'
 import { Alert } from '@/shared/ui/Alert'
@@ -84,6 +85,7 @@ export function FeedList({
                 key={item.key}
                 route={route}
                 onAuthorClick={openAuthor(route.author.id)}
+                menuSlot={<RouteMenu routeId={route.id} authorId={route.author.id} story={route.story} />}
                 renderRating={(value) => <RateRoute routeId={route.id} value={value} />}
                 renderComments={(c) => <Comments target={{ kind: 'route', id: route.id }} ownerId={route.author.id} {...c} />}
               />

@@ -1,0 +1,13 @@
+{
+  "manageRoute": {
+    "menu": "Route actions",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "editTitle": "Edit route",
+    "editLabel": "Route story",
+    "deleteTitle": "Delete this route?",
+    "deleteText": "The route will be deleted together with its comments and ratings for good."
+  }
+}

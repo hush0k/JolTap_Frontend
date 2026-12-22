@@ -1,6 +1,7 @@
 export { useRoutesFeed, useUserRoutes, ROUTES_PAGE_SIZE } from './api/useRoutesFeed'
 export { routeKeys } from './api/routeKeys'
 export { patchRouteCache } from './lib/patchRouteCache'
+export { removeRouteFromCache } from './lib/removeRouteFromCache'
 export { applyRating } from './lib/applyRating'
 export { getRoutes } from './api/getRoutes'
 export type { GetRoutesParams } from './api/getRoutes'

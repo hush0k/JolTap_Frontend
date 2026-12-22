@@ -24,6 +24,8 @@ export type RouteCardProps = {
   defaultOpen?: boolean
   // Replaces the built-in map placeholder
   mapSlot?: ReactNode
+  // Menu drawn in the header in place of the plain More button
+  menuSlot?: ReactNode
   // Extra content appended to the expanded block
   moreSlot?: ReactNode
   // Comments block supplied by a feature; the card only owns the open state
@@ -34,7 +36,7 @@ export type RouteCardProps = {
   className?: string
 }
 
-export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, renderComments, renderRating, onAuthorClick, className = '' }: RouteCardProps) {
+export function RouteCard({ route, defaultOpen = false, mapSlot, menuSlot, moreSlot, renderComments, renderRating, onAuthorClick, className = '' }: RouteCardProps) {
   const { t, i18n } = useTranslation('route')
   const [open, setOpen] = useState(defaultOpen)
   const [commentsOpen, setCommentsOpen] = useState(false)
@@ -63,7 +65,7 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, moreSlot, rende
       aria-labelledby={headingId}
       className={`flex flex-col gap-3 rounded-lg bg-card px-4 pb-4 pt-4 ${className}`}
     >
-      <RouteHeader route={route} onAuthorClick={onAuthorClick} />
+      <RouteHeader route={route} onAuthorClick={onAuthorClick} moreSlot={menuSlot} />
       <RouteMetrics route={route} headingId={headingId} />
       <div className={sideBySide ? 'flex items-stretch gap-3' : 'contents'}>
         <div className={sideBySide ? 'w-[70%] min-w-0' : 'contents'}>
