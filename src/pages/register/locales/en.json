@@ -5,6 +5,7 @@
     "photo": "Photo",
     "password": "Password"
   },
+  "or": "or",
   "back": "Back",
   "haveAccount": "Already have an account?",
   "login": "Log in"

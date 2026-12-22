@@ -2,6 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
+import { GoogleLoginButton, LoginErrorAlert, type LoginErrorKind } from "@/features/auth";
 import {
     PasswordStep,
     PhotoStep,
@@ -16,6 +17,7 @@ import {
     type TakenField,
 } from "@/features/register";
 import { userKeys } from "@/entities/user";
+import { env } from "@/shared/config";
 import { AuthIllustration } from "@/shared/ui/AuthIllustration";
 import { LoginPrompt } from "./LoginPrompt";
 import { StepHeader } from "./StepHeader";
@@ -37,6 +39,7 @@ export function RegisterPage() {
     const [profile, setProfile] = useState<ProfileData>(emptyProfile)
     const [photo, setPhoto] = useState<PhotoData | null>(null)
     const [takenField, setTakenField] = useState<TakenField | null>(null)
+    const [googleError, setGoogleError] = useState<LoginErrorKind | null>(null)
 
     const goTo = (next: Step) => {
         setStep(next)
@@ -106,6 +109,16 @@ export function RegisterPage() {
                         )}
                         {step === 3 && <PasswordStep onSubmit={handleSubmit} />}
                     </div>
+
+                    {step === 1 && env.googleClientId && (
+                        <div className={"mt-6"}>
+                            <p className="mb-6 flex items-center gap-3 text-body-sm text-ink-muted before:h-px before:flex-1 before:bg-hairline after:h-px after:flex-1 after:bg-hairline">
+                                {t("or")}
+                            </p>
+                            {googleError && <LoginErrorAlert kind={googleError} className={"mb-4"} />}
+                            <GoogleLoginButton onErrorChange={setGoogleError} />
+                        </div>
+                    )}
 
                     {step === 1 && (
                         <LoginPrompt className={"mt-auto pt-6 text-center md:mt-6 md:pt-0 lg:hidden"} />
