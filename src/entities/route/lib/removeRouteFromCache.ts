@@ -10,4 +10,5 @@ export function removeRouteFromCache(queryClient: QueryClient, routeId: string):
     data && { ...data, pages: data.pages.map((page) => ({ ...page, content: page.content.filter(keep) })) },
   )
   queryClient.setQueriesData<RouteSummaryDto[]>({ queryKey: [...routeKeys.all, 'user'] }, (data) => data?.filter(keep))
+  queryClient.removeQueries({ queryKey: routeKeys.detail(routeId) })
 }

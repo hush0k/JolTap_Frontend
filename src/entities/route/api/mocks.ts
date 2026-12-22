@@ -116,6 +116,10 @@ export const routeHandlers = [
     }
     return HttpResponse.json(body)
   }),
+  http.get(`${root}/routes/:id`, ({ params }) => {
+    const route = routeFixtures.find((r) => r.id === params.id)
+    return route ? HttpResponse.json(toRouteResponse(route)) : HttpResponse.json({ message: 'Route not found' }, { status: 404 })
+  }),
   partOf('media'),
   partOf('apartments'),
   partOf('foods'),

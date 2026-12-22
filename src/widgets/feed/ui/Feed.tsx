@@ -1,14 +1,18 @@
 import { type ReactNode, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { usePostsFeed } from '@/entities/post'
-import { useRoutesFeed } from '@/entities/route'
+import { useSearchParams } from 'react-router'
+import { usePost, usePostsFeed } from '@/entities/post'
+import { useRoute, useRoutesFeed } from '@/entities/route'
+import { parseSharedParams } from '@/features/share-content'
 import { interleaveFeed } from '../lib/interleaveFeed'
+import { pinFeedItem } from '../lib/pinFeedItem'
 import { createSeededRng, hashString } from '../lib/seededRng'
 import { useFeedParams } from '../model/useFeedParams'
 import { ActiveFiltersBar } from './ActiveFiltersBar'
 import { FeedFilters } from './FeedFilters'
 import { FeedList } from './FeedList'
 import { FeedTabs } from './FeedTabs'
+import type { FeedItem } from '../model/types'
 
 type FeedProps = {
   // Shown right under the tabs, e.g. the background upload strip
@@ -47,6 +51,20 @@ export function Feed({ notice }: FeedProps) {
     if (needsMoreRoutes && hasMoreRoutes && !fetchingRoutes) void fetchMoreRoutes()
   }, [needsMoreRoutes, hasMoreRoutes, fetchingRoutes, fetchMoreRoutes])
 
+  // A shared link (?post=<id> or ?route=<id>) shows that publication first, the usual feed follows
+  const [searchParams] = useSearchParams()
+  const shared = parseSharedParams(searchParams)
+  const sharedPost = usePost(shared?.kind === 'post' ? shared.id : undefined)
+  const sharedRoute = useRoute(shared?.kind === 'route' ? shared.id : undefined)
+  const sharedLoading = shared?.kind === 'post' ? sharedPost.isPending : shared?.kind === 'route' ? sharedRoute.isPending : false
+  const pinned: FeedItem | null =
+    shared?.kind === 'post' && sharedPost.data
+      ? { type: 'post', key: `post:${sharedPost.data.id}`, post: sharedPost.data }
+      : shared?.kind === 'route' && sharedRoute.data
+        ? { type: 'route', key: `route:${sharedRoute.data.id}`, route: sharedRoute.data }
+        : null
+  const shownItems = pinFeedItem(items, pinned)
+
   const count = posts.length
 
   // Announce the result only after the user changed the tab or filters, once the data settled
@@ -60,8 +78,8 @@ export function Feed({ notice }: FeedProps) {
       <div className="flex flex-col gap-4">
         <ActiveFiltersBar filters={filters} onReset={() => setFilters([])} />
         <FeedList
-          items={items}
-          isPending={query.isPending}
+          items={shownItems}
+          isPending={query.isPending || sharedLoading}
           isError={query.isError}
           isRefreshing={query.isPlaceholderData}
           hasNextPage={query.hasNextPage}

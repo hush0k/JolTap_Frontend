@@ -10,6 +10,7 @@ import { draftsLocales } from '@/features/drafts/locales'
 import { likePostLocales } from '@/features/like-post/locales'
 import { savePostLocales } from '@/features/save-post/locales'
 import { searchLocales } from '@/features/search/locales'
+import { shareContentLocales } from '@/features/share-content/locales'
 import { managePostLocales } from '@/features/manage-post/locales'
 import { manageRouteLocales } from '@/features/manage-route/locales'
 import { composePostLocales } from '@/features/compose-post/locales'
@@ -77,6 +78,7 @@ export const namespaces = {
   savePost: savePostLocales,
   composePost: composePostLocales,
   managePost: managePostLocales,
+  shareContent: shareContentLocales,
   manageRoute: manageRouteLocales,
   comments: commentsLocales,
   search: searchLocales,

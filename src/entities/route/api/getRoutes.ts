@@ -57,6 +57,12 @@ export async function getRoutes(
   return { ...data, content: await Promise.all(data.content.map((route) => toDto(route, context))) }
 }
 
+// One route (GET /api/routes/{id}), for a shared link
+export async function getRoute(routeId: string, context: RoutesContext = defaultContext): Promise<RouteSummaryDto> {
+  const { data } = await apiClient.get<RouteResponse>(`/routes/${encodeURIComponent(routeId)}`, root)
+  return toDto(data, context)
+}
+
 // Routes of one user (GET /api/routes/user/{id}); the first 30 are enough for a profile
 export async function getUserRoutes(
   userId: string,

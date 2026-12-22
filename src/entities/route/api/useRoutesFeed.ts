@@ -1,5 +1,5 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
-import { getRoutes, getUserRoutes } from './getRoutes'
+import { getRoute, getRoutes, getUserRoutes } from './getRoutes'
 import { routeKeys } from './routeKeys'
 import { useRouteContext } from './useRouteContext'
 
@@ -23,5 +23,16 @@ export function useUserRoutes(userId: string | undefined) {
     queryKey: routeKeys.byUser(userId ?? ''),
     queryFn: async () => getUserRoutes(userId as string, await loadContext()),
     enabled: Boolean(userId),
+  })
+}
+
+// One route by id; `undefined` id keeps the query off
+export function useRoute(routeId: string | undefined) {
+  const loadContext = useRouteContext()
+  return useQuery({
+    queryKey: routeKeys.detail(routeId ?? ''),
+    queryFn: async () => getRoute(routeId as string, await loadContext()),
+    enabled: Boolean(routeId),
+    retry: false,
   })
 }

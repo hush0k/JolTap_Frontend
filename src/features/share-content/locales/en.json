@@ -1,0 +1,8 @@
+{
+  "shareContent": {
+    "post": "Share post",
+    "route": "Share route",
+    "copied": "Link copied",
+    "failed": "Could not copy the link"
+  }
+}

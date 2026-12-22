@@ -7,6 +7,7 @@ import { Comments } from '@/features/comments'
 import { LikeButton } from '@/features/like-post'
 import { PostMenu } from '@/features/manage-post'
 import { RouteMenu } from '@/features/manage-route'
+import { ShareButton } from '@/features/share-content'
 import { RateRoute } from '@/features/rate-route'
 import { SaveButton } from '@/features/save-post'
 import { useProfilePublications } from '../model/useProfilePublications'
@@ -49,6 +50,7 @@ export function ProfilePublicationsList({ focusKey, onBack, userId }: Publicatio
           {item.type === 'route' ? (
             <RouteCard
               route={item.route}
+              shareSlot={<ShareButton kind="route" id={item.route.id} className="rounded-pill text-ink-muted" />}
               menuSlot={<RouteMenu routeId={item.route.id} authorId={item.route.author.id} story={item.route.story} />}
               renderRating={(value) => <RateRoute routeId={item.route.id} value={value} />}
               renderComments={(c) => (
@@ -60,6 +62,7 @@ export function ProfilePublicationsList({ focusKey, onBack, userId }: Publicatio
               post={item.post}
               likeSlot={<LikeButton postId={item.post.id} liked={item.post.likedByMe} likesCount={item.post.likesCount} />}
               saveSlot={<SaveButton postId={item.post.id} saved={item.post.savedByMe} />}
+              actions={<ShareButton kind="post" id={item.post.id} />}
               moreSlot={<PostMenu postId={item.post.id} authorId={item.post.author.id} text={item.post.text} />}
               renderComments={(c) => (
                 <Comments

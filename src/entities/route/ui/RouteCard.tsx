@@ -24,6 +24,8 @@ export type RouteCardProps = {
   defaultOpen?: boolean
   // Replaces the built-in map placeholder
   mapSlot?: ReactNode
+  // Share button supplied by a feature, next to the comment button
+  shareSlot?: ReactNode
   // Menu drawn in the header in place of the plain More button
   menuSlot?: ReactNode
   // Extra content appended to the expanded block
@@ -36,7 +38,7 @@ export type RouteCardProps = {
   className?: string
 }
 
-export function RouteCard({ route, defaultOpen = false, mapSlot, menuSlot, moreSlot, renderComments, renderRating, onAuthorClick, className = '' }: RouteCardProps) {
+export function RouteCard({ route, defaultOpen = false, mapSlot, menuSlot, moreSlot, shareSlot, renderComments, renderRating, onAuthorClick, className = '' }: RouteCardProps) {
   const { t, i18n } = useTranslation('route')
   const [open, setOpen] = useState(defaultOpen)
   const [commentsOpen, setCommentsOpen] = useState(false)
@@ -120,6 +122,7 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, menuSlot, moreS
       {renderRating ? renderRating(route.myRating) : <RouteRating value={rating} onChange={setRating} />}
       <RouteActions
         route={route}
+        shareSlot={shareSlot}
         onCommentClick={
           renderComments
             ? () => {

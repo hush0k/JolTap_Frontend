@@ -19,5 +19,6 @@ export function patchRouteCache(
     data && { ...data, pages: data.pages.map((page) => ({ ...page, content: page.content.map(apply) })) },
   )
   queryClient.setQueriesData<RouteSummaryDto[]>({ queryKey: [...routeKeys.all, 'user'] }, (data) => data?.map(apply))
+  queryClient.setQueriesData<RouteSummaryDto>({ queryKey: [...routeKeys.all, 'detail'] }, (data) => data && apply(data))
   return before
 }

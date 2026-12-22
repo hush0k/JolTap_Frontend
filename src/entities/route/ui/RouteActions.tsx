@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Bookmark, MessageCircle, Share, Users } from 'lucide-react'
 import { Button } from '@/shared/ui/Button'
@@ -15,9 +15,11 @@ type RouteActionsProps = {
   onViewComments?: () => void
   // The comment icon: opens the comments of the card (or closes them)
   onCommentClick?: () => void
+  // Share button supplied by a feature; without it the icon is a plain stub
+  shareSlot?: ReactNode
 }
 
-export function RouteActions({ route, onViewComments, onCommentClick }: RouteActionsProps) {
+export function RouteActions({ route, onViewComments, onCommentClick, shareSlot }: RouteActionsProps) {
   const { t } = useTranslation('route')
   const [followed, setFollowed] = useState(route.followedByMe)
   const [saved, setSaved] = useState(route.savedByMe)
@@ -46,7 +48,7 @@ export function RouteActions({ route, onViewComments, onCommentClick }: RouteAct
       </p>
       <div className="-mx-2 flex items-center gap-0.5">
         <IconButton icon={MessageCircle} aria-label={t('route.comment')} onClick={onCommentClick} className="rounded-pill text-ink-muted" />
-        <IconButton icon={Share} aria-label={t('route.share')} className="rounded-pill text-ink-muted" />
+        {shareSlot ?? <IconButton icon={Share} aria-label={t('route.share')} className="rounded-pill text-ink-muted" />}
         <span className="flex-1" />
         <button
           type="button"

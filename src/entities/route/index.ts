@@ -1,4 +1,4 @@
-export { useRoutesFeed, useUserRoutes, ROUTES_PAGE_SIZE } from './api/useRoutesFeed'
+export { useRoutesFeed, useUserRoutes, useRoute, ROUTES_PAGE_SIZE } from './api/useRoutesFeed'
 export { routeKeys } from './api/routeKeys'
 export { patchRouteCache } from './lib/patchRouteCache'
 export { removeRouteFromCache } from './lib/removeRouteFromCache'

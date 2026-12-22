@@ -9,6 +9,7 @@ import { PostMenu } from '@/features/manage-post'
 import { RouteMenu } from '@/features/manage-route'
 import { RateRoute } from '@/features/rate-route'
 import { SaveButton } from '@/features/save-post'
+import { ShareButton } from '@/features/share-content'
 import { Alert } from '@/shared/ui/Alert'
 import { Button } from '@/shared/ui/Button'
 import { EmptyState } from '@/shared/ui/EmptyState'
@@ -85,6 +86,7 @@ export function FeedList({
                 key={item.key}
                 route={route}
                 onAuthorClick={openAuthor(route.author.id)}
+                shareSlot={<ShareButton kind="route" id={route.id} className="rounded-pill text-ink-muted" />}
                 menuSlot={<RouteMenu routeId={route.id} authorId={route.author.id} story={route.story} />}
                 renderRating={(value) => <RateRoute routeId={route.id} value={value} />}
                 renderComments={(c) => <Comments target={{ kind: 'route', id: route.id }} ownerId={route.author.id} {...c} />}
@@ -99,6 +101,7 @@ export function FeedList({
               onAuthorClick={openAuthor(post.author.id)}
               likeSlot={<LikeButton postId={post.id} liked={post.likedByMe} likesCount={post.likesCount} />}
               saveSlot={<SaveButton postId={post.id} saved={post.savedByMe} />}
+              actions={<ShareButton kind="post" id={post.id} />}
               moreSlot={<PostMenu postId={post.id} authorId={post.author.id} text={post.text} />}
               renderComments={(c) => (
                 <Comments target={{ kind: 'post', id: post.id }} ownerId={post.author.id} className="mx-4 mb-2 mt-1" {...c} />
