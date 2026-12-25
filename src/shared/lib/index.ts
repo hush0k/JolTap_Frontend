@@ -17,4 +17,4 @@ export { groupDigits, parseDigits } from "./groupDigits"
 export { prepareImage, isHeicFile, UPLOAD_MAX_SIDE, AVATAR_MAX_SIDE } from "./image"
 export { startUpload, retryUpload, dismissUpload, useUploads } from "./backgroundUpload/uploadStore"
 export type { UploadKind, UploadTask } from "./backgroundUpload/uploadStore"
-export { useOnline } from './useOnline'
+export { useOnline, isOnline, subscribeOnline } from './useOnline'

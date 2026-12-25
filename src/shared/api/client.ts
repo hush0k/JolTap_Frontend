@@ -1,5 +1,6 @@
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from "axios";
 import { env } from "@/shared/config";
+import { reportNetworkFailure } from "../lib/useOnline";
 import { tokenStorage } from "./tokenStorage";
 import type { TokenResponse } from "./types";
 
@@ -66,6 +67,9 @@ apiClient.interceptors.response.use(
     (response) => response,
     async (error: AxiosError) => {
         const config = error.config as RetriableConfig | undefined
+
+        // Awaited so that the offline screen is up before the page shows its own error
+        if (!error.response && !axios.isCancel(error)) await reportNetworkFailure()
 
         if (error.response?.status !== 401 || !config || isPublic(config.url)) {
             return Promise.reject(error)

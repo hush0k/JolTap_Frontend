@@ -1,4 +1,8 @@
-import { QueryClient } from "@tanstack/react-query"
+import { onlineManager, QueryClient } from "@tanstack/react-query"
+import { isOnline, subscribeOnline } from "@/shared/lib"
+
+// Failed queries reload by themselves once our own connectivity check says the network is back
+onlineManager.setEventListener((setOnline) => subscribeOnline(() => setOnline(isOnline())))
 
 function createQueryClient() {
   return new QueryClient({
