@@ -53,6 +53,7 @@ import { bottomTabBarLocales } from '@/widgets/bottom-tab-bar/locales'
 import { accountSettingsLocales } from '@/features/account-settings/locales'
 import { appearanceSettingsLocales } from '@/features/appearance-settings/locales'
 import { settingsBoardLocales } from '@/widgets/settings-board/locales'
+import { offlineRoutesLocales } from '@/widgets/offline-routes/locales'
 import { datePickerLocales } from '@/shared/ui/DatePicker/locales'
 
 // Реестр неймспейсов: каждый слайс держит переводы у себя в locales/,
@@ -104,6 +105,7 @@ export const namespaces = {
   profileHeader: profileHeaderLocales,
   profileSidebar: profileSidebarLocales,
   inDevelopment: inDevelopmentLocales,
+  offlineRoutes: offlineRoutesLocales,
   profileAchievements: profileAchievementsLocales,
   profilePublications: profilePublicationsLocales,
   searchExplore: searchExploreLocales,

@@ -1,9 +1,10 @@
-import { useId, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Star } from 'lucide-react'
 import { MapPreview } from '@/shared/ui/MapPreview'
 import { useRouteBudget } from '../api/useRouteBudget'
+import { useRecordSeenRoute } from '../model/useRecordSeenRoute'
 import { formatKm, formatRating } from '../lib/formatRoute'
 import type { RouteSummaryDto } from '../model/types'
 import { RouteActions } from './RouteActions'
@@ -35,10 +36,12 @@ export type RouteCardProps = {
   renderRating?: (myRating: number | null) => ReactNode
   renderComments?: (comments: { open: boolean; onClose: () => void }) => ReactNode
   onAuthorClick?: () => void
+  // Offline view: nothing that needs the server (rating, actions, comments)
+  readOnly?: boolean
   className?: string
 }
 
-export function RouteCard({ route, defaultOpen = false, mapSlot, menuSlot, moreSlot, shareSlot, renderComments, renderRating, onAuthorClick, className = '' }: RouteCardProps) {
+export function RouteCard({ route, defaultOpen = false, mapSlot, menuSlot, moreSlot, shareSlot, renderComments, renderRating, onAuthorClick, readOnly = false, className = '' }: RouteCardProps) {
   const { t, i18n } = useTranslation('route')
   const [open, setOpen] = useState(defaultOpen)
   const [commentsOpen, setCommentsOpen] = useState(false)
@@ -50,6 +53,8 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, menuSlot, moreS
   const moreId = useId()
 
   const { budget } = useRouteBudget(route, open)
+  const articleRef = useRef<HTMLElement>(null)
+  useRecordSeenRoute(articleRef, route, budget, !readOnly)
   const hasMore = route.budget !== null || route.budgetDeferred === true || route.stops.length > 0 || route.commentsCount > 0 || renderComments !== undefined
   // One portrait photo sits next to the map (70/30); everything else stacks
   const sideBySide = portraitSingle && route.photos.length === 1
@@ -64,10 +69,11 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, menuSlot, moreS
 
   return (
     <article
+      ref={articleRef}
       aria-labelledby={headingId}
       className={`flex flex-col gap-3 rounded-lg bg-card px-4 pb-4 pt-4 ${className}`}
     >
-      <RouteHeader route={route} onAuthorClick={onAuthorClick} moreSlot={menuSlot} />
+      <RouteHeader route={route} onAuthorClick={onAuthorClick} moreSlot={menuSlot} hideMore={readOnly} />
       <RouteMetrics route={route} headingId={headingId} />
       <div className={sideBySide ? 'flex items-stretch gap-3' : 'contents'}>
         <div className={sideBySide ? 'w-[70%] min-w-0' : 'contents'}>
@@ -78,7 +84,7 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, menuSlot, moreS
               zoom={open ? zoom : 1}
               onZoomChange={open ? setZoom : undefined}
               ariaLabel={t('route.mapLabel', { title: route.title })}
-              onOpen={() => {}}
+              onOpen={readOnly ? undefined : () => {}}
             />
           )}
         </div>
@@ -101,9 +107,11 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, menuSlot, moreS
           <>
             {budget && <RouteBreakdown budget={budget} days={route.durationDays} />}
             <RoutePoints stops={route.stops} distanceKm={route.distanceKm} />
-            <RouteComments count={route.commentsCount} open={commentsOpen} onToggle={() => setCommentsOpen((v) => !v)}>
-              {renderComments?.({ open: commentsOpen, onClose: () => setCommentsOpen(false) })}
-            </RouteComments>
+            {!readOnly && (
+              <RouteComments count={route.commentsCount} open={commentsOpen} onToggle={() => setCommentsOpen((v) => !v)}>
+                {renderComments?.({ open: commentsOpen, onClose: () => setCommentsOpen(false) })}
+              </RouteComments>
+            )}
             {moreSlot}
           </>
         )}
@@ -119,27 +127,31 @@ export function RouteCard({ route, defaultOpen = false, mapSlot, menuSlot, moreS
           <span>{t('route.ratingNone')}</span>
         )}
       </p>
-      {renderRating ? renderRating(route.myRating) : <RouteRating value={rating} onChange={setRating} />}
-      <RouteActions
-        route={route}
-        shareSlot={shareSlot}
-        onCommentClick={
-          renderComments
-            ? () => {
-                setOpen(true)
-                setCommentsOpen(open ? !commentsOpen : true)
-              }
-            : undefined
-        }
-        onViewComments={
-          open
-            ? undefined
-            : () => {
-                setOpen(true)
-                setCommentsOpen(true)
-              }
-        }
-      />
+      {!readOnly && (
+        <>
+          {renderRating ? renderRating(route.myRating) : <RouteRating value={rating} onChange={setRating} />}
+          <RouteActions
+            route={route}
+            shareSlot={shareSlot}
+            onCommentClick={
+              renderComments
+                ? () => {
+                    setOpen(true)
+                    setCommentsOpen(open ? !commentsOpen : true)
+                  }
+                : undefined
+            }
+            onViewComments={
+              open
+                ? undefined
+                : () => {
+                    setOpen(true)
+                    setCommentsOpen(true)
+                  }
+            }
+          />
+        </>
+      )}
       {photoIndex !== null && (
         <RouteLightbox
           photos={route.photos}

@@ -26,3 +26,8 @@ function render() {
 
 // Render the app even if the mock worker fails to start.
 enableMocking().catch(console.error).finally(render)
+
+// Lets the app open without a network. Not with mocks: MSW's worker takes the same scope.
+if (import.meta.env.PROD && import.meta.env.VITE_USE_MOCKS !== 'true' && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(console.error)
+}

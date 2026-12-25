@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
+import { readFileSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
 import type { Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
@@ -35,9 +36,23 @@ function contentSecurityPolicy(): Plugin {
   }
 }
 
+// Emits sw.js with the list of built files, so the whole app is cached on install
+// and a new build changes the worker (and drops the old cache)
+function serviceWorker(): Plugin {
+  return {
+    name: 'service-worker',
+    apply: 'build',
+    generateBundle(_, bundle) {
+      const files = ['/', ...Object.keys(bundle).filter((file) => file.startsWith('assets/')).map((file) => `/${file}`)]
+      const template = readFileSync(new URL('./service-worker.js', import.meta.url), 'utf8')
+      this.emitFile({ type: 'asset', fileName: 'sw.js', source: template.replace('__FILES__', JSON.stringify(files)) })
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), contentSecurityPolicy()],
+  plugins: [react(), tailwindcss(), contentSecurityPolicy(), serviceWorker()],
   // Воркер maplibre-gl подключён через new URL(..., import.meta.url): предсборка Vite его ломает
   optimizeDeps: {
     exclude: ['maplibre-gl'],

@@ -1,0 +1,8 @@
+{
+  "offline": {
+    "title": "You're offline",
+    "text": "Only routes you've seen in the last 7 days are available.",
+    "emptyTitle": "No saved routes",
+    "emptyText": "Once you're back online, routes you view will be available without a network."
+  }
+}

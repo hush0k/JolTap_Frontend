@@ -52,8 +52,10 @@ async function refreshAccessToken(): Promise<string | null> {
         const { data } = await apiClient.post<TokenResponse>("/auth/refresh", { refreshToken })
         tokenStorage.set(data)
         return data.accessToken
-    } catch {
-        expireSession()
+    } catch (error) {
+        // Only a rejected token ends the session: offline or a server failure keeps it
+        const status = axios.isAxiosError(error) ? error.response?.status : undefined
+        if (status === 400 || status === 401 || status === 403) expireSession()
         return null
     }
 }

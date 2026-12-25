@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Compass, Minus, Plus } from "lucide-react";
+import { useOnline } from "../../lib/useOnline";
 import { Button } from "../Button";
 import { IconButton } from "../IconButton";
 import { MAP_ZOOM_LEVELS } from "./helpers/zoomLevels";
@@ -43,6 +44,8 @@ const nearestLevelIndex = (zoom: number) =>
 export function MapPreview({ points, segments = [], zoom = 1, onZoomChange, onOpen, ariaLabel, className = "" }: MapPreviewProps) {
     const { t } = useTranslation("common")
     const [tilesFailed, setTilesFailed] = useState(false)
+    // No tiles without a network: draw the route scheme
+    const online = useOnline()
     const levelIndex = nearestLevelIndex(zoom)
     const scale = MAP_ZOOM_LEVELS[levelIndex]
 
@@ -52,7 +55,7 @@ export function MapPreview({ points, segments = [], zoom = 1, onZoomChange, onOp
     return (
         <div className={`flex flex-col gap-3 ${className}`}>
             <div className="relative isolate h-[250px] w-full overflow-hidden rounded-md bg-surface-soft">
-                {tilesFailed || !hasMapKey ? (
+                {tilesFailed || !hasMapKey || !online ? (
                     <SvgRouteMap points={points} segments={segments} scale={scale} ariaLabel={ariaLabel} />
                 ) : (
                     <MapLibreRouteMap

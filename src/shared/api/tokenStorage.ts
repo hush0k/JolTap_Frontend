@@ -14,6 +14,13 @@ function readRefresh(): string | null {
     }
 }
 
+const clearListeners = new Set<() => void>()
+
+// Runs on every end of a session (logout, expiry, account deletion)
+export function onSessionCleared(listener: () => void): void {
+    clearListeners.add(listener)
+}
+
 export const tokenStorage = {
     getAccess: () => accessToken,
     getRefresh: readRefresh,
@@ -34,6 +41,7 @@ export const tokenStorage = {
         } catch {
             // nothing to do
         }
+        clearListeners.forEach((listener) => listener())
     },
 
     hasSession: () => accessToken !== null || readRefresh() !== null,

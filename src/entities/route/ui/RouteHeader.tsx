@@ -14,9 +14,10 @@ type RouteHeaderProps = {
   onMoreClick?: () => void
   // Menu supplied by a feature, drawn in place of the plain More button
   moreSlot?: ReactNode
+  hideMore?: boolean
 }
 
-export function RouteHeader({ route, onAuthorClick, onMoreClick, moreSlot }: RouteHeaderProps) {
+export function RouteHeader({ route, onAuthorClick, onMoreClick, moreSlot, hideMore = false }: RouteHeaderProps) {
   const { t, i18n } = useTranslation('route')
   const { author, rating } = route
   const name = author.displayName || author.username
@@ -58,7 +59,7 @@ export function RouteHeader({ route, onAuthorClick, onMoreClick, moreSlot }: Rou
       ) : (
         <div className={identityClass}>{identity}</div>
       )}
-      {moreSlot ? (
+      {hideMore ? null : moreSlot ? (
         <div className="relative -mr-2 shrink-0">{moreSlot}</div>
       ) : (
         <IconButton
